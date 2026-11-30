@@ -19,7 +19,8 @@ npm run dev
 - `supabase/migrations/` — banco (tabelas `tecnicos` e `saves`, RLS, funções `salvar_save` / `carregar_save`)
 
 - `app/page.tsx` — tela inicial (mesma estrutura da do online: cabeçalho, destaque, faixa de números, seções, dúvidas, chamada final, rodapé)
-- `app/entrar/` — login e cadastro por e-mail e senha (Supabase Auth). Google: `docs/LOGIN.md`
+- `app/entrar/` — login e cadastro com Google (Supabase Auth, igual ao online). Configuração: `docs/LOGIN.md`
+- `app/auth/callback/` — volta do Google: troca o código pela sessão e segue para o técnico ou a carreira
 - `app/tecnico/novo/` — criação do técnico (próxima etapa; hoje só confirma o login)
 - `lib/supabase/` — cliente do Supabase no navegador, sessão (`useSessao`) e destino após o login
 - `app/carreira/` — início da carreira (próxima etapa)

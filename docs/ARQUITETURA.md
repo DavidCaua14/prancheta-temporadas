@@ -171,7 +171,7 @@ Funções (RPC):
 
 RLS ligado: cada usuário só lê e grava o que é dele. `anon` não acessa nada.
 
-Login: Supabase Auth. E-mail já ativo; Google precisa de credenciais OAuth (passo do login).
+Login: Supabase Auth, só Google (igual ao online). Passo a passo em `docs/LOGIN.md`.
 
 ## Orçamento do plano gratuito
 
@@ -205,7 +205,7 @@ Brasfoot faz). O formato do catálogo serve para os dois casos.
 ## Próximos passos
 
 1. ~~Arquitetura~~ (este arquivo) e ~~banco~~ (migração aplicada).
-2. ~~Login por e-mail em `/entrar`~~. Google: ver `docs/LOGIN.md`.
+2. ~~Login com Google em `/entrar`~~ (falta ligar o Google no painel: `docs/LOGIN.md`).
 3. `/tecnico/novo`.
 4. Catálogo piloto: uma divisão de acesso + estadual, com formato real.
 5. Motor: partida → rodada → temporada.

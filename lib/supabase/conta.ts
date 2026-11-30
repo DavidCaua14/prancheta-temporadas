@@ -37,23 +37,13 @@ export async function sair() {
   await supabase().auth.signOut();
 }
 
-/** Mensagens do Supabase Auth em português, no tom do jogo. */
-export function traduzirErro(e: unknown): string {
-  const msg = (e as { message?: string; code?: string })?.message ?? "";
-  const code = (e as { code?: string })?.code ?? "";
-  const t: Record<string, string> = {
-    invalid_credentials: "E-mail ou senha não conferem. Confere aí, professor!",
-    user_already_exists: "Esse e-mail já tem conta. Use a aba \"Já tenho conta\".",
-    email_exists: "Esse e-mail já tem conta. Use a aba \"Já tenho conta\".",
-    weak_password: "Senha fraca. Use pelo menos 8 caracteres.",
-    email_address_invalid: "Esse e-mail não parece válido.",
-    validation_failed: "Confira o e-mail e a senha.",
-    email_not_confirmed: "Falta confirmar o e-mail. Veja sua caixa de entrada.",
-    over_request_rate_limit: "Muitas tentativas. Espere um pouco e tente de novo.",
-    over_email_send_rate_limit: "Muitos e-mails enviados. Espere um pouco e tente de novo.",
-    signup_disabled: "Cadastro fechado no momento.",
-  };
-  if (t[code]) return t[code];
-  if (/fetch|network/i.test(msg)) return "Sem conexão com o servidor. Verifique a internet.";
-  return "Deu ruim no login. Tente de novo em instantes.";
+/** Leva para o Google (mesmo jeito do online). A volta cai em /auth/callback. */
+export function entrarComGoogle() {
+  return supabase().auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${window.location.origin}/auth/callback`,
+      queryParams: { prompt: "select_account" },
+    },
+  });
 }

@@ -11,11 +11,19 @@ let cliente: SupabaseClient | null = null;
 
 export function supabase(): SupabaseClient {
   if (cliente) return cliente;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !chave) throw new Error("Faltam NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (veja .env.example).");
+  // URL e chave publicável são públicas (vão para o navegador de qualquer jeito);
+  // dá para trocar por variáveis de ambiente na Vercel.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://aztfhpcjbilwqiiatfdt.supabase.co";
+  const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_1DqIIaxdsKlyQO82JK5RXA_ztatc_d4";
   cliente = createClient(url, chave, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "tp-sessao" },
+    auth: {
+      flowType: "pkce",
+      persistSession: true,
+      autoRefreshToken: true,
+      // a troca do código pela sessão é feita em /auth/callback
+      detectSessionInUrl: false,
+      storageKey: "tp-sessao",
+    },
   });
   return cliente;
 }

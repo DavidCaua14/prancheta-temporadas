@@ -2,15 +2,20 @@
 
 Projeto Supabase: `aztfhpcjbilwqiiatfdt` (`https://aztfhpcjbilwqiiatfdt.supabase.co`).
 
-O app já tem login por **e-mail e senha** (`components/auth/LoginScreen.tsx`).
-O botão do Google aparece como "Em breve" até a parte 3 abaixo ficar pronta.
+Login só com **conta Google**, igual ao Prancheta Online: o botão leva para o Google, sem campo
+nem senha. A volta cai em `/auth/callback` (troca o código pela sessão, fluxo PKCE) e segue para
+`/tecnico/novo` (primeira vez) ou `/carreira`.
+
+Enquanto a parte 3 não estiver feita, o botão abre uma página do Supabase com
+`provider is not enabled`.
 
 ---
 
 ## 1. Variáveis do site
 
-Local: copie `.env.example` para `.env.local` e preencha.
-Na Vercel: **Project → Settings → Environment Variables**, as mesmas duas:
+Opcional: o projeto já vem com URL e chave publicável no código (`lib/supabase/cliente.ts`),
+igual ao online. Para trocar de projeto, use `.env.local` (local) ou, na Vercel,
+**Project → Settings → Environment Variables**:
 
 | Nome | Onde achar |
 |---|---|
@@ -32,27 +37,8 @@ Nunca coloque a chave `sb_secret_...` (ou `service_role`) no site.
   - `https://SEU-DOMINIO/**`
   - (opcional, previews da Vercel) `https://*-SEU-TIME.vercel.app/**`
 
-### 2.2 Login por e-mail
-**Authentication → Sign In / Providers → Email**
-
-- **Enable Email provider:** ligado.
-- **Minimum password length:** `8` (o app já exige 8; deixe igual no servidor).
-- **Confirm email:** escolha uma opção:
-  - **Desligado** — entra direto após criar a conta. Bom para testar agora.
-  - **Ligado** — mais seguro, mas **precisa de SMTP próprio** (2.3). O SMTP padrão do Supabase
-    só envia para e-mails da equipe do projeto e poucos por hora: jogadores comuns não recebem.
-
-O app já trata os dois casos: com confirmação ligada, mostra "abra o e-mail de confirmação".
-
-### 2.3 SMTP próprio (para confirmação e "esqueci a senha")
-Exemplo com **Resend** (plano grátis: 3.000 e-mails/mês, 100/dia):
-
-1. Crie conta em resend.com → **Domains → Add domain** → adicione os registros DNS que ele pedir.
-2. **API Keys → Create** → copie a chave.
-3. Supabase → **Authentication → Emails → SMTP Settings → Enable custom SMTP**:
-   - Host `smtp.resend.com`, porta `465`, usuário `resend`, senha = a chave do Resend.
-   - Remetente: `nao-responda@SEU-DOMINIO`, nome `Prancheta Temporadas`.
-4. **Authentication → Emails → Templates**: traduza "Confirm signup" e "Reset password" para português.
+### 2.2 E-mail
+Não é usado pelo app. Pode deixar como está.
 
 ---
 
@@ -86,15 +72,6 @@ Em console.cloud.google.com:
 - Confira que a **Callback URL** mostrada é a mesma do passo 3.1.3.
 - Salve.
 
-### 3.3 No app
-Avise que está pronto. Falta trocar o botão "Em breve" por:
-
-```ts
-await supabase().auth.signInWithOAuth({
-  provider: "google",
-  options: { redirectTo: `${location.origin}/entrar` },
-});
-```
-
-Ao voltar do Google, `/entrar` já detecta a sessão e manda para `/tecnico/novo` ou `/carreira`.
-O mesmo e-mail usado com senha e com Google vira a mesma conta (Supabase junta pelo e-mail confirmado).
+### 3.3 Testar
+Abra `/entrar`, clique em "Criar conta com Google", escolha a conta. Deve voltar para
+`/tecnico/novo`. Nada para mudar no código.
