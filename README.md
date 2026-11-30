@@ -8,11 +8,15 @@ Especificação completa: `docs/PRANCHETA_TEMPORADAS.md` no repositório do Pran
 ## Rodar
 
 ```bash
+cp .env.example .env.local   # preencha URL e chave publicável do Supabase
 npm install
 npm run dev
 ```
 
 ## Estrutura
+
+- `docs/ARQUITETURA.md` — como o jogo funciona: catálogo estático, motor no navegador, save pequeno no Supabase
+- `supabase/migrations/` — banco (tabelas `tecnicos` e `saves`, RLS, funções `salvar_save` / `carregar_save`)
 
 - `app/page.tsx` — tela inicial (mesma estrutura da do online: cabeçalho, destaque, faixa de números, seções, dúvidas, chamada final, rodapé)
 - `app/entrar/` — login e cadastro (por enquanto só o visual: o botão do Google mostra um aviso de "em breve")
