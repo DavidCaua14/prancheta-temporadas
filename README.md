@@ -19,7 +19,9 @@ npm run dev
 - `supabase/migrations/` — banco (tabelas `tecnicos` e `saves`, RLS, funções `salvar_save` / `carregar_save`)
 
 - `app/page.tsx` — tela inicial (mesma estrutura da do online: cabeçalho, destaque, faixa de números, seções, dúvidas, chamada final, rodapé)
-- `app/entrar/` — login e cadastro (por enquanto só o visual: o botão do Google mostra um aviso de "em breve")
+- `app/entrar/` — login e cadastro por e-mail e senha (Supabase Auth). Google: `docs/LOGIN.md`
+- `app/tecnico/novo/` — criação do técnico (próxima etapa; hoje só confirma o login)
+- `lib/supabase/` — cliente do Supabase no navegador, sessão (`useSessao`) e destino após o login
 - `app/carreira/` — início da carreira (próxima etapa)
 - `components/landing/` — seções da tela inicial; `LeagueExplorer` é a vitrine de clubes por liga
 - `components/Crest.tsx` — escudo oficial (com plaquinha clara) e `CrestArt`, que encaixa escudos reais nos escudos em branco das artes

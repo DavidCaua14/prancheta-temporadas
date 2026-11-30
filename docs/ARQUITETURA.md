@@ -205,7 +205,7 @@ Brasfoot faz). O formato do catálogo serve para os dois casos.
 ## Próximos passos
 
 1. ~~Arquitetura~~ (este arquivo) e ~~banco~~ (migração aplicada).
-2. Login de verdade em `/entrar` (`@supabase/supabase-js`, e-mail + Google).
+2. ~~Login por e-mail em `/entrar`~~. Google: ver `docs/LOGIN.md`.
 3. `/tecnico/novo`.
 4. Catálogo piloto: uma divisão de acesso + estadual, com formato real.
 5. Motor: partida → rodada → temporada.
