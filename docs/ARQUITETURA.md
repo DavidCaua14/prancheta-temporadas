@@ -51,7 +51,20 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
 - Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
 - Desempate: pontos, vitórias, saldo, gols pró.
-- Ainda não: Copa do Brasil, Web Worker, evolução dos jogadores entre temporadas.
+- Ainda não: Copa do Brasil, Web Worker, categorias de base, mercado.
+
+### Evolução dos jogadores (`lib/tp/temporada/evolucao.ts`)
+
+- A cada temporada, pela idade: até 23 crescem rumo ao potencial (22–42% do que falta por ano); 24–28 crescem
+  pouco; 29–31 estáveis; 32+ caem (0,8 + 0,35 por ano acima de 31, com sorteio). 8% dos jovens até 21 ganham
+  potencial extra (revelação tardia). Notas entre 25 e 95; potencial nunca abaixo da nota.
+- **Sem aposentadoria** (decisão do dono).
+- O técnico dá um empurrão aos jovens (até 23) do clube onde trabalhou em cada ano, pelo atributo "Jovens".
+- Sem minutos e treino ainda, é função pura de pacote + semente da carreira + histórico: **nada vai para o save**.
+  Quando houver minutos/treino, as diferenças passam a ser guardadas (spec, 7.2).
+- Sem base nem mercado, os elencos só envelhecem: o nível médio fica estável por ~5 anos (55) e cai depois
+  (48 em 10 anos). As categorias de base e o mercado resolvem isso.
+- Testes: `tests/evolucao.test.ts`.
 
 ### Virada de temporada (`lib/tp/temporada/virada.ts`)
 

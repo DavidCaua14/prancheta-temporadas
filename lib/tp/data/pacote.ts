@@ -104,6 +104,8 @@ export type Jogador = {
   geral: number;
   potencial: number;
   numero: number;
+  /** Quanto a nota geral mudou desde a temporada anterior (só depois da 1ª temporada). */
+  variacao?: number;
 };
 
 export async function carregarJogadores(pais: string, p: { id: string; versao: number } = PACOTE_ATUAL): Promise<Jogador[]> {

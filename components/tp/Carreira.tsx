@@ -292,6 +292,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </span>
                   <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
                   <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
+                  {j.variacao !== undefined && (
+                    <span
+                      title="Desde a temporada passada"
+                      className={`w-8 shrink-0 text-right text-xs font-extrabold ${j.variacao > 0 ? "text-[var(--grass-2)]" : j.variacao < 0 ? "text-[var(--red)]" : "opacity-40"}`}
+                    >
+                      {j.variacao > 0 ? `▲${j.variacao}` : j.variacao < 0 ? `▼${-j.variacao}` : "="}
+                    </span>
+                  )}
                   <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
                 </li>
               ))}
