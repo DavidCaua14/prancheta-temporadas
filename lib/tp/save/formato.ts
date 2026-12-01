@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 2; // 2: sai o "passado" do técnico
+export const FORMATO = 3; // 2: sai o "passado" do técnico · 3: placares da temporada
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -38,6 +38,8 @@ export type Save = {
   dia: Dia;
   tecnico: TecnicoSave;
   cargos: Cargo[]; // o último com fim = 0 é o emprego atual
+  /** Placares da temporada atual por competição: 1 byte por jogo (casa << 4 | fora), na ordem dos jogos. */
+  resultados: Record<string, Uint8Array>;
 };
 
 const BASE = Date.UTC(2000, 0, 1);

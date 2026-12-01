@@ -24,8 +24,9 @@ export const NOME_POSICAO: Record<Posicao, string> = {
   ATA: "Atacante",
 };
 
-/** Nota média de um titular por divisão. */
+/** Nota média de um titular por divisão, e a reputação média dos clubes dela. */
 const NIVEL: Record<string, number> = { "br-a": 72, "br-b": 64, "br-c": 58, "br-d": 52 };
+const REP_MEDIA: Record<string, number> = { "br-a": 75, "br-b": 49, "br-c": 36, "br-d": 22 };
 
 function hash32(texto: string): number {
   let h = 0x811c9dc5;
@@ -57,11 +58,15 @@ function fatorIdade(idade: number): number {
   return -(idade - 30) * 1.4;
 }
 
-/** Nota geral e potencial de um jogador real (id = id numérico do pacote). */
-export function estimarNotas(id: number, competicao: string, idade: number): { ovr: number; pot: number } {
+/**
+ * Nota geral e potencial de um jogador real (id = id numérico do pacote).
+ * Clube maior dentro da divisão (reputação acima da média) tem jogadores melhores.
+ */
+export function estimarNotas(id: number, competicao: string, idade: number, reputacaoClube?: number): { ovr: number; pot: number } {
   const r = rng(hash32(`jogador:${id}`));
-  const base = NIVEL[competicao] ?? 55;
-  const variacao = (r() + r() + r() - 1.5) * 9; // ~normal, ±13
+  const ajusteClube = reputacaoClube === undefined ? 0 : (reputacaoClube - (REP_MEDIA[competicao] ?? reputacaoClube)) * 0.4;
+  const base = (NIVEL[competicao] ?? 55) + ajusteClube;
+  const variacao = (r() + r() + r() - 1.5) * 6; // ~normal, ±9
   const ovr = lim(base + fatorIdade(idade) + variacao, 30, 92);
   const sobra = idade < 24 ? (24 - idade) * 2.2 + r() * 8 : idade < 28 ? r() * 4 : 0;
   return { ovr, pot: lim(ovr + sobra, ovr, 95) };

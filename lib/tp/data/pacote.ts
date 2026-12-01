@@ -21,6 +21,11 @@ export type Competicao = {
   advancePerGroup?: number;
   knockoutLegs?: number;
   promote?: number;
+  relegate?: number;
+  legs?: number;
+  start?: string; // "MM-DD"
+  end?: string;
+  groupsList?: number[][]; // grupos reais (ids dos clubes)
 };
 
 export type IndicePacote = {

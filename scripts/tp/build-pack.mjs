@@ -92,7 +92,7 @@ for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).
       semIdade.push(`${o.nome} (${o.clube})`);
       idade = 26;
     }
-    const est = estimarNotas(id, clube.divisao, idade);
+    const est = estimarNotas(id, clube.divisao, idade, Number(clube.reputacao));
     const ovr = Number(o.ovr) || est.ovr;
     const pot = Math.max(ovr, Number(o.pot) || est.pot);
     porClube.set(o.clube, (porClube.get(o.clube) ?? 0) + 1);
@@ -109,6 +109,21 @@ if (erros.length) {
 mkdirSync(OUT, { recursive: true });
 writeFileSync(IDS, JSON.stringify(ids, null, 1) + "\n");
 writeFileSync(IDS_JOG, JSON.stringify(idsJog, null, 1) + "\n");
+// grupos reais (Série D): data-src/br/grupos-<série>.json → ids numéricos na competição
+for (const c of competicoes) {
+  const arq = join(SRC, `grupos-${c.id.split("-")[1]}.json`);
+  if (!existsSync(arq)) continue;
+  const g = JSON.parse(readFileSync(arq, "utf8"));
+  c.groupsList = Object.values(g).map((lista) => lista.map((slug) => ids[slug]));
+  const nos = new Set(c.groupsList.flat());
+  const daComp = clubes.filter((o) => o.divisao === c.id);
+  if (nos.size !== daComp.length || daComp.some((o) => !nos.has(ids[o.id]))) erros.push(`${c.id}: grupos não batem com a planilha de clubes`);
+}
+if (erros.length) {
+  console.error(`Pacote NÃO gerado. ${erros.length} erro(s):\n- ${erros.join("\n- ")}`);
+  process.exit(1);
+}
+
 const index = {
   id: "real",
   version: VERSAO,

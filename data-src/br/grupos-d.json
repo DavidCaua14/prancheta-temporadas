@@ -1,0 +1,130 @@
+{
+ "A1": [
+  "gas",
+  "manauara",
+  "manaus",
+  "monte-roraima",
+  "nacional-am",
+  "sao-raimundo-rr"
+ ],
+ "A2": [
+  "araguaina",
+  "galvez",
+  "gazin-porto-velho",
+  "guapore",
+  "humaita",
+  "independencia"
+ ],
+ "A3": [
+  "aparecidense",
+  "brasiliense",
+  "gama",
+  "inhumas",
+  "luverdense",
+  "primavera-ac"
+ ],
+ "A4": [
+  "capital",
+  "ceilandia",
+  "goiatuba",
+  "mixto",
+  "operario-ceov",
+  "uniao-rondonopolis"
+ ],
+ "A5": [
+  "aguia-de-maraba",
+  "imperatriz",
+  "oratorio",
+  "tocantinopolis",
+  "trem",
+  "tuna-luso"
+ ],
+ "A6": [
+  "iape",
+  "iguatu",
+  "maracana-ce",
+  "moto-club",
+  "parnahyba",
+  "sampaio-correa"
+ ],
+ "A7": [
+  "altos",
+  "atletico-cearense",
+  "ferroviario-ce",
+  "fluminense-pi",
+  "piaui",
+  "tirol"
+ ],
+ "A8": [
+  "abc",
+  "america-rn",
+  "central",
+  "laguna",
+  "maguary-pe",
+  "sousa-pb"
+ ],
+ "A9": [
+  "decisao-goiana",
+  "lagarto",
+  "retro",
+  "sergipe",
+  "serra-branca",
+  "treze"
+ ],
+ "A10": [
+  "asa",
+  "atletico-ba",
+  "csa",
+  "cse",
+  "jacuipense",
+  "juazeirense"
+ ],
+ "A11": [
+  "abecat",
+  "betim",
+  "crac",
+  "ivinhema",
+  "operario-ms",
+  "uberlandia"
+ ],
+ "A12": [
+  "democrata-gv",
+  "porto-ba",
+  "real-noroeste",
+  "rio-branco",
+  "tombense",
+  "vitoria-es"
+ ],
+ "A13": [
+  "agua-santa",
+  "america",
+  "madureira",
+  "portuguesa-sp",
+  "portuguesa-rj",
+  "pouso-alegre"
+ ],
+ "A14": [
+  "marica",
+  "noroeste",
+  "nova-iguacu",
+  "sampaio-correa-rj",
+  "xv-de-piracicaba",
+  "velo-clube"
+ ],
+ "A15": [
+  "cianorte",
+  "fc-cascavel",
+  "guarany-de-bage",
+  "joinville",
+  "santa-catarina",
+  "sao-luiz-rs"
+ ],
+ "A16": [
+  "azuriz",
+  "blumenau",
+  "brasil-de-pelotas",
+  "marcilio-dias",
+  "sao-joseense",
+  "sao-jose-poa"
+ ]
+}

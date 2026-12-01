@@ -8,7 +8,7 @@ import { FORMATO, type Cargo, type Save } from "./formato";
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4 } as const;
 
 class Escritor {
   private buf = new Uint8Array(256);
@@ -58,7 +58,10 @@ class Escritor {
 
 class Leitor {
   i = 0;
-  constructor(private b: Uint8Array) {}
+  private b: Uint8Array;
+  constructor(b: Uint8Array) {
+    this.b = b;
+  }
   get acabou() {
     return this.i >= this.b.length;
   }
@@ -125,6 +128,14 @@ export function codificar(s: Save): Uint8Array {
       b.uv(c.titulos);
     }
   });
+  e.bloco(ETQ.temporada, (b) => {
+    const ids = Object.keys(s.resultados ?? {}).sort();
+    b.uv(ids.length);
+    for (const id of ids) {
+      b.txt(id);
+      b.bytes(s.resultados[id]);
+    }
+  });
   return e.fim();
 }
 
@@ -133,7 +144,7 @@ export function decodificar(bin: Uint8Array): Save {
   if (l.u8() !== 0x54 || l.u8() !== 0x50) throw new Error("não é um save do Temporadas");
   const formato = l.u8();
   if (formato > FORMATO) throw new Error("save de uma versão mais nova do jogo");
-  const s: Partial<Save> = { formato, cargos: [] };
+  const s: Partial<Save> = { formato, cargos: [], resultados: {} };
   while (!l.acabou) {
     const etq = l.u8();
     const b = new Leitor(l.bytes());
@@ -154,6 +165,13 @@ export function decodificar(bin: Uint8Array): Save {
       s.tecnico = { nome, nacionalidade, idade, estilo, reputacao, avatar: limparAvatar({ pele, cabelo, corCabelo, barba, oculos, roupa, detalhe }), atributos };
     } else if (etq === ETQ.cargos) {
       s.cargos = Array.from({ length: b.uv() }, (): Cargo => ({ clube: b.uv(), inicio: b.uv(), fim: b.uv(), titulos: b.uv() }));
+    }
+    else if (etq === ETQ.temporada) {
+      const n = b.uv();
+      for (let k = 0; k < n; k++) {
+        const id = b.txt();
+        s.resultados![id] = Uint8Array.from(b.bytes());
+      }
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }

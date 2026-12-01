@@ -9,7 +9,10 @@
     "format": "round-robin",
     "legs": 2,
     "relegate": 4,
-    "source": "Regulamento da Série A 2026 (Wikipédia, CC BY-SA)"
+    "source": "Regulamento da Série A 2026 (Wikipédia, CC BY-SA)",
+    "start": "01-28",
+    "end": "12-02",
+    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
   },
   {
     "id": "br-b",
@@ -21,9 +24,29 @@
     "format": "round-robin",
     "legs": 2,
     "promote": 2,
-    "playoff": { "positions": [3, 6], "pairs": [[3, 6], [4, 5]], "legs": 2, "promote": 2 },
+    "playoff": {
+      "positions": [
+        3,
+        6
+      ],
+      "pairs": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "legs": 2,
+      "promote": 2
+    },
     "relegate": 4,
-    "source": "Regulamento da Série B 2026 (Wikipédia, CC BY-SA)"
+    "source": "Regulamento da Série B 2026 (Wikipédia, CC BY-SA)",
+    "start": "03-21",
+    "end": "11-28",
+    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
   },
   {
     "id": "br-c",
@@ -35,9 +58,30 @@
     "format": "round-robin+groups",
     "legs": 1,
     "advance": 8,
-    "secondStage": { "groups": [[1, 4, 5, 8], [2, 3, 6, 7]], "legs": 2, "promotePerGroup": 2, "finalLegs": 2 },
+    "secondStage": {
+      "groups": [
+        [
+          1,
+          4,
+          5,
+          8
+        ],
+        [
+          2,
+          3,
+          6,
+          7
+        ]
+      ],
+      "legs": 2,
+      "promotePerGroup": 2,
+      "finalLegs": 2
+    },
     "relegate": 2,
-    "source": "Regulamento da Série C 2026 (Wikipédia, CC BY-SA)"
+    "source": "Regulamento da Série C 2026 (Wikipédia, CC BY-SA)",
+    "start": "04-04",
+    "end": "10-24",
+    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
   },
   {
     "id": "br-d",
@@ -54,6 +98,9 @@
     "knockoutLegs": 2,
     "promote": 6,
     "promoteRule": "semifinalistas + 2 vencedores dos playoffs entre eliminados nas quartas",
-    "source": "Regulamento da Série D 2026 (Wikipédia, CC BY-SA)"
+    "source": "Regulamento da Série D 2026 (Wikipédia, CC BY-SA)",
+    "start": "04-11",
+    "end": "09-19",
+    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
   }
 ]

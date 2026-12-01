@@ -39,6 +39,22 @@ Fluxo: salva no IndexedDB (chave `usuario:slot`) → envia para `tp-saves/{uid}/
 esperada. Antes do envio confere a versão da nuvem, para não sobrescrever o arquivo de outro aparelho. Em conflito,
 a tela da carreira pergunta qual versão manter.
 
+## Temporada
+
+`lib/tp/temporada/motor.ts` monta as quatro séries a partir do `competicoes.json` do pacote (pontos corridos,
+playoff da B, segunda fase e final da C, 16 grupos reais + mata-mata + playoff de acesso da D) e simula com
+semente. **O save guarda só os placares** (1 byte por jogo, na ordem dos jogos; ~1 KB com uma temporada inteira):
+calendário, tabelas e chaveamentos são recalculados. "Continuar" simula todas as séries até o próximo jogo do seu
+clube (`avancar` em `lib/tp/carreira.ts`).
+
+- Força do time: média dos 11 melhores num 4-3-3 (`forcaDoTime`). Placar: Poisson pela diferença de força, com
+  vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
+- Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
+- Desempate: pontos, vitórias, saldo, gols pró.
+- Ainda não: virada de temporada (acesso/rebaixamento aplicados), reputação, diretoria, Copa do Brasil, Web Worker.
+- Testes: `npm test` (calendário de cada formato, determinismo, gols por jogo, clubes grandes acima dos pequenos,
+  ida e volta e tamanho do save).
+
 ## Dados do Brasil
 
 1. `NODE_USE_ENV_PROXY=1 node scripts/tp/wiki-serie.mjs D 2026` — participantes da Série D (Wikipédia) →

@@ -5,6 +5,9 @@ import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
 import { ATRIBUTOS_TECNICO, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
 import { chaveLocal, gravarLocal, lerLocal, type Resumo, type SaveLocal } from "@/lib/tp/save/local";
 import { baixarArquivo, enviar, lerLinha } from "@/lib/tp/save/nuvem";
+import { estados, proximoJogo, simularAte } from "@/lib/tp/temporada/motor";
+import type { Liga } from "@/lib/tp/temporada/mundo";
+
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
 
 /** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
@@ -32,6 +35,7 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     dia,
     tecnico: { ...t, reputacao: REPUTACAO_INICIAL, atributos: atributosIniciais(seed, t) },
     cargos: [{ clube: clube.id, inicio: dia, fim: 0, titulos: 0 }],
+    resultados: {},
   };
 }
 
@@ -133,4 +137,20 @@ export async function resolverConflito(uid: string, manter: "aparelho" | "nuvem"
   await gravarLocal(base);
   const nuvem = await sincronizar(uid, base);
   return { save: await desempacotar(base.arquivo), local: (await lerLocal(uid)) ?? base, nuvem };
+}
+
+/**
+ * "Continuar": simula tudo até o próximo jogo do seu clube (inclusive). Se o seu clube não tem mais
+ * jogos na temporada, simula até o fim dela. Salva no aparelho e tenta copiar para a nuvem.
+ */
+export async function avancar(uid: string, save: Save, liga: Liga): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const es = estados(liga.mundo);
+  const cargo = cargoAtual(save);
+  const prox = cargo ? proximoJogo(es, cargo.clube) : null;
+  const ate = prox ? prox.jogo.data : paraDia(save.temporada, 12, 31);
+  const resultados = simularAte(liga.mundo, ate);
+  const novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
+  liga.mundo.resultados = resultados;
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps));
+  return { save: novo, ...r };
 }

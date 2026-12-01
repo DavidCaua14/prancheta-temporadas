@@ -1,0 +1,43 @@
+// Save: ida e volta sem perda e tamanho depois de 1 temporada (spec, seção 14).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import type { Competicao, Jogador } from "@/lib/tp/data/pacote";
+import { desempacotar, empacotar } from "@/lib/tp/save/codec";
+import { paraDia, type Save } from "@/lib/tp/save/formato";
+import { forcaDoTime, simularAte, type Contexto } from "@/lib/tp/temporada/motor";
+
+const indice = JSON.parse(readFileSync("public/tp/data/real@1/index.json", "utf8")) as { season: number; competitions: Competicao[] };
+const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8"));
+
+function saveComTemporada(): Save {
+  const jog = new Map<number, Jogador[]>();
+  for (const p of br.players) jog.set(p[1], [...(jog.get(p[1]) ?? []), { posicao: p[4], geral: p[7] } as Jogador]);
+  const forca = new Map([...jog].map(([c, l]) => [c, forcaDoTime(l)]));
+  const ctx = new Map<string, Contexto>(
+    indice.competitions.map((c) => [c.id, { temporada: 2026, semente: 42, clubes: br.clubs.filter((x: unknown[]) => x[3] === c.id).map((x: number[]) => x[0]), grupos: c.groupsList, forca }]),
+  );
+  const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
+  return {
+    formato: 3,
+    pacote: { id: "real", versao: 1 },
+    semente: 42,
+    temporada: 2026,
+    dia: paraDia(2026, 12, 31),
+    tecnico: { nome: "Zé Prancheta", nacionalidade: "BR", idade: 44, estilo: 1, reputacao: 0, avatar: { pele: 1, cabelo: 2, corCabelo: 0, barba: 1, oculos: 0, roupa: 3, detalhe: 1 }, atributos: [5, 6, 7, 8, 5, 6, 7] },
+    cargos: [{ clube: 101, inicio: paraDia(2026, 1, 10), fim: 0, titulos: 0 }],
+    resultados,
+  };
+}
+
+test("save: ida e volta sem perda", async () => {
+  const s = saveComTemporada();
+  const { arquivo } = await empacotar(s);
+  assert.deepEqual(await desempacotar(arquivo), s);
+});
+
+test("save: até 10 KB depois de uma temporada inteira (4 séries)", async () => {
+  const { bytes } = await empacotar(saveComTemporada());
+  assert.ok(bytes <= 10 * 1024, `${bytes} bytes`);
+  console.log(`save com uma temporada: ${(bytes / 1024).toFixed(1)} KB`);
+});

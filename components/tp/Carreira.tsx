@@ -2,20 +2,23 @@
 /* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { AvatarSvg } from "@/components/tecnico/AvatarSvg";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { carregar, resolverConflito, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { avancar, carregar, resolverConflito, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import { estrelas, expectativa } from "@/lib/tp/clube";
-import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Jogador } from "@/lib/tp/data/pacote";
+import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
+import { estados, temporadaAcabou } from "@/lib/tp/temporada/motor";
+import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
+import { FimDeTemporada, Temporada } from "./Temporada";
 
 const NUVEM: Record<EstadoNuvem, { texto: string; cor: string }> = {
   sincronizado: { texto: "Salvo na nuvem", cor: "bg-[var(--grass)]" },
@@ -34,6 +37,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [elenco, setElenco] = useState<Jogador[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [resolvendo, setResolvendo] = useState(false);
+  const [liga, setLiga] = useState<Liga | null>(null);
+  const [avancando, setAvancando] = useState(false);
 
   useEffect(() => {
     let vivo = true;
@@ -57,24 +62,46 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     };
   }, [router]);
 
-  // clube atual, do pacote de dados da carreira
+  // pacote de dados da carreira: clubes, elencos e competições (o save só tem os placares)
+  const pacoteDoSave = c?.save.pacote;
+  const temporadaDoSave = c?.save.temporada;
   useEffect(() => {
     if (!c) return;
-    const cargo = cargoAtual(c.save);
-    if (!cargo) return;
-    Promise.all([carregarIndice(c.save.pacote), carregarClubes("br", c.save.pacote), carregarJogadores("br", c.save.pacote)])
-      .then(([indice, lista, jogadores]) => {
-        const cl = lista.find((x) => x.id === cargo.clube) ?? null;
+    let vivo = true;
+    montarLiga(c.save)
+      .then((l) => {
+        if (!vivo) return;
+        const cargo = cargoAtual(c.save);
+        const cl = cargo ? (l.clubes.get(cargo.clube) ?? null) : null;
+        setLiga(l);
         setClube(cl);
-        setDivisao(indice.competitions.find((x) => x.id === cl?.competicao)?.name ?? "");
+        setDivisao(cl ? (l.comps.get(cl.competicao)?.name ?? "") : "");
         setElenco(
-          jogadores
-            .filter((j) => j.clube === cargo.clube)
-            .sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral),
+          [...(cargo ? (l.elencos.get(cargo.clube) ?? []) : [])].sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral),
         );
       })
-      .catch(() => {});
-  }, [c]);
+      .catch(() => vivo && setErro("Não deu para carregar os dados do jogo. Recarregue a página."));
+    return () => {
+      vivo = false;
+    };
+    // a liga só muda com o pacote/temporada; os placares vêm do save a cada render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, Boolean(c)]);
+
+  const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
+  const acabou = es.length > 0 && temporadaAcabou(es);
+
+  async function continuar() {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } });
+      setC(r);
+    } catch {
+      setErro("Não deu para salvar neste aparelho. Tente de novo.");
+    }
+    setAvancando(false);
+  }
 
   async function resolver(manter: "aparelho" | "nuvem") {
     if (!uid) return;
@@ -103,9 +130,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const p = pais(t.nacionalidade);
   const nuvem = NUVEM[c.nuvem];
   const data = deDia(c.save.dia).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
-  const dica = clube
-    ? `Bem-vindo ao ${clube.nome}, professor! Objetivo da diretoria: ${expectativa(clube).texto}. A pré-temporada começa já já.`
-    : "Carregando o vestiário...";
+  const jogou = Object.values(c.save.resultados).some((r) => r.length > 0);
+  const dica = !clube
+    ? "Carregando o vestiário..."
+    : acabou
+      ? "Temporada encerrada, professor! Veja como foi a campanha. A próxima temporada chega numa próxima atualização."
+      : jogou
+        ? "Bora pro próximo jogo! Aperte Continuar e eu te conto o resultado."
+        : `Bem-vindo ao ${clube.nome}, professor! Objetivo da diretoria: ${expectativa(clube).texto}. Aperte Continuar para ir ao primeiro jogo.`;
 
   return (
     <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_280px] lg:pt-4">
@@ -189,14 +221,29 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </div>
               )}
 
-              <button type="button" disabled className="btn btn-green btn-lg mt-5 w-full disabled:opacity-70">
+              <button type="button" onClick={continuar} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg mt-5 w-full disabled:opacity-70">
                 <Icon name="play" className="h-5 w-5" />
-                Continuar
+                {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : "Continuar"}
               </button>
-              <p className="mt-2 text-center text-xs font-bold opacity-60">Partidas e calendário chegam nas próximas etapas.</p>
+              <p className="mt-2 text-center text-xs font-bold opacity-60">
+                {acabou ? "A próxima temporada chega numa próxima atualização." : "Avança até o próximo jogo do seu time."}
+              </p>
             </div>
           </div>
         </section>
+
+        {/* temporada: próximo jogo, último resultado e tabela */}
+        {liga && clube && es.length > 0 && (
+          <section className="mt-5 rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
+            <h2 className="t-heading mb-3 text-xl">Temporada {c.save.temporada}</h2>
+            {acabou && (
+              <div className="mb-4">
+                <FimDeTemporada es={es} clube={clube.id} clubes={liga.clubes} />
+              </div>
+            )}
+            <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
+          </section>
+        )}
 
         {/* elenco */}
         <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
