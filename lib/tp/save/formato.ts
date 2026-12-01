@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 7; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação
+export const FORMATO = 8; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -62,6 +62,21 @@ export type Save = {
   decisoes: { id: number; ano: number; acao: number; valor?: number; salario?: number; clube?: number }[];
   /** Escalação e tática do seu clube (ausente = automática). */
   escalacao?: { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
+  /** Partida ao vivo em andamento: com o motor determinístico, isto basta para voltar ao mesmo lance. */
+  partida?: PartidaSalva;
+};
+
+/** Mudança feita pelo técnico durante a partida (mesmo formato do motor: lib/tp/sim/engine.ts, `Change`). */
+export type MudancaSalva =
+  | { minute: number; team: 0 | 1; kind: "tactic"; posture?: number; marking?: number; passing?: number; line?: number; width?: number; tempo?: number }
+  | { minute: number; team: 0 | 1; kind: "sub"; out: number; in: number };
+
+export type PartidaSalva = {
+  comp: string; // competição
+  jogo: number; // índice do jogo nela
+  tick: number; // minuto em que o técnico parou
+  segundoTempo: boolean; // já passou do intervalo
+  mudancas: MudancaSalva[];
 };
 
 export const CONFIANCA_INICIAL = 60;

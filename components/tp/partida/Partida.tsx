@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
-import { carregar, enviarAgora, prepararPartida, registrarPartida, type Carregada } from "@/lib/tp/carreira";
+import { carregar, enviarAgora, prepararPartida, registrarPartida, salvarPartida, type Carregada } from "@/lib/tp/carreira";
 import { deDia } from "@/lib/tp/save/formato";
 import type { Change, MatchEvent } from "@/lib/tp/sim/engine";
 import { fitLevel } from "@/lib/tp/sim/formacoes";
@@ -74,10 +74,18 @@ export function Partida() {
           l = await montarLiga(r.save);
         }
         if (!vivo) return;
+        const prox = proximaPartida(r.save, l);
+        // partida que já tinha começado: volta exatamente de onde parou
+        const salva = r.save.partida;
+        if (prox && salva && salva.comp === prox.comp.id && salva.jogo === prox.jogo.i) {
+          setChanges(salva.mudancas as Change[]);
+          setTick(salva.tick);
+          setHalfDone(salva.segundoTempo);
+        }
         setUid(s.user.id);
         setC(r);
         setLiga(l);
-        setP(proximaPartida(r.save, l));
+        setP(prox);
       } catch {
         if (vivo) setErro("Não deu para abrir a partida. Volte para a carreira e tente de novo.");
       }
@@ -97,6 +105,44 @@ export function Partida() {
   }, [uid]);
 
   const result = useMemo(() => (p ? jogar(p, changes) : null), [p, changes]);
+
+  // ─── guardar a partida em andamento (no aparelho; a nuvem segue o ritmo de 3 minutos) ───
+  const estado = useRef({ uid, c, liga, p, changes, tick, halfDone });
+  useLayoutEffect(() => {
+    estado.current = { uid, c, liga, p, changes, tick, halfDone };
+  });
+  const salvando = useRef<Promise<void>>(Promise.resolve());
+  const guardar = useCallback((extra: { changes?: Change[]; tick?: number; halfDone?: boolean } = {}) => {
+    salvando.current = salvando.current.then(async () => {
+      const a = estado.current;
+      if (!a.uid || !a.c || !a.liga || !a.p) return;
+      try {
+        const r = await salvarPartida(a.uid, a.c.save, a.liga, {
+          comp: a.p.comp.id,
+          jogo: a.p.jogo.i,
+          tick: extra.tick ?? a.tick,
+          segundoTempo: extra.halfDone ?? a.halfDone,
+          mudancas: extra.changes ?? a.changes,
+        });
+        estado.current.c = r;
+        setC(r);
+      } catch {
+        // sem espaço no aparelho etc.: a partida segue; tenta de novo no próximo ponto
+      }
+    });
+  }, []);
+  // a cada 15 minutos de jogo
+  useEffect(() => {
+    if (tick > 0 && tick % 15 === 0) guardar({ tick });
+  }, [tick, guardar]);
+  // ao sair da aba
+  useEffect(() => {
+    const sair = () => {
+      if (document.visibilityState === "hidden" && estado.current.tick > 0) guardar();
+    };
+    document.addEventListener("visibilitychange", sair);
+    return () => document.removeEventListener("visibilitychange", sair);
+  }, [guardar]);
 
   const limit = result ? (halfDone ? result.length : result.secondHalfTick - 1) : 0;
   useEffect(() => {
@@ -165,7 +211,11 @@ export function Partida() {
   const subPendente = changes.some((x) => x.kind === "sub" && x.minute > tick);
   const banco = eu.squad.map((_, i) => i).filter((i) => !eu.lineup.xi.includes(i) && !usados.has(i));
   const podeMexer = !ended && !subPendente;
-  const add = (ch: Change) => setChanges((prev) => [...prev, ch]);
+  const add = (ch: Change) => {
+    const novas = [...changes, ch];
+    setChanges(novas);
+    guardar({ changes: novas, tick });
+  };
   const sigla = (t?: 0 | 1) => (t === 0 ? p.casa.clube.sigla : t === 1 ? p.fora.clube.sigla : "");
   const nomeDe = (t: 0 | 1, i: number) => (t === 0 ? p.casa : p.fora).squad[i]?.name ?? "";
 
@@ -173,7 +223,9 @@ export function Partida() {
     if (!uid || !c || !liga || !result) return;
     setGravando(true);
     try {
-      await registrarPartida(uid, c.save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score);
+      await salvando.current; // espera o último "guardar" para ele não gravar a partida por cima do resultado
+      const save = estado.current.c?.save ?? c.save;
+      await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score);
       router.push("/carreira");
     } catch {
       setErro("Não deu para salvar o resultado. Tente de novo.");
@@ -220,6 +272,20 @@ export function Partida() {
 
       <div className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 gap-4 px-3 pb-36 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:pb-10">
         <section className="min-w-0">
+          {tick > 0 && !playing && !ended && !halftime && (
+            <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-center text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
+              <span className="tag">Partida em andamento</span>
+              <p className="t-heading mt-3 text-xl">
+                {p.casa.clube.nome} {score[0]} × {score[1]} {p.fora.clube.nome}
+              </p>
+              <p className="mt-1 text-sm opacity-70">Parou aos {tickClock(tick, result.secondHalfTick, result.length)}. O jogo continua de onde estava.</p>
+              <button type="button" onClick={() => setPlaying(true)} className="btn btn-green btn-lg mt-4">
+                <Icon name="play" className="h-5 w-5" />
+                Continuar partida
+              </button>
+            </div>
+          )}
+
           {tick === 0 && !playing && (
             <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-center text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
               <span className="tag">
@@ -232,7 +298,14 @@ export function Partida() {
                 {data} · {meu === 0 ? "em casa" : "fora de casa"} · {formacao.name} · {POSTURES[eu.lineup.posture].label}
               </p>
               <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                <button type="button" onClick={() => setPlaying(true)} className="btn btn-green btn-lg">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPlaying(true);
+                    guardar({ tick: 0 }); // a partida está valendo: sair e voltar não recomeça o jogo
+                  }}
+                  className="btn btn-green btn-lg"
+                >
                   <Icon name="play" className="h-5 w-5" />
                   Começar partida
                 </button>
@@ -268,6 +341,7 @@ export function Partida() {
                   onClick={() => {
                     setHalfDone(true);
                     setPlaying(true);
+                    guardar({ halfDone: true, tick });
                   }}
                   className="btn btn-green btn-sm col-span-2 w-full sm:col-span-1"
                 >
@@ -367,6 +441,7 @@ export function Partida() {
               tone="green"
               onClick={() => {
                 if (halftime) setHalfDone(true);
+                if (running) guardar({ tick }); // pausou: guarda onde parou
                 setPlaying(!running);
               }}
             />

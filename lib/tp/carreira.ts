@@ -170,7 +170,8 @@ export async function avancar(uid: string, save: Save, liga: Liga, dias?: number
   const prox = cargo ? proximoJogo(es, cargo.clube) : null;
   let ate = prox ? prox.jogo.data : paraDia(save.temporada, 12, 31);
   // "Avançar N dias" (ex.: uma semana de mercado): para antes do próximo jogo, se ele estiver longe
-  if (dias !== undefined) ate = Math.min(ate, save.dia + dias);
+  // (nunca passa por cima do dia do seu jogo: ele é jogado ao vivo ou pelo "Simular")
+  if (dias !== undefined) ate = Math.min(prox ? prox.jogo.data - 1 : ate, save.dia + dias);
   const resultados = simularAte(liga.mundo, ate);
   const novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
   liga.mundo.resultados = resultados;
@@ -200,6 +201,7 @@ export async function decidir(
   acao: number,
   extra: { valor?: number; clube?: number } = {},
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  exigirSemPartida(save);
   const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
@@ -214,6 +216,7 @@ export async function contratar(
   valor: number,
   salario: number,
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  exigirSemPartida(save);
   const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
@@ -227,6 +230,7 @@ export async function enviarAgora(uid: string): Promise<EstadoNuvem | null> {
 
 /** Salva escalação e tática do seu clube. */
 export async function salvarEscalacao(uid: string, save: Save, liga: Liga, escalacao: NonNullable<Save["escalacao"]>): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  exigirSemPartida(save);
   const novo: Save = { ...save, escalacao };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
@@ -259,7 +263,25 @@ export async function registrarPartida(
   const c = ctx.get(compId)!;
   ctx.set(compId, { ...c, fixos: new Map([[indice, [Math.min(15, placar[0]), Math.min(15, placar[1])] as [number, number]]]) });
   const resultados = simularAte({ ...liga.mundo, ctx, resultados: save.resultados }, dataDoJogo);
-  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados };
+  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados, partida: undefined };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
+}
+
+/** Guarda a partida ao vivo em andamento (minuto, intervalo e mudanças do técnico). Só no aparelho com frequência. */
+export async function salvarPartida(uid: string, save: Save, liga: Liga, partida: NonNullable<Save["partida"]>): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, partida };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+export class PartidaEmAndamento extends Error {
+  constructor() {
+    super("Termine a partida em andamento antes de mexer no elenco.");
+  }
+}
+
+/** Com partida em andamento, o elenco e a escalação ficam travados (senão daria para mudar o jogo pela metade). */
+function exigirSemPartida(save: Save) {
+  if (save.partida) throw new PartidaEmAndamento();
 }

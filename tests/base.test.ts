@@ -16,7 +16,7 @@ const ABC = 101;
 
 function save(temporada: number, decisoes: Save["decisoes"] = []): Save {
   return {
-    formato: 7,
+    formato: 8,
     pacote: { id: "real", versao: 1 },
     semente: 321,
     temporada,

@@ -16,7 +16,7 @@ const ABC = clubes.find((c) => c.nome === "ABC")!;
 const FLA = clubes.find((c) => c.nome === "Flamengo")!;
 
 const save = (decisoes: Save["decisoes"] = []): Save => ({
-  formato: 7,
+  formato: 8,
   pacote: { id: "real", versao: 1 },
   semente: 8,
   temporada: 2026,

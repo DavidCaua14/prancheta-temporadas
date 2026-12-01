@@ -8,7 +8,7 @@ import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
-import { carregar, contratar, decidir, enviarAgora, type Carregada } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm, type Posicao } from "@/lib/tp/data/rate";
 import { janelaAberta, pedidoDoClube, proximaJanela, reais, responderOferta, respostaDoJogador, valorDeMercado, type Resposta, type RespostaJogador } from "@/lib/tp/mercado";
@@ -98,8 +98,8 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
       }
       setC(r);
       setLiga(await montarLiga(r.save));
-    } catch {
-      setAviso("Não deu para salvar. Tente de novo.");
+    } catch (e) {
+      setAviso(e instanceof PartidaEmAndamento ? e.message : "Não deu para salvar. Tente de novo.");
     }
     setVendendo(false);
   }
@@ -139,7 +139,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
     );
   }
 
-  const dica = aviso ?? (aberta ? "Janela aberta! Faça sua proposta ao clube, depois acerte o salário com o jogador." : `Janela fechada até ${proximaJanela(c.save.dia)}. Jogador livre dá para contratar a qualquer hora.`);
+  const dica = c.save.partida ? "Tem uma partida em andamento. Termine o jogo antes de negociar." : aviso ?? (aberta ? "Janela aberta! Faça sua proposta ao clube, depois acerte o salário com o jogador." : `Janela fechada até ${proximaJanela(c.save.dia)}. Jogador livre dá para contratar a qualquer hora.`);
 
   return (
     <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_280px] lg:pt-4">
@@ -431,7 +431,9 @@ function Negociacao({
           ))}
         </dl>
 
-        {!interesse.aceita ? (
+        {c.save.partida ? (
+          <p className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] px-4 py-3 text-sm font-bold">Termine a partida em andamento antes de negociar.</p>
+        ) : !interesse.aceita ? (
           <p className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-3 text-sm font-bold">O empresário avisou: {interesse.texto}</p>
         ) : elencoCheio ? (
           <p className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] px-4 py-3 text-sm font-bold">Seu elenco está cheio ({LIMITE_ELENCO}). Dispense alguém antes de contratar.</p>

@@ -10,7 +10,8 @@ import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { avancar, carregar, decidir, enviarAgora, prepararPartida, registrarPartida, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, prepararPartida, registrarPartida, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import type { Change } from "@/lib/tp/sim/engine";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
@@ -130,8 +131,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     try {
       setC(await decidir(uid, c.save, liga, id, acao));
       setConfirmar(null);
-    } catch {
-      setErro("Não deu para salvar a decisão. Tente de novo.");
+    } catch (e) {
+      setErro(e instanceof PartidaEmAndamento ? e.message : "Não deu para salvar a decisão. Tente de novo.");
     }
     setAvancando(false);
   }
@@ -179,7 +180,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         l = await montarLiga(save);
       }
       const p = proximaPartida(save, l)!;
-      const r = await registrarPartida(uid, save, l, p.comp.id, p.jogo.i, p.jogo.data, jogar(p).score);
+      // partida já começada ao vivo: termina respeitando as mudanças que você fez
+      const salva = save.partida && save.partida.comp === p.comp.id && save.partida.jogo === p.jogo.i ? (save.partida.mudancas as Change[]) : [];
+      const r = await registrarPartida(uid, save, l, p.comp.id, p.jogo.i, p.jogo.data, jogar(p, salva).score);
       setC(r);
     } catch {
       setErro("Não deu para simular o jogo. Tente de novo.");
@@ -311,7 +314,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <div className="mt-5 flex gap-2">
                 <button type="button" onClick={() => continuar()} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg flex-[2] disabled:opacity-70">
                   <Icon name="play" className="h-5 w-5" />
-                  {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : temJogo ? "Jogar ao vivo" : "Continuar"}
+                  {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : c.save.partida ? "Voltar para a partida" : temJogo ? "Jogar ao vivo" : "Continuar"}
                 </button>
                 {temJogo && !acabou && (
                   <button type="button" onClick={simularJogo} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper btn-lg flex-1 disabled:opacity-70" title="Joga sem assistir">
@@ -320,6 +323,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </button>
                 )}
               </div>
+              {erro && (
+                <p role="alert" className="mt-3 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
+                  {erro}
+                </p>
+              )}
               {!acabou && janelaAberta(c.save.dia) && (
                 <button type="button" onClick={() => continuar(7)} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper mt-2 w-full disabled:opacity-70">
                   Avançar 1 semana

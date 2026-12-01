@@ -17,7 +17,7 @@ const jogadores: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube
 
 function novoSave(semente: number, clube: number): Save {
   return {
-    formato: 7,
+    formato: 8,
     pacote: { id: "real", versao: 1 },
     semente,
     temporada: indice.season,

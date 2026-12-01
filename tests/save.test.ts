@@ -19,7 +19,7 @@ function saveComTemporada(): Save {
   );
   const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
   return {
-    formato: 7,
+    formato: 8,
     pacote: { id: "real", versao: 1 },
     semente: 42,
     temporada: 2026,

@@ -14,7 +14,7 @@ const clubes: Clube[] = br.clubs.map((c: unknown[]) => ({ id: c[0], nome: c[1], 
 const jog: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1], nome: p[2], nascimento: p[3], posicao: p[4], pe: p[5], nacionalidade: p[6], geral: p[7], potencial: p[8], numero: p[9], ...(p[10] === 0 ? { exata: false } : {}) }));
 
 const save = (clube: string, semente = 3): Save => ({
-  formato: 7,
+  formato: 8,
   pacote: { id: "real", versao: 1 },
   semente,
   temporada: 2026,

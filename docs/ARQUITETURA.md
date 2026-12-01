@@ -95,8 +95,12 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   computador (melhor formação, postura equilibrada, IA ligada). Pausa, 1x/2x/4x, intervalo, tática (postura,
   linha, jogo, ritmo), até 5 substituições, "Ir para o fim". O placar final vai para a tabela (`fixos` no motor da
   temporada) e os outros jogos do dia são simulados. "Simular" faz o mesmo sem mostrar.
-- Semente da partida = carreira + ano + jogo: mesmas mudanças → mesmo jogo. Sair no meio e voltar recomeça a
-  partida do zero (ainda não é guardada no meio).
+- Semente da partida = carreira + ano + jogo: mesmas mudanças → mesmo jogo.
+- **Partida em andamento** (save formato 8, bloco `partida`): competição, jogo, minuto, se passou do intervalo e as
+  mudanças do técnico. Guardada no apito inicial, a cada mudança, na pausa, a cada 15 minutos de jogo e ao sair da
+  aba (no aparelho; nuvem no ritmo de 3 min). Voltar à partida continua no mesmo lance; não dá mais para recomeçar.
+  Enquanto ela existe, escalação, mercado e decisões de elenco ficam travados (`PartidaEmAndamento`), e "Simular"
+  termina o jogo respeitando as mudanças feitas. "Avançar 1 semana" para na véspera do seu jogo.
 - **Calibragem:** a simulação rápida (outros jogos) foi ajustada para dar resultados parecidos com o motor
   (`tests/calibragem.test.ts`: vitórias do mandante a até 12 p.p.).
 - Ícones dos lances (`EventIcon`): `components/ui/Icon.tsx` agora é o do online.

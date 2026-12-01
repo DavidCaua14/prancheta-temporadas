@@ -15,7 +15,7 @@ const jog: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1]
 const MEU = clubes.find((c) => c.nome === "Goiás")!;
 
 const save = (dia: number, decisoes: Save["decisoes"] = []): Save => ({
-  formato: 7,
+  formato: 8,
   pacote: { id: "real", versao: 1 },
   semente: 4,
   temporada: 2026,

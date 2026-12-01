@@ -131,8 +131,10 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
     setSalvando(false);
   }
 
-  const dica =
-    aviso ??
+  const emJogo = !!c.save.partida;
+  const dica = emJogo
+    ? "Tem uma partida em andamento. Termine o jogo antes de mudar a escalação (dá para mexer no time dentro da partida)."
+    : aviso ??
     (sel !== null
       ? `Escolha quem joga de ${NOME_POSICAO[vagaSel!.role].toLowerCase()}: toque num reserva, ou em outro titular para trocar de lugar.`
       : "Toque numa posição do campo para trocar o jogador. Verde: na posição; amarelo: adaptado; vermelho: improvisado (rende bem menos).");
@@ -149,9 +151,15 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
               <h1 className="t-display truncate text-2xl">Escalação</h1>
               <p className="truncate text-sm font-bold opacity-70">{clube.nome}</p>
             </div>
-            <button type="button" onClick={salvar} disabled={!mudou || salvando} className="btn btn-green shrink-0 disabled:opacity-60">
-              {salvando ? "Salvando..." : mudou ? "Salvar" : "Salvo"}
-            </button>
+            {emJogo ? (
+              <Link href="/partida" className="btn btn-green shrink-0">
+                Voltar à partida
+              </Link>
+            ) : (
+              <button type="button" onClick={salvar} disabled={!mudou || salvando} className="btn btn-green shrink-0 disabled:opacity-60">
+                {salvando ? "Salvando..." : mudou ? "Salvar" : "Salvo"}
+              </button>
+            )}
           </div>
 
           {/* formações */}

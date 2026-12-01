@@ -1,6 +1,6 @@
 import { hash32 } from "@/lib/tp/rng";
 import { limparAvatar } from "@/lib/tp/tecnico";
-import { CONFIANCA_INICIAL, FORMATO, type Cargo, type Save } from "./formato";
+import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } from "./formato";
 
 /**
  * Save em binário (spec, seção 7.2): inteiros pequenos em varint, texto só para nomes,
@@ -8,7 +8,8 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type Save } from "./formato";
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10 } as const;
+const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
   private buf = new Uint8Array(256);
@@ -196,6 +197,34 @@ export function codificar(s: Save): Uint8Array {
       for (const id of x.xi) b.uv(id);
     });
   }
+  if (s.partida) {
+    const p = s.partida;
+    e.bloco(ETQ.partida, (b) => {
+      b.txt(p.comp);
+      b.uv(p.jogo);
+      b.uv(p.tick);
+      b.uv(p.segundoTempo ? 1 : 0);
+      b.uv(p.mudancas.length);
+      for (const m of p.mudancas) {
+        b.uv(m.minute);
+        b.uv(m.team);
+        if (m.kind === "sub") {
+          b.uv(0);
+          b.uv(m.out);
+          b.uv(m.in);
+        } else {
+          // tática: máscara dos campos mudados + valores
+          let mascara = 0;
+          CAMPOS_TATICA.forEach((k, i) => {
+            if (m[k] !== undefined) mascara |= 1 << i;
+          });
+          b.uv(1);
+          b.uv(mascara);
+          for (const k of CAMPOS_TATICA) if (m[k] !== undefined) b.uv(m[k]!);
+        }
+      }
+    });
+  }
   return e.fim();
 }
 
@@ -264,6 +293,24 @@ export function decodificar(bin: Uint8Array): Save {
       const marcacao = b.uv();
       const ritmo = b.uv();
       s.escalacao = { formacao, postura, marcacao, ritmo, xi: Array.from({ length: b.uv() }, () => b.uv()) };
+    }
+    else if (etq === ETQ.partida) {
+      const comp = b.txt();
+      const jogo = b.uv();
+      const tick = b.uv();
+      const segundoTempo = b.uv() === 1;
+      const mudancas: MudancaSalva[] = Array.from({ length: b.uv() }, () => {
+        const minute = b.uv();
+        const team = (b.uv() ? 1 : 0) as 0 | 1;
+        if (b.uv() === 0) return { minute, team, kind: "sub" as const, out: b.uv(), in: b.uv() };
+        const mascara = b.uv();
+        const m: MudancaSalva = { minute, team, kind: "tactic" };
+        CAMPOS_TATICA.forEach((k, i) => {
+          if (mascara & (1 << i)) m[k] = b.uv();
+        });
+        return m;
+      });
+      s.partida = { comp, jogo, tick, segundoTempo, mudancas };
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }
