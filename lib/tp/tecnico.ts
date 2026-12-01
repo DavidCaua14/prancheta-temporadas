@@ -1,8 +1,6 @@
-import { supabase } from "@/lib/supabase/cliente";
-
 /**
- * Técnico: um por conta (tabela `tecnicos`). Guarda só identidade; reputação,
- * clube e histórico ficam no save da carreira.
+ * Técnico: vive dentro do save (spec, seção 7.2). Aqui ficam as opções da criação,
+ * a validação e a reputação inicial (seção 10.1 e 10.2).
  */
 
 export const NOME_MIN = 2;
@@ -110,23 +108,58 @@ export function validarNome(nome: string): string | null {
   return null;
 }
 
-export type Tecnico = { nome: string; nacionalidade: string; avatar: Avatar };
+export const IDADE_MIN = 30;
+export const IDADE_MAX = 60;
 
-export async function buscarTecnico(): Promise<Tecnico | null> {
-  const { data, error } = await supabase().from("tecnicos").select("nome, nacionalidade, avatar").maybeSingle();
-  if (error) throw error;
-  return data ? { nome: data.nome, nacionalidade: data.nacionalidade, avatar: limparAvatar(data.avatar) } : null;
+export const ESTILOS = [
+  { id: 0, nome: "Ofensivo", texto: "Time para frente, pressão e muitos gols." },
+  { id: 1, nome: "Equilibrado", texto: "Sabe atacar e defender conforme o jogo." },
+  { id: 2, nome: "Defensivo", texto: "Defesa sólida e contra-ataque." },
+] as const;
+
+/** Passado: define a reputação inicial (5–20). */
+export const PASSADOS = [
+  { id: 0, nome: "Sem experiência", texto: "Estudou o jogo de fora. Começa do zero.", reputacao: 5 },
+  { id: 1, nome: "Ex-amador", texto: "Jogou na várzea e em times pequenos.", reputacao: 12 },
+  { id: 2, nome: "Ex-profissional", texto: "Jogou profissionalmente. Tem nome no meio.", reputacao: 20 },
+] as const;
+
+export const reputacaoInicial = (passado: number) => PASSADOS[passado]?.reputacao ?? 5;
+
+/** Selo da reputação (seção 10.2). */
+export function seloReputacao(r: number): string {
+  if (r < 20) return "Desconhecido";
+  if (r < 35) return "Local";
+  if (r < 50) return "Regional";
+  if (r < 70) return "Nacional";
+  if (r < 85) return "Continental";
+  return "Mundial";
 }
 
-export type ErroCriar = "ja_existe" | "sessao" | "invalido" | "rede";
+/** O que a criação do técnico produz (vira o bloco "técnico" do save). */
+export type NovoTecnico = {
+  nome: string;
+  nacionalidade: string;
+  idade: number;
+  estilo: number;
+  passado: number;
+  avatar: Avatar;
+};
 
-export async function criarTecnico(userId: string, t: Tecnico): Promise<{ ok: true } | { erro: ErroCriar }> {
-  const { error } = await supabase()
-    .from("tecnicos")
-    .insert({ user_id: userId, nome: t.nome.trim(), nacionalidade: t.nacionalidade, avatar: limparAvatar(t.avatar) });
-  if (!error) return { ok: true };
-  if (error.code === "23505") return { erro: "ja_existe" };
-  if (error.code === "23514" || error.code === "22P02") return { erro: "invalido" };
-  if (error.code === "42501" || /jwt/i.test(error.message)) return { erro: "sessao" };
-  return { erro: "rede" };
+export function validarTecnico(t: Partial<NovoTecnico> | null | undefined): NovoTecnico | null {
+  if (!t || validarNome(t.nome ?? "")) return null;
+  const idade = Number(t.idade);
+  if (!Number.isInteger(idade) || idade < IDADE_MIN || idade > IDADE_MAX) return null;
+  if (!ESTILOS.some((e) => e.id === t.estilo) || !PASSADOS.some((p) => p.id === t.passado)) return null;
+  return {
+    nome: t.nome!.trim(),
+    nacionalidade: pais(t.nacionalidade ?? "BR").codigo,
+    idade,
+    estilo: t.estilo!,
+    passado: t.passado!,
+    avatar: limparAvatar(t.avatar),
+  };
 }
+
+/** Rascunho da criação no aparelho (entre /tecnico/novo e a escolha do clube). */
+export const RASCUNHO_TECNICO = "tp:rascunho-tecnico";

@@ -1,0 +1,84 @@
+/**
+ * Pacote de dados (spec, seção 8.5): arquivos estáticos em public/tp/data/<pacote>@<versão>/.
+ * Nunca no banco. O navegador guarda em cache (e o service worker, quando existir).
+ */
+
+export const PACOTE_ATUAL = { id: "real", versao: 1 } as const;
+
+export type Competicao = {
+  id: string;
+  country: string;
+  type: "league" | "cup";
+  tier?: number;
+  name: string;
+  teams?: number;
+  format?: string;
+  groups?: number;
+  teamsPerGroup?: number;
+  groupLegs?: number;
+  advancePerGroup?: number;
+  knockoutLegs?: number;
+  promote?: number;
+};
+
+export type IndicePacote = {
+  id: string;
+  version: number;
+  season: number;
+  countries: { id: string; name: string; file: string }[];
+  competitions: Competicao[];
+};
+
+/** Linha de clube no <pais>.json: [id, nome, sigla, competição, cor1, cor2, capacidade, reputação, uf, cidade, estádio, escudo]. */
+type LinhaClube = [number, string, string, string, string, string, number, number, string, string, string, string];
+
+export type Clube = {
+  id: number;
+  nome: string;
+  sigla: string;
+  competicao: string;
+  cor1: string;
+  cor2: string;
+  capacidade: number;
+  reputacao: number;
+  uf: string;
+  cidade: string;
+  estadio: string;
+  escudo: string; // nome do arquivo em /crests ("" = escudo gerado pelas cores)
+};
+
+const base = (p: { id: string; versao: number }) => `/tp/data/${p.id}@${p.versao}`;
+const cache = new Map<string, Promise<unknown>>();
+
+function buscar<T>(url: string): Promise<T> {
+  if (!cache.has(url)) {
+    cache.set(
+      url,
+      fetch(url).then((r) => {
+        if (!r.ok) throw new Error(`dados não encontrados: ${url}`);
+        return r.json();
+      }),
+    );
+  }
+  return cache.get(url) as Promise<T>;
+}
+
+export const carregarIndice = (p: { id: string; versao: number } = PACOTE_ATUAL) => buscar<IndicePacote>(`${base(p)}/index.json`);
+
+export async function carregarClubes(pais: string, p: { id: string; versao: number } = PACOTE_ATUAL): Promise<Clube[]> {
+  const j = await buscar<{ clubs: LinhaClube[] }>(`${base(p)}/${pais}.json`);
+  return j.clubs.map(([id, nome, sigla, competicao, cor1, cor2, capacidade, reputacao, uf, cidade, estadio, escudo]) => ({
+    id,
+    nome,
+    sigla,
+    competicao,
+    cor1,
+    cor2,
+    capacidade,
+    reputacao,
+    uf,
+    cidade,
+    estadio,
+    escudo,
+  }));
+}

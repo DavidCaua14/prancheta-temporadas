@@ -1,0 +1,136 @@
+import type { Clube, Competicao } from "@/lib/tp/data/pacote";
+import { PACOTE_ATUAL } from "@/lib/tp/data/pacote";
+import { novaSemente, rng, semente as sem } from "@/lib/tp/rng";
+import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
+import { ATRIBUTOS_TECNICO, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
+import { chaveLocal, gravarLocal, lerLocal, type Resumo, type SaveLocal } from "@/lib/tp/save/local";
+import { baixarArquivo, enviar, lerLinha } from "@/lib/tp/save/nuvem";
+import { reputacaoInicial, type NovoTecnico } from "@/lib/tp/tecnico";
+
+/** Atributos iniciais do técnico (1–20), pela semente, pelo passado e pelo estilo. */
+function atributosIniciais(seed: number, t: NovoTecnico): number[] {
+  const r = rng(sem(seed, "tecnico:atributos"));
+  const base = 5 + t.passado * 2; // sem experiência 5, ex-amador 7, ex-profissional 9
+  return ATRIBUTOS_TECNICO.map((nome) => {
+    let v = base + Math.floor(r() * 5) - 1;
+    if (nome === "Tática" && t.estilo !== 1) v += 1;
+    if (nome === "Motivação" && t.estilo === 0) v += 1;
+    if (nome === "Disciplina" && t.estilo === 2) v += 1;
+    if (nome === "Adaptação" && t.estilo === 1) v += 1;
+    return Math.max(1, Math.min(20, v));
+  });
+}
+
+export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): Save {
+  const seed = novaSemente();
+  const dia = paraDia(temporada, 1, 10); // pré-temporada
+  return {
+    formato: FORMATO,
+    pacote: { ...PACOTE_ATUAL },
+    semente: seed,
+    temporada,
+    dia,
+    tecnico: { ...t, reputacao: reputacaoInicial(t.passado), atributos: atributosIniciais(seed, t) },
+    cargos: [{ clube: clube.id, inicio: dia, fim: 0, titulos: 0 }],
+  };
+}
+
+export function resumir(s: Save, clubes: Map<number, Clube>, comps: Map<string, Competicao>): Resumo {
+  const cargo = cargoAtual(s);
+  const clube = cargo ? clubes.get(cargo.clube) : undefined;
+  return {
+    c: (clube?.nome ?? "Sem clube").slice(0, 32),
+    l: (clube ? (comps.get(clube.competicao)?.name ?? "") : "").slice(0, 24),
+    s: s.temporada,
+    r: s.tecnico.reputacao,
+    t: s.cargos.reduce((n, c) => n + c.titulos, 0),
+  };
+}
+
+export type EstadoNuvem = "sincronizado" | "pendente" | "conflito" | "sem-conexao";
+
+/** Salva no aparelho e tenta copiar para a nuvem. O jogo nunca espera a nuvem para seguir. */
+export async function salvar(uid: string, s: Save, resumo: Resumo): Promise<{ local: SaveLocal; nuvem: EstadoNuvem }> {
+  const anterior = await lerLocal(uid);
+  const { arquivo, checksum: ck, bytes } = await empacotar(s);
+  const local: SaveLocal = { chave: chaveLocal(uid), slot: 0, arquivo, checksum: ck, bytes, resumo, atualizado: Date.now(), nuvem: anterior?.nuvem ?? null, usuario: uid };
+  await gravarLocal(local);
+  return { local, nuvem: await sincronizar(uid, local) };
+}
+
+export async function sincronizar(uid: string, local: SaveLocal): Promise<EstadoNuvem> {
+  if (local.nuvem?.checksum === local.checksum) return "sincronizado";
+  const r = await enviar(uid, local);
+  if ("ok" in r) {
+    await gravarLocal({ ...local, nuvem: { versao: r.versao, checksum: local.checksum } });
+    return "sincronizado";
+  }
+  if ("conflito" in r) return "conflito";
+  return typeof navigator !== "undefined" && !navigator.onLine ? "sem-conexao" : "pendente";
+}
+
+export type Carregada = { save: Save; local: SaveLocal; nuvem: EstadoNuvem } | null;
+
+/**
+ * Abre a carreira da conta: aparelho primeiro; se não houver (ou a nuvem for mais nova
+ * e o aparelho não tiver mudanças), baixa da nuvem. Conflito real é devolvido para a tela decidir.
+ */
+export async function carregar(uid: string): Promise<Carregada> {
+  const local = await lerLocal(uid);
+  let linha = null;
+  let online = true;
+  try {
+    linha = await lerLinha();
+  } catch {
+    online = false;
+  }
+
+  const localMudou = local && local.nuvem?.checksum !== local.checksum;
+  const nuvemMaisNova = linha && linha.checksum !== local?.checksum && linha.version > (local?.nuvem?.versao ?? 0);
+
+  if (nuvemMaisNova && !localMudou) {
+    const arquivo = await baixarArquivo(uid);
+    if (checksum(arquivo) !== linha!.checksum) throw new Error("arquivo da nuvem não confere");
+    const novo: SaveLocal = {
+      chave: chaveLocal(uid),
+      slot: 0,
+      arquivo,
+      checksum: linha!.checksum,
+      bytes: arquivo.length,
+      resumo: linha!.summary,
+      atualizado: Date.now(),
+      nuvem: { versao: linha!.version, checksum: linha!.checksum },
+      usuario: uid,
+    };
+    await gravarLocal(novo);
+    return { save: await desempacotar(arquivo), local: novo, nuvem: "sincronizado" };
+  }
+  if (!local) return null;
+  const save = await desempacotar(local.arquivo);
+  if (nuvemMaisNova && localMudou) return { save, local, nuvem: "conflito" };
+  const nuvem = !online ? "sem-conexao" : await sincronizar(uid, local);
+  return { save, local, nuvem };
+}
+
+/** Só diz se a conta tem carreira (aparelho ou nuvem), sem baixar nada grande. */
+export async function temCarreira(uid: string): Promise<boolean> {
+  if (await lerLocal(uid)) return true;
+  return Boolean(await lerLinha());
+}
+
+/** Conflito: o jogador escolhe qual versão fica. */
+export async function resolverConflito(uid: string, manter: "aparelho" | "nuvem"): Promise<Carregada> {
+  const linha = await lerLinha();
+  const local = await lerLocal(uid);
+  if (!linha || !local) return carregar(uid);
+  if (manter === "nuvem") {
+    // marca o aparelho como "sem mudanças" para o carregar() baixar a versão da nuvem
+    await gravarLocal({ ...local, checksum: "descartado", nuvem: { versao: 0, checksum: "descartado" } });
+    return carregar(uid);
+  }
+  // fica o do aparelho: assume a versão da nuvem como base e envia por cima
+  const base = { ...local, nuvem: { versao: linha.version, checksum: linha.checksum } };
+  await gravarLocal(base);
+  const nuvem = await sincronizar(uid, base);
+  return { save: await desempacotar(base.arquivo), local: (await lerLocal(uid)) ?? base, nuvem };
+}

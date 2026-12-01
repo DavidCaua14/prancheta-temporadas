@@ -1,4 +1,4 @@
-import { CORES_CABELO, CORES_ROUPA, PELES, type Avatar } from "@/lib/tecnico";
+import { CORES_CABELO, CORES_ROUPA, PELES, type Avatar } from "@/lib/tp/tecnico";
 
 const INK = "#1b1038";
 

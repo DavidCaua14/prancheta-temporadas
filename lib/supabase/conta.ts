@@ -1,12 +1,13 @@
 "use client";
 
+import { temCarreira } from "@/lib/tp/carreira";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, supabase } from "./cliente";
 
 /** Para onde mandar o jogador logado: criar técnico (primeira vez) ou carreira. */
 export async function destinoAposLogin(): Promise<"/tecnico/novo" | "/carreira"> {
-  const { data, error } = await supabase().from("tecnicos").select("user_id").maybeSingle();
-  if (error) throw error;
-  return data ? "/carreira" : "/tecnico/novo";
+  const { data } = await supabase().auth.getSession();
+  if (!data.session) return "/tecnico/novo";
+  return (await temCarreira(data.session.user.id)) ? "/carreira" : "/tecnico/novo";
 }
 
 export async function sair() {

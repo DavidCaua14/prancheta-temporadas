@@ -3,7 +3,7 @@
 Modo carreira de técnico do Prancheta, com clubes reais e escudos oficiais. Mesma identidade visual do
 Prancheta Online (cartoon anos 90: Bungee + Baloo 2, contorno grosso, sombra sólida).
 
-Especificação completa: `docs/PRANCHETA_TEMPORADAS.md` no repositório do Prancheta Online.
+Especificação completa: `docs/PRANCHETA_TEMPORADAS.md`. Decisões que mudam a spec: `docs/ARQUITETURA.md`.
 
 ## Rodar
 
@@ -15,15 +15,17 @@ npm run dev
 
 ## Estrutura
 
-- `docs/ARQUITETURA.md` — como o jogo funciona: catálogo estático, motor no navegador, save pequeno no Supabase
-- `supabase/migrations/` — banco (tabelas `tecnicos` e `saves`, RLS, funções `salvar_save` / `carregar_save`)
+- `docs/PRANCHETA_TEMPORADAS.md` — a especificação; `docs/ARQUITETURA.md` — decisões do dono e mapa do código
+- `supabase/migrations/` — banco: só `tp_saves` + bucket `tp-saves` (spec, seção 6)
 
 - `app/page.tsx` — tela inicial (mesma estrutura da do online: cabeçalho, destaque, faixa de números, seções, dúvidas, chamada final, rodapé)
 - `app/entrar/` — login e cadastro com Google (Supabase Auth, igual ao online). Configuração: `docs/LOGIN.md`
 - `app/auth/callback/` — volta do Google: troca o código pela sessão e segue para o técnico ou a carreira
-- `app/tecnico/novo/` — criação do técnico em 3 passos (nome e nacionalidade, visual, contrato), com rascunho salvo no aparelho
+- `app/tecnico/novo/` — criação do técnico (quem é, perfil, visual), com rascunho no aparelho
+- `app/carreira/nova/` — escolha do primeiro clube (Série D); `app/carreira/` — resumo da carreira e estado do save
 - `components/tecnico/AvatarSvg.tsx` — boneco cartoon do técnico, todo em vetor
-- `lib/tecnico.ts` — opções do boneco, países, validação e leitura/gravação na tabela `tecnicos`
+- `lib/tp/` — lógica do jogo: técnico, clube, carreira, sementes, save (binário + IndexedDB + nuvem) e pacote de dados
+- `data-src/br/`, `scripts/tp/`, `public/tp/data/` — dados reais do Brasil: planilhas revisáveis, scripts e pacote gerado
 - `lib/supabase/` — cliente do Supabase no navegador e destino após o login
 - `app/carreira/` — início da carreira (próxima etapa)
 - `components/landing/` — seções da tela inicial; `LeagueExplorer` é a vitrine de clubes por liga

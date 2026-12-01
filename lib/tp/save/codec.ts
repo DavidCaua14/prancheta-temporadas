@@ -1,0 +1,194 @@
+import { hash32 } from "@/lib/tp/rng";
+import { limparAvatar } from "@/lib/tp/tecnico";
+import { FORMATO, type Cargo, type Save } from "./formato";
+
+/**
+ * Save em binário (spec, seção 7.2): inteiros pequenos em varint, texto só para nomes,
+ * depois gzip. Arquivo = "TP" + formato (1 byte) + blocos [etiqueta][tamanho][conteúdo].
+ * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
+ */
+
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3 } as const;
+
+class Escritor {
+  private buf = new Uint8Array(256);
+  private n = 0;
+  private garantir(k: number) {
+    if (this.n + k <= this.buf.length) return;
+    const novo = new Uint8Array(Math.max(this.buf.length * 2, this.n + k));
+    novo.set(this.buf);
+    this.buf = novo;
+  }
+  u8(v: number) {
+    this.garantir(1);
+    this.buf[this.n++] = v & 0xff;
+  }
+  /** inteiro sem sinal (LEB128) */
+  uv(v: number) {
+    let x = Math.max(0, Math.floor(v));
+    while (x >= 0x80) {
+      this.u8((x % 0x80) | 0x80);
+      x = Math.floor(x / 0x80);
+    }
+    this.u8(x);
+  }
+  /** inteiro com sinal (zigzag) */
+  sv(v: number) {
+    this.uv(v < 0 ? -2 * v - 1 : 2 * v);
+  }
+  bytes(b: Uint8Array) {
+    this.uv(b.length);
+    this.garantir(b.length);
+    this.buf.set(b, this.n);
+    this.n += b.length;
+  }
+  txt(s: string) {
+    this.bytes(new TextEncoder().encode(s));
+  }
+  bloco(etq: number, preencher: (e: Escritor) => void) {
+    const e = new Escritor();
+    preencher(e);
+    this.u8(etq);
+    this.bytes(e.fim());
+  }
+  fim() {
+    return this.buf.slice(0, this.n);
+  }
+}
+
+class Leitor {
+  i = 0;
+  constructor(private b: Uint8Array) {}
+  get acabou() {
+    return this.i >= this.b.length;
+  }
+  u8() {
+    if (this.i >= this.b.length) throw new Error("save cortado");
+    return this.b[this.i++];
+  }
+  uv() {
+    let v = 0;
+    let mult = 1;
+    for (;;) {
+      const x = this.u8();
+      v += (x & 0x7f) * mult;
+      if (x < 0x80) return v;
+      mult *= 0x80;
+    }
+  }
+  sv() {
+    const z = this.uv();
+    return z % 2 ? -(z + 1) / 2 : z / 2;
+  }
+  bytes() {
+    const n = this.uv();
+    if (this.i + n > this.b.length) throw new Error("save cortado");
+    const out = this.b.subarray(this.i, this.i + n);
+    this.i += n;
+    return out;
+  }
+  txt() {
+    return new TextDecoder().decode(this.bytes());
+  }
+}
+
+export function codificar(s: Save): Uint8Array {
+  const e = new Escritor();
+  e.u8(0x54); // T
+  e.u8(0x50); // P
+  e.u8(FORMATO);
+  e.bloco(ETQ.cabecalho, (b) => {
+    b.txt(s.pacote.id);
+    b.uv(s.pacote.versao);
+    b.uv(s.semente >>> 0);
+    b.uv(s.temporada);
+    b.uv(s.dia);
+  });
+  e.bloco(ETQ.tecnico, (b) => {
+    const t = s.tecnico;
+    b.txt(t.nome);
+    b.txt(t.nacionalidade);
+    b.uv(t.idade);
+    b.uv(t.estilo);
+    b.uv(t.passado);
+    b.uv(t.reputacao);
+    const a = t.avatar;
+    for (const v of [a.pele, a.cabelo, a.corCabelo, a.barba, a.oculos, a.roupa, a.detalhe]) b.uv(v);
+    b.uv(t.atributos.length);
+    for (const v of t.atributos) b.uv(v);
+  });
+  e.bloco(ETQ.cargos, (b) => {
+    b.uv(s.cargos.length);
+    for (const c of s.cargos) {
+      b.uv(c.clube);
+      b.uv(c.inicio);
+      b.uv(c.fim);
+      b.uv(c.titulos);
+    }
+  });
+  return e.fim();
+}
+
+export function decodificar(bin: Uint8Array): Save {
+  const l = new Leitor(bin);
+  if (l.u8() !== 0x54 || l.u8() !== 0x50) throw new Error("não é um save do Temporadas");
+  const formato = l.u8();
+  if (formato > FORMATO) throw new Error("save de uma versão mais nova do jogo");
+  const s: Partial<Save> = { formato, cargos: [] };
+  while (!l.acabou) {
+    const etq = l.u8();
+    const b = new Leitor(l.bytes());
+    if (etq === ETQ.cabecalho) {
+      s.pacote = { id: b.txt(), versao: b.uv() };
+      s.semente = b.uv();
+      s.temporada = b.uv();
+      s.dia = b.uv();
+    } else if (etq === ETQ.tecnico) {
+      const nome = b.txt();
+      const nacionalidade = b.txt();
+      const idade = b.uv();
+      const estilo = b.uv();
+      const passado = b.uv();
+      const reputacao = b.uv();
+      const [pele, cabelo, corCabelo, barba, oculos, roupa, detalhe] = Array.from({ length: 7 }, () => b.uv());
+      const atributos = Array.from({ length: b.uv() }, () => b.uv());
+      s.tecnico = { nome, nacionalidade, idade, estilo, passado, reputacao, avatar: limparAvatar({ pele, cabelo, corCabelo, barba, oculos, roupa, detalhe }), atributos };
+    } else if (etq === ETQ.cargos) {
+      s.cargos = Array.from({ length: b.uv() }, (): Cargo => ({ clube: b.uv(), inicio: b.uv(), fim: b.uv(), titulos: b.uv() }));
+    }
+    // etiqueta desconhecida: já foi pulada ao ler o bloco
+  }
+  if (!s.pacote || !s.tecnico) throw new Error("save incompleto");
+  return s as Save;
+}
+
+async function passar(b: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+  const r = new Blob([b as BlobPart]).stream().pipeThrough(stream);
+  return new Uint8Array(await new Response(r).arrayBuffer());
+}
+
+export const comprimir = (b: Uint8Array) => passar(b, new CompressionStream("gzip"));
+export const descomprimir = (b: Uint8Array) => passar(b, new DecompressionStream("gzip"));
+
+/** Hash curto do arquivo (≤ 16 caracteres, coluna checksum). */
+export function checksum(b: Uint8Array): string {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < b.length; i++) {
+    h1 = Math.imul(h1 ^ b[i], 0x01000193);
+    h2 = Math.imul(h2 ^ b[i], 0x5bd1e995);
+  }
+  return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Save → arquivo pronto para guardar/enviar. */
+export async function empacotar(s: Save) {
+  const arquivo = await comprimir(codificar(s));
+  return { arquivo, checksum: checksum(arquivo), bytes: arquivo.length };
+}
+
+export async function desempacotar(arquivo: Uint8Array): Promise<Save> {
+  return decodificar(await descomprimir(arquivo));
+}
+
+export { hash32 };

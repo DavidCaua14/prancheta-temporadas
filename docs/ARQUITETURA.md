@@ -1,212 +1,55 @@
 # Arquitetura — Prancheta Temporadas
 
-Modo carreira de técnico, no navegador, inspirado nos managers clássicos (Brasfoot, Football Manager).
-Diferenciais: **fácil para qualquer pessoa** e **clubes, jogadores e campeonatos reais**.
+**A regra é a especificação: [`docs/PRANCHETA_TEMPORADAS.md`](PRANCHETA_TEMPORADAS.md)** (cópia da que mora no
+repositório do online). Este arquivo registra só as decisões do dono que mudam ou completam a spec, e onde está
+cada parte no código.
 
-## Princípios
+## Decisões do dono (dezembro de 2026)
 
-1. **O jogo roda no navegador.** Simulação, mercado, propostas, demissão, calendário: tudo no frontend.
-   Para quem joga, parece offline: nada espera o servidor entre uma tela e outra.
-2. **O banco guarda só o progresso.** Um save comprimido, em KB, por carreira. Nada de catálogo no banco.
-3. **Caber no plano gratuito do Supabase** com milhares de jogadores (ver "Orçamento").
-4. **Visual cartoon anos 90** (Bungee + Baloo 2, contorno grosso, sombra sólida). Toda tela nova segue
-   `app/globals.css` e os componentes de `components/ui`.
+| Tema | Spec | Decisão |
+|---|---|---|
+| Onde fica | Dentro do projeto do online | Repositório e site próprios (`prancheta-temporadas.vercel.app`) |
+| Supabase | Mesmo projeto do online (mesma conta) | **Projeto separado** (`aztfhpcjbilwqiiatfdt`). Login com Google, conta própria do Temporadas |
+| Banco | `tp_saves` + bucket `tp-saves` | Igual à spec (seção 6.1), migração `supabase/migrations/20261201000000_tp_saves.sql` |
+| Países | Sugestão Brasil + Espanha | **Só Brasil** no começo. Espanha depois |
+| Criação do técnico | Nome, nacionalidade, idade, estilo, passado | Igual, **mais um boneco cartoon** (pele, cabelo, barba, óculos, agasalho), guardado em 7 números no save |
+| Escudos | `public/tp/logos/<pais>/` | `public/crests/<slug>-128.webp` e `-64.webp` (já existiam; `scripts/build-crests.mjs`) |
+| Temporada do pacote | 2027 no exemplo | 2026: participantes reais da Série D 2026 (Wikipédia) |
 
-## Camadas
+## Onde está cada coisa
 
-```
-┌──────────────────────── Navegador ────────────────────────┐
-│  Telas (Next.js / React)                                  │
-│  Motor do jogo (TypeScript puro, sem React)               │
-│     simulação · calendário · mercado · IA dos clubes      │
-│  Catálogo (JSON estático, cache no aparelho)              │
-│  Save local (IndexedDB)  ── sincroniza ──┐                │
-└──────────────────────────────────────────┼────────────────┘
-                                           ▼
-                     Supabase: Auth + tabelas `tecnicos` e `saves`
-```
-
-- **Hospedagem do app e do catálogo:** a mesma do site (Vercel). Arquivo estático, cache de CDN.
-  O catálogo **não** passa pelo Supabase, então não gasta a cota de tráfego dele.
-- **Motor:** pasta `lib/motor/`, sem dependência de React, testável sozinho. Recebe estado + catálogo,
-  devolve estado novo.
-- **PWA:** service worker guarda o app e o catálogo. Depois do primeiro login, dá para jogar sem
-  internet; o save sobe quando a conexão volta.
-
-## Catálogo (dados reais, estáticos)
-
-Fica em `public/data/catalogo/<versao>/`, gerado a partir de `data-src/` por um script
-(como já é feito com os escudos em `scripts/build-crests.mjs`).
-
-```
-public/data/catalogo/2026.1/
-  indice.json            # países, ligas, competições, arquivos e hash de cada um
-  ligas/br-a.json        # clubes + jogadores de uma divisão
-  ligas/br-b.json
-  ligas/eng-1.json
-  ...
-  competicoes.json       # regras de todos os campeonatos (formato abaixo)
-```
-
-- **Carrega por partes.** No começo, só `indice.json` + a liga do clube do técnico + as ligas das
-  competições em que ele está. O resto baixa sob demanda e fica no cache.
-- **Versão.** Cada save lembra a `versao_catalogo` em que começou. Catálogo novo (janela de
-  transferências real, nova temporada) = pasta nova. Saves antigos continuam na versão deles
-  ou são migrados por um script do próprio app.
-- **Jogadores em colunas** para o arquivo ficar pequeno (gzip comprime melhor):
-
-```json
-{
-  "liga": "br-a",
-  "clubes": [{ "id": "flamengo", "nome": "Flamengo", "curto": "FLA", "cores": ["#c00", "#000"],
-               "estadio": "Maracanã", "reputacao": 92, "caixa": 180000000 }],
-  "jogadores": {
-    "id":       [1001, 1002],
-    "nome":     ["Nome Um", "Nome Dois"],
-    "clube":    ["flamengo", "flamengo"],
-    "pos":      ["GOL", "ZAG"],
-    "nasc":     [1995, 2003],
-    "forca":    [78, 71],
-    "potencial":[80, 84],
-    "salario":  [250000, 90000],
-    "contrato": [2027, 2029]
-  }
-}
-```
-
-- **Fácil de jogar:** cada jogador tem poucos números visíveis (força, potencial, posição, idade,
-  moral). Detalhes extras ficam escondidos ou derivados.
-
-### Campeonatos como regras
-
-Um motor genérico lê a regra. Assim Libertadores, Champions, FA Cup, Copa do Brasil e estaduais
-usam o mesmo código.
-
-```json
-{
-  "id": "libertadores",
-  "nome": "Libertadores",
-  "tipo": "continental",
-  "participantes": [{ "vaga": "br-a", "posicoes": [1, 6] }, { "vaga": "copa-do-brasil", "campeao": true }],
-  "fases": [
-    { "tipo": "mata-mata", "nome": "Pré", "ida_volta": true },
-    { "tipo": "grupos", "grupos": 8, "tamanho": 4, "turnos": 2, "classificam": 2 },
-    { "tipo": "mata-mata", "nome": "Oitavas", "ida_volta": true },
-    { "tipo": "mata-mata", "nome": "Final", "jogo_unico": true, "campo_neutro": true }
-  ],
-  "janela": { "inicio": "02-01", "fim": "11-30" },
-  "premio": [1000000, 3000000, 23000000]
-}
-```
-
-Tipos de fase: `pontos-corridos`, `grupos`, `mata-mata` (ida e volta ou jogo único, pênaltis).
-Liga define acesso e rebaixamento com `sobem` / `descem`.
-
-## Motor determinístico
-
-- Sorteio com **semente** (PRNG simples, ex.: mulberry32). Semente da partida =
-  semente do save + id da partida. Mesma entrada = mesmo resultado.
-- Vantagens: dá para testar, reproduzir bug, e o save não precisa guardar lance a lance.
-- Partidas de outros clubes são simuladas rápido (só placar). A do técnico tem narração/lances.
-
-## Save
-
-Fonte da verdade no aparelho: **IndexedDB**. A nuvem é cópia de segurança e permite jogar em
-outro aparelho.
-
-O save guarda **só o que mudou** em relação ao catálogo:
-
-```ts
-type Save = {
-  v: 1;                       // versão do formato
-  catalogo: "2026.1";
-  semente: number;
-  data: "2026-03-14";         // dia atual no jogo
-  tecnico: { reputacao: number; historico: Passagem[] };
-  clube: string;              // clube atual (vazio = desempregado)
-  diretoria: { confianca: number; meta: string };
-  caixa: number;
-  mundo: {
-    transferencias: [jogadorId: number, de: string, para: string, valor: number, dia: number][];
-    jogadoresNovos: JogadorCompacto[];        // base, "regens"
-    ajustes: Record<number, [forca: number, potencial: number, moral: number]>;
-    aposentados: number[];
-  };
-  temporada: {
-    competicoes: Record<string, EstadoCompeticao>; // fase, tabela, chaveamento
-    resultados: string;                            // placares compactos "idPartida:2-1;..."
-  };
-  passadas: { ano: number; campeoes: Record<string, string>; minhaPosicao: string }[];
-  caixaEntrada: Mensagem[];   // só as pendentes / últimas 30
-};
-```
-
-- **Fechou a temporada → resume.** Resultados viram só campeões e posição do técnico.
-- **Comprime no navegador** com `CompressionStream("gzip")`, envia em base64.
-- **Meta de tamanho:** até ~30 KB comprimido. Teto no banco: 96 KB (check na tabela).
-
-### Sincronização
-
-- Salva local a cada ação importante (barato).
-- Sobe para a nuvem: fim de rodada, fim de janela de transferências, ao sair da aba
-  (`visibilitychange`) e no máximo 1 vez a cada poucos minutos. Nunca a cada clique.
-- **Trava por revisão:** o navegador envia a revisão que conhece. Se outra aba/aparelho salvou
-  antes, o banco recusa (`conflito_revisao`) e o jogo pergunta qual versão manter.
-
-## Banco (Supabase)
-
-Migração: `supabase/migrations/20261130000000_inicio.sql`.
-
-| Tabela | Conteúdo |
+| Parte | Arquivo |
 |---|---|
-| `tecnicos` | 1 por conta: `nome`, `nacionalidade`, `avatar` (jsonb pequeno, aparência do boneco) |
-| `saves` | até 3 por conta (`slot` 1–3): `versao_formato`, `versao_catalogo`, `resumo` (≤1 KB, para a tela "Continuar"), `dados` (bytea gzip, ≤96 KB), `revisao` |
+| Banco | `supabase/migrations/20261201000000_tp_saves.sql` (a de 30/11 criou tabelas que esta apaga) |
+| Login | `components/auth/LoginScreen.tsx`, `app/auth/callback`, `lib/supabase/` — passo a passo em `docs/LOGIN.md` |
+| Técnico | `app/tecnico/novo`, `components/tecnico/`, `lib/tp/tecnico.ts` |
+| Primeiro clube | `app/carreira/nova`, `components/tp/EscolherClube.tsx`, `lib/tp/clube.ts` |
+| Carreira | `app/carreira`, `components/tp/Carreira.tsx`, `lib/tp/carreira.ts` |
+| Save | `lib/tp/save/formato.ts` (o que guarda), `codec.ts` (binário + gzip), `local.ts` (IndexedDB), `nuvem.ts` (Storage + `tp_commit`) |
+| Sementes | `lib/tp/rng.ts` (`hash32`, `rng`) |
+| Dados | `data-src/br/` (planilhas que o dono revisa) → `scripts/tp/build-pack.mjs` → `public/tp/data/real@1/` |
+| Escudo na tela | `components/tp/EscudoClube.tsx` (real ou gerado pelas cores e sigla) |
 
-Funções (RPC):
+## Save hoje (formato 1)
 
-- `salvar_save(p_slot, p_revisao, p_versao_formato, p_versao_catalogo, p_resumo, p_dados_base64)`
-  → nova revisão. `p_revisao = 0` cria o slot.
-- `carregar_save(p_slot)` → save com `dados` em base64.
-- Lista de saves: `select slot, resumo, revisao, updated_at from saves` (sem baixar `dados`).
+Arquivo binário: `"TP"` + formato + blocos `[etiqueta][tamanho][conteúdo]` (cabeçalho, técnico, cargos), depois
+gzip. Bloco desconhecido é pulado, então formatos novos abrem saves antigos. Uma carreira recém-criada tem ~0,1 KB.
 
-RLS ligado: cada usuário só lê e grava o que é dele. `anon` não acessa nada.
+Fluxo: salva no IndexedDB (chave `usuario:slot`) → envia para `tp-saves/{uid}/0.bin` → `tp_commit` com a versão
+esperada. Antes do envio confere a versão da nuvem, para não sobrescrever o arquivo de outro aparelho. Em conflito,
+a tela da carreira pergunta qual versão manter.
 
-Login: Supabase Auth, só Google (igual ao online). Passo a passo em `docs/LOGIN.md`.
+## Dados do Brasil
 
-## Orçamento do plano gratuito
+1. `NODE_USE_ENV_PROXY=1 node scripts/tp/wiki-serie.mjs D 2026` — participantes da Série D (Wikipédia) →
+   `data-src/br/clubes-d.csv`. Rodar de novo não apaga o que o dono editou.
+2. `NODE_USE_ENV_PROXY=1 node scripts/tp/wiki-cores.mjs d` — cores do uniforme (caixa do clube na Wikipédia).
+3. **O dono revisa a planilha** (nome, sigla, reputação, cores, escudo). Ver `data-src/br/LEIA-ME.md`.
+4. `node scripts/tp/build-pack.mjs` — valida e gera o pacote.
 
-| Limite free | Uso estimado |
-|---|---|
-| Banco 500 MB | ~30 KB × save → ~15 mil saves cheios (folga de índices incluída) |
-| Tráfego de saída 5 GB/mês | só **baixar** save conta: ~30 KB por sessão → ~150 mil sessões/mês. Subir save é tráfego de entrada. |
-| 50 mil usuários ativos/mês | Auth |
-| Catálogo | fora do Supabase (CDN do site) |
+Sem elencos ainda: força, folha salarial e objetivo do clube saem da reputação e do estádio (`lib/tp/clube.ts`).
 
-Atenção: projeto free **pausa após ~7 dias sem uso**. Reativa pelo painel.
+## Próximos passos (fases da spec, seção 13)
 
-## Fluxo de telas
-
-```
-/            tela inicial
-/entrar      login / cadastro
-   └─ tem técnico? ── não ─→ /tecnico/novo   (nome, nacionalidade, boneco)
-                    └ sim ─→ /carreira        (slots: continuar ou nova)
-/carreira/nova  escolher liga e um clube modesto para começar
-/jogo           painel do técnico (elenco, tática, calendário, mercado, caixa de entrada)
-```
-
-## Direitos de imagem
-
-Nomes e escudos de clubes já aparecem no site, com o aviso "pertencem aos respectivos clubes".
-**Nomes de jogadores reais** envolvem direito de imagem (sindicatos/FIFPro, ligas). Decisão em
-aberto: base com nomes reais, ou base genérica + importador de "patch" (como a comunidade do
-Brasfoot faz). O formato do catálogo serve para os dois casos.
-
-## Próximos passos
-
-1. ~~Arquitetura~~ (este arquivo) e ~~banco~~ (migração aplicada).
-2. ~~Login com Google em `/entrar`~~ (`docs/LOGIN.md`).
-3. ~~`/tecnico/novo`~~: nome, nacionalidade e boneco (`components/tecnico/AvatarSvg.tsx`).
-4. `/carreira/nova`: escolher o primeiro clube (modesto).
-5. Catálogo piloto: uma divisão de acesso + estadual, com formato real.
-6. Motor: partida → rodada → temporada.
+- Fase 0, pendente: Web Worker, `PromoSlot` com os espaços de divulgação (hoje há cartões fixos), autosave em rodízio.
+- Fase 1, pendente: Séries A, B e C; elencos (Wikidata → planilha); atributos estimados; liga simulada.

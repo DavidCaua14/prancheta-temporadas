@@ -1,66 +1,74 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
-import type { Session } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
+import { temCarreira } from "@/lib/tp/carreira";
 import {
   AVATAR_PADRAO,
   BARBAS,
   CABELOS,
   CORES_CABELO,
   CORES_ROUPA,
+  ESTILOS,
+  IDADE_MAX,
+  IDADE_MIN,
   NOME_MAX,
   OCULOS,
   PAISES,
+  PASSADOS,
   PELES,
-  buscarTecnico,
-  criarTecnico,
+  RASCUNHO_TECNICO,
   limparAvatar,
   normalizarNome,
   pais,
+  reputacaoInicial,
+  seloReputacao,
   sortearAvatar,
   validarNome,
+  validarTecnico,
   type Avatar,
-} from "@/lib/tecnico";
+} from "@/lib/tp/tecnico";
 import { AvatarSvg } from "./AvatarSvg";
 
-const PASSOS = ["Nome", "Visual", "Contrato"] as const;
-const RASCUNHO = "tp:rascunho-tecnico";
+const PASSOS = ["Quem é você", "Perfil", "Visual"] as const;
 const ABAS = ["Rosto", "Cabelo", "Agasalho"] as const;
 type Aba = (typeof ABAS)[number];
 
-type Rascunho = { nome: string; nacionalidade: string; avatar: Avatar };
+type Rascunho = { nome: string; nacionalidade: string; idade: number; estilo: number; passado: number; avatar: Avatar };
 
-function lerRascunho(): Rascunho | null {
+function lerRascunho(): Partial<Rascunho> | null {
   try {
-    const raw = localStorage.getItem(RASCUNHO);
-    return raw ? (JSON.parse(raw) as Rascunho) : null;
+    const raw = localStorage.getItem(RASCUNHO_TECNICO);
+    return raw ? (JSON.parse(raw) as Partial<Rascunho>) : null;
   } catch {
     return null;
   }
 }
 
-/** Criação do técnico, no mesmo jeito do "fundar clube" do online: passos, prévia ao lado e rascunho salvo. */
+/**
+ * Criação do técnico, no mesmo jeito do "fundar clube" do online: passos, prévia ao lado e
+ * rascunho salvo no aparelho. O técnico entra no save quando o jogador escolhe o clube.
+ */
 export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
-  const [sessao, setSessao] = useState<Session | null>(null);
   const [pronto, setPronto] = useState(false);
 
   const [passo, setPasso] = useState(0);
   const [nome, setNome] = useState("");
   const [nacionalidade, setNacionalidade] = useState("BR");
+  const [idade, setIdade] = useState(40);
+  const [estilo, setEstilo] = useState(1);
+  const [passado, setPassado] = useState(1);
   const [avatar, setAvatar] = useState<Avatar>(AVATAR_PADRAO);
   const [aba, setAba] = useState<Aba>("Rosto");
   const [erroNome, setErroNome] = useState<string | null>(null);
-  const [erroEnvio, setErroEnvio] = useState<string | null>(null);
-  const [enviando, setEnviando] = useState(false);
 
-  // precisa estar logado e ainda não ter técnico
+  // precisa estar logado e ainda não ter carreira
   useEffect(() => {
     let vivo = true;
     (async () => {
@@ -69,7 +77,7 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
       if (!vivo) return;
       if (!s) return router.replace("/entrar");
       try {
-        if (await buscarTecnico()) return router.replace("/carreira");
+        if (await temCarreira(s.user.id)) return router.replace("/carreira");
       } catch {
         // sem conexão: deixa montar; o envio avisa se der erro
       }
@@ -77,14 +85,16 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
       const r = lerRascunho();
       if (r) {
         setNome(normalizarNome(r.nome ?? ""));
-        setNacionalidade(pais(r.nacionalidade).codigo);
+        setNacionalidade(pais(r.nacionalidade ?? "BR").codigo);
+        if (Number.isInteger(r.idade) && r.idade! >= IDADE_MIN && r.idade! <= IDADE_MAX) setIdade(r.idade!);
+        if (ESTILOS.some((e) => e.id === r.estilo)) setEstilo(r.estilo!);
+        if (PASSADOS.some((x) => x.id === r.passado)) setPassado(r.passado!);
         setAvatar(limparAvatar(r.avatar));
       } else {
         // sugere o primeiro nome da conta Google
         const g = String(s.user.user_metadata?.full_name ?? s.user.user_metadata?.name ?? "");
         setNome(normalizarNome(g).trim());
       }
-      setSessao(s);
       setPronto(true);
     })();
     return () => {
@@ -96,9 +106,9 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
   useEffect(() => {
     if (!pronto) return;
     try {
-      localStorage.setItem(RASCUNHO, JSON.stringify({ nome, nacionalidade, avatar } satisfies Rascunho));
+      localStorage.setItem(RASCUNHO_TECNICO, JSON.stringify({ nome, nacionalidade, idade, estilo, passado, avatar } satisfies Rascunho));
     } catch {}
-  }, [pronto, nome, nacionalidade, avatar]);
+  }, [pronto, nome, nacionalidade, idade, estilo, passado, avatar]);
 
   const mudar = (patch: Partial<Avatar>) => setAvatar((a) => ({ ...a, ...patch }));
 
@@ -109,36 +119,23 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
     setPasso(1);
   }
 
-  async function assinar() {
-    if (!sessao) return;
-    setEnviando(true);
-    setErroEnvio(null);
-    const res = await criarTecnico(sessao.user.id, { nome, nacionalidade, avatar });
-    if ("ok" in res || res.erro === "ja_existe") {
-      try {
-        localStorage.removeItem(RASCUNHO);
-      } catch {}
-      router.replace("/carreira");
+  function escolherClube() {
+    const t = validarTecnico({ nome, nacionalidade, idade, estilo, passado, avatar });
+    if (!t) {
+      setPasso(0);
+      setErroNome("Algum dado ficou inválido. Confira o nome e a idade.");
       return;
     }
-    setEnviando(false);
-    if (res.erro === "sessao") {
-      await sair();
-      router.replace("/entrar");
-    } else if (res.erro === "invalido") {
-      setPasso(0);
-      setErroNome("Algum dado ficou inválido. Confira o nome.");
-    } else {
-      setErroEnvio("Sem conexão com o servidor. Confira sua internet e tente de novo.");
-    }
+    router.push("/carreira/nova");
   }
 
   const dicas = [
     "Primeiro, seu nome de técnico! É ele que aparece nas manchetes, nas propostas e na sala de troféus.",
-    "Agora o visual. Escolha rosto, cabelo e agasalho. Sem ideia? Aperta o dado!",
-    "Tudo certo? Assine o contrato e vamos escolher o clube onde sua carreira começa.",
+    "Seu passado conta: ex-profissional já chega com nome no meio. O estilo é o jeito que seu time gosta de jogar.",
+    "Agora o visual. Escolha rosto, cabelo e agasalho. Sem ideia? Aperta o dado! Depois, é hora de escolher o clube.",
   ];
-  const dica = erroNome && passo === 0 ? `Eita! ${erroNome}` : (erroEnvio ?? dicas[passo]);
+  const dica = erroNome && passo === 0 ? `Eita! ${erroNome}` : dicas[passo];
+  const reputacao = reputacaoInicial(passado);
   const rotuloPasso = `Passo ${passo + 1} de ${PASSOS.length}`;
   const p = pais(nacionalidade);
 
@@ -185,7 +182,10 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                 <AvatarSvg avatar={avatar} className="mt-1 h-36 w-36" />
                 <p className="t-heading mt-2 w-full truncate text-center text-lg">{nome.trim() || "Seu nome"}</p>
                 <p className="text-sm font-bold opacity-70">
-                  {p.bandeira} {p.nome}
+                  {p.bandeira} {p.nome} · {idade} anos
+                </p>
+                <p className="mt-2 rounded-lg bg-white px-2 py-0.5 text-[0.7rem] font-extrabold uppercase tracking-[0.1em]">
+                  {ESTILOS[estilo].nome} · Rep. {reputacao}
                 </p>
               </div>
             </div>
@@ -232,6 +232,17 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                       ))}
                     </select>
                   </label>
+                  <label className="mt-4 block">
+                    <span className="text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Idade: {idade} anos</span>
+                    <input
+                      type="range"
+                      min={IDADE_MIN}
+                      max={IDADE_MAX}
+                      value={idade}
+                      onChange={(e) => setIdade(Number(e.target.value))}
+                      className="mt-2 block w-full accent-[var(--grass-2)] sm:w-72"
+                    />
+                  </label>
                   {erroNome && (
                     <p role="alert" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
                       {erroNome}
@@ -246,6 +257,24 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
               )}
 
               {passo === 1 && (
+                <div>
+                  <h1 className="t-heading text-2xl">Seu perfil</h1>
+                  <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Passado</p>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                    {PASSADOS.map((x) => (
+                      <Cartao key={x.id} marcado={passado === x.id} onClick={() => setPassado(x.id)} titulo={x.nome} texto={x.texto} selo={`Rep. ${x.reputacao} · ${seloReputacao(x.reputacao)}`} />
+                    ))}
+                  </div>
+                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Estilo de jogo</p>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                    {ESTILOS.map((x) => (
+                      <Cartao key={x.id} marcado={estilo === x.id} onClick={() => setEstilo(x.id)} titulo={x.nome} texto={x.texto} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {passo === 2 && (
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <h1 className="t-heading text-2xl">Monte o visual</h1>
@@ -313,40 +342,9 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                 </div>
               )}
 
-              {passo === 2 && (
-                <div>
-                  <h1 className="t-heading text-2xl">Pronto para assinar?</h1>
-                  <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-                    {[
-                      ["Técnico", nome.trim()],
-                      ["Nacionalidade", `${p.bandeira} ${p.nome}`],
-                      ["Primeiro clube", "Você escolhe a seguir"],
-                      ["Reputação", "Iniciante"],
-                    ].map(([k, v]) => (
-                      <div key={k} className="min-w-0 rounded-xl bg-[var(--cream)] px-3 py-2">
-                        <dt className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-55">{k}</dt>
-                        <dd className="truncate font-extrabold">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-4 text-sm leading-relaxed opacity-70">
-                    Todo técnico começa por baixo: os primeiros convites vêm de clubes modestos. Ganhe jogos, suba a reputação e as propostas dos grandes chegam.
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed opacity-70">
-                    Ao assinar, você aceita os <span className="font-bold underline">Termos de uso</span> e a <span className="font-bold underline">Política de privacidade</span>.
-                    Cada conta tem um técnico.
-                  </p>
-                  {erroEnvio && (
-                    <p role="alert" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
-                      {erroEnvio}
-                    </p>
-                  )}
-                </div>
-              )}
-
               {passo > 0 && (
                 <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-                  <button type="button" onClick={() => setPasso(passo - 1)} disabled={enviando} className="btn btn-paper">
+                  <button type="button" onClick={() => setPasso(passo - 1)} className="btn btn-paper">
                     Voltar
                   </button>
                   {passo < PASSOS.length - 1 ? (
@@ -354,9 +352,9 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                       Próximo
                     </button>
                   ) : (
-                    <button type="button" onClick={assinar} disabled={enviando} className="btn btn-green btn-lg">
-                      {!enviando && <Icon name="whistle" className="h-5 w-5" />}
-                      {enviando ? "Assinando..." : "Assinar contrato"}
+                    <button type="button" onClick={escolherClube} className="btn btn-green btn-lg">
+                      <Icon name="shield" className="h-5 w-5" />
+                      Escolher meu clube
                     </button>
                   )}
                 </div>
@@ -383,6 +381,23 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
         {dica}
       </MascotTipSide>
     </div>
+  );
+}
+
+function Cartao({ titulo, texto, selo, marcado, onClick }: { titulo: string; texto: string; selo?: string; marcado: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={marcado}
+      className={`min-w-0 rounded-xl border-[3px] border-[var(--ink)] p-3 text-left transition-transform active:translate-y-0.5 ${
+        marcado ? "bg-[var(--sun)] shadow-[0_3px_0_var(--ink)]" : "bg-white hover:bg-[var(--cream)]"
+      }`}
+    >
+      <span className="t-heading block text-base">{titulo}</span>
+      <span className="mt-1 block text-sm leading-snug opacity-75">{texto}</span>
+      {selo && <span className="mt-2 inline-block rounded-md bg-[var(--cream)] px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-[0.08em]">{selo}</span>}
+    </button>
   );
 }
 
