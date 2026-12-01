@@ -2,38 +2,68 @@
 /* eslint-disable @next/next/no-img-element -- artes e escudos já otimizados em WebP */
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
-import { ONLINE_URL, crestSrc } from "@/lib/clubs";
+import { crestSrc } from "@/lib/clubs";
+import { supabase } from "@/lib/supabase/cliente";
+import { destinoAposLogin, entrarComGoogle, googleLigado } from "@/lib/supabase/conta";
 import { GoogleLogo } from "./GoogleLogo";
 
-type Mode = "entrar" | "criar";
+type Status = "verificando" | "parado" | "indo" | "desligado" | "erro";
 
+// o escudo da parede muda a cada visita (sempre um clube de acesso: é onde a carreira começa)
 const LOGIN_CLUBS = ["itabaiana", "paysandu", "santa-cruz", "figueirense", "portuguesa", "guarani", "joinville", "gama", "treze", "volta-redonda"];
 
 /**
- * Login do Temporadas — por enquanto só o visual (o botão ainda não conecta).
- * Mesmo jeito do online: conta Google, sem senha. A conta é a mesma nos dois
- * jogos, então "entrar" e "criar conta" usam o mesmo botão; as abas só mudam
- * o texto para o jogador se achar.
+ * Login do Temporadas, igual ao online: um botão só, conta Google, sem senha.
+ * Entrar e criar conta são a mesma coisa. A volta do Google cai em /auth/callback.
  */
 export function LoginScreen({ mascot }: { mascot: ReactNode }) {
-  const [mode, setMode] = useState<Mode>("criar");
-  const [tried, setTried] = useState(false);
-  // o escudo da parede muda a cada visita (sempre um clube de acesso: é onde a carreira começa)
-  const [club, setClub] = useState("itabaiana");
-  useEffect(() => {
-    const list = LOGIN_CLUBS;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sorteio só no navegador (o HTML pré-gerado usa o primeiro)
-    setClub(list[Math.floor(Math.random() * list.length)]);
-  }, []);
+  const router = useRouter();
+  const [status, setStatus] = useState<Status>("verificando");
+  const [club, setClub] = useState(LOGIN_CLUBS[0]);
 
-  const tip = tried
-    ? "Calma, professor! O login ainda está sendo ligado. Enquanto isso, dá para conhecer o Prancheta Online com a mesma conta."
-    : mode === "criar"
-      ? "Bem-vindo, professor! Crie sua conta com o Google e escolha o clube onde começa a sua carreira."
-      : "De volta ao vestiário! Entre com o Google e continue a carreira de onde parou.";
+  // já está logado? Vai direto para o técnico (ou para a criação dele)
+  useEffect(() => {
+    let vivo = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sorteio só no navegador (o HTML pré-gerado usa o primeiro)
+    setClub(LOGIN_CLUBS[Math.floor(Math.random() * LOGIN_CLUBS.length)]);
+    (async () => {
+      const { data } = await supabase().auth.getSession();
+      if (!vivo) return;
+      if (data.session) {
+        try {
+          router.replace(await destinoAposLogin());
+          return;
+        } catch {
+          // sem conexão: deixa tentar de novo pelo botão
+        }
+      }
+      setStatus(new URLSearchParams(window.location.search).has("erro") ? "erro" : "parado");
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [router]);
+
+  async function irParaGoogle() {
+    setStatus("indo");
+    if ((await googleLigado()) === false) return setStatus("desligado");
+    const { error } = await entrarComGoogle();
+    if (error) setStatus("erro");
+    // sem erro, o navegador já está indo para o Google
+  }
+
+  const ocupado = status === "verificando" || status === "indo";
+
+  const tip =
+    status === "desligado"
+      ? "Ops! O login com Google ainda está sendo ligado. Volta daqui a pouquinho!"
+      : status === "erro"
+        ? "Hmm, a entrada não deu certo. Tenta de novo que eu seguro a porta do vestiário."
+        : "Opa, professor! Entra com sua conta Google que eu te ajudo a montar o seu técnico.";
 
   return (
     <div className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:pt-6">
@@ -47,79 +77,44 @@ export function LoginScreen({ mascot }: { mascot: ReactNode }) {
             <img
               src={crestSrc(club, 128)}
               alt=""
-              className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_0_rgba(27,16,56,0.5)] transition-opacity duration-300"
+              className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_0_rgba(27,16,56,0.5)]"
               style={{ left: "86.8%", top: "36.4%", width: "13.2%" }}
             />
           </div>
 
-          <div className="px-5 pb-6 pt-5 sm:px-8 sm:pb-8">
-            {/* entrar / criar conta */}
-            <div className="grid grid-cols-2 gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] p-1" role="tablist" aria-label="Acesso">
-              {(
-                [
-                  ["criar", "Criar conta"],
-                  ["entrar", "Já tenho conta"],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === id}
-                  onClick={() => {
-                    setMode(id);
-                    setTried(false);
-                  }}
-                  className={`h-10 rounded-lg text-sm font-extrabold transition-colors ${mode === id ? "bg-[var(--sun)] shadow-[0_2px_0_var(--ink)]" : "opacity-60 hover:opacity-100"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <span className="tag mt-5">{mode === "criar" ? "Novo técnico" : "Vestiário"}</span>
-            <h1 className="t-display mt-3 text-3xl text-[var(--ink)] [text-shadow:0.05em_0.05em_0_var(--sun)] sm:text-4xl">
-              {mode === "criar" ? "Assine seu contrato" : "Bem-vindo de volta"}
-            </h1>
+          <div className="px-5 pb-6 pt-6 sm:px-8 sm:pb-8">
+            <span className="tag">Vestiário</span>
+            <h1 className="t-display mt-3 text-3xl text-[var(--ink)] [text-shadow:0.05em_0.05em_0_var(--sun)] sm:text-4xl">Entre em campo</h1>
             <p className="mt-2 leading-relaxed opacity-75">
-              {mode === "criar"
-                ? "Crie sua conta com o Google para escolher seu clube e começar a primeira temporada. Sem senha para decorar."
-                : "Entre com a mesma conta Google e continue a sua carreira em qualquer aparelho."}
+              Use sua conta Google para criar seu técnico e começar a carreira num clube de verdade. Sem senha para decorar.
             </p>
 
-            <button type="button" onClick={() => setTried(true)} className="btn btn-paper btn-lg mt-6 w-full !bg-white">
-              <GoogleLogo className="h-6 w-6 shrink-0" />
-              <span className="min-w-0">{mode === "criar" ? "Criar conta com Google" : "Entrar com Google"}</span>
+            <button
+              type="button"
+              onClick={irParaGoogle}
+              disabled={ocupado}
+              className="btn btn-paper btn-lg mt-6 w-full !bg-white disabled:cursor-wait disabled:opacity-70"
+            >
+              {ocupado ? (
+                <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-[var(--ink)] border-t-transparent" />
+              ) : (
+                <GoogleLogo className="h-6 w-6 shrink-0" />
+              )}
+              <span className="min-w-0">{status === "verificando" ? "Verificando..." : status === "indo" ? "Abrindo o Google..." : "Continuar com Google"}</span>
             </button>
 
-            {tried && (
-              <div role="status" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] px-4 py-3 text-sm font-semibold">
-                <p>O login do Prancheta Temporadas chega em breve. Por enquanto, esta tela é só uma prévia.</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Link href="/carreira" className="btn btn-green btn-sm">
-                    Ver a carreira
-                  </Link>
-                  <a href={ONLINE_URL("login-preview")} className="btn btn-sm !bg-[var(--hot)] !text-white">
-                    Jogar o online
-                  </a>
-                </div>
-              </div>
+            {status === "desligado" && (
+              <p role="alert" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] px-4 py-3 text-sm font-semibold">
+                O login com Google ainda não foi ativado no servidor. Tente novamente mais tarde.
+              </p>
+            )}
+            {status === "erro" && (
+              <p role="alert" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-3 text-sm font-semibold">
+                Não foi possível entrar. Confira sua conexão e tente de novo.
+              </p>
             )}
 
-            {/* mesma conta nos dois jogos */}
-            <a
-              href={ONLINE_URL("login-conta")}
-              className="mt-5 flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--hot)] p-3 text-white shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-1 active:shadow-[0_1px_0_var(--ink)]"
-            >
-              <img src="/art/icon-pvp.webp" alt="" className="h-11 w-11 shrink-0 object-contain" />
-              <span className="min-w-0 flex-1">
-                <span className="t-heading block text-sm">Uma conta, dois jogos</span>
-                <span className="block text-xs font-bold text-white/85">Já joga o Prancheta Online? Use a mesma conta Google.</span>
-              </span>
-              <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
-            </a>
-
-            <ul className="mt-5 grid gap-2 text-sm font-semibold sm:grid-cols-3">
+            <ul className="mt-6 grid gap-2 text-sm font-semibold sm:grid-cols-3">
               {["Grátis para jogar", "Clubes reais", "Carreira salva"].map((t) => (
                 <li key={t} className="flex items-center gap-2 rounded-xl bg-[var(--cream)] px-3 py-2">
                   <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--grass-2)]" />
@@ -129,8 +124,8 @@ export function LoginScreen({ mascot }: { mascot: ReactNode }) {
             </ul>
 
             <p className="mt-6 text-xs leading-relaxed opacity-60">
-              Ao entrar, você aceita os <span className="underline">Termos de uso</span> e a <span className="underline">Política de privacidade</span>. Usamos apenas seu
-              e-mail e nome do Google para identificar sua conta.
+              Ao entrar, você aceita os <span className="font-bold underline">Termos de uso</span> e a <span className="font-bold underline">Política de privacidade</span>. Usamos
+              apenas seu e-mail e nome do Google para identificar sua conta.
             </p>
           </div>
         </section>
