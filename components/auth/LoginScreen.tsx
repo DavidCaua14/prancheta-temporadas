@@ -13,8 +13,8 @@ import { GoogleLogo } from "./GoogleLogo";
 
 type Status = "verificando" | "parado" | "indo" | "desligado" | "erro";
 
-// o escudo da parede muda a cada visita (sempre um clube de acesso: é onde a carreira começa)
-const LOGIN_CLUBS = ["itabaiana", "paysandu", "abc", "figueirense", "portuguesa", "guarani", "joinville", "gama", "treze", "volta-redonda"];
+// escudo fixo na parede da sala do técnico: ABC (RN)
+const CLUBE_PAREDE = "abc";
 
 /**
  * Login do Temporadas, igual ao online: um botão só, conta Google, sem senha.
@@ -23,13 +23,10 @@ const LOGIN_CLUBS = ["itabaiana", "paysandu", "abc", "figueirense", "portuguesa"
 export function LoginScreen({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("verificando");
-  const [club, setClub] = useState(LOGIN_CLUBS[0]);
 
   // já está logado? Vai direto para o técnico (ou para a criação dele)
   useEffect(() => {
     let vivo = true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sorteio só no navegador (o HTML pré-gerado usa o primeiro)
-    setClub(LOGIN_CLUBS[Math.floor(Math.random() * LOGIN_CLUBS.length)]);
     (async () => {
       const { data } = await supabase().auth.getSession();
       if (!vivo) return;
@@ -75,7 +72,7 @@ export function LoginScreen({ mascot }: { mascot: ReactNode }) {
           <div className="relative aspect-[3/1] border-b-[3px] border-[var(--ink)]">
             <img src="/art/banner-login-temporadas.webp" alt="" className="absolute inset-0 h-full w-full" />
             <img
-              src={crestSrc(club, 128)}
+              src={crestSrc(CLUBE_PAREDE, 128)}
               alt=""
               className="absolute aspect-square -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_0_rgba(27,16,56,0.5)]"
               style={{ left: "86.8%", top: "36.4%", width: "13.2%" }}
