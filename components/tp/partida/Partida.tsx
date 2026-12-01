@@ -77,11 +77,17 @@ export function Partida() {
         const prox = proximaPartida(r.save, l);
         // partida que já tinha começado: volta exatamente de onde parou
         const salva = r.save.partida;
-        if (prox && salva && salva.comp === prox.comp.id && salva.jogo === prox.jogo.i) {
-          setChanges(salva.mudancas as Change[]);
-          setTick(salva.tick);
-          setHalfDone(salva.segundoTempo);
-        }
+        // o Next guarda esta tela escondida ao navegar: zera tudo da partida anterior
+        const retomar = prox && salva && salva.comp === prox.comp.id && salva.jogo === prox.jogo.i;
+        setChanges(retomar ? (salva.mudancas as Change[]) : []);
+        setTick(retomar ? salva.tick : 0);
+        setHalfDone(retomar ? salva.segundoTempo : false);
+        setPlaying(false);
+        setSheet(null);
+        setSubOut(null);
+        setDraft(null);
+        setGravando(false);
+        setErro(null);
         setUid(s.user.id);
         setC(r);
         setLiga(l);
@@ -226,11 +232,28 @@ export function Partida() {
       await salvando.current; // espera o último "guardar" para ele não gravar a partida por cima do resultado
       const save = estado.current.c?.save ?? c.save;
       await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score);
-      router.push("/carreira");
+      // limpa a tela antes de sair: na volta ela abre já com o próximo jogo
+      setP(null);
+      setC(null);
+      setChanges([]);
+      setTick(0);
+      setHalfDone(false);
+      setPlaying(false);
+      setGravando(false);
+      router.replace("/carreira");
     } catch {
       setErro("Não deu para salvar o resultado. Tente de novo.");
       setGravando(false);
     }
+  }
+
+  /** Voltar do topo: jogo acabado grava o resultado; jogo no meio fica guardado para continuar depois. */
+  async function sairDaPartida() {
+    if (ended) return encerrar();
+    setPlaying(false);
+    if (tick > 0) guardar({ tick });
+    await salvando.current;
+    router.push("/carreira");
   }
 
   const data = deDia(p.jogo.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", timeZone: "UTC" });
@@ -240,6 +263,10 @@ export function Partida() {
       {/* placar */}
       <header className="sticky top-0 z-30 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)]">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2 sm:px-6">
+          <button type="button" onClick={sairDaPartida} disabled={gravando} aria-label={ended ? "Salvar e voltar para a sede" : "Voltar para a sede (a partida fica guardada)"} className="flex h-10 shrink-0 items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-2 text-sm font-extrabold text-[var(--ink)] shadow-[0_3px_0_var(--ink)] disabled:opacity-60 sm:px-3">
+            <Icon name="back" className="h-5 w-5" />
+            <span className="hidden sm:inline">Sede</span>
+          </button>
           <div className="grid min-w-0 flex-1 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
             <div className="flex min-w-0 items-center justify-end gap-1.5 sm:gap-2">
               <span className="truncate text-right text-sm font-extrabold text-white sm:text-base">

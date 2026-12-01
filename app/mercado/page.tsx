@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Mercado — Prancheta Temporadas", r
 
 export default function MercadoPage() {
   return (
-    <Shell>
+    <Shell voltar={{ href: "/carreira", titulo: "Mercado" }}>
       <Mercado mascot={<Mascot className="h-full w-full" />} />
     </Shell>
   );

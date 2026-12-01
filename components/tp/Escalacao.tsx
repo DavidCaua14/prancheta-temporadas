@@ -13,6 +13,7 @@ import { cargoAtual } from "@/lib/tp/save/formato";
 import { FORMACOES, MARCACOES, POSTURAS, RITMOS, efetivo, escalarAutomatico, forcaDaEscalacao, nivelEncaixe, type Escalacao as Esc } from "@/lib/tp/tatica";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
+import { RostoJogador } from "./RostoJogador";
 
 const COR = { ok: "bg-[var(--grass)]", adaptado: "bg-[var(--sun)]", ruim: "bg-[var(--red)] text-white" } as const;
 const ANEL = { ok: "", adaptado: "outline outline-[3px] outline-[var(--sun)]", ruim: "outline outline-[3px] outline-[var(--red)]" } as const;
@@ -148,8 +149,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
           <div className="flex items-center gap-3 border-b-[3px] border-[var(--ink)] p-4 sm:p-5">
             <EscudoClube clube={clube} className="h-12 w-12 shrink-0" />
             <div className="min-w-0 flex-1">
-              <h1 className="t-display truncate text-2xl">Escalação</h1>
-              <p className="truncate text-sm font-bold opacity-70">{clube.nome}</p>
+              <h1 className="t-heading truncate text-lg sm:text-xl">{clube.nome}</h1>
             </div>
             {emJogo ? (
               <Link href="/partida" className="btn btn-green shrink-0">
@@ -204,10 +204,13 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                     className="absolute flex w-[22%] -translate-x-1/2 -translate-y-1/2 flex-col items-center"
                     style={{ left: `${s.spot[0]}%`, top: `${s.spot[1]}%` }}
                   >
-                    <span
-                      className={`t-heading grid h-9 w-9 place-items-center rounded-full border-[3px] border-[var(--ink)] text-sm sm:h-10 sm:w-10 ${sel === i ? "scale-110 bg-white" : COR[nivel]} ${ANEL[nivel]}`}
-                    >
-                      {j ? efetivo(j, s.role) : "?"}
+                    <span className={`relative transition-transform ${sel === i ? "scale-110" : ""}`}>
+                      {j ? (
+                        <RostoJogador id={j.id} cor1={clube.cor1} cor2={clube.cor2} className={`h-10 w-10 bg-white sm:h-12 sm:w-12 ${sel === i ? "ring-4 ring-white" : ""}`} />
+                      ) : (
+                        <span className="t-heading grid h-10 w-10 place-items-center rounded-full border-2 border-[var(--ink)] bg-white sm:h-12 sm:w-12">?</span>
+                      )}
+                      <span className={`t-heading absolute -bottom-1 -right-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] px-0.5 text-[0.62rem] ${COR[nivel]} ${ANEL[nivel]}`}>{j ? efetivo(j, s.role) : "?"}</span>
                     </span>
                     <span className="mt-0.5 max-w-full truncate rounded bg-[var(--ink)]/80 px-1 text-[0.6rem] font-extrabold text-white sm:text-[0.68rem]">
                       {s.role} · {j ? curto(j.nome) : "—"}
@@ -267,6 +270,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                   <li key={j.id}>
                     <button type="button" onClick={() => tocarReserva(j)} className="flex w-full min-w-0 items-center gap-3 px-4 py-2 text-left hover:bg-[var(--cream)] sm:px-5">
                       <span className="w-10 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">{j.posicao}</span>
+                      <RostoJogador id={j.id} cor1={clube.cor1} cor2={clube.cor2} className="h-9 w-9 shrink-0" />
                       <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
                       {vagaSel && nivel && <span className={`t-heading w-10 shrink-0 rounded-md border-2 border-[var(--ink)] text-center text-sm ${COR[nivel]}`}>{efetivo(j, vagaSel.role)}</span>}
                       <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
@@ -278,12 +282,6 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
           </div>
         </section>
 
-        <p className="mt-5 text-center">
-          <Link href="/carreira" className="text-sm font-bold text-white/80 underline-offset-4 hover:text-white hover:underline">
-            <Icon name="back" className="mr-1 inline h-4 w-4 align-[-3px]" />
-            Voltar para a carreira
-          </Link>
-        </p>
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>

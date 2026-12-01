@@ -25,6 +25,7 @@ import { balanco, objetivo } from "@/lib/tp/temporada/virada";
 import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
 import { CampoTitular } from "./CampoTitular";
 import { EscudoClube } from "./EscudoClube";
+import { RostoJogador } from "./RostoJogador";
 import { Temporada } from "./Temporada";
 import { Virada } from "./Virada";
 
@@ -466,7 +467,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </div>
                   {escalacao ? (
                     <>
-                      <CampoTitular formacao={FORMACOES[escalacao.formacao]} titulares={titulares} className="mx-auto max-w-[380px]" />
+                      <CampoTitular formacao={FORMACOES[escalacao.formacao]} titulares={titulares} cores={clube ? [clube.cor1, clube.cor2] : undefined} className="mx-auto max-w-[380px]" />
                       <p className="mt-2 text-center text-xs font-bold text-white/60">
                         {FORMACOES[escalacao.formacao].name} · {POSTURAS[escalacao.postura]?.label} · Força {forca}
                       </p>
@@ -531,10 +532,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               ) : (
                 <ul className="divide-y-2 divide-[var(--cream)]">
                   {elenco.map((j) => (
-                    <li key={j.id} className="flex items-center gap-3 px-4 py-2 sm:px-6">
+                    <li key={j.id} className="flex items-center gap-2.5 px-3 py-2 sm:gap-3 sm:px-6">
                       <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
                         {j.posicao}
                       </span>
+                      <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
                       <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
                       <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
                       {j.variacao !== undefined && (
@@ -590,6 +592,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                           <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
                             {j.posicao}
                           </span>
+                          <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate font-bold">{j.nome}</span>
                             <span className="block text-xs font-semibold opacity-60">

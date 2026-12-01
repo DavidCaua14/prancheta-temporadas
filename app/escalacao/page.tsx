@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Escalação — Prancheta Temporadas
 
 export default function EscalacaoPage() {
   return (
-    <Shell>
+    <Shell voltar={{ href: "/carreira", titulo: "Escalação" }}>
       <Escalacao mascot={<Mascot className="h-full w-full" />} />
     </Shell>
   );

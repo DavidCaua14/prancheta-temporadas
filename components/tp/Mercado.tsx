@@ -1,7 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
@@ -17,6 +16,7 @@ import { propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
 import { ACAO, LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
+import { RostoJogador } from "./RostoJogador";
 
 const POR_PAGINA = 40;
 
@@ -150,8 +150,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
           <div className="flex items-center gap-3 border-b-[3px] border-[var(--ink)] p-4 sm:p-5">
             <EscudoClube clube={meuClube} className="h-12 w-12 shrink-0" />
             <div className="min-w-0 flex-1">
-              <h1 className="t-display truncate text-2xl">Mercado</h1>
-              <p className="truncate text-sm font-bold opacity-70">{meuClube.nome}</p>
+              <h1 className="t-heading truncate text-lg sm:text-xl">{meuClube.nome}</h1>
             </div>
             <span className={`tag !mt-0 shrink-0 ${aberta ? "!bg-[var(--grass)]" : "!bg-white"}`}>{aberta ? "Janela aberta" : "Janela fechada"}</span>
           </div>
@@ -252,7 +251,10 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
                 <li key={j.id}>
                   <button type="button" onClick={() => setAlvo(j)} className="flex w-full min-w-0 items-center gap-3 px-3 py-2 text-left hover:bg-[var(--cream)] sm:px-4">
                     <span className="w-10 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">{j.posicao}</span>
-                    {clube ? <EscudoClube clube={clube} className="h-7 w-7 shrink-0" /> : <span className="w-7 shrink-0 text-center text-[0.6rem] font-extrabold uppercase opacity-60">Livre</span>}
+                    <span className="relative shrink-0">
+                      <RostoJogador id={j.id} cor1={clube?.cor1 ?? "#cfd6e0"} cor2={clube?.cor2 ?? "#fffaf0"} className="h-10 w-10" />
+                      {clube && <EscudoClube clube={clube} className="absolute -bottom-1 -right-1.5 h-5 w-5" />}
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-bold">{j.nome}</span>
                       <span className="block truncate text-xs font-semibold opacity-60">
@@ -285,12 +287,6 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
           <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
         </a>
 
-        <p className="mt-5 text-center">
-          <Link href="/carreira" className="text-sm font-bold text-white/80 underline-offset-4 hover:text-white hover:underline">
-            <Icon name="back" className="mr-1 inline h-4 w-4 align-[-3px]" />
-            Voltar para a carreira
-          </Link>
-        </p>
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>
