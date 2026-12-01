@@ -106,7 +106,7 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
 
   const dica = escolhido
     ? `${escolhido.nome}! Objetivo da diretoria: ${expectativa(escolhido).texto}. Bora assinar?`
-    : "Todo técnico começa por baixo. Escolha um clube da Série D: os mais fortes cobram mais, os mais fracos dão mais reputação quando surpreendem.";
+    : "Todo técnico começa por baixo. Escolha um clube da Série D para começar sua carreira.";
 
   if (!tecnico && !erro) {
     return (

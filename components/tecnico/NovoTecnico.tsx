@@ -22,11 +22,9 @@ import {
   PAISES,
   PELES,
   RASCUNHO_TECNICO,
-  REPUTACAO_INICIAL,
   limparAvatar,
   normalizarNome,
   pais,
-  seloReputacao,
   sortearAvatar,
   validarNome,
   validarTecnico,
@@ -128,7 +126,7 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
 
   const dicas = [
     "Primeiro, seu nome de técnico! É ele que aparece nas manchetes, nas propostas e na sala de troféus.",
-    "Como seu time gosta de jogar? Todo técnico começa desconhecido: a reputação você constrói aqui, jogo a jogo.",
+    "Como seu time gosta de jogar? Escolha o estilo que combina com você.",
     "Agora o visual. Escolha rosto, cabelo e agasalho. Sem ideia? Aperta o dado! Depois, é hora de escolher o clube.",
   ];
   const dica = erroNome && passo === 0 ? `Eita! ${erroNome}` : dicas[passo];
@@ -260,10 +258,6 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                       <Cartao key={x.id} marcado={estilo === x.id} onClick={() => setEstilo(x.id)} titulo={x.nome} texto={x.texto} />
                     ))}
                   </div>
-                  <p className="mt-4 rounded-xl bg-[var(--cream)] px-3 py-2 text-sm font-semibold">
-                    Reputação inicial: <strong>{REPUTACAO_INICIAL}</strong> ({seloReputacao(REPUTACAO_INICIAL)}). Ela sobe com vitórias, acessos e títulos, e cai com
-                    derrotas e demissões.
-                  </p>
                 </div>
               )}
 
