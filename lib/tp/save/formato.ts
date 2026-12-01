@@ -58,8 +58,8 @@ export type Save = {
   historico: Passagem[];
   /** Confiança da diretoria no técnico, 0–100. */
   confianca: number;
-  /** Decisões do técnico sobre jogadores (promover da base, dispensar), em ordem. */
-  decisoes: { id: number; ano: number; acao: number }[];
+  /** Decisões do técnico sobre jogadores (promover da base, dispensar, contratar), em ordem. */
+  decisoes: { id: number; ano: number; acao: number; valor?: number; salario?: number }[];
 };
 
 export const CONFIANCA_INICIAL = 60;

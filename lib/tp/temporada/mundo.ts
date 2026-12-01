@@ -1,6 +1,8 @@
 import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao, type IndicePacote, type Jogador } from "@/lib/tp/data/pacote";
 import type { Save } from "@/lib/tp/save/formato";
-import { LIVRE, jogadoresNoAno, type JogadorNoAno } from "./elencos";
+import { financas, salario, type Financas } from "@/lib/tp/mercado";
+import { cargoAtual } from "@/lib/tp/save/formato";
+import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
 /** Tudo que a tela precisa para mostrar e avançar a temporada de uma carreira. */
@@ -17,6 +19,12 @@ export type Liga = {
   base: Map<number, JogadorNoAno[]>;
   /** Jogadores sem clube (dispensados; sem aposentadoria eles continuam no mundo). */
   livres: JogadorNoAno[];
+  /** Todos os jogadores do mundo (para o mercado). */
+  todos: JogadorNoAno[];
+  /** Salário mensal de um jogador (contratado: o acertado; os outros: o de mercado). */
+  salarioDe: (j: Jogador) => number;
+  /** Dinheiro do seu clube nesta temporada. */
+  financas: Financas;
 };
 
 // regiões na ordem do mapa, para montar grupos regionais (como a CBF faz na Série D)
@@ -96,6 +104,21 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     const sobem = sobeDe(c);
     ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: ids, grupos, forca, rebaixa: primeira || sobem === undefined ? undefined : sobem });
   }
+  // salários: o acertado na contratação vale até o fim; os outros, pelo mercado
+  const contratado = new Map<number, number>();
+  for (const d of save.decisoes) if (d.acao === ACAO.contratar && d.salario) contratado.set(d.id, d.salario);
+  const salarioDe = (j: Jogador) => contratado.get(j.id) ?? salario(j.geral);
+  const meu = cargoAtual(save)?.clube;
+  const folha = (lista: Jogador[]) => lista.reduce((t, j) => t + salarioDe(j), 0);
+  const folhaAtual = meu ? folha(elencos.get(meu) ?? []) : 0;
+  const doAno = save.decisoes.filter((d) => d.ano === save.temporada);
+  // folha do início da temporada: o elenco sem as decisões deste ano
+  const folhaInicial =
+    meu && doAno.length
+      ? folha(jogadoresNoAno({ ...save, decisoes: save.decisoes.filter((d) => d.ano < save.temporada) }, indice.season, jogadores0, clubes).filter((j) => j.clube === meu && !j.base))
+      : folhaAtual;
+  const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar ? (d.valor ?? 0) : 0), 0);
+
   return {
     mundo: { comps: indice.competitions, ctx, resultados: save.resultados },
     clubes,
@@ -105,5 +128,8 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     divisoes,
     base,
     livres,
+    todos,
+    salarioDe,
+    financas: financas(folhaInicial, folhaAtual, gasto),
   };
 }

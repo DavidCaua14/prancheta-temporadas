@@ -51,7 +51,21 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
 - Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
 - Desempate: pontos, vitórias, saldo, gols pró.
-- Ainda não: Copa do Brasil, Web Worker, mercado.
+- Ainda não: Copa do Brasil, Web Worker, venda dos seus jogadores, transferências entre clubes do computador.
+
+### Mercado (`lib/tp/mercado.ts`, tela `/mercado`)
+
+- **Dinheiro:** verba de transferências da temporada = 3× a folha do elenco no início dela; teto da folha = essa
+  folha + 15%. Escala sozinha com o clube (ABC: verba ~R$ 1,7 mi; Flamengo: ~R$ 26 mi). Dispensar abre folha.
+- **Preços:** salário = R$ 4 mil × 1,13^(nota − 40); valor = salário × 30, ajustado pela idade/potencial e mais
+  caro acima de nota 65.
+- **Clube:** pede o valor de mercado (titular ×1,25, um dos 3 melhores ×1,5, ±8% por clube). Oferta ≥ pedido:
+  aceita; ≥ 80%: contraproposta no meio; ≥ 55%: contraproposta no pedido; abaixo: recusa. Na 3ª tentativa encerra.
+- **Jogador:** recusa se o clube dele tiver reputação 25+ acima da do seu; pede salário de mercado +5% (+15% ou
+  +35% se vier de clube maior); livre pede 90%. O empresário avisa a recusa antes da negociação.
+- **Janelas:** 10/jan–31/mar e julho. Livre pode ser contratado sempre. Elenco até 32.
+- **Save:** contratação é uma decisão (`acao` 2) com valor e salário. "Possíveis reforços" filtra quem viria e cabe.
+- Testes: `tests/mercado.test.ts`.
 
 ### Categorias de base (`lib/tp/temporada/elencos.ts`)
 

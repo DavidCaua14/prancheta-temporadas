@@ -18,8 +18,8 @@ export const JOVENS_SEU_CLUBE = 4; // o clube do técnico recebe um a mais, para
 export const LIMITE_ELENCO = 32; // elenco principal do seu clube
 const LIMITE_IA = 32; // os outros clubes mantêm no máximo isso (ou o tamanho real inicial, se maior)
 
-export const ACAO = { promover: 0, dispensar: 1 } as const;
-export type Decisao = { id: number; ano: number; acao: number };
+export const ACAO = { promover: 0, dispensar: 1, contratar: 2 } as const;
+export type Decisao = { id: number; ano: number; acao: number; valor?: number; salario?: number };
 
 export type JogadorNoAno = Jogador & { base?: boolean };
 
@@ -102,6 +102,9 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
       if (d.acao === ACAO.promover) e.base = false;
       else if (d.acao === ACAO.dispensar) {
         e.clube = LIVRE;
+        e.base = false;
+      } else if (d.acao === ACAO.contratar && meu !== undefined) {
+        e.clube = meu;
         e.base = false;
       }
     }

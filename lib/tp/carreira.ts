@@ -179,3 +179,17 @@ export async function decidir(uid: string, save: Save, liga: Liga, id: number, a
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
+
+/** Fecha uma contratação: valor pago ao clube (0 se livre) e salário acertado com o jogador. */
+export async function contratar(
+  uid: string,
+  save: Save,
+  liga: Liga,
+  id: number,
+  valor: number,
+  salario: number,
+): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}

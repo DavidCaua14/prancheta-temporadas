@@ -172,6 +172,11 @@ export function codificar(s: Save): Uint8Array {
       b.uv(d.id);
       b.uv(d.ano);
       b.uv(d.acao);
+      if (d.acao === 2) {
+        // contratação: valor pago e salário mensal (em reais)
+        b.uv(d.valor ?? 0);
+        b.uv(d.salario ?? 0);
+      }
     }
   });
   return e.fim();
@@ -224,7 +229,14 @@ export function decodificar(bin: Uint8Array): Save {
     } else if (etq === ETQ.diretoria) {
       s.confianca = b.uv();
     } else if (etq === ETQ.decisoes) {
-      s.decisoes = Array.from({ length: b.uv() }, () => ({ id: b.uv(), ano: b.uv(), acao: b.uv() }));
+      s.decisoes = Array.from({ length: b.uv() }, () => {
+        const d: Save["decisoes"][number] = { id: b.uv(), ano: b.uv(), acao: b.uv() };
+        if (d.acao === 2) {
+          d.valor = b.uv();
+          d.salario = b.uv();
+        }
+        return d;
+      });
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }

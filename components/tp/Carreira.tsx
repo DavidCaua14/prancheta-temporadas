@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
@@ -272,6 +273,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <p className="mt-2 text-center text-xs font-bold opacity-60">
                 {acabou ? "Veja o balanço da temporada logo abaixo." : "Avança até o próximo jogo do seu time."}
               </p>
+              <Link href="/mercado" className="btn btn-paper mt-3 w-full">
+                <Icon name="swap" className="h-5 w-5" />
+                Mercado de transferências
+              </Link>
             </div>
           </div>
         </section>
