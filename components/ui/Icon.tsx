@@ -6,7 +6,9 @@
  * - <EventIcon>: ícones coloridos dos lances da partida (gol, cartão…).
  */
 import type { ReactNode, SVGProps } from "react";
+import type { EventType } from "@/lib/tp/sim/engine";
 
+const INK = "#1b1038";
 
 export type IconName =
   | "back"
@@ -36,10 +38,47 @@ export type IconName =
   | "cards"
   | "tv"
   | "gavel"
-  | "shield";
+  | "shield"
+  | "users"
+  | "mail"
+  | "lock"
+  | "pack"
+  | "edit";
 
 const PATHS: Record<IconName, ReactNode> = {
   back: <path d="M15 5l-7 7 7 7M8 12h12" />,
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6" />
+      <circle cx="17" cy="9" r="2.6" />
+      <path d="M15.5 14.4c3 .2 5.5 2.4 5.5 5.6" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M3.5 7l8.5 6.5L20.5 7" />
+    </>
+  ),
+  edit: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="M13.5 6.5l4 4" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5" />
+    </>
+  ),
+  pack: (
+    <>
+      <path d="M6 3.5h12l-1 2 1 2v9l-1 2 1 2H6l1-2-1-2v-9l1-2z" />
+      <path d="M12 9l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.6-2.8 1.6.6-3.1-2.3-2.1 3.1-.4z" />
+    </>
+  ),
   forward: <path d="M9 5l7 7-7 7M16 12H4" />,
   "arrow-right": <path d="M5 12h13M13 6l6 6-6 6" />,
   "chevron-left": <path d="M15 5l-7 7 7 7" />,
@@ -151,6 +190,100 @@ export function Icon({ name, className = "h-5 w-5", ...rest }: { name: IconName;
       {...rest}
     >
       {PATHS[name]}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Ícones coloridos dos lances                                         */
+/* ------------------------------------------------------------------ */
+
+function Ball() {
+  return (
+    <>
+      <circle cx="12" cy="12" r="9" fill="#fff" stroke={INK} strokeWidth="2" />
+      <path d="M12 7.6l3.9 2.8-1.5 4.6H9.6L8.1 10.4z" fill={INK} />
+      <path d="M12 7.6V3.3M15.9 10.4l4-1.3M14.4 15l2.5 3.5M9.6 15l-2.5 3.5M8.1 10.4l-4-1.3" stroke={INK} strokeWidth="1.6" />
+    </>
+  );
+}
+
+const EVENT_ART: Partial<Record<EventType, ReactNode>> = {
+  goal: <Ball />,
+  penalty_goal: <Ball />,
+  save: (
+    <>
+      <path d="M6 21v-7.5L4.5 9a1.6 1.6 0 0 1 3-1L9 11V4.5a1.6 1.6 0 0 1 3.2 0V10V3.5a1.6 1.6 0 0 1 3.2 0V10V5a1.6 1.6 0 0 1 3.2 0v9.5c0 3.5-2.5 6.5-6 6.5z" fill="#ff8a1f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M8 17.5h8.5" stroke={INK} strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  post: (
+    <>
+      <path d="M3 20V6h18v14" fill="none" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M6 9h12M6 12h12M6 15h12M9 6v14M12 6v14M15 6v14" stroke={INK} strokeWidth="0.9" opacity="0.45" />
+      <circle cx="18.5" cy="7" r="3" fill="#fff" stroke={INK} strokeWidth="1.8" />
+    </>
+  ),
+  miss: (
+    <>
+      <circle cx="12" cy="12" r="9" fill="#ffe0e0" stroke={INK} strokeWidth="2" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#e8322e" strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
+  penalty_miss: (
+    <>
+      <circle cx="12" cy="12" r="9" fill="#ffe0e0" stroke={INK} strokeWidth="2" />
+      <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#e8322e" strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
+  block: <path d="M12 3l8 3v5.5c0 4.7-3.4 8.4-8 9.5-4.6-1.1-8-4.8-8-9.5V6z" fill="#9aa3b5" stroke={INK} strokeWidth="2" strokeLinejoin="round" />,
+  corner: (
+    <>
+      <path d="M6 21V3" stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M6 3.5h12l-3 4 3 4H6z" fill="#ffd23f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+    </>
+  ),
+  yellow: <rect x="6" y="3" width="12" height="18" rx="2" fill="#ffd23f" stroke={INK} strokeWidth="2" transform="rotate(8 12 12)" />,
+  red: <rect x="6" y="3" width="12" height="18" rx="2" fill="#e8322e" stroke={INK} strokeWidth="2" transform="rotate(8 12 12)" />,
+  sub: (
+    <>
+      <path d="M7 3.5L3 7.5l4 4" fill="none" stroke="#2fb34f" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3.5 7.5H18" stroke="#2fb34f" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M17 12.5l4 4-4 4" fill="none" stroke="#e8322e" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20.5 16.5H6" stroke="#e8322e" strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
+  injury: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="4" fill="#fff" stroke={INK} strokeWidth="2" />
+      <path d="M12 7v10M7 12h10" stroke="#e8322e" strokeWidth="3.2" strokeLinecap="round" />
+    </>
+  ),
+  tactic: (
+    <>
+      <rect x="4.5" y="4" width="15" height="17" rx="2.5" fill="#c97d3c" stroke={INK} strokeWidth="1.8" />
+      <rect x="7" y="7" width="10" height="11.5" rx="1" fill="#34c759" stroke={INK} strokeWidth="1.4" />
+      <rect x="9" y="2.5" width="6" height="3.5" rx="1.2" fill="#dcdcea" stroke={INK} strokeWidth="1.6" />
+      <path d="M9.5 15.5q2-4 5-4.5" fill="none" stroke="#ffd23f" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  kickoff: (
+    <>
+      <path d="M3.5 10.5h10.5a5 5 0 1 1-5 5H5.5a2 2 0 0 1-2-2z" fill="#dcdcea" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M14 10.5h6.5v3H18" fill="none" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <circle cx="14" cy="15.5" r="1.4" fill={INK} />
+    </>
+  ),
+};
+EVENT_ART.halftime = EVENT_ART.kickoff;
+EVENT_ART.fulltime = EVENT_ART.kickoff;
+
+export function EventIcon({ type, className = "h-5 w-5" }: { type: EventType; className?: string }) {
+  const art = EVENT_ART[type];
+  if (!art) return <span className={className} />;
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      {art}
     </svg>
   );
 }

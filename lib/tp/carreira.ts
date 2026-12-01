@@ -231,3 +231,35 @@ export async function salvarEscalacao(uid: string, save: Save, liga: Liga, escal
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
+
+/**
+ * Antes da partida ao vivo: simula todas as séries até a véspera do jogo do seu clube.
+ * Devolve o save atualizado (ou o mesmo, se já está na véspera).
+ */
+export async function prepararPartida(uid: string, save: Save, liga: Liga, dataDoJogo: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem } | null> {
+  const vespera = dataDoJogo - 1;
+  if (save.dia >= vespera) return null;
+  const resultados = simularAte({ ...liga.mundo, resultados: save.resultados }, vespera);
+  const novo: Save = { ...save, dia: vespera, resultados };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Fim da partida ao vivo: grava o placar dela e simula os outros jogos do mesmo dia. */
+export async function registrarPartida(
+  uid: string,
+  save: Save,
+  liga: Liga,
+  compId: string,
+  indice: number,
+  dataDoJogo: number,
+  placar: [number, number],
+): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const ctx = new Map(liga.mundo.ctx);
+  const c = ctx.get(compId)!;
+  ctx.set(compId, { ...c, fixos: new Map([[indice, [Math.min(15, placar[0]), Math.min(15, placar[1])] as [number, number]]]) });
+  const resultados = simularAte({ ...liga.mundo, ctx, resultados: save.resultados }, dataDoJogo);
+  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}

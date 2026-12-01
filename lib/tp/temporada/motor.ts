@@ -103,9 +103,10 @@ const NEUTRO: Mod = { ataque: 1, exposicao: 1 };
 
 export function simularPlacar(forcaCasa: number, forcaFora: number, semente: number, modCasa: Mod = NEUTRO, modFora: Mod = NEUTRO): Placar {
   const r = rng(semente);
-  const d = (forcaCasa - forcaFora + 2.5) / 12;
-  const lc = 1.25 * Math.exp(d) * modCasa.ataque * modFora.exposicao;
-  const lf = 1.25 * Math.exp(-d) * modFora.ataque * modCasa.exposicao;
+  // calibrado com o motor da partida ao vivo (mesmos confrontos dão resultados parecidos)
+  const d = (forcaCasa - forcaFora + 1.5) / 22;
+  const lc = 1.35 * Math.exp(d) * modCasa.ataque * modFora.exposicao;
+  const lf = 1.35 * Math.exp(-d) * modFora.ataque * modCasa.exposicao;
   return [Math.min(15, poisson(lc, r)), Math.min(15, poisson(lf, r))];
 }
 
@@ -195,6 +196,8 @@ export type Contexto = {
   rebaixa?: number; // troca o número de rebaixados do regulamento (mantém o tamanho das séries)
   /** Tática de um clube (só o seu, por enquanto): multiplica os gols que ele faz e os que ele deixa fazer. */
   mods?: Map<number, { ataque: number; exposicao: number }>;
+  /** Placares já decididos fora da simulação rápida (a sua partida ao vivo): chave = índice do jogo. */
+  fixos?: Map<number, Placar>;
 };
 
 /** Monta a competição até onde os resultados permitem. */
@@ -418,7 +421,8 @@ export function simularAte(m: Mundo, ate: Dia): Record<string, Uint8Array> {
       const ate_i = Math.max(...pendentes.map((g) => g.i));
       for (let i = bytes.length; i <= ate_i; i++) {
         const g = e.jogos[i];
-        const [a, b] = simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:${ctx.temporada}:jogo:${c.id}:${i}`), ctx.mods?.get(g.casa), ctx.mods?.get(g.fora));
+        const fixo = ctx.fixos?.get(i);
+        const [a, b] = fixo ?? simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:${ctx.temporada}:jogo:${c.id}:${i}`), ctx.mods?.get(g.casa), ctx.mods?.get(g.fora));
         bytes.push((a << 4) | b);
       }
       bytes = bytes.slice();

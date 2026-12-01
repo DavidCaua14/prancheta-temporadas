@@ -85,6 +85,23 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   pelo melhor disponível para a vaga.
 - Testes: `tests/tatica.test.ts`.
 
+### Partida ao vivo (`lib/tp/sim/`, tela `/partida`)
+
+- **Motor do Prancheta Online** copiado sem mudar a lógica (`engine.ts`, `narration.ts`, `lineup.ts`, `pace.ts`):
+  narração lance a lance, estatísticas, cartões, lesões, substituições da IA e mudanças do técnico. Únicas
+  adaptações: as cartas vêm de `carta.ts` (6 atributos pela receita do online: perfil da posição em volta da nota) e
+  o encaixe respeita a posição aproximada (`formacoes.ts`, `fitCarta`).
+- "Jogar ao vivo": simula tudo até a véspera, abre a partida com a sua escalação e tática contra o time do
+  computador (melhor formação, postura equilibrada, IA ligada). Pausa, 1x/2x/4x, intervalo, tática (postura,
+  linha, jogo, ritmo), até 5 substituições, "Ir para o fim". O placar final vai para a tabela (`fixos` no motor da
+  temporada) e os outros jogos do dia são simulados. "Simular" faz o mesmo sem mostrar.
+- Semente da partida = carreira + ano + jogo: mesmas mudanças → mesmo jogo. Sair no meio e voltar recomeça a
+  partida do zero (ainda não é guardada no meio).
+- **Calibragem:** a simulação rápida (outros jogos) foi ajustada para dar resultados parecidos com o motor
+  (`tests/calibragem.test.ts`: vitórias do mandante a até 12 p.p.).
+- Ícones dos lances (`EventIcon`): `components/ui/Icon.tsx` agora é o do online.
+- Testes: `tests/partida.test.ts`, `tests/calibragem.test.ts`.
+
 ### Nuvem: no máximo 1 envio a cada 3 minutos (spec, R4)
 
 O save vai para o aparelho na hora; para a nuvem, no máximo a cada 3 minutos. Fim de temporada e sair/esconder a

@@ -10,12 +10,13 @@ import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { avancar, carregar, decidir, enviarAgora, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { avancar, carregar, decidir, enviarAgora, prepararPartida, registrarPartida, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
-import { estados, temporadaAcabou } from "@/lib/tp/temporada/motor";
+import { estados, proximoJogo, temporadaAcabou } from "@/lib/tp/temporada/motor";
+import { jogar, proximaPartida } from "@/lib/tp/sim/partida";
 import { ACAO, LIMITE_ELENCO } from "@/lib/tp/temporada/elencos";
 import { janelaAberta } from "@/lib/tp/mercado";
 import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
@@ -107,6 +108,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
+  const temJogo = !!clube && es.length > 0 && !!proximoJogo(es, clube.id);
   const propostasVenda = useMemo(() => (liga && c ? propostasRecebidas(c.save, liga) : []), [liga, c]);
   const aVenda = useMemo(() => (c ? aVendaNoAno(c.save) : new Set<number>()), [c]);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
@@ -150,6 +152,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
   async function continuar(dias?: number) {
     if (!uid || !c || !liga) return;
+    // jogo do seu time pela frente: vai para a partida ao vivo
+    if (dias === undefined && clube && proximoJogo(es, clube.id)) return router.push("/partida");
     setAvancando(true);
     try {
       const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias);
@@ -158,6 +162,30 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       setErro("Não deu para salvar neste aparelho. Tente de novo.");
     }
     setAvancando(false);
+  }
+
+  /** Joga a partida sem assistir: o mesmo motor da partida ao vivo, sem mexer no time. */
+  async function simularJogo() {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      let save = c.save;
+      let l: Liga = { ...liga, mundo: { ...liga.mundo, resultados: save.resultados } };
+      const p0 = proximaPartida(save, l);
+      if (!p0) return;
+      const prep = await prepararPartida(uid, save, l, p0.jogo.data);
+      if (prep) {
+        save = prep.save;
+        l = await montarLiga(save);
+      }
+      const p = proximaPartida(save, l)!;
+      const r = await registrarPartida(uid, save, l, p.comp.id, p.jogo.i, p.jogo.data, jogar(p).score);
+      setC(r);
+    } catch {
+      setErro("Não deu para simular o jogo. Tente de novo.");
+    } finally {
+      setAvancando(false);
+    }
   }
 
   async function resolver(manter: "aparelho" | "nuvem") {
@@ -280,17 +308,25 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </div>
               )}
 
-              <button type="button" onClick={() => continuar()} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg mt-5 w-full disabled:opacity-70">
-                <Icon name="play" className="h-5 w-5" />
-                {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : "Continuar"}
-              </button>
+              <div className="mt-5 flex gap-2">
+                <button type="button" onClick={() => continuar()} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg flex-[2] disabled:opacity-70">
+                  <Icon name="play" className="h-5 w-5" />
+                  {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : temJogo ? "Jogar ao vivo" : "Continuar"}
+                </button>
+                {temJogo && !acabou && (
+                  <button type="button" onClick={simularJogo} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper btn-lg flex-1 disabled:opacity-70" title="Joga sem assistir">
+                    <Icon name="skip" className="h-5 w-5" />
+                    Simular
+                  </button>
+                )}
+              </div>
               {!acabou && janelaAberta(c.save.dia) && (
                 <button type="button" onClick={() => continuar(7)} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper mt-2 w-full disabled:opacity-70">
                   Avançar 1 semana
                 </button>
               )}
               <p className="mt-2 text-center text-xs font-bold opacity-60">
-                {acabou ? "Veja o balanço da temporada logo abaixo." : janelaAberta(c.save.dia) ? "Janela de transferências aberta: avance semana a semana para receber propostas." : "Avança até o próximo jogo do seu time."}
+                {acabou ? "Veja o balanço da temporada logo abaixo." : janelaAberta(c.save.dia) ? "Janela de transferências aberta: avance semana a semana para receber propostas." : temJogo ? "Assista ao jogo com narração e mexa no time, ou simule sem assistir." : "Avança até o fim da temporada."}
               </p>
               {propostasVenda.length > 0 && (
                 <Link href="/mercado#propostas" className="mt-3 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-3 py-2 text-sm font-extrabold">
