@@ -21,11 +21,16 @@ const ESCUDOS = join(RAIZ, "public/crests");
 const TITULO = `Campeonato Brasileiro de Futebol de ${ano} - Série ${serie}`;
 const COLUNAS = ["id", "nome", "sigla", "uf", "cidade", "divisao", "estadio", "capacidade", "reputacao", "cor1", "cor2", "escudo", "classificacao"];
 
-// Base de reputação (0–100) por divisão; o dono ajusta clube a clube na planilha.
-const BASE = { A: 62, B: 42, C: 30, D: 18 };
+// Reputação (0–100) por divisão: base, mínimo, máximo e peso da posição no ano anterior.
+// É só um ponto de partida: o dono ajusta clube a clube na planilha.
+const FAIXA = { A: [62, 55, 90, 1.2], B: [44, 38, 60, 0.6], C: [32, 26, 45, 0.5], D: [18, 5, 40, 0] };
+const ORDEM_SERIES = "ABCD";
 
 // Nomes de arquivo de escudo que não saem direto do nome do clube.
 const ALIAS_ESCUDO = {
+  "red-bull-bragantino": "bragantino",
+  "inter-de-limeira": "inter-limeira",
+  "ypiranga-de-erechim": "ypiranga-rs",
   america: "america-rj",
   "portuguesa-sp": "portuguesa",
   "ferroviario-ce": "ferroviario",
@@ -35,7 +40,14 @@ const ALIAS_ESCUDO = {
 
 async function baixar() {
   const url = `https://pt.wikipedia.org/w/api.php?action=parse&format=json&prop=wikitext&formatversion=2&page=${encodeURIComponent(TITULO)}`;
-  const r = await fetch(url, { headers: { "User-Agent": "PranchetaTemporadas/0.1 (scripts de dados)" } });
+  let r;
+  for (let t = 0; t < 8; t++) {
+    r = await fetch(url, { headers: { "User-Agent": "PranchetaTemporadas/0.1 (scripts de dados)" } });
+    if (r.status !== 429 && r.status !== 503) break;
+    const espera = Number(r.headers.get("retry-after")) || 30 * (t + 1);
+    console.log(`Wikipédia pediu para esperar ${espera}s...`);
+    await new Promise((ok) => setTimeout(ok, espera * 1000));
+  }
   if (!r.ok) throw new Error(`Wikipédia respondeu ${r.status}`);
   const txt = await r.text();
   mkdirSync(join(RAIZ, "data-src/br/wiki"), { recursive: true });
@@ -82,15 +94,22 @@ function sigla(nome) {
 }
 
 function reputacao(classificacao, capacidade) {
-  let r = BASE[serie] ?? 20;
-  if (/S[ée]rie C/.test(classificacao)) r += 10; // caiu da Série C
-  if (/Campe[ãa]o/.test(classificacao)) r += 4;
-  if (/Vice/.test(classificacao)) r += 2;
-  const rk = classificacao.match(/(\d+)\.?º? colocado do Ranking da CBF/);
-  if (rk) r += Math.max(0, Math.round((130 - Number(rk[1])) / 10));
-  if (capacidade >= 30000) r += 3;
-  else if (capacidade >= 15000) r += 1;
-  return Math.max(5, Math.min(45, r));
+  const [base, min, max, peso] = FAIXA[serie] ?? FAIXA.D;
+  let r = base;
+  const pos = classificacao.match(/^(\d+)\.?º/);
+  const veio = classificacao.match(/S[ée]rie ([A-D])/)?.[1];
+  if (pos && (!veio || veio === serie) && peso) r += Math.round((20 - Number(pos[1])) * peso);
+  if (veio && veio !== serie) r += ORDEM_SERIES.indexOf(veio) < ORDEM_SERIES.indexOf(serie) ? 6 : -2; // caiu / subiu
+  if (serie === "D") {
+    if (/Campe[ãa]o/.test(classificacao)) r += 4;
+    if (/Vice/.test(classificacao)) r += 2;
+    const rk = classificacao.match(/(\d+)\.?º? colocado do Ranking da CBF/);
+    if (rk) r += Math.max(0, Math.round((130 - Number(rk[1])) / 10));
+  }
+  if (capacidade >= 45000) r += 4;
+  else if (capacidade >= 30000) r += 2;
+  else if (capacidade >= 15000 && serie === "D") r += 1;
+  return Math.max(min, Math.min(max, r));
 }
 
 function escudo(id) {

@@ -10,6 +10,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { POSICOES, estimarNotas, idadeEm } from "../../lib/tp/data/rate.ts";
 
 const VERSAO = 1;
 const TEMPORADA = 2026;
@@ -17,6 +18,7 @@ const RAIZ = new URL("../../", import.meta.url).pathname;
 const SRC = join(RAIZ, "data-src/br");
 const OUT = join(RAIZ, `public/tp/data/real@${VERSAO}`);
 const IDS = join(SRC, "ids.json");
+const IDS_JOG = join(SRC, "ids-jogadores.json");
 
 const erros = [];
 const avisos = [];
@@ -59,6 +61,46 @@ for (const c of competicoes) {
   if (c.teams && n !== c.teams) erros.push(`${c.id}: a planilha tem ${n} clubes, o formato pede ${c.teams}`);
 }
 
+// ─── jogadores ───
+// planilhas jogadores-*.csv: clube;nome;posicao;nascimento;nacionalidade;pe;ovr;pot;numero;fonte
+const idsJog = existsSync(IDS_JOG) ? JSON.parse(readFileSync(IDS_JOG, "utf8")) : {};
+let proxJog = Math.max(100000, ...Object.values(idsJog)) + 1;
+const clubePorSlug = new Map(clubes.map((o) => [o.id, o]));
+const linhasJog = [];
+const porClube = new Map();
+const semIdade = [];
+for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).sort()) {
+  const [cab, ...linhas] = readFileSync(join(SRC, arq), "utf8").trim().split("\n");
+  const cols = cab.split(";");
+  for (const [n, l] of linhas.entries()) {
+    if (!l.trim()) continue;
+    const o = Object.fromEntries(cols.map((c, i) => [c, (l.split(";")[i] ?? "").trim()]));
+    const onde = `${arq}:${n + 2}`;
+    const clube = clubePorSlug.get(o.clube);
+    if (!clube) {
+      erros.push(`${onde}: clube desconhecido "${o.clube}"`);
+      continue;
+    }
+    if (!o.nome) erros.push(`${onde}: sem nome`);
+    if (!POSICOES.includes(o.posicao)) erros.push(`${onde}: posição "${o.posicao}" (use ${POSICOES.join(", ")})`);
+    if (o.nascimento && !/^\d{4}(-\d{2}-\d{2})?$/.test(o.nascimento)) erros.push(`${onde}: nascimento "${o.nascimento}" (use AAAA-MM-DD ou AAAA)`);
+    const chave = `${o.clube}|${o.nome}|${o.nascimento}`;
+    if (!(chave in idsJog)) idsJog[chave] = proxJog++;
+    const id = idsJog[chave];
+    let idade = idadeEm(o.nascimento || "", TEMPORADA);
+    if (!idade) {
+      semIdade.push(`${o.nome} (${o.clube})`);
+      idade = 26;
+    }
+    const est = estimarNotas(id, clube.divisao, idade);
+    const ovr = Number(o.ovr) || est.ovr;
+    const pot = Math.max(ovr, Number(o.pot) || est.pot);
+    porClube.set(o.clube, (porClube.get(o.clube) ?? 0) + 1);
+    // [id, clube, nome, nascimento, posição, pé, nacionalidade, geral, potencial, número]
+    linhasJog.push([id, ids[o.clube], o.nome, o.nascimento || "", o.posicao, o.pe || "D", (o.nacionalidade || "BR").toUpperCase(), ovr, pot, Number(o.numero) || 0]);
+  }
+}
+
 if (erros.length) {
   console.error(`Pacote NÃO gerado. ${erros.length} erro(s):\n- ${erros.join("\n- ")}`);
   process.exit(1);
@@ -66,6 +108,7 @@ if (erros.length) {
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(IDS, JSON.stringify(ids, null, 1) + "\n");
+writeFileSync(IDS_JOG, JSON.stringify(idsJog, null, 1) + "\n");
 const index = {
   id: "real",
   version: VERSAO,
@@ -74,6 +117,10 @@ const index = {
   competitions: competicoes,
 };
 writeFileSync(join(OUT, "index.json"), JSON.stringify(index));
-writeFileSync(join(OUT, "br.json"), JSON.stringify({ clubs: linhasClubes, players: [] }));
-console.log(`Pacote real@${VERSAO}: ${linhasClubes.length} clubes em ${OUT}`);
+writeFileSync(join(OUT, "br.json"), JSON.stringify({ clubs: linhasClubes, players: linhasJog }));
+console.log(`Pacote real@${VERSAO}: ${linhasClubes.length} clubes e ${linhasJog.length} jogadores em ${OUT}`);
+const vazios = clubes.filter((o) => !porClube.get(o.id));
+const curtos = clubes.filter((o) => porClube.get(o.id) && porClube.get(o.id) < 18).map((o) => `${o.nome} (${porClube.get(o.id)})`);
+console.log(`Clubes sem elenco: ${vazios.length}${curtos.length ? `. Elenco curto (< 18): ${curtos.join(", ")}` : ""}`);
+if (semIdade.length) console.log(`Sem nascimento (idade 26 por enquanto, ${semIdade.length}): ${semIdade.slice(0, 20).join(", ")}${semIdade.length > 20 ? "..." : ""}`);
 if (avisos.length) console.log(`Sem escudo (${avisos.length}, usam escudo gerado pelas cores): ${avisos.join(", ")}`);

@@ -1,5 +1,45 @@
 [
   {
+    "id": "br-a",
+    "country": "br",
+    "type": "league",
+    "tier": 1,
+    "name": "Série A",
+    "teams": 20,
+    "format": "round-robin",
+    "legs": 2,
+    "relegate": 4,
+    "source": "Regulamento da Série A 2026 (Wikipédia, CC BY-SA)"
+  },
+  {
+    "id": "br-b",
+    "country": "br",
+    "type": "league",
+    "tier": 2,
+    "name": "Série B",
+    "teams": 20,
+    "format": "round-robin",
+    "legs": 2,
+    "promote": 2,
+    "playoff": { "positions": [3, 6], "pairs": [[3, 6], [4, 5]], "legs": 2, "promote": 2 },
+    "relegate": 4,
+    "source": "Regulamento da Série B 2026 (Wikipédia, CC BY-SA)"
+  },
+  {
+    "id": "br-c",
+    "country": "br",
+    "type": "league",
+    "tier": 3,
+    "name": "Série C",
+    "teams": 20,
+    "format": "round-robin+groups",
+    "legs": 1,
+    "advance": 8,
+    "secondStage": { "groups": [[1, 4, 5, 8], [2, 3, 6, 7]], "legs": 2, "promotePerGroup": 2, "finalLegs": 2 },
+    "relegate": 2,
+    "source": "Regulamento da Série C 2026 (Wikipédia, CC BY-SA)"
+  },
+  {
     "id": "br-d",
     "country": "br",
     "type": "league",

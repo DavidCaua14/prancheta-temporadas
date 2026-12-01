@@ -3,6 +3,8 @@
  * Nunca no banco. O navegador guarda em cache (e o service worker, quando existir).
  */
 
+import type { Posicao } from "./rate";
+
 export const PACOTE_ATUAL = { id: "real", versao: 1 } as const;
 
 export type Competicao = {
@@ -80,5 +82,37 @@ export async function carregarClubes(pais: string, p: { id: string; versao: numb
     cidade,
     estadio,
     escudo,
+  }));
+}
+
+/** Linha de jogador no <pais>.json: [id, clube, nome, nascimento, posição, pé, nacionalidade, geral, potencial, número]. */
+type LinhaJogador = [number, number, string, string, string, string, string, number, number, number];
+
+export type Jogador = {
+  id: number;
+  clube: number;
+  nome: string;
+  nascimento: string; // AAAA-MM-DD, AAAA ou ""
+  posicao: Posicao;
+  pe: string;
+  nacionalidade: string;
+  geral: number;
+  potencial: number;
+  numero: number;
+};
+
+export async function carregarJogadores(pais: string, p: { id: string; versao: number } = PACOTE_ATUAL): Promise<Jogador[]> {
+  const j = await buscar<{ players?: LinhaJogador[] }>(`${base(p)}/${pais}.json`);
+  return (j.players ?? []).map(([id, clube, nome, nascimento, posicao, pe, nacionalidade, geral, potencial, numero]) => ({
+    id,
+    clube,
+    nome,
+    nascimento,
+    posicao: posicao as Posicao,
+    pe,
+    nacionalidade,
+    geral,
+    potencial,
+    numero,
   }));
 }

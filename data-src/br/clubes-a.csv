@@ -1,0 +1,21 @@
+id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao;wiki
+athletico-pr;Athletico-PR;ATH;PR;Curitiba;br-a;Arena da Baixada;42372;62;#000000;#ffffff;athletico-pr;2.º (Série B);Club Athletico Paranaense
+atletico-mg;Atlético-MG;ATL;MG;Belo Horizonte;br-a;Arena MRV;46000;77;#ffffff;#000000;atletico-mg;11.º;Clube Atlético Mineiro
+bahia;Bahia;BAH;BA;Salvador;br-a;Arena Fonte Nova;50025;82;#ffffff;#0000bf;bahia;7.º;Esporte Clube Bahia
+botafogo;Botafogo;BOT;RJ;Rio de Janeiro;br-a;Nilton Santos;46831;83;#ffffff;#000000;botafogo;6.º;Botafogo de Futebol e Regatas
+chapecoense;Chapecoense;CHA;SC;Chapecó;br-a;Arena Condá;22600;60;#007744;#ffffff;chapecoense;3.º (Série B);Associação Chapecoense de Futebol
+corinthians;Corinthians;COR;SP;São Paulo;br-a;Neo Química Arena;48905;74;;;corinthians;13.º;Sport Club Corinthians Paulista
+coritiba;Coritiba;COR;PR;Curitiba;br-a;Couto Pereira;40502;62;;;coritiba;1.º (Série B);Coritiba Foot Ball Club
+cruzeiro;Cruzeiro;CRU;MG;Belo Horizonte;br-a;Mineirão;62000;86;#0000ff;#ffffff;cruzeiro;3.º;Cruzeiro Esporte Clube
+flamengo;Flamengo;FLA;RJ;Rio de Janeiro;br-a;Maracanã;78838;89;#ff0000;#ffffff;flamengo;1.º;Clube de Regatas do Flamengo
+fluminense;Fluminense;FLU;RJ;Rio de Janeiro;br-a;Maracanã;78838;84;;;fluminense;5.º;Fluminense Football Club
+gremio;Grêmio;GRE;RS;Porto Alegre;br-a;Arena do Grêmio;55662;79;#000000;#ffffff;gremio;9.º;Grêmio Foot-Ball Porto Alegrense
+internacional-rs;Internacional-RS;INT;RS;Porto Alegre;br-a;Beira-Rio;50128;71;#ef0000;#ffffff;internacional;16.º;Sport Club Internacional
+mirassol;Mirassol;MIR;SP;Mirassol;br-a;Maião;15023;81;#ffee00;#ffffff;mirassol;4.º;Mirassol Futebol Clube
+palmeiras;Palmeiras;PAL;SP;São Paulo;br-a;Nubank Parque;43713;86;#035f30;#ffffff;palmeiras;2.º;Sociedade Esportiva Palmeiras
+red-bull-bragantino;Red Bull Bragantino;RBB;SP;Bragança Paulista;br-a;{{nowrap|Cícero de Souza Marques{{nota de rodapé|O Estádio Nabi Abi Chedid passa por reformas. Com isso, o Red Bull Bragantino manda seus jogos no Estádio Cícero de Souza Marques.}}}};12000;74;#ffffff;#ff0000;bragantino;10.º;Red Bull Bragantino
+remo;Remo;REM;PA;Belém;br-a;Mangueirão;53635;64;#111533;#ffffff;remo;4.º (Série B);Clube do Remo
+santos;Santos;SAN;SP;Santos;br-a;Vila Belmiro;20360;72;#ffffff;#1b1038;santos;12.º;Santos Futebol Clube
+sao-paulo;São Paulo;SAP;SP;São Paulo;br-a;Morumbis;66795;80;#ffffff;#1b1038;sao-paulo;8.º;São Paulo Futebol Clube
+vasco;Vasco;VAS;RJ;Rio de Janeiro;br-a;São Januário;20419;69;;;vasco;14.º;Club de Regatas Vasco da Gama
+vitoria;Vitória;VIT;BA;Salvador;br-a;Barradão;30793;70;#ff0000;#000000;vitoria;15.º;Esporte Clube Vitória

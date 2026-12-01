@@ -1,0 +1,21 @@
+id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao;wiki
+america-mg;América-MG;AME;MG;Belo Horizonte;br-b;Independência;23018;48;#000000;#ffffff;america-mg;14.º;América Futebol Clube (Belo Horizonte)
+athletic;Athletic;ATH;MG;São João del-Rei;br-b;Arena Sicredi;6324;47;#000000;#ffffff;athletic;15.º;Athletic Club (Minas Gerais)
+atletico-go;Atlético-GO;ATL;GO;Goiânia;br-b;Antônio Accioly;12500;49;#ff0000;#000000;atletico-go;11.º;Atlético Clube Goianiense
+avai;Avaí;AVA;SC;Florianópolis;br-b;Ressacada;17800;51;#0040cf;#ffffff;avai;9.º;Avaí Futebol Clube
+botafogo-sp;Botafogo-SP;BOT;SP;Ribeirão Preto;br-b;Santa Cruz;25000;46;#ffffff;#1b1038;botafogo-sp;16.º;Botafogo Futebol Clube (Ribeirão Preto)
+ceara;Ceará;CEA;CE;Fortaleza;br-b;Arena Castelão;63903;54;#000000;#ffffff;ceara;17.º (Série A);Ceará Sporting Club
+crb;CRB;CRB;AL;Maceió;br-b;Rei Pelé;17126;51;#ffffff;#ff0000;crb;8.º;Clube de Regatas Brasil
+criciuma;Criciúma;CRI;SC;Criciúma;br-b;Heriberto Hülse;19225;53;#ffffff;#000000;criciuma;5.º;Criciúma Esporte Clube
+cuiaba;Cuiabá;CUI;MT;Cuiabá;br-b;Arena Pantanal;44097;52;#006030;#007020;cuiaba;10.º;Cuiabá Esporte Clube
+fortaleza;Fortaleza;FOR;CE;Fortaleza;br-b;Arena Castelão;63903;54;;;fortaleza;18.º (Série A);Fortaleza Esporte Clube
+goias;Goiás;GOI;GO;Goiânia;br-b;Serrinha;14525;52;#00563b;#ffffff;goias;6.º;Goiás Esporte Clube
+juventude;Juventude;JUV;RS;Caxias do Sul;br-b;Alfredo Jaconi;19924;50;#ffffff;#1b1038;juventude;19.° (Série A);Esporte Clube Juventude
+londrina;Londrina;LON;PR;Londrina;br-b;VGD;8000;42;#3ea0ff;#ffffff;londrina;2.⁰ (Série C);Londrina Esporte Clube
+nautico;Náutico;NAU;PE;Recife;br-b;Aflitos;22856;42;#ffffff;#1b1038;nautico;3.º (Série C);Clube Náutico Capibaribe
+novorizontino;Novorizontino;NOV;SP;Novo Horizonte;br-b;Jorjão;12398;52;#ffd000;#000000;novorizontino;7.º;Grêmio Novorizontino
+operario-pr;Operário-PR;OPE;PR;Ponta Grossa;br-b;Germano Krüger;10632;49;#ffffff;#1b1038;operario-pr;12.º;Operário Ferroviário Esporte Clube
+ponte-preta;Ponte Preta;POP;SP;Campinas;br-b;Moisés Lucarelli;17728;42;;;ponte-preta;1.º (Série C);Associação Atlética Ponte Preta
+sao-bernardo;São Bernardo;SAB;SP;São Bernardo do Campo;br-b;1º de Maio;13440;42;#fff000;#000000;sao-bernardo;4.º (Série C);São Bernardo Futebol Clube
+sport;Sport;SPO;PE;Recife;br-b;Ilha do Retiro;26418;50;#ff0000;#000000;sport;20.º (Série A);Sport Club do Recife
+vila-nova-go;Vila Nova-GO;VIN;GO;Goiânia;br-b;OBA;11788;48;#f00000;#ffffff;vila-nova;13.º;Vila Nova Futebol Clube

@@ -15,3 +15,22 @@
 | `wiki` | Artigo da Wikipédia usado para as cores (fonte) |
 
 Depois de editar: `node scripts/tp/build-pack.mjs`. Se algo estiver errado, ele lista e não gera.
+
+## Jogadores
+
+`jogadores-<série>.csv`, separado por `;`. Uma linha por jogador.
+
+| Coluna | O que é | Obrigatório |
+|---|---|---|
+| `clube` | O `id` do clube na planilha de clubes (ex.: `abc`) | sim |
+| `nome` | Nome como aparece na camisa/súmula (ex.: `Wallyson`) | sim |
+| `posicao` | `GOL`, `ZAG`, `LD`, `LE`, `VOL`, `MC`, `MEI`, `PD`, `PE` ou `ATA` | sim |
+| `nascimento` | `AAAA-MM-DD` (ou só o ano `AAAA`). Vazio = 26 anos até alguém preencher | não |
+| `nacionalidade` | Código de 2 letras (`BR`, `AR`, `UY`...). Vazio = `BR` | não |
+| `pe` | `D` (direito), `E` (esquerdo) ou `A` (ambidestro). Vazio = `D` | não |
+| `ovr`, `pot` | Nota geral e potencial (1–99) se quiser fixar. Vazio = o jogo estima pela divisão, idade e posição | não |
+| `numero` | Número da camisa | não |
+| `fonte` | De onde veio (site, súmula, Wikipédia...) | recomendado |
+
+Dica: 22 a 30 jogadores por clube. Para trocar um jogador de clube, mude só a coluna `clube`.
+`jogadores-d.csv` está vazia: a Wikipédia e o Wikidata não têm os elencos atuais da Série D.

@@ -11,7 +11,8 @@ import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
 import { carregar, resolverConflito, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import { estrelas, expectativa } from "@/lib/tp/clube";
-import { carregarClubes, carregarIndice, type Clube } from "@/lib/tp/data/pacote";
+import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Jogador } from "@/lib/tp/data/pacote";
+import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
 import { EscudoClube } from "./EscudoClube";
@@ -30,6 +31,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [c, setC] = useState<Carregada>(null);
   const [clube, setClube] = useState<Clube | null>(null);
   const [divisao, setDivisao] = useState("");
+  const [elenco, setElenco] = useState<Jogador[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [resolvendo, setResolvendo] = useState(false);
 
@@ -60,11 +62,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     if (!c) return;
     const cargo = cargoAtual(c.save);
     if (!cargo) return;
-    Promise.all([carregarIndice(c.save.pacote), carregarClubes("br", c.save.pacote)])
-      .then(([indice, lista]) => {
+    Promise.all([carregarIndice(c.save.pacote), carregarClubes("br", c.save.pacote), carregarJogadores("br", c.save.pacote)])
+      .then(([indice, lista, jogadores]) => {
         const cl = lista.find((x) => x.id === cargo.clube) ?? null;
         setClube(cl);
         setDivisao(indice.competitions.find((x) => x.id === cl?.competicao)?.name ?? "");
+        setElenco(
+          jogadores
+            .filter((j) => j.clube === cargo.clube)
+            .sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral),
+        );
       })
       .catch(() => {});
   }, [c]);
@@ -189,6 +196,32 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <p className="mt-2 text-center text-xs font-bold opacity-60">Elenco, partidas e calendário chegam nas próximas etapas.</p>
             </div>
           </div>
+        </section>
+
+        {/* elenco */}
+        <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
+          <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+            <h2 className="t-heading text-xl">Elenco</h2>
+            {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
+          </div>
+          {elenco === null ? (
+            <p className="p-5 text-center font-bold opacity-60">Carregando...</p>
+          ) : elenco.length === 0 ? (
+            <p className="p-5 text-center font-bold opacity-70">O elenco do {c.local.resumo.c} ainda está sendo montado. Ele chega numa próxima atualização.</p>
+          ) : (
+            <ul className="divide-y-2 divide-[var(--cream)]">
+              {elenco.map((j) => (
+                <li key={j.id} className="flex items-center gap-3 px-4 py-2 sm:px-6">
+                  <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
+                    {j.posicao}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
+                  <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
+                  <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         {/* divulgação: espaço "career" (spec, seção 4.2) */}

@@ -1,0 +1,21 @@
+id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao
+amazonas;Amazonas;AMA;AM;Manaus;br-c;Carlos Zamith;10000;38;;;amazonas;18.º (Série B)
+anapolis;Anápolis;ANA;GO;Anápolis;br-c;|Jonas Duarte;12875;35;;;anapolis;15.º
+barra-sc;Barra-SC;BAR;SC;Balneário Camboriú;br-c;Arena Barra FC;5500;30;;;barra;1.º (Série D)
+botafogo-pb;Botafogo-PB;BOT;PB;João Pessoa;br-c;Almeidão (PB);19000;36;;;botafogo-pb;13.º
+brusque;Brusque;BRU;SC;Brusque;br-c;Arena Simon;5000;39;;;brusque;6.º
+caxias;Caxias;CAX;RS;Caxias do Sul;br-c;Centenário;22132;40;;;caxias;5.º
+confianca;Confiança;CON;SE;Aracaju;br-c;Batistão;15000;38;;;confianca;9.º
+ferroviaria;Ferroviária;FER;SP;Araraquara;br-c;Fonte Luminosa;20000;38;;;ferroviaria;17.º (Série B)
+figueirense;Figueirense;FIG;SC;Florianópolis;br-c;Orlando Scarpelli;19584;35;;;figueirense;14.º
+floresta-ce;Floresta-CE;FLO;CE;Fortaleza;br-c;Domingão;10500;38;;;floresta;8.º
+guarani-sp;Guarani-SP;GUA;SP;Campinas;br-c;Brinco de Ouro;20580;39;;;guarani;7.º
+inter-de-limeira;Inter de Limeira;INL;SP;Limeira;br-c;Limeirão;18000;30;;;inter-limeira;3.º (Série D)
+itabaiana;Itabaiana;ITA;SE;Itabaiana;br-c;Etelvino Mendonça;10000;34;;;itabaiana;16.º
+ituano;Ituano;ITU;SP;Itu;br-c;Novelli Junior;15600;36;;;ituano;12.º
+maranhao;Maranhão;MAR;MA;São Luís;br-c;Castelão;40149;32;;;maranhao;4.º (Série D)
+maringa;Maringá;MAR;PR;Maringá;br-c;Willie Davids;16226;37;;;maringa;11.º
+paysandu;Paysandu;PAY;PA;Belém;br-c;Curuzu;16200;38;;;paysandu;20.º (Série B)
+santa-cruz;Santa Cruz;SAC;PE;Recife;br-c;Arena de Pernambuco;45500;34;;;santa-cruz;2.º (Série D)
+volta-redonda;Volta Redonda;VOR;RJ;Volta Redonda;br-c;Raulino de Oliveira;18230;38;;;volta-redonda;19.º (Série B)
+ypiranga-de-erechim;Ypiranga de Erechim;YPE;RS;Erechim;br-c;Colosso da Lagoa;22000;37;;;ypiranga-rs;10.º
