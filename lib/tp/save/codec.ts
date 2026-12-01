@@ -110,7 +110,6 @@ export function codificar(s: Save): Uint8Array {
     b.txt(t.nacionalidade);
     b.uv(t.idade);
     b.uv(t.estilo);
-    b.uv(t.passado);
     b.uv(t.reputacao);
     const a = t.avatar;
     for (const v of [a.pele, a.cabelo, a.corCabelo, a.barba, a.oculos, a.roupa, a.detalhe]) b.uv(v);
@@ -148,11 +147,11 @@ export function decodificar(bin: Uint8Array): Save {
       const nacionalidade = b.txt();
       const idade = b.uv();
       const estilo = b.uv();
-      const passado = b.uv();
+      if (formato === 1) b.uv(); // formato 1 tinha o "passado" do técnico: descartado
       const reputacao = b.uv();
       const [pele, cabelo, corCabelo, barba, oculos, roupa, detalhe] = Array.from({ length: 7 }, () => b.uv());
       const atributos = Array.from({ length: b.uv() }, () => b.uv());
-      s.tecnico = { nome, nacionalidade, idade, estilo, passado, reputacao, avatar: limparAvatar({ pele, cabelo, corCabelo, barba, oculos, roupa, detalhe }), atributos };
+      s.tecnico = { nome, nacionalidade, idade, estilo, reputacao, avatar: limparAvatar({ pele, cabelo, corCabelo, barba, oculos, roupa, detalhe }), atributos };
     } else if (etq === ETQ.cargos) {
       s.cargos = Array.from({ length: b.uv() }, (): Cargo => ({ clube: b.uv(), inicio: b.uv(), fim: b.uv(), titulos: b.uv() }));
     }

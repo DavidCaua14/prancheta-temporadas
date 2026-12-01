@@ -12,7 +12,7 @@ cada parte no código.
 | Supabase | Mesmo projeto do online (mesma conta) | **Projeto separado** (`aztfhpcjbilwqiiatfdt`). Login com Google, conta própria do Temporadas |
 | Banco | `tp_saves` + bucket `tp-saves` | Igual à spec (seção 6.1), migração `supabase/migrations/20261201000000_tp_saves.sql` |
 | Países | Sugestão Brasil + Espanha | **Só Brasil** no começo. Espanha depois |
-| Criação do técnico | Nome, nacionalidade, idade, estilo, passado | Igual, **mais um boneco cartoon** (pele, cabelo, barba, óculos, agasalho), guardado em 7 números no save |
+| Criação do técnico | Nome, nacionalidade, idade, estilo, passado (reputação inicial 5–20) | Nome, nacionalidade, idade, estilo e **boneco cartoon** (7 números no save). **Sem passado: todo técnico começa com reputação 0** e só sobe jogando o Temporadas. Atributos iniciais modestos (4–9) |
 | Escudos | `public/tp/logos/<pais>/` | `public/crests/<slug>-128.webp` e `-64.webp` (já existiam; `scripts/build-crests.mjs`) |
 | Temporada do pacote | 2027 no exemplo | 2026: participantes reais da Série D 2026 (Wikipédia) |
 
@@ -30,10 +30,10 @@ cada parte no código.
 | Dados | `data-src/br/` (planilhas que o dono revisa) → `scripts/tp/build-pack.mjs` → `public/tp/data/real@1/` |
 | Escudo na tela | `components/tp/EscudoClube.tsx` (real ou gerado pelas cores e sigla) |
 
-## Save hoje (formato 1)
+## Save hoje (formato 2)
 
 Arquivo binário: `"TP"` + formato + blocos `[etiqueta][tamanho][conteúdo]` (cabeçalho, técnico, cargos), depois
-gzip. Bloco desconhecido é pulado, então formatos novos abrem saves antigos. Uma carreira recém-criada tem ~0,1 KB.
+gzip. Bloco desconhecido é pulado, então formatos novos abrem saves antigos (o formato 2 lê o 1 e descarta o "passado"). Uma carreira recém-criada tem ~0,1 KB.
 
 Fluxo: salva no IndexedDB (chave `usuario:slot`) → envia para `tp-saves/{uid}/0.bin` → `tp_commit` com a versão
 esperada. Antes do envio confere a versão da nuvem, para não sobrescrever o arquivo de outro aparelho. Em conflito,

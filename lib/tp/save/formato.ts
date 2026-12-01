@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 1;
+export const FORMATO = 2; // 2: sai o "passado" do técnico
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -25,7 +25,6 @@ export type TecnicoSave = {
   nacionalidade: string; // ISO de 2 letras
   idade: number;
   estilo: number;
-  passado: number;
   reputacao: number; // 0–100
   avatar: Avatar;
   atributos: number[]; // na ordem de ATRIBUTOS_TECNICO

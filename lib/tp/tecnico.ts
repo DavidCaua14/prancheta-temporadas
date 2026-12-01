@@ -117,14 +117,8 @@ export const ESTILOS = [
   { id: 2, nome: "Defensivo", texto: "Defesa sólida e contra-ataque." },
 ] as const;
 
-/** Passado: define a reputação inicial (5–20). */
-export const PASSADOS = [
-  { id: 0, nome: "Sem experiência", texto: "Estudou o jogo de fora. Começa do zero.", reputacao: 5 },
-  { id: 1, nome: "Ex-amador", texto: "Jogou na várzea e em times pequenos.", reputacao: 12 },
-  { id: 2, nome: "Ex-profissional", texto: "Jogou profissionalmente. Tem nome no meio.", reputacao: 20 },
-] as const;
-
-export const reputacaoInicial = (passado: number) => PASSADOS[passado]?.reputacao ?? 5;
+/** Todo técnico começa sem nome no meio: a reputação só sobe jogando o Temporadas. */
+export const REPUTACAO_INICIAL = 0;
 
 /** Selo da reputação (seção 10.2). */
 export function seloReputacao(r: number): string {
@@ -142,7 +136,6 @@ export type NovoTecnico = {
   nacionalidade: string;
   idade: number;
   estilo: number;
-  passado: number;
   avatar: Avatar;
 };
 
@@ -150,13 +143,12 @@ export function validarTecnico(t: Partial<NovoTecnico> | null | undefined): Novo
   if (!t || validarNome(t.nome ?? "")) return null;
   const idade = Number(t.idade);
   if (!Number.isInteger(idade) || idade < IDADE_MIN || idade > IDADE_MAX) return null;
-  if (!ESTILOS.some((e) => e.id === t.estilo) || !PASSADOS.some((p) => p.id === t.passado)) return null;
+  if (!ESTILOS.some((e) => e.id === t.estilo)) return null;
   return {
     nome: t.nome!.trim(),
     nacionalidade: pais(t.nacionalidade ?? "BR").codigo,
     idade,
     estilo: t.estilo!,
-    passado: t.passado!,
     avatar: limparAvatar(t.avatar),
   };
 }

@@ -5,12 +5,12 @@ import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
 import { ATRIBUTOS_TECNICO, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
 import { chaveLocal, gravarLocal, lerLocal, type Resumo, type SaveLocal } from "@/lib/tp/save/local";
 import { baixarArquivo, enviar, lerLinha } from "@/lib/tp/save/nuvem";
-import { reputacaoInicial, type NovoTecnico } from "@/lib/tp/tecnico";
+import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
 
-/** Atributos iniciais do técnico (1–20), pela semente, pelo passado e pelo estilo. */
+/** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
 function atributosIniciais(seed: number, t: NovoTecnico): number[] {
   const r = rng(sem(seed, "tecnico:atributos"));
-  const base = 5 + t.passado * 2; // sem experiência 5, ex-amador 7, ex-profissional 9
+  const base = 5;
   return ATRIBUTOS_TECNICO.map((nome) => {
     let v = base + Math.floor(r() * 5) - 1;
     if (nome === "Tática" && t.estilo !== 1) v += 1;
@@ -30,7 +30,7 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     semente: seed,
     temporada,
     dia,
-    tecnico: { ...t, reputacao: reputacaoInicial(t.passado), atributos: atributosIniciais(seed, t) },
+    tecnico: { ...t, reputacao: REPUTACAO_INICIAL, atributos: atributosIniciais(seed, t) },
     cargos: [{ clube: clube.id, inicio: dia, fim: 0, titulos: 0 }],
   };
 }

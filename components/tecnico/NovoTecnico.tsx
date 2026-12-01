@@ -20,13 +20,12 @@ import {
   NOME_MAX,
   OCULOS,
   PAISES,
-  PASSADOS,
   PELES,
   RASCUNHO_TECNICO,
+  REPUTACAO_INICIAL,
   limparAvatar,
   normalizarNome,
   pais,
-  reputacaoInicial,
   seloReputacao,
   sortearAvatar,
   validarNome,
@@ -35,11 +34,11 @@ import {
 } from "@/lib/tp/tecnico";
 import { AvatarSvg } from "./AvatarSvg";
 
-const PASSOS = ["Quem é você", "Perfil", "Visual"] as const;
+const PASSOS = ["Quem é você", "Estilo", "Visual"] as const;
 const ABAS = ["Rosto", "Cabelo", "Agasalho"] as const;
 type Aba = (typeof ABAS)[number];
 
-type Rascunho = { nome: string; nacionalidade: string; idade: number; estilo: number; passado: number; avatar: Avatar };
+type Rascunho = { nome: string; nacionalidade: string; idade: number; estilo: number; avatar: Avatar };
 
 function lerRascunho(): Partial<Rascunho> | null {
   try {
@@ -63,7 +62,6 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
   const [nacionalidade, setNacionalidade] = useState("BR");
   const [idade, setIdade] = useState(40);
   const [estilo, setEstilo] = useState(1);
-  const [passado, setPassado] = useState(1);
   const [avatar, setAvatar] = useState<Avatar>(AVATAR_PADRAO);
   const [aba, setAba] = useState<Aba>("Rosto");
   const [erroNome, setErroNome] = useState<string | null>(null);
@@ -88,7 +86,6 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
         setNacionalidade(pais(r.nacionalidade ?? "BR").codigo);
         if (Number.isInteger(r.idade) && r.idade! >= IDADE_MIN && r.idade! <= IDADE_MAX) setIdade(r.idade!);
         if (ESTILOS.some((e) => e.id === r.estilo)) setEstilo(r.estilo!);
-        if (PASSADOS.some((x) => x.id === r.passado)) setPassado(r.passado!);
         setAvatar(limparAvatar(r.avatar));
       } else {
         // sugere o primeiro nome da conta Google
@@ -106,9 +103,9 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
   useEffect(() => {
     if (!pronto) return;
     try {
-      localStorage.setItem(RASCUNHO_TECNICO, JSON.stringify({ nome, nacionalidade, idade, estilo, passado, avatar } satisfies Rascunho));
+      localStorage.setItem(RASCUNHO_TECNICO, JSON.stringify({ nome, nacionalidade, idade, estilo, avatar } satisfies Rascunho));
     } catch {}
-  }, [pronto, nome, nacionalidade, idade, estilo, passado, avatar]);
+  }, [pronto, nome, nacionalidade, idade, estilo, avatar]);
 
   const mudar = (patch: Partial<Avatar>) => setAvatar((a) => ({ ...a, ...patch }));
 
@@ -120,7 +117,7 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
   }
 
   function escolherClube() {
-    const t = validarTecnico({ nome, nacionalidade, idade, estilo, passado, avatar });
+    const t = validarTecnico({ nome, nacionalidade, idade, estilo, avatar });
     if (!t) {
       setPasso(0);
       setErroNome("Algum dado ficou inválido. Confira o nome e a idade.");
@@ -131,11 +128,10 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
 
   const dicas = [
     "Primeiro, seu nome de técnico! É ele que aparece nas manchetes, nas propostas e na sala de troféus.",
-    "Seu passado conta: ex-profissional já chega com nome no meio. O estilo é o jeito que seu time gosta de jogar.",
+    "Como seu time gosta de jogar? Todo técnico começa desconhecido: a reputação você constrói aqui, jogo a jogo.",
     "Agora o visual. Escolha rosto, cabelo e agasalho. Sem ideia? Aperta o dado! Depois, é hora de escolher o clube.",
   ];
   const dica = erroNome && passo === 0 ? `Eita! ${erroNome}` : dicas[passo];
-  const reputacao = reputacaoInicial(passado);
   const rotuloPasso = `Passo ${passo + 1} de ${PASSOS.length}`;
   const p = pais(nacionalidade);
 
@@ -185,7 +181,7 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
                   {p.bandeira} {p.nome} · {idade} anos
                 </p>
                 <p className="mt-2 rounded-lg bg-white px-2 py-0.5 text-[0.7rem] font-extrabold uppercase tracking-[0.1em]">
-                  {ESTILOS[estilo].nome} · Rep. {reputacao}
+                  {ESTILOS[estilo].nome}
                 </p>
               </div>
             </div>
@@ -258,19 +254,16 @@ export function NovoTecnico({ mascot }: { mascot: ReactNode }) {
 
               {passo === 1 && (
                 <div>
-                  <h1 className="t-heading text-2xl">Seu perfil</h1>
-                  <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Passado</p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                    {PASSADOS.map((x) => (
-                      <Cartao key={x.id} marcado={passado === x.id} onClick={() => setPassado(x.id)} titulo={x.nome} texto={x.texto} selo={`Rep. ${x.reputacao} · ${seloReputacao(x.reputacao)}`} />
-                    ))}
-                  </div>
-                  <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Estilo de jogo</p>
-                  <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                  <h1 className="t-heading text-2xl">Seu estilo de jogo</h1>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-3">
                     {ESTILOS.map((x) => (
                       <Cartao key={x.id} marcado={estilo === x.id} onClick={() => setEstilo(x.id)} titulo={x.nome} texto={x.texto} />
                     ))}
                   </div>
+                  <p className="mt-4 rounded-xl bg-[var(--cream)] px-3 py-2 text-sm font-semibold">
+                    Reputação inicial: <strong>{REPUTACAO_INICIAL}</strong> ({seloReputacao(REPUTACAO_INICIAL)}). Ela sobe com vitórias, acessos e títulos, e cai com
+                    derrotas e demissões.
+                  </p>
                 </div>
               )}
 
