@@ -4,46 +4,87 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
+import { MascotTipInline } from "@/components/game/MascotTip";
 import { AvatarSvg } from "@/components/tecnico/AvatarSvg";
-import { Icon } from "@/components/ui/Icon";
+import { Logo } from "@/components/ui/Logo";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, prepararPartida, registrarPartida, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
-import type { Change } from "@/lib/tp/sim/engine";
+import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
+import { janelaAberta, reais } from "@/lib/tp/mercado";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
+import { FORMACOES, POSTURAS, forcaDaEscalacao } from "@/lib/tp/tatica";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
-import { estados, proximoJogo, temporadaAcabou } from "@/lib/tp/temporada/motor";
-import { jogar, proximaPartida } from "@/lib/tp/sim/partida";
 import { ACAO, LIMITE_ELENCO } from "@/lib/tp/temporada/elencos";
-import { janelaAberta } from "@/lib/tp/mercado";
-import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
+import { estados, proximoJogo, temporadaAcabou, type EstadoCompeticao, type Jogo, type Placar } from "@/lib/tp/temporada/motor";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
-import { Virada } from "./Virada";
+import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
+import { CampoTitular } from "./CampoTitular";
 import { EscudoClube } from "./EscudoClube";
 import { Temporada } from "./Temporada";
+import { Virada } from "./Virada";
 
-const NUVEM: Record<EstadoNuvem, { texto: string; cor: string }> = {
-  sincronizado: { texto: "Salvo na nuvem", cor: "bg-[var(--grass)]" },
-  pendente: { texto: "Salvo no aparelho · nuvem pendente", cor: "bg-[var(--sun)]" },
-  "sem-conexao": { texto: "Sem internet · salvo no aparelho", cor: "bg-[var(--sun)]" },
-  conflito: { texto: "Versões diferentes", cor: "bg-[var(--orange)]" },
+type Aba = "inicio" | "elenco" | "tabela" | "carreira";
+
+const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
+  { id: "inicio", label: "Início", icon: "icon-inicio", fallback: "home" },
+  { id: "elenco", label: "Elenco", icon: "icon-elenco", fallback: "cards" },
+  { id: "tabela", label: "Tabela", icon: "icon-liga", fallback: "trophy" },
+  { id: "carreira", label: "Carreira", icon: "icon-ranking", fallback: "star" },
+];
+
+/** Como no online: ilustração com o ícone de reserva por baixo, caso a imagem não carregue. */
+function NavIcon({ icon, fallback, className }: { icon: string; fallback: IconName; className: string }) {
+  const [falhou, setFalhou] = useState(false);
+  if (falhou)
+    return (
+      <span className={`${className} flex items-center justify-center`}>
+        <Icon name={fallback} className="h-[70%] w-[70%]" />
+      </span>
+    );
+  return <img src={`/art/${icon}.webp`} alt="" className={`${className} object-contain`} onError={() => setFalhou(true)} />;
+}
+
+function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <section className={`rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-white shadow-[0_5px_0_var(--ink)] ${className}`}>{children}</section>;
+}
+
+function Papel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <section className={`overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_5px_0_var(--ink)] ${className}`}>{children}</section>;
+}
+
+/** Último jogo do clube (qualquer competição). */
+function ultimoJogo(es: EstadoCompeticao[], clube: number): { jogo: Jogo; placar: Placar } | null {
+  let m: { jogo: Jogo; placar: Placar } | null = null;
+  for (const e of es)
+    for (const g of e.jogos) {
+      const p = e.placares[g.i];
+      if (p && (g.casa === clube || g.fora === clube) && (!m || g.data >= m.jogo.data)) m = { jogo: g, placar: p };
+    }
+  return m;
+}
+
+const NUVEM_TEXTO: Record<Exclude<EstadoNuvem, "conflito">, string> = {
+  sincronizado: "Cópia na nuvem em dia: dá para continuar em outro aparelho.",
+  pendente: "A cópia na nuvem se atualiza sozinha a cada poucos minutos e quando você sai. Não precisa fazer nada.",
+  "sem-conexao": "Sem internet agora. A cópia na nuvem sobe sozinha quando a conexão voltar.",
 };
 
-/** Tela da carreira: quem é o técnico, onde trabalha, e o estado do save. */
+/** Sede da carreira: organizada como a tela inicial do Prancheta Online. */
 export function Carreira({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
+  const [aba, setAba] = useState<Aba>("inicio");
   const [uid, setUid] = useState<string | null>(null);
   const [c, setC] = useState<Carregada>(null);
   const [clube, setClube] = useState<Clube | null>(null);
-  const [divisao, setDivisao] = useState("");
   const [elenco, setElenco] = useState<Jogador[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [resolvendo, setResolvendo] = useState(false);
+  const [enviando, setEnviando] = useState(false);
   const [liga, setLiga] = useState<Liga | null>(null);
   const [avancando, setAvancando] = useState(false);
   const [gerenciar, setGerenciar] = useState(false);
@@ -81,49 +122,40 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       .then((l) => {
         if (!vivo) return;
         const cargo = cargoAtual(c.save);
-        const cl = cargo ? (l.clubes.get(cargo.clube) ?? null) : null;
         setLiga(l);
-        setClube(cl);
-        setDivisao(cl ? (l.comps.get(l.divisaoDe.get(cl.id) ?? "")?.name ?? "") : "");
-        setElenco(
-          [...(cargo ? (l.elencos.get(cargo.clube) ?? []) : [])].sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral),
-        );
+        setClube(cargo ? (l.clubes.get(cargo.clube) ?? null) : null);
+        setElenco([...(cargo ? (l.elencos.get(cargo.clube) ?? []) : [])].sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral));
       })
       .catch(() => vivo && setErro("Não deu para carregar os dados do jogo. Recarregue a página."));
     return () => {
       vivo = false;
     };
-    // a liga só muda com o pacote/temporada; os placares vêm do save a cada render
+    // a liga só muda com o pacote/temporada/decisões; os placares vêm do save a cada render
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, c?.save.decisoes.length, Boolean(c)]);
 
   // checkpoint: ao sair ou esconder a aba, o save do aparelho sobe para a nuvem (se mudou)
   useEffect(() => {
     if (!uid) return;
-    const sair = () => {
+    const fora = () => {
       if (document.visibilityState === "hidden") void enviarAgora(uid);
     };
-    document.addEventListener("visibilitychange", sair);
-    return () => document.removeEventListener("visibilitychange", sair);
+    document.addEventListener("visibilitychange", fora);
+    return () => document.removeEventListener("visibilitychange", fora);
   }, [uid]);
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
-  const temJogo = !!clube && es.length > 0 && !!proximoJogo(es, clube.id);
+  const prox = clube && es.length ? proximoJogo(es, clube.id) : null;
+  const ult = clube && es.length ? ultimoJogo(es, clube.id) : null;
   const propostasVenda = useMemo(() => (liga && c ? propostasRecebidas(c.save, liga) : []), [liga, c]);
   const aVenda = useMemo(() => (c ? aVendaNoAno(c.save) : new Set<number>()), [c]);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
   const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
   const obj = liga && clube ? objetivo(clube, compAtual, liga) : null;
-  // força do elenco em estrelas, comparando com os clubes da mesma série
-  const estrelasSerie = useMemo(() => {
-    if (!liga || !clube) return 0;
-    const forca = liga.mundo.ctx.get(compAtual)?.forca;
-    const ids = liga.divisoes[compAtual] ?? [];
-    if (!forca || !ids.length) return 0;
-    const ord = [...ids].sort((a, b) => (forca.get(b) ?? 0) - (forca.get(a) ?? 0));
-    return 5 - Math.min(4, Math.floor((ord.indexOf(clube.id) / ord.length) * 5));
-  }, [liga, clube, compAtual]);
+  const minhaComp = es.find((e) => e.comp.id === compAtual);
+  const minhaTabela = minhaComp?.tabelas.find((t) => t.linhas.some((l) => l.clube === clube?.id));
+  const posicao = minhaTabela ? minhaTabela.linhas.findIndex((l) => l.clube === clube?.id) + 1 : 0;
 
   async function decisao(id: number, acao: number) {
     if (!uid || !c || !liga) return;
@@ -151,44 +183,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setAvancando(false);
   }
 
-  async function continuar(dias?: number) {
+  /** Sem jogo do seu time: avança o calendário (uma semana, ou até o fim da temporada). */
+  async function avancarDias(dias?: number) {
     if (!uid || !c || !liga) return;
-    // jogo do seu time pela frente: vai para a partida ao vivo
-    if (dias === undefined && clube && proximoJogo(es, clube.id)) return router.push("/partida");
     setAvancando(true);
     try {
-      const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias);
-      setC(r);
+      setC(await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias));
     } catch {
       setErro("Não deu para salvar neste aparelho. Tente de novo.");
     }
     setAvancando(false);
-  }
-
-  /** Joga a partida sem assistir: o mesmo motor da partida ao vivo, sem mexer no time. */
-  async function simularJogo() {
-    if (!uid || !c || !liga) return;
-    setAvancando(true);
-    try {
-      let save = c.save;
-      let l: Liga = { ...liga, mundo: { ...liga.mundo, resultados: save.resultados } };
-      const p0 = proximaPartida(save, l);
-      if (!p0) return;
-      const prep = await prepararPartida(uid, save, l, p0.jogo.data);
-      if (prep) {
-        save = prep.save;
-        l = await montarLiga(save);
-      }
-      const p = proximaPartida(save, l)!;
-      // partida já começada ao vivo: termina respeitando as mudanças que você fez
-      const salva = save.partida && save.partida.comp === p.comp.id && save.partida.jogo === p.jogo.i ? (save.partida.mudancas as Change[]) : [];
-      const r = await registrarPartida(uid, save, l, p.comp.id, p.jogo.i, p.jogo.data, jogar(p, salva).score);
-      setC(r);
-    } catch {
-      setErro("Não deu para simular o jogo. Tente de novo.");
-    } finally {
-      setAvancando(false);
-    }
   }
 
   async function resolver(manter: "aparelho" | "nuvem") {
@@ -202,9 +206,17 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setResolvendo(false);
   }
 
+  async function enviarJa() {
+    if (!uid || !c) return;
+    setEnviando(true);
+    const n = await enviarAgora(uid).catch(() => null);
+    if (n) setC({ ...c, nuvem: n });
+    setEnviando(false);
+  }
+
   if (!c) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <div className="flex min-h-dvh items-center justify-center p-4">
         {erro ? (
           <p className="panel max-w-sm p-5 text-center font-bold">{erro}</p>
         ) : (
@@ -215,325 +227,504 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   }
 
   const t = c.save.tecnico;
-  const p = pais(t.nacionalidade);
-  const nuvem = NUVEM[c.nuvem];
-  const data = deDia(c.save.dia).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
+  const nac = pais(t.nacionalidade);
+  const fin = liga?.financas;
+  const verbaLivre = fin ? fin.verba - fin.gasto : 0;
   const jogou = Object.values(c.save.resultados).some((r) => r.length > 0);
+  const base = clube && liga ? (liga.base.get(clube.id) ?? []) : [];
+  const escalacao = liga?.escalacao;
+  const porId = new Map((elenco ?? []).map((j) => [j.id, j]));
+  const titulares = escalacao ? escalacao.xi.map((id) => porId.get(id)) : [];
+  const forca = escalacao ? forcaDaEscalacao(FORMACOES[escalacao.formacao], titulares).geral : 0;
+  const dataPartida = (d: number) => deDia(d).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short", timeZone: "UTC" }).replace(/\./g, "");
+
   const dica = !clube
     ? "Carregando o vestiário..."
     : acabou
       ? bal?.demitido
         ? "Que fase, professor... A diretoria te demitiu. Escolha uma das propostas e bola pra frente!"
         : "Temporada encerrada! Veja o balanço, as propostas e comece a próxima temporada."
-      : jogou
-        ? "Bora pro próximo jogo! Aperte Continuar e eu te conto o resultado."
-        : `Temporada ${c.save.temporada} no ${clube.nome}, professor! Objetivo da diretoria: ${obj?.texto}. Aperte Continuar para ir ao primeiro jogo.`;
+      : c.save.partida
+        ? "Tem uma partida em andamento. Volte para ela e termine o jogo."
+        : jogou
+          ? "Bora pro próximo jogo, professor! Confira a escalação e entre em campo."
+          : `Temporada ${c.save.temporada} no ${clube.nome}! Objetivo da diretoria: ${obj?.texto}. Confira a escalação e entre em campo.`;
 
-  return (
-    <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_280px] lg:pt-4">
-      <div className="mx-auto w-full min-w-0 max-w-3xl">
-        <MascotTipInline mascot={mascot}>{dica}</MascotTipInline>
+  const tiles: { label: string; icon: string; fallback: IconName; badge?: number; acao: () => void }[] = [
+    { label: "Elenco", icon: "icon-elenco", fallback: "cards", acao: () => setAba("elenco") },
+    { label: "Escalação", icon: "icon-tatica", fallback: "clipboard", acao: () => router.push("/escalacao") },
+    { label: "Tabela", icon: "icon-liga", fallback: "trophy", acao: () => setAba("tabela") },
+    { label: "Mercado", icon: "icon-leilao", fallback: "gavel", badge: propostasVenda.length, acao: () => router.push(propostasVenda.length ? "/mercado#propostas" : "/mercado") },
+    { label: "Base", icon: "icon-treino", fallback: "whistle", badge: base.length, acao: () => setAba("elenco") },
+    { label: "Carreira", icon: "icon-ranking", fallback: "star", acao: () => setAba("carreira") },
+  ];
 
-        <section className="overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
-          {/* cabeçalho com as cores do clube */}
-          <div className="flex items-center gap-4 border-b-[3px] border-[var(--ink)] p-4 sm:p-6" style={{ background: clube ? `linear-gradient(135deg, ${clube.cor1} 0 60%, ${clube.cor2} 60% 100%)` : "var(--cream)" }}>
-            {clube && <EscudoClube clube={clube} tamanho={128} className="h-20 w-20 shrink-0 drop-shadow-[0_3px_0_rgba(27,16,56,0.6)] sm:h-24 sm:w-24" />}
-            <div className="min-w-0 rounded-xl bg-[var(--paper)]/90 px-3 py-2">
-              <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.14em] opacity-60">
-                {divisao} · Temporada {c.save.temporada}
-              </span>
-              <h1 className="t-display truncate text-2xl sm:text-3xl">{c.local.resumo.c}</h1>
-              {clube && (
-                <p className="truncate text-sm font-bold opacity-70">
-                  {clube.cidade} · {clube.uf} · {clube.estadio}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="grid gap-5 p-4 sm:p-6 md:grid-cols-[200px_minmax(0,1fr)]">
-            <div className="mx-auto flex w-full max-w-[200px] flex-col items-center rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--cream)] p-3 shadow-[0_4px_0_var(--ink)] md:self-start">
-              <span className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] opacity-55">Técnico</span>
-              <AvatarSvg avatar={t.avatar} className="mt-1 h-32 w-32" />
-              <p className="t-heading mt-2 w-full truncate text-center text-lg">{t.nome}</p>
-              <p className="text-sm font-bold opacity-70">
-                {p.bandeira} {p.nome} · {t.idade} anos
-              </p>
-              <p className="mt-2 rounded-lg bg-white px-2 py-0.5 text-[0.7rem] font-extrabold uppercase tracking-[0.1em]">
-                Rep. {t.reputacao} · {seloReputacao(t.reputacao)}
-              </p>
-            </div>
-
-            <div className="min-w-0">
-              <dl className="grid grid-cols-2 gap-2 text-sm">
-                {[
-                  ["Data", data],
-                  ["Estilo", ESTILOS[t.estilo]?.nome ?? "—"],
-                  ["Objetivo", obj?.texto ?? "—"],
-                  ["Elenco", estrelasSerie ? `${"★".repeat(estrelasSerie)}${"☆".repeat(5 - estrelasSerie)}` : "—"],
-                ].map(([k, v]) => (
-                  <div key={k} className="min-w-0 rounded-xl bg-[var(--cream)] px-3 py-2">
-                    <dt className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-55">{k}</dt>
-                    <dd className="truncate font-extrabold" title={v}>
-                      {v}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Atributos do técnico</p>
-              <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
-                {ATRIBUTOS_TECNICO.map((nome, i) => (
-                  <li key={nome} className="flex items-center justify-between gap-2">
-                    <span className="truncate font-semibold">{nome}</span>
-                    <span className="t-heading w-8 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{t.atributos[i] ?? "—"}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className={`mt-4 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] px-3 py-2 text-sm font-bold ${nuvem.cor}`}>
-                <Icon name={c.nuvem === "sincronizado" ? "check" : "warning"} className="h-4 w-4 shrink-0" />
-                <span className="min-w-0 flex-1">{nuvem.texto}</span>
-                <span className="shrink-0 text-xs opacity-70">{(c.local.bytes / 1024).toFixed(1).replace(".", ",")} KB</span>
+  /* ─── cartão do próximo jogo (ou do fim da temporada) ─── */
+  const proximoJogoCard =
+    acabou && bal && clube && liga ? (
+      <Papel className="p-4 sm:p-5">
+        <Virada b={bal} es={es} clube={clube} liga={liga} ano={c.save.temporada} ocupado={avancando} onComecar={comecar} />
+      </Papel>
+    ) : (
+      <Panel className="relative overflow-hidden !p-0">
+        <div className="pitch absolute inset-0 opacity-25" aria-hidden />
+        <div className="relative p-4 sm:p-5">
+          {prox && liga ? (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <span className={`tag ${c.save.partida ? "!bg-[var(--red)] text-white" : "!bg-[var(--sky)]"}`}>{c.save.partida ? "Partida em andamento" : "Próximo jogo"}</span>
+                <span className="min-w-0 truncate text-xs font-extrabold text-white/70">
+                  {prox.comp.name} · {prox.jogo.fase}
+                </span>
               </div>
-
-              {c.nuvem === "conflito" && (
-                <div className="mt-3 rounded-xl border-[3px] border-[var(--ink)] bg-white p-3 text-sm">
-                  <p className="font-bold">Esta carreira foi alterada em outro aparelho. Qual manter?</p>
-                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                    <button type="button" disabled={resolvendo} onClick={() => resolver("aparelho")} className="btn btn-paper btn-sm">
-                      A deste aparelho
-                    </button>
-                    <button type="button" disabled={resolvendo} onClick={() => resolver("nuvem")} className="btn btn-paper btn-sm">
-                      A da nuvem
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              <div className="mt-5 flex gap-2">
-                <button type="button" onClick={() => continuar()} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg flex-[2] disabled:opacity-70">
-                  <Icon name="play" className="h-5 w-5" />
-                  {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : c.save.partida ? "Voltar para a partida" : temJogo ? "Jogar ao vivo" : "Continuar"}
-                </button>
-                {temJogo && !acabou && (
-                  <button type="button" onClick={simularJogo} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper btn-lg flex-1 disabled:opacity-70" title="Joga sem assistir">
-                    <Icon name="skip" className="h-5 w-5" />
-                    Simular
-                  </button>
+              <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                {[prox.jogo.casa, null, prox.jogo.fora].map((id, k) =>
+                  id ? (
+                    <div key={k} className="flex min-w-0 flex-col items-center text-center">
+                      <EscudoClube clube={liga.clubes.get(id)!} tamanho={128} className="h-20 w-20 sm:h-24 sm:w-24" />
+                      <p className="mt-1.5 line-clamp-2 text-sm font-extrabold leading-tight">{liga.clubes.get(id)?.nome}</p>
+                      {id !== clube?.id && <span className="mt-0.5 rounded bg-white/15 px-1 text-[0.55rem] font-extrabold uppercase">CPU</span>}
+                    </div>
+                  ) : (
+                    <div key={k} className="flex flex-col items-center">
+                      <span className="t-display text-3xl text-[var(--sun)]">VS</span>
+                      <span className="t-num mt-1 rounded-lg bg-[var(--ink)] px-2 py-0.5 text-xs capitalize">{dataPartida(prox.jogo.data)}</span>
+                      <span className="mt-1 text-[0.7rem] font-extrabold text-[var(--sun)]">{prox.jogo.casa === clube?.id ? "em casa" : "fora de casa"}</span>
+                    </div>
+                  ),
                 )}
               </div>
-              {erro && (
-                <p role="alert" className="mt-3 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
-                  {erro}
-                </p>
-              )}
-              {!acabou && janelaAberta(c.save.dia) && (
-                <button type="button" onClick={() => continuar(7)} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper mt-2 w-full disabled:opacity-70">
-                  Avançar 1 semana
-                </button>
-              )}
-              <p className="mt-2 text-center text-xs font-bold opacity-60">
-                {acabou ? "Veja o balanço da temporada logo abaixo." : janelaAberta(c.save.dia) ? "Janela de transferências aberta: avance semana a semana para receber propostas." : temJogo ? "Assista ao jogo com narração e mexa no time, ou simule sem assistir." : "Avança até o fim da temporada."}
-              </p>
-              {propostasVenda.length > 0 && (
-                <Link href="/mercado#propostas" className="mt-3 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-3 py-2 text-sm font-extrabold">
-                  <Icon name="bolt" className="h-4 w-4 shrink-0" />
-                  <span className="min-w-0 flex-1">
-                    {propostasVenda.length === 1 ? "1 proposta" : `${propostasVenda.length} propostas`} pelos seus jogadores
-                  </span>
-                  <Icon name="chevron-right" className="h-4 w-4 shrink-0" />
-                </Link>
-              )}
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-5 grid grid-cols-2 gap-2">
                 <Link href="/escalacao" className="btn btn-paper">
-                  <Icon name="clipboard" className="h-5 w-5 shrink-0" />
                   Escalação
                 </Link>
-                <Link href="/mercado" className="btn btn-paper">
-                  <Icon name="swap" className="h-5 w-5 shrink-0" />
-                  Mercado
+                <Link href="/partida" className={`btn btn-green ${c.nuvem === "conflito" ? "pointer-events-none opacity-60" : ""}`}>
+                  <Icon name="play" className="h-5 w-5" />
+                  {c.save.partida ? "Voltar ao jogo" : "Jogar"}
                 </Link>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* temporada: próximo jogo, último resultado e tabela */}
-        {liga && clube && es.length > 0 && (
-          <section className="mt-5 rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
-            <h2 className="t-heading mb-3 text-xl">Temporada {c.save.temporada}</h2>
-            {acabou && bal ? (
-              <Virada b={bal} es={es} clube={clube} liga={liga} ano={c.save.temporada} ocupado={avancando} onComecar={comecar} />
-            ) : (
-              <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
-            )}
-          </section>
-        )}
-
-        {/* elenco */}
-        <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
-          <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
-            <h2 className="t-heading text-xl">Elenco</h2>
-            <span className="flex items-center gap-2">
-              {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
-              {elenco && elenco.length > 0 && (
-                <button type="button" onClick={() => setGerenciar((g) => !g)} aria-pressed={gerenciar} className="btn btn-paper btn-sm">
-                  {gerenciar ? "Pronto" : "Gerenciar"}
+              {janelaAberta(c.save.dia) && !c.save.partida && (
+                <button type="button" onClick={() => avancarDias(7)} disabled={avancando || c.nuvem === "conflito"} className="mt-2 w-full rounded-xl border-[3px] border-white/20 py-2 text-sm font-extrabold text-white/85 hover:bg-white/10 disabled:opacity-60">
+                  {avancando ? "Avançando..." : "Avançar 1 semana (janela de transferências)"}
                 </button>
               )}
-            </span>
-          </div>
-          {elenco === null ? (
-            <p className="p-5 text-center font-bold opacity-60">Carregando...</p>
-          ) : elenco.length === 0 ? (
-            <p className="p-5 text-center font-bold opacity-70">O elenco do {c.local.resumo.c} ainda está sendo montado. Ele chega numa próxima atualização.</p>
+            </>
           ) : (
-            <ul className="divide-y-2 divide-[var(--cream)]">
-              {elenco.map((j) => (
-                <li key={j.id} className="flex items-center gap-3 px-4 py-2 sm:px-6">
-                  <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
-                    {j.posicao}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
-                  <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
-                  {j.variacao !== undefined && (
-                    <span
-                      title="Desde a temporada passada"
-                      className={`w-8 shrink-0 text-right text-xs font-extrabold ${j.variacao > 0 ? "text-[var(--grass-2)]" : j.variacao < 0 ? "text-[var(--red)]" : "opacity-40"}`}
-                    >
-                      {j.variacao > 0 ? `▲${j.variacao}` : j.variacao < 0 ? `▼${-j.variacao}` : "="}
-                    </span>
-                  )}
-                  <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
-                  {!gerenciar && aVenda.has(j.id) && <span className="shrink-0 rounded-md bg-[var(--sun)] px-1.5 text-[0.6rem] font-extrabold uppercase">À venda</span>}
-                  {gerenciar && (
+            <div className="text-center">
+              <span className="tag !bg-[var(--sky)]">Temporada {c.save.temporada}</span>
+              <p className="mt-3 font-bold">{liga ? "Seu clube já fez todos os jogos da temporada. Os outros campeonatos ainda estão rolando." : "Carregando o calendário..."}</p>
+              {liga && (
+                <button type="button" onClick={() => avancarDias()} disabled={avancando} className="btn btn-green mt-4">
+                  <Icon name="play" className="h-5 w-5" />
+                  {avancando ? "Avançando..." : "Ir para o fim da temporada"}
+                </button>
+              )}
+            </div>
+          )}
+          {ult && liga && (
+            <p className="mt-3 flex items-center justify-center gap-2 border-t border-white/10 pt-3 text-xs font-bold text-white/70">
+              Último jogo:
+              <span className="flex items-center gap-1.5 text-white">
+                <EscudoClube clube={liga.clubes.get(ult.jogo.casa)!} className="h-5 w-5" />
+                <span className="t-num">
+                  {ult.placar[0]} × {ult.placar[1]}
+                </span>
+                <EscudoClube clube={liga.clubes.get(ult.jogo.fora)!} className="h-5 w-5" />
+              </span>
+            </p>
+          )}
+        </div>
+      </Panel>
+    );
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      {/* barra de status */}
+      <header className="sticky top-0 z-30 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)]">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-6">
+          <span className="hidden lg:block">
+            <Logo />
+          </span>
+          <span className="hidden h-8 w-px bg-white/15 lg:block" />
+          {clube && <EscudoClube clube={clube} className="h-10 w-10 shrink-0" />}
+          <div className="min-w-0 flex-1">
+            <p className="t-heading truncate text-white">{clube?.nome ?? c.local.resumo.c}</p>
+            <p className="truncate text-xs font-bold text-white/60">
+              {minhaComp?.comp.name ?? c.local.resumo.l}
+              {posicao ? ` · ${posicao}º ${minhaTabela?.nome.startsWith("Grupo") ? `no ${minhaTabela.nome}` : "lugar"}` : ""}
+            </p>
+          </div>
+          {fin && (
+            <Link href="/mercado" className="hidden h-10 shrink-0 items-center gap-1.5 rounded-xl border-[3px] border-[var(--ink)] bg-white/10 px-2 text-white sm:flex" title="Verba de transferências">
+              <img src="/art/icon-moeda.webp" alt="" className="h-5 w-5 object-contain" />
+              <span className="t-num text-sm leading-none text-[var(--sun)]">{reais(verbaLivre).replace("R$ ", "")}</span>
+            </Link>
+          )}
+          <span className="flex shrink-0 flex-col items-center rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-2.5 py-0.5 text-[var(--ink)]" title={`Reputação: ${seloReputacao(t.reputacao)}`}>
+            <span className="text-[0.55rem] font-extrabold uppercase leading-none tracking-wider">Rep</span>
+            <span className="t-num text-lg leading-none">{t.reputacao}</span>
+          </span>
+          <nav aria-label="Seções" className="ml-2 hidden gap-1 lg:flex">
+            {NAV.map((n) => (
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => setAba(n.id)}
+                aria-current={aba === n.id ? "page" : undefined}
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-extrabold transition-colors ${aba === n.id ? "bg-[var(--sun)] text-[var(--ink)]" : "text-white/80 hover:bg-white/10"}`}
+              >
+                <NavIcon icon={n.icon} fallback={n.fallback} className="h-6 w-6" />
+                {n.label}
+              </button>
+            ))}
+            {/* divulgação: espaço "nav-online" (spec, seção 4.2) */}
+            <a href={ONLINE_URL("nav-online")} className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-extrabold text-white/80 hover:bg-white/10">
+              <NavIcon icon="icon-pvp" fallback="swap" className="h-6 w-6" />
+              Online
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-6xl flex-1 px-3 pb-28 pt-4 sm:px-6 lg:pb-10">
+        {erro && (
+          <p role="alert" className="mb-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold text-[var(--ink)]">
+            {erro}
+          </p>
+        )}
+        {c.nuvem === "conflito" && (
+          <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--orange)] p-4 text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
+            <p className="t-heading">Esta carreira foi alterada em outro aparelho</p>
+            <p className="mt-1 text-sm font-semibold">Escolha qual versão continua. A outra será descartada.</p>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <button type="button" disabled={resolvendo} onClick={() => resolver("aparelho")} className="btn btn-paper btn-sm">
+                Ficar com a deste aparelho
+              </button>
+              <button type="button" disabled={resolvendo} onClick={() => resolver("nuvem")} className="btn btn-paper btn-sm">
+                Ficar com a da nuvem
+              </button>
+            </div>
+          </div>
+        )}
+
+        {aba === "inicio" && (
+          <>
+            <MascotTipInline mascot={mascot} always>
+              {dica}
+            </MascotTipInline>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6">
+              <div className="flex min-w-0 flex-col gap-4">
+                {proximoJogoCard}
+
+                {propostasVenda.length > 0 && (
+                  <Link href="/mercado#propostas" className="flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-4 py-3 text-sm font-extrabold text-[var(--ink)] shadow-[0_4px_0_var(--ink)]">
+                    <Icon name="bolt" className="h-5 w-5 shrink-0" />
+                    <span className="min-w-0 flex-1">{propostasVenda.length === 1 ? "1 proposta" : `${propostasVenda.length} propostas`} pelos seus jogadores</span>
+                    <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
+                  </Link>
+                )}
+
+                {/* atalhos */}
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  {tiles.map((x) => (
                     <button
+                      key={x.label}
                       type="button"
-                      disabled={avancando}
-                      onClick={() => decisao(j.id, aVenda.has(j.id) ? ACAO.tirarDaVenda : ACAO.listar)}
-                      aria-pressed={aVenda.has(j.id)}
-                      className={`shrink-0 rounded-lg border-2 border-[var(--ink)] px-2 py-0.5 text-xs font-extrabold ${aVenda.has(j.id) ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
+                      onClick={x.acao}
+                      className="relative flex flex-col items-center rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-1 pb-2.5 pt-3 text-[var(--ink)] shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-1 active:shadow-[0_1px_0_var(--ink)]"
                     >
-                      À venda
+                      {!!x.badge && (
+                        <span className="t-num absolute right-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--red)] px-1 text-[0.6rem] text-white">{x.badge}</span>
+                      )}
+                      <NavIcon icon={x.icon} fallback={x.fallback} className="h-10 w-10 sm:h-14 sm:w-14" />
+                      <span className="mt-1.5 text-[0.7rem] font-extrabold sm:text-sm">{x.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {/* divulgação: espaço "home-hero" (spec, seção 4.2) */}
+                <a href={ONLINE_URL("home-hero")} className="relative block overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--hot)] text-white shadow-[0_5px_0_var(--ink)]">
+                  <img src="/art/promo-online-hero.webp" alt="" className="h-28 w-full object-cover sm:h-36" />
+                  <span className="flex items-center gap-3 p-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="t-heading block">Seu time contra técnicos de verdade</span>
+                      <span className="block text-xs font-bold text-white/85">Jogue o Prancheta Online: ranking, leilão e copas todo dia.</span>
+                    </span>
+                    <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
+                  </span>
+                </a>
+              </div>
+
+              {/* coluna do clube: time titular, técnico e save */}
+              <div className="flex min-w-0 flex-col gap-4">
+                <Panel>
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="t-heading">Time titular</p>
+                    <Link href="/escalacao" className="text-xs font-extrabold text-[var(--sun)]">
+                      Editar escalação <Icon name="arrow-right" className="inline h-3.5 w-3.5 align-[-2px]" />
+                    </Link>
+                  </div>
+                  {escalacao ? (
+                    <>
+                      <CampoTitular formacao={FORMACOES[escalacao.formacao]} titulares={titulares} className="mx-auto max-w-[380px]" />
+                      <p className="mt-2 text-center text-xs font-bold text-white/60">
+                        {FORMACOES[escalacao.formacao].name} · {POSTURAS[escalacao.postura]?.label} · Força {forca}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="py-8 text-center text-sm text-white/60">Carregando...</p>
+                  )}
+                </Panel>
+
+                <Panel className="flex items-center gap-3">
+                  <AvatarSvg avatar={t.avatar} className="h-16 w-16 shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <p className="t-heading truncate">{t.nome}</p>
+                    <p className="truncate text-xs font-bold text-white/60">
+                      Rep. {t.reputacao} · {seloReputacao(t.reputacao)} · {obj?.texto ?? ""}
+                    </p>
+                    <div className="mt-1.5 flex items-center gap-2" title="Confiança da diretoria">
+                      <span className="text-[0.6rem] font-extrabold uppercase text-white/55">Diretoria</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/15">
+                        <span className={`block h-full ${c.save.confianca >= 50 ? "bg-[var(--grass)]" : c.save.confianca >= 30 ? "bg-[var(--sun)]" : "bg-[var(--red)]"}`} style={{ width: `${c.save.confianca}%` }} />
+                      </span>
+                    </div>
+                  </div>
+                </Panel>
+
+                {/* save: discreto; só pede ação em caso de conflito (que aparece lá em cima) */}
+                {c.nuvem !== "conflito" && (
+                  <div className="rounded-2xl border-[3px] border-white/10 bg-black/20 px-4 py-3 text-white">
+                    <p className="flex items-center gap-2 text-sm font-extrabold">
+                      <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--grass)]" />
+                      Salvo neste aparelho
+                    </p>
+                    <p className="mt-1 text-xs leading-snug text-white/60">{NUVEM_TEXTO[c.nuvem]}</p>
+                    {c.nuvem === "pendente" && (
+                      <button type="button" onClick={enviarJa} disabled={enviando} className="mt-2 text-xs font-extrabold text-[var(--sun)] underline-offset-2 hover:underline disabled:opacity-60">
+                        {enviando ? "Enviando..." : "Enviar para a nuvem agora"}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+
+        {aba === "elenco" && (
+          <div className="flex flex-col gap-4">
+            <Papel>
+              <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                <h2 className="t-heading text-xl">Elenco</h2>
+                <span className="flex items-center gap-2">
+                  {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
+                  {elenco && elenco.length > 0 && (
+                    <button type="button" onClick={() => setGerenciar((g) => !g)} aria-pressed={gerenciar} className="btn btn-paper btn-sm">
+                      {gerenciar ? "Pronto" : "Gerenciar"}
                     </button>
                   )}
-                  {gerenciar &&
-                    (confirmar === j.id ? (
-                      <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--red)] px-2 py-0.5 text-xs font-extrabold text-white">
-                        Confirmar
-                      </button>
-                    ) : (
-                      <button type="button" onClick={() => setConfirmar(j.id)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-white px-2 py-0.5 text-xs font-extrabold hover:bg-[var(--cream)]">
-                        Dispensar
-                      </button>
-                    ))}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        {/* categorias de base (spec, seção 10.8) */}
-        {liga && clube && (
-          <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
-            <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
-              <h2 className="t-heading text-xl">Categorias de base</h2>
-              <span className="tag !mt-0">{(liga.base.get(clube.id) ?? []).length} jovens</span>
-            </div>
-            {(liga.base.get(clube.id) ?? []).length === 0 ? (
-              <p className="p-5 text-center text-sm font-bold opacity-70">Nenhum jovem esperando. Uma nova turma chega no começo de cada temporada.</p>
-            ) : (
-              <ul className="divide-y-2 divide-[var(--cream)]">
-                {[...(liga.base.get(clube.id) ?? [])]
-                  .sort((a, b) => b.potencial - a.potencial)
-                  .map((j) => {
-                    const cheio = (elenco?.length ?? 0) >= LIMITE_ELENCO;
-                    return (
-                      <li key={j.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
-                        <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
-                          {j.posicao}
+                </span>
+              </div>
+              {elenco === null ? (
+                <p className="p-5 text-center font-bold opacity-60">Carregando...</p>
+              ) : (
+                <ul className="divide-y-2 divide-[var(--cream)]">
+                  {elenco.map((j) => (
+                    <li key={j.id} className="flex items-center gap-3 px-4 py-2 sm:px-6">
+                      <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
+                        {j.posicao}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
+                      <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
+                      {j.variacao !== undefined && (
+                        <span title="Desde a temporada passada" className={`w-8 shrink-0 text-right text-xs font-extrabold ${j.variacao > 0 ? "text-[var(--grass-2)]" : j.variacao < 0 ? "text-[var(--red)]" : "opacity-40"}`}>
+                          {j.variacao > 0 ? `▲${j.variacao}` : j.variacao < 0 ? `▼${-j.variacao}` : "="}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-bold">{j.nome}</span>
-                          <span className="block text-xs font-semibold opacity-60">
-                            {idadeEm(j.nascimento, c.save.temporada)} anos · potencial {"★".repeat(j.potencial >= 74 ? 5 : j.potencial >= 66 ? 4 : j.potencial >= 58 ? 3 : j.potencial >= 50 ? 2 : 1)}
-                          </span>
-                        </span>
-                        <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
-                        <span className="flex w-full shrink-0 gap-2 min-[420px]:w-auto">
-                          <button type="button" disabled={avancando || cheio} title={cheio ? `Elenco cheio (${LIMITE_ELENCO}): dispense alguém antes` : undefined} onClick={() => decisao(j.id, ACAO.promover)} className="btn btn-green btn-sm flex-1 disabled:opacity-60">
-                            Promover
+                      )}
+                      <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                      {!gerenciar && aVenda.has(j.id) && <span className="shrink-0 rounded-md bg-[var(--sun)] px-1.5 text-[0.6rem] font-extrabold uppercase">À venda</span>}
+                      {gerenciar && (
+                        <button
+                          type="button"
+                          disabled={avancando}
+                          onClick={() => decisao(j.id, aVenda.has(j.id) ? ACAO.tirarDaVenda : ACAO.listar)}
+                          aria-pressed={aVenda.has(j.id)}
+                          className={`shrink-0 rounded-lg border-2 border-[var(--ink)] px-2 py-0.5 text-xs font-extrabold ${aVenda.has(j.id) ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
+                        >
+                          À venda
+                        </button>
+                      )}
+                      {gerenciar &&
+                        (confirmar === j.id ? (
+                          <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--red)] px-2 py-0.5 text-xs font-extrabold text-white">
+                            Confirmar
                           </button>
-                          <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="btn btn-paper btn-sm flex-1">
+                        ) : (
+                          <button type="button" onClick={() => setConfirmar(j.id)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-white px-2 py-0.5 text-xs font-extrabold hover:bg-[var(--cream)]">
                             Dispensar
                           </button>
+                        ))}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Papel>
+
+            {/* categorias de base (spec, seção 10.8) */}
+            <Papel>
+              <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                <h2 className="t-heading text-xl">Categorias de base</h2>
+                <span className="tag !mt-0">{base.length} jovens</span>
+              </div>
+              {base.length === 0 ? (
+                <p className="p-5 text-center text-sm font-bold opacity-70">Nenhum jovem esperando. Uma nova turma chega no começo de cada temporada.</p>
+              ) : (
+                <ul className="divide-y-2 divide-[var(--cream)]">
+                  {[...base]
+                    .sort((a, b) => b.potencial - a.potencial)
+                    .map((j) => {
+                      const cheio = (elenco?.length ?? 0) >= LIMITE_ELENCO;
+                      return (
+                        <li key={j.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
+                          <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
+                            {j.posicao}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-bold">{j.nome}</span>
+                            <span className="block text-xs font-semibold opacity-60">
+                              {idadeEm(j.nascimento, c.save.temporada)} anos · potencial {"★".repeat(j.potencial >= 74 ? 5 : j.potencial >= 66 ? 4 : j.potencial >= 58 ? 3 : j.potencial >= 50 ? 2 : 1)}
+                            </span>
+                          </span>
+                          <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                          <span className="flex w-full shrink-0 gap-2 min-[420px]:w-auto">
+                            <button type="button" disabled={avancando || cheio} title={cheio ? `Elenco cheio (${LIMITE_ELENCO}): dispense alguém antes` : undefined} onClick={() => decisao(j.id, ACAO.promover)} className="btn btn-green btn-sm flex-1 disabled:opacity-60">
+                              Promover
+                            </button>
+                            <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="btn btn-paper btn-sm flex-1">
+                              Dispensar
+                            </button>
+                          </span>
+                        </li>
+                      );
+                    })}
+                </ul>
+              )}
+              <p className="border-t-[3px] border-[var(--cream)] px-4 py-2 text-xs font-semibold opacity-60 sm:px-6">Quem não for promovido até os 21 anos deixa o clube. Elenco principal: até {LIMITE_ELENCO} jogadores.</p>
+            </Papel>
+          </div>
+        )}
+
+        {aba === "tabela" && liga && clube && es.length > 0 && (
+          <Papel className="p-4 sm:p-6">
+            <h2 className="t-heading mb-3 text-xl">
+              {minhaComp?.comp.name} {c.save.temporada}
+            </h2>
+            <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
+          </Papel>
+        )}
+
+        {aba === "carreira" && (
+          <div className="flex flex-col gap-4">
+            <Papel className="p-4 sm:p-6">
+              <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+                <AvatarSvg avatar={t.avatar} className="h-32 w-32 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <h2 className="t-display text-2xl">{t.nome}</h2>
+                  <p className="text-sm font-bold opacity-70">
+                    {nac.bandeira} {nac.nome} · {t.idade} anos · {ESTILOS[t.estilo]?.nome}
+                  </p>
+                  <p className="mt-1 text-sm font-extrabold">
+                    Reputação {t.reputacao} · {seloReputacao(t.reputacao)}
+                  </p>
+                  <p className="mt-3 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Atributos do técnico</p>
+                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+                    {ATRIBUTOS_TECNICO.map((nome, i) => (
+                      <li key={nome} className="flex items-center justify-between gap-2">
+                        <span className="truncate font-semibold">{nome}</span>
+                        <span className="t-heading w-8 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{t.atributos[i] ?? "—"}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Papel>
+
+            <Papel className="p-4 sm:p-6">
+              <h2 className="t-heading text-xl">Histórico</h2>
+              {c.save.historico.length === 0 ? (
+                <p className="mt-2 text-sm font-semibold opacity-70">A primeira temporada ainda está em andamento.</p>
+              ) : (
+                <ul className="mt-3 grid gap-2">
+                  {[...c.save.historico].reverse().map((h) => {
+                    const cl = liga?.clubes.get(h.clube);
+                    const marcas = [h.marcos & 1 ? "Campeão" : "", h.marcos & 2 ? "Acesso" : "", h.marcos & 4 ? "Rebaixado" : "", h.marcos & 16 ? "Demitido" : ""].filter(Boolean);
+                    return (
+                      <li key={h.ano} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+                        <span className="t-heading w-12 shrink-0 text-sm">{h.ano}</span>
+                        {cl && <EscudoClube clube={cl} className="h-8 w-8 shrink-0" />}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-extrabold">{cl?.nome}</span>
+                          <span className="block truncate text-xs font-bold opacity-65">
+                            {liga?.comps.get(h.comp)?.name} · {marcas.length ? marcas.join(" · ") : h.marcos & 8 ? "Objetivo cumprido" : "Objetivo não cumprido"}
+                          </span>
                         </span>
+                        <span className="shrink-0 text-xs font-extrabold opacity-70">Rep. {h.rep}</span>
                       </li>
                     );
                   })}
-              </ul>
-            )}
-            <p className="border-t-[3px] border-[var(--cream)] px-4 py-2 text-xs font-semibold opacity-60 sm:px-6">
-              Quem não for promovido até os 21 anos deixa o clube. Elenco principal: até {LIMITE_ELENCO} jogadores.
+                </ul>
+              )}
+            </Papel>
+
+            {/* divulgação: espaço "career" (spec, seção 4.2) */}
+            <a href={ONLINE_URL("career")} className="flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--hot)] p-3 text-white shadow-[0_4px_0_var(--ink)]">
+              <img src="/art/icon-pvp.webp" alt="" className="h-11 w-11 shrink-0 object-contain" />
+              <span className="min-w-0 flex-1">
+                <span className="t-heading block text-sm">Leve seu nome para o ranking</span>
+                <span className="block text-xs font-bold text-white/85">No Prancheta Online você enfrenta técnicos de verdade.</span>
+              </span>
+              <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
+            </a>
+
+            <p className="text-center">
+              <button
+                type="button"
+                onClick={async () => {
+                  await sair();
+                  router.replace("/entrar");
+                }}
+                className="text-sm font-bold text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                Sair da conta
+              </button>
             </p>
-          </section>
+          </div>
         )}
-
-        {/* histórico da carreira */}
-        {liga && c.save.historico.length > 0 && (
-          <section className="mt-5 rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
-            <h2 className="t-heading text-xl">Histórico</h2>
-            <ul className="mt-3 grid gap-2">
-              {[...c.save.historico].reverse().map((h) => {
-                const cl = liga.clubes.get(h.clube);
-                const marcas = [h.marcos & 1 ? "Campeão" : "", h.marcos & 2 ? "Acesso" : "", h.marcos & 4 ? "Rebaixado" : "", h.marcos & 16 ? "Demitido" : ""].filter(Boolean);
-                return (
-                  <li key={h.ano} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
-                    <span className="t-heading w-12 shrink-0 text-sm">{h.ano}</span>
-                    {cl && <EscudoClube clube={cl} className="h-8 w-8 shrink-0" />}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-extrabold">{cl?.nome}</span>
-                      <span className="block truncate text-xs font-bold opacity-65">
-                        {liga.comps.get(h.comp)?.name} · {marcas.length ? marcas.join(" · ") : h.marcos & 8 ? "Objetivo cumprido" : "Objetivo não cumprido"}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-xs font-extrabold opacity-70">Rep. {h.rep}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        )}
-
-        {/* divulgação: espaço "career" (spec, seção 4.2) */}
-        <a
-          href={ONLINE_URL("career")}
-          className="mt-5 flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--hot)] p-3 text-white shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-1 active:shadow-[0_1px_0_var(--ink)]"
-        >
-          <img src="/art/icon-pvp.webp" alt="" className="h-11 w-11 shrink-0 object-contain" />
-          <span className="min-w-0 flex-1">
-            <span className="t-heading block text-sm">Leve seu nome para o ranking</span>
-            <span className="block text-xs font-bold text-white/85">No Prancheta Online você enfrenta técnicos de verdade.</span>
-          </span>
-          <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
-        </a>
-
-        <p className="mt-5 text-center">
-          <button
-            type="button"
-            onClick={async () => {
-              await sair();
-              router.replace("/entrar");
-            }}
-            className="text-sm font-bold text-white/70 underline-offset-4 hover:text-white hover:underline"
-          >
-            Sair da conta
-          </button>
-        </p>
       </div>
 
-      <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>
+      {/* menu inferior no celular (spec, seção 11) */}
+      <nav aria-label="Seções" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-[3px] border-[var(--ink)] bg-[var(--night-2)] px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {NAV.map((n) => (
+          <button
+            key={n.id}
+            type="button"
+            onClick={() => {
+              setAba(n.id);
+              window.scrollTo({ top: 0 });
+            }}
+            aria-current={aba === n.id ? "page" : undefined}
+            className={`flex flex-col items-center gap-0.5 py-1.5 text-[0.65rem] font-extrabold ${aba === n.id ? "text-[var(--sun)]" : "text-white/70"}`}
+          >
+            <NavIcon icon={n.icon} fallback={n.fallback} className="h-7 w-7" />
+            {n.label}
+          </button>
+        ))}
+        <a href={ONLINE_URL("nav-online")} className="flex flex-col items-center gap-0.5 py-1.5 text-[0.65rem] font-extrabold text-white/70">
+          <NavIcon icon="icon-pvp" fallback="swap" className="h-7 w-7" />
+          Online
+        </a>
+      </nav>
     </div>
   );
 }

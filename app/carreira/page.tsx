@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Carreira — Prancheta Temporadas", 
 
 export default function CarreiraPage() {
   return (
-    <Shell>
+    <Shell bare>
       <Carreira mascot={<Mascot className="h-full w-full" />} />
     </Shell>
   );
