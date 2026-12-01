@@ -1,0 +1,1751 @@
+clube;nome;posicao;nascimento;nacionalidade;pe;ovr;pot;numero;fonte
+anapolis;Anderson Lopes;GOL;2005-10-14;BR;D;;;;gerado
+anapolis;Matheus Batista;GOL;1999-04-20;BR;E;;;;gerado
+anapolis;Guilherme Cardoso;GOL;2006-04-23;BR;E;;;;gerado
+anapolis;Douglas Nunes;ZAG;2001-10-13;BR;D;;;;gerado
+anapolis;Carlos Freitas;ZAG;2000-06-04;BR;D;;;;gerado
+anapolis;Samuel Queiroz;ZAG;2004-10-21;BR;D;;;;gerado
+anapolis;Yuri Vieira;ZAG;1997-05-25;BR;D;;;;gerado
+anapolis;Paraíba;LD;2000-10-05;BR;E;;;;gerado
+anapolis;Kauã Melo;LD;2005-03-23;BR;D;;;;gerado
+anapolis;Rafinha;LE;1997-07-20;BR;E;;;;gerado
+anapolis;Victor Martins;LE;2002-08-05;BR;E;;;;gerado
+anapolis;Nenê;VOL;2001-12-03;BR;D;;;;gerado
+anapolis;Leonardo Tavares;VOL;1997-11-08;BR;D;;;;gerado
+anapolis;Matheus Sales;VOL;1999-12-09;BR;D;;;;gerado
+anapolis;Everton Rocha;MC;1997-06-23;BR;D;;;;gerado
+anapolis;Caio Teixeira;MC;1999-08-27;BR;D;;;;gerado
+anapolis;Cauê Gomes;MEI;2006-03-25;BR;D;;;;gerado
+anapolis;Guilherme Moreira;MEI;2001-05-03;BR;D;;;;gerado
+anapolis;Matheus Melo;PD;1998-04-21;BR;E;;;;gerado
+anapolis;Yuri Melo;PD;2001-06-15;BR;D;;;;gerado
+anapolis;Ryan Nunes;PE;2002-09-05;BR;D;;;;gerado
+anapolis;Eduardo Pereira;PE;2000-04-23;BR;D;;;;gerado
+anapolis;Cauê Rocha;ATA;2006-09-02;BR;D;;;;gerado
+anapolis;Ruan Gomes;ATA;1998-09-20;BR;D;;;;gerado
+figueirense;Tinga;LD;1998-09-14;BR;D;;;;gerado
+figueirense;Renan Rocha;LD;2006-03-13;BR;D;;;;gerado
+figueirense;Nathan Melo;LE;1998-12-12;BR;E;;;;gerado
+figueirense;Robinho;LE;2006-09-28;BR;E;;;;gerado
+figueirense;Alan Rezende;VOL;2004-07-03;BR;E;;;;gerado
+figueirense;Victor Freitas;VOL;2000-10-07;BR;D;;;;gerado
+figueirense;Toninho;VOL;2003-08-28;BR;D;;;;gerado
+figueirense;José Moreira;MEI;2002-04-03;BR;D;;;;gerado
+figueirense;Pernambuco;MEI;2008-09-02;BR;D;;;;gerado
+figueirense;Kaio Lopes;PD;2006-11-12;BR;E;;;;gerado
+floresta-ce;Matheus Cardoso;GOL;1998-06-11;BR;D;;;;gerado
+floresta-ce;Jonathan Ferreira;GOL;2004-10-02;BR;D;;;;gerado
+floresta-ce;Elias Dias;GOL;2004-11-09;BR;E;;;;gerado
+floresta-ce;Carlos Moura;ZAG;2001-12-18;BR;D;;;;gerado
+floresta-ce;Pedrinho;ZAG;1998-08-02;BR;D;;;;gerado
+floresta-ce;Yuri Silva;ZAG;2002-12-03;BR;E;;;;gerado
+floresta-ce;Matheus Lima;ZAG;2004-10-09;BR;D;;;;gerado
+floresta-ce;Carlos Nunes;LD;2004-10-13;BR;D;;;;gerado
+floresta-ce;Léo;LD;2001-07-08;BR;D;;;;gerado
+floresta-ce;Paulinho;LE;1999-09-18;BR;D;;;;gerado
+floresta-ce;Rafael Oliveira;LE;2006-01-01;BR;E;;;;gerado
+floresta-ce;Alan Barbosa;VOL;2002-01-28;BR;E;;;;gerado
+floresta-ce;Tinga;VOL;2002-05-06;BR;D;;;;gerado
+floresta-ce;Kaio Tavares;VOL;2002-10-28;BR;D;;;;gerado
+floresta-ce;Wesley Assis;MC;2000-01-11;BR;D;;;;gerado
+floresta-ce;Capixaba;MC;1996-10-14;BR;D;;;;gerado
+floresta-ce;Paraíba;MEI;2003-06-02;BR;D;;;;gerado
+floresta-ce;Gabriel Queiroz;MEI;2001-02-27;BR;D;;;;gerado
+floresta-ce;Gustavo Freitas;PD;2005-09-10;BR;E;;;;gerado
+floresta-ce;Willian Cardoso;PD;2001-05-05;BR;D;;;;gerado
+floresta-ce;Leonardo Monteiro;PE;1997-09-12;BR;D;;;;gerado
+floresta-ce;Neto;PE;1998-03-19;BR;D;;;;gerado
+floresta-ce;Danilo Lopes;ATA;2001-03-09;BR;E;;;;gerado
+floresta-ce;Fabinho;ATA;2004-03-17;BR;E;;;;gerado
+paysandu;Pernambuco;LD;2005-06-02;BR;E;;;;gerado
+paysandu;Robson Moreira;LD;2003-08-14;BR;D;;;;gerado
+paysandu;Arthur Lima;LE;2005-09-28;BR;D;;;;gerado
+abecat;Rafael Batista;GOL;1999-10-20;BR;D;;;;gerado
+abecat;Caio Siqueira;GOL;2007-02-20;BR;E;;;;gerado
+abecat;Fábio Pires;GOL;2003-05-28;BR;D;;;;gerado
+abecat;André Cavalcante;ZAG;2003-12-04;BR;D;;;;gerado
+abecat;Toninho;ZAG;1999-01-27;BR;D;;;;gerado
+abecat;Diego Cardoso;ZAG;2001-10-05;BR;D;;;;gerado
+abecat;Biel;ZAG;2001-01-26;BR;D;;;;gerado
+abecat;Kauã Ribeiro;LD;2003-05-13;BR;D;;;;gerado
+abecat;Alisson Monteiro;LD;2000-11-03;BR;D;;;;gerado
+abecat;Danilo Nunes;LE;2003-04-05;BR;E;;;;gerado
+abecat;Guilherme Mendes;LE;2002-10-06;BR;E;;;;gerado
+abecat;Nathan Duarte;VOL;1999-02-25;BR;D;;;;gerado
+abecat;Tiaguinho;VOL;2001-07-18;BR;E;;;;gerado
+abecat;Ryan Macedo;VOL;2001-10-22;BR;E;;;;gerado
+abecat;Vitinho;MC;2000-03-08;BR;D;;;;gerado
+abecat;Kauã Araújo;MC;2004-11-01;BR;E;;;;gerado
+abecat;Igor Lima;MEI;2005-01-22;BR;D;;;;gerado
+abecat;Renan Araújo;MEI;1996-04-22;BR;D;;;;gerado
+abecat;Kaio Cardoso;PD;1999-07-14;BR;D;;;;gerado
+abecat;Ruan Dias;PD;1999-05-23;BR;E;;;;gerado
+abecat;Ryan Fonseca;PE;2001-02-13;BR;E;;;;gerado
+abecat;Ramon Pinheiro;PE;1999-02-07;BR;D;;;;gerado
+abecat;Cristiano Mendes;ATA;2000-12-24;BR;D;;;;gerado
+abecat;Jonathan Gomes;ATA;2001-08-27;BR;E;;;;gerado
+altos;Patrick Mendes;GOL;1995-10-27;BR;D;;;;gerado
+altos;Samuel Teixeira;GOL;2003-06-17;BR;D;;;;gerado
+altos;Danilo Duarte;GOL;2000-06-19;BR;D;;;;gerado
+altos;Ramon Vieira;ZAG;2003-07-10;BR;D;;;;gerado
+altos;Kaio Silva;ZAG;2005-04-23;BR;D;;;;gerado
+altos;Ryan Rezende;ZAG;2008-12-12;BR;D;;;;gerado
+altos;Daniel Santos;ZAG;2003-12-17;BR;D;;;;gerado
+altos;Potiguar;LD;2006-06-23;BR;D;;;;gerado
+altos;Davi Moura;LD;2000-12-10;BR;D;;;;gerado
+altos;André Pinheiro;LE;1998-10-08;BR;E;;;;gerado
+altos;Vinícius Duarte;LE;1999-10-27;BR;D;;;;gerado
+altos;Edu;VOL;1999-04-14;BR;D;;;;gerado
+altos;Juninho;VOL;1997-04-09;BR;D;;;;gerado
+altos;Carlos Gomes;VOL;1998-10-19;BR;D;;;;gerado
+altos;Toninho;MC;2000-09-12;BR;D;;;;gerado
+altos;Nenê;MC;1997-10-08;BR;E;;;;gerado
+altos;Dudu;MEI;1998-01-22;BR;D;;;;gerado
+altos;Vinícius Freitas;MEI;2008-12-21;BR;D;;;;gerado
+altos;Igor Martins;PD;2001-09-05;BR;E;;;;gerado
+altos;Marcos Dias;PD;2001-10-26;BR;E;;;;gerado
+altos;Carlos Fonseca;PE;2003-10-08;BR;D;;;;gerado
+altos;Marcos Teixeira;PE;2000-02-03;BR;D;;;;gerado
+altos;Danilo Martins;ATA;2007-11-22;BR;E;;;;gerado
+altos;Otávio Freitas;ATA;2005-11-26;BR;D;;;;gerado
+america-rn;Davi Lima;GOL;2007-01-17;BR;E;;;;gerado
+america-rn;Robson Moura;GOL;1998-03-08;BR;D;;;;gerado
+america-rn;Moisés Vieira;GOL;2003-04-20;BR;D;;;;gerado
+america-rn;Rodrigo Carvalho;ZAG;2001-12-18;BR;D;;;;gerado
+america-rn;Gaúcho;ZAG;2003-05-08;BR;D;;;;gerado
+america-rn;Daniel Cardoso;ZAG;2006-01-13;BR;D;;;;gerado
+america-rn;Douglas Pereira;ZAG;2001-07-18;BR;E;;;;gerado
+america-rn;Anderson Ferreira;LD;2005-10-06;BR;D;;;;gerado
+america-rn;Alan Gomes;LD;2007-05-14;BR;D;;;;gerado
+america-rn;Otávio Rocha;LE;2004-03-14;BR;E;;;;gerado
+america-rn;Wesley Gomes;LE;2003-09-15;BR;E;;;;gerado
+america-rn;Bahia;VOL;1997-01-13;BR;E;;;;gerado
+america-rn;Ruan Gomes;VOL;1999-03-28;BR;D;;;;gerado
+america-rn;Maicon Pereira;VOL;2000-10-02;BR;D;;;;gerado
+america-rn;Juninho;MC;2003-07-05;BR;D;;;;gerado
+america-rn;Henrique Lopes;MC;2001-11-10;BR;D;;;;gerado
+america-rn;Pedro Gomes;MEI;2005-03-20;BR;D;;;;gerado
+america-rn;Nathan Oliveira;MEI;2005-03-25;BR;D;;;;gerado
+america-rn;Eduardo Pires;PD;2001-08-20;BR;E;;;;gerado
+america-rn;Léo;PD;2003-08-21;BR;D;;;;gerado
+america-rn;Alisson Siqueira;PE;1995-07-13;BR;E;;;;gerado
+america-rn;Leonardo Barbosa;PE;2003-12-23;BR;E;;;;gerado
+america-rn;Arthur Andrade;ATA;2004-01-14;BR;D;;;;gerado
+america-rn;Vitinho;ATA;2005-04-26;BR;E;;;;gerado
+aparecidense;Jefferson Duarte;GOL;2000-03-13;BR;D;;;;gerado
+aparecidense;Bruno Duarte;GOL;2003-01-22;BR;D;;;;gerado
+aparecidense;Ryan Duarte;GOL;2003-06-18;BR;D;;;;gerado
+aparecidense;Fabinho;ZAG;1995-05-23;BR;E;;;;gerado
+aparecidense;Ruan Macedo;ZAG;2007-05-17;BR;E;;;;gerado
+aparecidense;Victor Pires;ZAG;1999-11-06;BR;D;;;;gerado
+aparecidense;Tinga;ZAG;1996-04-20;BR;D;;;;gerado
+aparecidense;Robinho;LD;2006-04-17;BR;D;;;;gerado
+aparecidense;Caio Oliveira;LD;2003-05-28;BR;D;;;;gerado
+aparecidense;João Araújo;LE;2001-01-09;BR;E;;;;gerado
+aparecidense;André Freitas;LE;2004-05-19;BR;D;;;;gerado
+aparecidense;Jefferson Sales;VOL;2007-11-16;BR;D;;;;gerado
+aparecidense;Arthur Bezerra;VOL;2003-06-11;BR;D;;;;gerado
+aparecidense;Marquinhos;VOL;2000-12-16;BR;D;;;;gerado
+aparecidense;Renan Pereira;MC;1996-06-07;BR;D;;;;gerado
+aparecidense;Carlos Lima;MC;1999-11-23;BR;D;;;;gerado
+aparecidense;Bruno Teixeira;MEI;2003-01-23;BR;D;;;;gerado
+aparecidense;Edu;MEI;2003-04-11;BR;D;;;;gerado
+aparecidense;Wesley Freitas;PD;2003-11-25;BR;D;;;;gerado
+aparecidense;Rodrigo Siqueira;PD;2003-08-22;BR;E;;;;gerado
+aparecidense;Vitinho;PE;2003-09-27;BR;D;;;;gerado
+aparecidense;Danilo Moreira;PE;2008-02-24;BR;D;;;;gerado
+aparecidense;Samuel Lopes;ATA;2001-02-01;BR;E;;;;gerado
+aparecidense;Wellington Cardoso;ATA;1999-03-26;BR;D;;;;gerado
+araguaina;Juninho;GOL;2004-02-02;BR;E;;;;gerado
+araguaina;Guilherme Teixeira;GOL;2005-02-28;BR;D;;;;gerado
+araguaina;Daniel Pereira;GOL;2001-08-22;BR;D;;;;gerado
+araguaina;Gaúcho;ZAG;2001-08-02;BR;D;;;;gerado
+araguaina;Gui;ZAG;2002-07-06;BR;D;;;;gerado
+araguaina;Gustavo Lima;ZAG;2001-10-11;BR;D;;;;gerado
+araguaina;Anderson Andrade;ZAG;2007-06-23;BR;E;;;;gerado
+araguaina;Felipe Queiroz;LD;2002-11-10;BR;E;;;;gerado
+araguaina;Cauê Bezerra;LD;2001-04-18;BR;E;;;;gerado
+araguaina;Alan Pires;LE;2003-03-14;BR;D;;;;gerado
+araguaina;Nenê;LE;1996-09-04;BR;E;;;;gerado
+araguaina;Samuel Ribeiro;VOL;2004-02-09;BR;D;;;;gerado
+araguaina;Kaio Ferreira;VOL;2001-10-26;BR;D;;;;gerado
+araguaina;Otávio Ribeiro;VOL;1997-03-01;BR;D;;;;gerado
+araguaina;Tinga;MC;2005-05-24;BR;E;;;;gerado
+araguaina;Danilo Cavalcante;MC;2002-03-24;BR;D;;;;gerado
+araguaina;Willian Teixeira;MEI;2002-01-12;BR;E;;;;gerado
+araguaina;Breno Castro;MEI;2004-04-26;BR;D;;;;gerado
+araguaina;Goiano;PD;1996-08-03;BR;E;;;;gerado
+araguaina;Danilo Campos;PD;2002-08-22;BR;E;;;;gerado
+araguaina;Mineiro;PE;2002-11-05;BR;D;;;;gerado
+araguaina;Gustavo Macedo;PE;2005-06-25;BR;D;;;;gerado
+araguaina;Anderson Gomes;ATA;2004-01-17;BR;D;;;;gerado
+araguaina;Eduardo Lima;ATA;2002-08-20;BR;D;;;;gerado
+atletico-cearense;Davi Souza;GOL;2008-07-12;BR;D;;;;gerado
+atletico-cearense;Paulinho;GOL;2003-06-05;BR;D;;;;gerado
+atletico-cearense;João Santos;GOL;2004-04-16;BR;D;;;;gerado
+atletico-cearense;Matheus Dias;ZAG;1998-06-04;BR;E;;;;gerado
+atletico-cearense;Vinícius Dias;ZAG;1999-03-15;BR;D;;;;gerado
+atletico-cearense;Diego Lopes;ZAG;2005-09-24;BR;D;;;;gerado
+atletico-cearense;Alisson Silva;ZAG;1999-08-07;BR;E;;;;gerado
+atletico-cearense;Felipe Castro;LD;2005-04-06;BR;D;;;;gerado
+atletico-cearense;Willian Teixeira;LD;2002-03-14;BR;D;;;;gerado
+atletico-cearense;Matheus Tavares;LE;1999-08-23;BR;E;;;;gerado
+atletico-cearense;Luizinho;LE;2004-02-25;BR;E;;;;gerado
+atletico-cearense;Ramon Nascimento;VOL;2003-04-04;BR;D;;;;gerado
+atletico-cearense;Biel;VOL;2002-09-22;BR;D;;;;gerado
+atletico-cearense;Vinícius Araújo;VOL;2000-06-23;BR;D;;;;gerado
+atletico-cearense;Rodrigo Martins;MC;2000-04-13;BR;D;;;;gerado
+atletico-cearense;Pelezinho;MC;1995-08-17;BR;E;;;;gerado
+atletico-cearense;Nenê;MEI;2006-05-27;BR;E;;;;gerado
+atletico-cearense;Bahia;MEI;2001-11-01;BR;D;;;;gerado
+atletico-cearense;Breno Cavalcante;PD;2006-08-04;BR;E;;;;gerado
+atletico-cearense;Wellington Cardoso;PD;2001-02-05;BR;E;;;;gerado
+atletico-cearense;Gui;PE;2003-07-07;BR;E;;;;gerado
+atletico-cearense;Cearense;PE;1996-09-01;BR;D;;;;gerado
+atletico-cearense;Igor Freitas;ATA;2002-08-28;BR;D;;;;gerado
+atletico-cearense;Everton Monteiro;ATA;2001-04-21;BR;E;;;;gerado
+azuriz;Jonathan Teixeira;GOL;1998-12-07;BR;E;;;;gerado
+azuriz;José Santos;GOL;2006-08-26;BR;D;;;;gerado
+azuriz;Wellington Ferreira;GOL;2002-04-05;BR;D;;;;gerado
+azuriz;Matheus Farias;ZAG;1998-03-09;BR;D;;;;gerado
+azuriz;Willian Moreira;ZAG;2006-09-24;BR;E;;;;gerado
+azuriz;Igor Brito;ZAG;1998-09-17;BR;D;;;;gerado
+azuriz;Cearense;ZAG;2004-10-05;BR;E;;;;gerado
+azuriz;Bahia;LD;2003-07-13;BR;D;;;;gerado
+azuriz;André Freitas;LD;2002-12-18;BR;D;;;;gerado
+azuriz;Jonathan Rocha;LE;2001-01-28;BR;E;;;;gerado
+azuriz;Careca;LE;2002-06-16;BR;E;;;;gerado
+azuriz;Renan Teixeira;VOL;2003-11-12;BR;E;;;;gerado
+azuriz;Lucas Duarte;VOL;2001-08-07;BR;D;;;;gerado
+azuriz;Davi Ribeiro;VOL;2005-09-21;BR;D;;;;gerado
+azuriz;Dudu;MC;2005-12-28;BR;D;;;;gerado
+azuriz;Gustavo Lopes;MC;2002-01-17;BR;D;;;;gerado
+azuriz;Otávio Silva;MEI;2001-09-11;BR;D;;;;gerado
+azuriz;Pernambuco;MEI;2000-10-17;BR;D;;;;gerado
+azuriz;Alisson Nascimento;PD;2002-03-23;BR;E;;;;gerado
+azuriz;Kauã Pereira;PD;2002-05-05;BR;D;;;;gerado
+azuriz;Leonardo Costa;PE;1999-03-02;BR;D;;;;gerado
+azuriz;Gustavo Pereira;PE;2007-04-20;BR;D;;;;gerado
+azuriz;José Rezende;ATA;1998-10-05;BR;D;;;;gerado
+azuriz;Danilo Batista;ATA;2003-04-22;BR;E;;;;gerado
+betim;Marcos Rezende;GOL;2004-08-05;BR;D;;;;gerado
+betim;Ryan Rocha;GOL;2001-08-21;BR;D;;;;gerado
+betim;Pelezinho;GOL;2003-09-24;BR;D;;;;gerado
+betim;Tinga;ZAG;2001-12-02;BR;D;;;;gerado
+betim;Capixaba;ZAG;2002-12-17;BR;D;;;;gerado
+betim;Mineiro;ZAG;2004-01-02;BR;D;;;;gerado
+betim;José Macedo;ZAG;2000-09-02;BR;E;;;;gerado
+betim;Rafael Teixeira;LD;2000-01-08;BR;D;;;;gerado
+betim;Léo;LD;1998-07-20;BR;E;;;;gerado
+betim;Fabinho;LE;1996-04-10;BR;E;;;;gerado
+betim;Kauã Nunes;LE;1999-11-23;BR;E;;;;gerado
+betim;Jefferson Carvalho;VOL;2002-06-25;BR;D;;;;gerado
+betim;Felipe Rocha;VOL;2002-06-23;BR;D;;;;gerado
+betim;Patrick Fonseca;VOL;1998-03-24;BR;D;;;;gerado
+betim;Juan Pinheiro;MC;2003-02-03;BR;D;;;;gerado
+betim;Paraíba;MC;2001-07-06;BR;E;;;;gerado
+betim;Potiguar;MEI;2001-04-04;BR;D;;;;gerado
+betim;Rodrigo Almeida;MEI;1995-12-10;BR;D;;;;gerado
+betim;Biel;PD;2006-02-08;BR;D;;;;gerado
+betim;Pedro Moura;PD;2005-05-06;BR;D;;;;gerado
+betim;Bruno Gomes;PE;2002-03-15;BR;D;;;;gerado
+betim;Leonardo Martins;PE;2005-10-18;BR;D;;;;gerado
+betim;Zé Carlos;ATA;1998-08-02;BR;E;;;;gerado
+betim;Felipe Mendes;ATA;1998-01-08;BR;D;;;;gerado
+blumenau;Pedro Silva;GOL;1997-01-13;BR;D;;;;gerado
+blumenau;Maicon Farias;GOL;2004-10-20;BR;D;;;;gerado
+blumenau;André Andrade;GOL;2000-08-13;BR;D;;;;gerado
+blumenau;Matheus Costa;ZAG;1997-07-28;BR;D;;;;gerado
+blumenau;Leonardo Duarte;ZAG;1997-11-01;BR;E;;;;gerado
+blumenau;Matheus Freitas;ZAG;1998-03-10;BR;D;;;;gerado
+blumenau;André Fonseca;ZAG;2002-06-26;BR;E;;;;gerado
+blumenau;Goiano;LD;1995-10-09;BR;D;;;;gerado
+blumenau;Mineiro;LD;2006-11-27;BR;D;;;;gerado
+blumenau;Luizinho;LE;2003-06-13;BR;E;;;;gerado
+blumenau;Jefferson Batista;LE;2002-03-24;BR;D;;;;gerado
+blumenau;Leonardo Almeida;VOL;1997-10-15;BR;D;;;;gerado
+blumenau;Bruno Martins;VOL;2004-10-19;BR;D;;;;gerado
+blumenau;Cearense;VOL;2003-12-01;BR;D;;;;gerado
+blumenau;Biel;MC;1999-02-26;BR;D;;;;gerado
+blumenau;Cauê Campos;MC;2002-11-22;BR;D;;;;gerado
+blumenau;Danilo Tavares;MEI;2005-12-18;BR;D;;;;gerado
+blumenau;Douglas Pereira;MEI;2007-12-16;BR;D;;;;gerado
+blumenau;Victor Nascimento;PD;2004-06-18;BR;D;;;;gerado
+blumenau;Patrick Brito;PD;2006-03-26;BR;D;;;;gerado
+blumenau;Tiaguinho;PE;1996-04-13;BR;D;;;;gerado
+blumenau;Vitinho;PE;1997-09-13;BR;D;;;;gerado
+blumenau;Juan Brito;ATA;2002-09-07;BR;D;;;;gerado
+blumenau;Toninho;ATA;1995-04-13;BR;D;;;;gerado
+brasiliense;Jonathan Cavalcante;GOL;1999-12-27;BR;D;;;;gerado
+brasiliense;Victor Silva;GOL;2007-07-12;BR;D;;;;gerado
+brasiliense;Gaúcho;GOL;1996-06-25;BR;D;;;;gerado
+brasiliense;Carlos Rezende;ZAG;1999-03-07;BR;D;;;;gerado
+brasiliense;José Gomes;ZAG;1998-12-27;BR;D;;;;gerado
+brasiliense;Breno Teixeira;ZAG;2000-09-03;BR;D;;;;gerado
+brasiliense;Mineiro;ZAG;2001-09-07;BR;D;;;;gerado
+brasiliense;Biel;LD;2001-04-08;BR;E;;;;gerado
+brasiliense;Robinho;LD;2002-07-04;BR;D;;;;gerado
+brasiliense;Pernambuco;LE;2004-12-12;BR;E;;;;gerado
+brasiliense;Tiaguinho;LE;2001-03-19;BR;D;;;;gerado
+brasiliense;Edu;VOL;1999-11-02;BR;D;;;;gerado
+brasiliense;Otávio Moreira;VOL;2003-05-28;BR;D;;;;gerado
+brasiliense;Careca;VOL;2005-05-21;BR;D;;;;gerado
+brasiliense;Otávio Dias;MC;2003-05-07;BR;D;;;;gerado
+brasiliense;Kaká;MC;2002-01-20;BR;D;;;;gerado
+brasiliense;José Monteiro;MEI;2003-08-19;BR;D;;;;gerado
+brasiliense;Wellington Duarte;MEI;2005-07-16;BR;D;;;;gerado
+brasiliense;Anderson Lopes;PD;1994-04-08;BR;E;;;;gerado
+brasiliense;Gui;PD;2003-02-07;BR;E;;;;gerado
+brasiliense;Willian Teixeira;PE;2005-08-07;BR;D;;;;gerado
+brasiliense;Kauã Andrade;PE;2004-01-11;BR;D;;;;gerado
+brasiliense;Paraíba;ATA;1998-08-12;BR;D;;;;gerado
+brasiliense;Baiano;ATA;2004-01-20;BR;D;;;;gerado
+capital;Everton Cardoso;GOL;1994-06-25;BR;D;;;;gerado
+capital;Carlos Brito;GOL;1999-08-27;BR;D;;;;gerado
+capital;André Moura;GOL;1999-11-21;BR;D;;;;gerado
+capital;Pedrinho;ZAG;2003-03-16;BR;D;;;;gerado
+capital;Moisés Batista;ZAG;2004-06-15;BR;E;;;;gerado
+capital;Bruninho;ZAG;2006-02-20;BR;D;;;;gerado
+capital;Matheus Dias;ZAG;2003-07-04;BR;D;;;;gerado
+capital;Cearense;LD;1997-06-15;BR;E;;;;gerado
+capital;Caio Tavares;LD;2008-10-17;BR;D;;;;gerado
+capital;Potiguar;LE;2001-04-28;BR;E;;;;gerado
+capital;Gui;LE;2002-03-19;BR;D;;;;gerado
+capital;Fábio Pires;VOL;2001-02-20;BR;D;;;;gerado
+capital;Paulinho;VOL;2001-05-26;BR;E;;;;gerado
+capital;Ramon Ferreira;VOL;2002-03-27;BR;E;;;;gerado
+capital;Yuri Pereira;MC;2006-02-24;BR;E;;;;gerado
+capital;Rafinha;MC;1997-06-26;BR;D;;;;gerado
+capital;Neto;MEI;2000-08-02;BR;D;;;;gerado
+capital;Jefferson Brito;MEI;1998-11-08;BR;D;;;;gerado
+capital;Wellington Lima;PD;2007-09-15;BR;E;;;;gerado
+capital;Robson Brito;PD;2000-10-10;BR;E;;;;gerado
+capital;Cristiano Nascimento;PE;2001-12-15;BR;D;;;;gerado
+capital;Felipe Barbosa;PE;1994-01-09;BR;D;;;;gerado
+capital;Luizinho;ATA;2006-05-11;BR;D;;;;gerado
+capital;Alan Farias;ATA;2000-04-06;BR;E;;;;gerado
+ceilandia;Careca;GOL;1997-09-11;BR;E;;;;gerado
+ceilandia;Douglas Gomes;GOL;1994-03-16;BR;D;;;;gerado
+ceilandia;Caio Campos;GOL;2001-09-13;BR;E;;;;gerado
+ceilandia;Fábio Lopes;ZAG;1998-10-26;BR;D;;;;gerado
+ceilandia;Luizinho;ZAG;2000-10-15;BR;E;;;;gerado
+ceilandia;Elias Araújo;ZAG;2005-09-28;BR;D;;;;gerado
+ceilandia;Rafinha;ZAG;1999-03-17;BR;D;;;;gerado
+ceilandia;Kaio Melo;LD;1999-02-11;BR;D;;;;gerado
+ceilandia;Marquinhos;LD;2001-09-12;BR;E;;;;gerado
+ceilandia;Gustavo Farias;LE;2001-04-14;BR;E;;;;gerado
+ceilandia;Nathan Santos;LE;2002-04-25;BR;D;;;;gerado
+ceilandia;Luan Souza;VOL;1999-09-02;BR;E;;;;gerado
+ceilandia;Ramon Fonseca;VOL;2003-10-04;BR;D;;;;gerado
+ceilandia;Renan Siqueira;VOL;2001-10-07;BR;E;;;;gerado
+ceilandia;Kauã Moreira;MC;2000-08-03;BR;E;;;;gerado
+ceilandia;Anderson Rocha;MC;2001-06-23;BR;E;;;;gerado
+ceilandia;André Santos;MEI;1999-02-05;BR;D;;;;gerado
+ceilandia;Marcos Rocha;MEI;2001-02-21;BR;E;;;;gerado
+ceilandia;Gui;PD;2004-02-25;BR;E;;;;gerado
+ceilandia;Marcos Cavalcante;PD;2002-11-24;BR;E;;;;gerado
+ceilandia;Yuri Tavares;PE;2000-09-23;BR;D;;;;gerado
+ceilandia;Zé Carlos;PE;2003-04-18;BR;E;;;;gerado
+ceilandia;Pernambuco;ATA;2000-11-18;BR;D;;;;gerado
+ceilandia;Thiago Almeida;ATA;2000-03-12;BR;D;;;;gerado
+central;Gustavo Moreira;LD;2008-12-14;BR;D;;;;gerado
+cse;Erick Souza;GOL;2004-07-10;BR;D;;;;gerado
+cse;Douglas Martins;GOL;1998-08-02;BR;D;;;;gerado
+cse;Robinho;GOL;2006-10-28;BR;E;;;;gerado
+cse;Mineiro;ZAG;2006-04-22;BR;D;;;;gerado
+cse;Capixaba;ZAG;2000-08-14;BR;E;;;;gerado
+cse;Rafael Araújo;ZAG;1999-07-21;BR;D;;;;gerado
+cse;Biel;ZAG;2006-09-20;BR;D;;;;gerado
+cse;Juninho;LD;2000-12-26;BR;D;;;;gerado
+cse;Léo;LD;2003-07-16;BR;D;;;;gerado
+cse;Gui;LE;1998-09-16;BR;E;;;;gerado
+cse;Carlos Ferreira;LE;2003-04-17;BR;E;;;;gerado
+cse;Neto;VOL;2001-04-03;BR;E;;;;gerado
+cse;Ramon Araújo;VOL;2000-06-02;BR;D;;;;gerado
+cse;Henrique Vieira;VOL;1995-01-24;BR;D;;;;gerado
+cse;Guilherme Carvalho;MC;1995-07-27;BR;D;;;;gerado
+cse;Bahia;MC;1996-09-10;BR;D;;;;gerado
+cse;José Cardoso;MEI;2006-07-19;BR;D;;;;gerado
+cse;Wesley Castro;MEI;2000-01-05;BR;D;;;;gerado
+cse;Dudu;PD;2002-06-06;BR;D;;;;gerado
+cse;Caio Rezende;PD;2005-02-12;BR;D;;;;gerado
+cse;Bruno Bezerra;PE;2001-07-11;BR;D;;;;gerado
+cse;Cauê Moura;PE;2005-12-21;BR;D;;;;gerado
+cse;Gabriel Barbosa;ATA;2002-10-17;BR;D;;;;gerado
+cse;Anderson Bezerra;ATA;1998-01-25;BR;E;;;;gerado
+fc-cascavel;Rafinha;GOL;2000-01-04;BR;D;;;;gerado
+fc-cascavel;Erick Freitas;GOL;2003-10-24;BR;D;;;;gerado
+fc-cascavel;Everton Dias;GOL;2002-04-25;BR;E;;;;gerado
+fc-cascavel;Rafael Mendes;ZAG;1999-08-01;BR;D;;;;gerado
+fc-cascavel;Ramon Rocha;ZAG;1999-01-26;BR;D;;;;gerado
+fc-cascavel;Willian Pires;ZAG;1996-03-12;BR;D;;;;gerado
+fc-cascavel;Maicon Nascimento;ZAG;2001-07-02;BR;E;;;;gerado
+fc-cascavel;Guilherme Dias;LD;2005-07-02;BR;D;;;;gerado
+fc-cascavel;Vinícius Almeida;LD;2001-01-07;BR;D;;;;gerado
+fc-cascavel;Toninho;LE;1999-10-13;BR;E;;;;gerado
+fc-cascavel;Jefferson Brito;LE;1999-02-17;BR;D;;;;gerado
+fc-cascavel;Erick Pinheiro;VOL;2006-12-14;BR;E;;;;gerado
+fc-cascavel;Ramon Ribeiro;VOL;2002-12-25;BR;E;;;;gerado
+fc-cascavel;Bruno Fonseca;VOL;2001-02-25;BR;D;;;;gerado
+fc-cascavel;Alan Ferreira;MC;2001-07-27;BR;D;;;;gerado
+fc-cascavel;Capixaba;MC;1999-03-27;BR;D;;;;gerado
+fc-cascavel;Arthur Araújo;MEI;2000-09-23;BR;D;;;;gerado
+fc-cascavel;Jefferson Santos;MEI;2004-03-06;BR;D;;;;gerado
+fc-cascavel;Neto;PD;1998-06-26;BR;E;;;;gerado
+fc-cascavel;Otávio Pereira;PD;2004-10-20;BR;D;;;;gerado
+fc-cascavel;Rodrigo Melo;PE;2001-02-18;BR;D;;;;gerado
+fc-cascavel;Jefferson Campos;PE;2000-07-09;BR;D;;;;gerado
+fc-cascavel;Kauã Pires;ATA;2002-03-24;BR;D;;;;gerado
+fc-cascavel;Ruan Duarte;ATA;2005-01-19;BR;D;;;;gerado
+ferroviario-ce;Jefferson Campos;GOL;2001-11-03;BR;D;;;;gerado
+ferroviario-ce;Yuri Vieira;GOL;1998-05-19;BR;D;;;;gerado
+ferroviario-ce;Tiaguinho;GOL;2002-05-15;BR;D;;;;gerado
+ferroviario-ce;Cristiano Mendes;ZAG;1997-02-10;BR;D;;;;gerado
+ferroviario-ce;Rodrigo Nascimento;ZAG;2005-07-19;BR;D;;;;gerado
+ferroviario-ce;Maicon Cardoso;ZAG;2006-12-28;BR;D;;;;gerado
+ferroviario-ce;Robson Moura;ZAG;2000-08-04;BR;D;;;;gerado
+ferroviario-ce;Anderson Santos;LD;2001-06-05;BR;D;;;;gerado
+ferroviario-ce;Wellington Nunes;LD;2002-12-22;BR;D;;;;gerado
+ferroviario-ce;André Martins;LE;2003-04-22;BR;D;;;;gerado
+ferroviario-ce;Anderson Barbosa;LE;2001-03-27;BR;D;;;;gerado
+ferroviario-ce;Robson Batista;VOL;2004-09-20;BR;D;;;;gerado
+ferroviario-ce;Careca;VOL;2000-02-28;BR;D;;;;gerado
+ferroviario-ce;Otávio Farias;VOL;2004-12-05;BR;E;;;;gerado
+ferroviario-ce;Gui;MC;2000-02-21;BR;D;;;;gerado
+ferroviario-ce;Alisson Fonseca;MC;1996-02-24;BR;D;;;;gerado
+ferroviario-ce;Renan Brito;MEI;2002-04-10;BR;D;;;;gerado
+ferroviario-ce;Erick Nunes;MEI;1996-09-12;BR;D;;;;gerado
+ferroviario-ce;Arthur Gomes;PD;2004-11-23;BR;E;;;;gerado
+ferroviario-ce;André Queiroz;PD;1999-09-03;BR;E;;;;gerado
+ferroviario-ce;José Santos;PE;2001-04-18;BR;D;;;;gerado
+ferroviario-ce;Juan Mendes;PE;2002-02-04;BR;E;;;;gerado
+ferroviario-ce;Edu;ATA;2001-10-09;BR;D;;;;gerado
+ferroviario-ce;Rafinha;ATA;1999-02-21;BR;D;;;;gerado
+fluminense-pi;Capixaba;GOL;2007-01-01;BR;D;;;;gerado
+fluminense-pi;Baiano;GOL;2005-08-01;BR;D;;;;gerado
+fluminense-pi;Cearense;GOL;2001-03-09;BR;D;;;;gerado
+fluminense-pi;Luizinho;ZAG;2003-01-26;BR;D;;;;gerado
+fluminense-pi;Caio Oliveira;ZAG;2000-10-19;BR;D;;;;gerado
+fluminense-pi;Potiguar;ZAG;2006-01-24;BR;D;;;;gerado
+fluminense-pi;Erick Araújo;ZAG;2003-11-14;BR;D;;;;gerado
+fluminense-pi;Tiaguinho;LD;2002-10-13;BR;E;;;;gerado
+fluminense-pi;Paulinho;LD;2005-01-27;BR;D;;;;gerado
+fluminense-pi;Biel;LE;2003-09-03;BR;E;;;;gerado
+fluminense-pi;Wellington Rezende;LE;2005-05-14;BR;E;;;;gerado
+fluminense-pi;Rafael Pinheiro;VOL;1999-12-25;BR;D;;;;gerado
+fluminense-pi;Jonathan Nascimento;VOL;1997-11-04;BR;D;;;;gerado
+fluminense-pi;Renan Rezende;VOL;2001-12-02;BR;D;;;;gerado
+fluminense-pi;Breno Araújo;MC;2003-06-06;BR;E;;;;gerado
+fluminense-pi;Rodrigo Duarte;MC;1998-07-13;BR;D;;;;gerado
+fluminense-pi;Carlos Sales;MEI;1995-11-05;BR;E;;;;gerado
+fluminense-pi;Douglas Barbosa;MEI;2002-04-16;BR;D;;;;gerado
+fluminense-pi;Felipe Silva;PD;2005-06-18;BR;E;;;;gerado
+fluminense-pi;Toninho;PD;2001-11-22;BR;E;;;;gerado
+fluminense-pi;Guilherme Pereira;PE;1999-02-20;BR;E;;;;gerado
+fluminense-pi;Robson Macedo;PE;1997-04-11;BR;E;;;;gerado
+fluminense-pi;Vitinho;ATA;2004-06-19;BR;D;;;;gerado
+fluminense-pi;Robinho;ATA;2003-04-14;BR;D;;;;gerado
+galvez;Caio Pinheiro;GOL;2004-10-26;BR;D;;;;gerado
+galvez;Erick Melo;GOL;1999-09-02;BR;D;;;;gerado
+galvez;Gui;GOL;2006-04-02;BR;D;;;;gerado
+galvez;Careca;ZAG;1998-01-20;BR;E;;;;gerado
+galvez;Carlos Cavalcante;ZAG;2002-12-11;BR;D;;;;gerado
+galvez;Maicon Castro;ZAG;2000-03-06;BR;D;;;;gerado
+galvez;Biel;ZAG;2000-05-13;BR;D;;;;gerado
+galvez;Wellington Freitas;LD;2000-06-23;BR;D;;;;gerado
+galvez;Yuri Tavares;LD;2006-10-12;BR;E;;;;gerado
+galvez;Ryan Ribeiro;LE;2002-03-08;BR;E;;;;gerado
+galvez;Daniel Gomes;LE;2004-05-22;BR;D;;;;gerado
+galvez;Arthur Cavalcante;VOL;1998-04-08;BR;D;;;;gerado
+galvez;Fabinho;VOL;2003-05-09;BR;E;;;;gerado
+galvez;Cauê Ferreira;VOL;1996-12-09;BR;D;;;;gerado
+galvez;Willian Ribeiro;MC;2001-02-21;BR;D;;;;gerado
+galvez;Victor Martins;MC;1995-02-23;BR;E;;;;gerado
+galvez;Yuri Sales;MEI;2001-05-19;BR;D;;;;gerado
+galvez;Ryan Gomes;MEI;2002-04-02;BR;D;;;;gerado
+galvez;Davi Fonseca;PD;2000-04-08;BR;E;;;;gerado
+galvez;Maicon Mendes;PD;2001-12-11;BR;E;;;;gerado
+galvez;Pernambuco;PE;1998-06-02;BR;D;;;;gerado
+galvez;Elias Pinheiro;PE;1995-10-27;BR;E;;;;gerado
+galvez;Eduardo Dias;ATA;2003-04-08;BR;D;;;;gerado
+galvez;Samuel Andrade;ATA;1999-08-12;BR;D;;;;gerado
+gama;Cristiano Siqueira;GOL;2001-12-21;BR;D;;;;gerado
+gama;Anderson Lopes;GOL;2002-02-07;BR;D;;;;gerado
+gama;Marcos Nunes;GOL;2004-05-15;BR;D;;;;gerado
+gama;Neto;ZAG;2005-10-01;BR;D;;;;gerado
+gama;Samuel Assis;ZAG;2007-11-26;BR;D;;;;gerado
+gama;Alisson Moura;ZAG;2000-03-18;BR;E;;;;gerado
+gama;Cearense;ZAG;2005-08-24;BR;D;;;;gerado
+gama;Pernambuco;LD;2001-06-12;BR;E;;;;gerado
+gama;Erick Vieira;LD;2003-11-23;BR;D;;;;gerado
+gama;Gui;LE;1998-12-10;BR;D;;;;gerado
+gama;Otávio Queiroz;LE;2001-07-03;BR;E;;;;gerado
+gama;Ramon Ribeiro;VOL;2004-04-24;BR;D;;;;gerado
+gama;Ryan Melo;VOL;1997-06-14;BR;E;;;;gerado
+gama;Willian Ferreira;VOL;1997-08-22;BR;D;;;;gerado
+gama;Victor Santos;MC;2003-10-09;BR;D;;;;gerado
+gama;Tiaguinho;MC;2005-05-18;BR;D;;;;gerado
+gama;Luan Freitas;MEI;2003-09-04;BR;D;;;;gerado
+gama;Caio Macedo;MEI;1997-02-11;BR;D;;;;gerado
+gama;Tinga;PD;2001-02-26;BR;D;;;;gerado
+gama;Jonathan Dias;PD;2000-02-04;BR;E;;;;gerado
+gama;Gustavo Nunes;PE;2002-03-15;BR;D;;;;gerado
+gama;Goiano;PE;2006-03-27;BR;E;;;;gerado
+gama;Kaio Duarte;ATA;2004-02-07;BR;D;;;;gerado
+gama;Everton Gomes;ATA;2003-10-11;BR;D;;;;gerado
+gas;Ramon Lopes;GOL;1995-05-06;BR;D;;;;gerado
+gas;Careca;GOL;1997-09-11;BR;D;;;;gerado
+gas;André Cavalcante;GOL;2000-07-03;BR;D;;;;gerado
+gas;Ramon Nascimento;ZAG;1996-10-09;BR;D;;;;gerado
+gas;Vinícius Vieira;ZAG;2001-08-18;BR;E;;;;gerado
+gas;Wesley Rezende;ZAG;2000-02-12;BR;D;;;;gerado
+gas;Biel;ZAG;2002-11-21;BR;D;;;;gerado
+gas;Mineiro;LD;1997-10-19;BR;D;;;;gerado
+gas;Maicon Dias;LD;2002-10-08;BR;D;;;;gerado
+gas;Luan Andrade;LE;1996-04-16;BR;E;;;;gerado
+gas;Paraíba;LE;1996-01-18;BR;D;;;;gerado
+gas;Luizinho;VOL;2003-05-11;BR;D;;;;gerado
+gas;Eduardo Monteiro;VOL;2003-04-05;BR;D;;;;gerado
+gas;Everton Pires;VOL;2002-12-23;BR;D;;;;gerado
+gas;Bruninho;MC;2003-09-10;BR;E;;;;gerado
+gas;Gustavo Lopes;MC;2005-09-03;BR;E;;;;gerado
+gas;Pelezinho;MEI;1996-08-11;BR;D;;;;gerado
+gas;Guilherme Lima;MEI;2003-05-12;BR;E;;;;gerado
+gas;Vitinho;PD;2001-06-01;BR;E;;;;gerado
+gas;Davi Costa;PD;2000-06-25;BR;E;;;;gerado
+gas;André Cardoso;PE;1999-08-15;BR;D;;;;gerado
+gas;Didi;PE;2003-06-02;BR;E;;;;gerado
+gas;Zé Carlos;ATA;2002-03-18;BR;D;;;;gerado
+gas;Everton Vieira;ATA;2004-09-05;BR;D;;;;gerado
+gazin-porto-velho;Ruan Araújo;GOL;2005-03-02;BR;D;;;;gerado
+gazin-porto-velho;Elias Oliveira;GOL;1998-03-06;BR;D;;;;gerado
+gazin-porto-velho;Erick Sales;GOL;2000-04-02;BR;D;;;;gerado
+gazin-porto-velho;Guilherme Sales;ZAG;2006-09-05;BR;D;;;;gerado
+gazin-porto-velho;Jefferson Rocha;ZAG;1997-12-25;BR;E;;;;gerado
+gazin-porto-velho;Henrique Queiroz;ZAG;2002-04-22;BR;D;;;;gerado
+gazin-porto-velho;Rafinha;ZAG;2008-09-13;BR;D;;;;gerado
+gazin-porto-velho;Marquinhos;LD;1995-10-19;BR;E;;;;gerado
+gazin-porto-velho;Zé Carlos;LD;2005-04-14;BR;D;;;;gerado
+gazin-porto-velho;Moisés Martins;LE;1998-05-18;BR;D;;;;gerado
+gazin-porto-velho;Moisés Assis;LE;2004-06-01;BR;D;;;;gerado
+gazin-porto-velho;Ramon Moreira;VOL;1997-03-23;BR;D;;;;gerado
+gazin-porto-velho;Samuel Campos;VOL;2002-11-17;BR;E;;;;gerado
+gazin-porto-velho;Ramon Rocha;VOL;2000-12-07;BR;D;;;;gerado
+gazin-porto-velho;Matheus Batista;MC;2000-02-17;BR;D;;;;gerado
+gazin-porto-velho;Kauã Teixeira;MC;2001-09-02;BR;D;;;;gerado
+gazin-porto-velho;Alan Dias;MEI;1997-07-19;BR;D;;;;gerado
+gazin-porto-velho;Moisés Araújo;MEI;1995-02-11;BR;D;;;;gerado
+gazin-porto-velho;Cauê Freitas;PD;2003-11-20;BR;E;;;;gerado
+gazin-porto-velho;Caio Sales;PD;2000-10-21;BR;E;;;;gerado
+gazin-porto-velho;Rafael Nunes;PE;1995-07-13;BR;D;;;;gerado
+gazin-porto-velho;Ramon Nunes;PE;2002-11-14;BR;D;;;;gerado
+gazin-porto-velho;Tinga;ATA;2006-06-03;BR;D;;;;gerado
+gazin-porto-velho;Paulinho;ATA;1998-08-10;BR;D;;;;gerado
+goiatuba;Danilo Barbosa;GOL;2001-02-19;BR;D;;;;gerado
+goiatuba;Baiano;GOL;2002-08-19;BR;D;;;;gerado
+goiatuba;Robson Ferreira;GOL;2001-04-06;BR;D;;;;gerado
+goiatuba;Rafael Costa;ZAG;2002-12-08;BR;D;;;;gerado
+goiatuba;Wesley Pires;ZAG;2000-01-27;BR;E;;;;gerado
+goiatuba;Henrique Freitas;ZAG;2000-12-10;BR;D;;;;gerado
+goiatuba;Kauã Nunes;ZAG;2001-08-23;BR;E;;;;gerado
+goiatuba;Thiago Mendes;LD;1999-11-06;BR;E;;;;gerado
+goiatuba;Biel;LD;1999-02-21;BR;D;;;;gerado
+goiatuba;Tinga;LE;1997-05-25;BR;E;;;;gerado
+goiatuba;Caio Bezerra;LE;2007-09-09;BR;E;;;;gerado
+goiatuba;Robson Macedo;VOL;2004-11-28;BR;E;;;;gerado
+goiatuba;Eduardo Lopes;VOL;2004-01-08;BR;D;;;;gerado
+goiatuba;Luizinho;VOL;2004-04-05;BR;E;;;;gerado
+goiatuba;Robson Carvalho;MC;2006-08-12;BR;E;;;;gerado
+goiatuba;José Cardoso;MC;1996-04-23;BR;D;;;;gerado
+goiatuba;Ruan Freitas;MEI;1999-12-17;BR;D;;;;gerado
+goiatuba;Renan Monteiro;MEI;1999-08-11;BR;D;;;;gerado
+goiatuba;Pernambuco;PD;2007-07-23;BR;E;;;;gerado
+goiatuba;Edu;PD;2006-08-28;BR;E;;;;gerado
+goiatuba;Robson Pires;PE;1996-12-22;BR;D;;;;gerado
+goiatuba;Kaká;PE;2001-12-23;BR;D;;;;gerado
+goiatuba;Jonathan Araújo;ATA;1998-12-14;BR;D;;;;gerado
+goiatuba;Guilherme Barbosa;ATA;1998-11-05;BR;E;;;;gerado
+guapore;Juan Rezende;GOL;2004-09-20;BR;D;;;;gerado
+guapore;Jonathan Cavalcante;GOL;1997-04-03;BR;D;;;;gerado
+guapore;Tinga;GOL;2004-04-23;BR;D;;;;gerado
+guapore;Fábio Castro;ZAG;2001-03-27;BR;E;;;;gerado
+guapore;Careca;ZAG;1997-07-25;BR;D;;;;gerado
+guapore;Matheus Silva;ZAG;1995-02-26;BR;D;;;;gerado
+guapore;Wesley Campos;ZAG;2003-06-11;BR;E;;;;gerado
+guapore;Caio Nascimento;LD;2001-09-15;BR;D;;;;gerado
+guapore;Samuel Pires;LD;2002-05-02;BR;D;;;;gerado
+guapore;Thiago Pires;LE;2003-04-20;BR;D;;;;gerado
+guapore;Robinho;LE;2001-04-15;BR;D;;;;gerado
+guapore;Pernambuco;VOL;2003-09-08;BR;D;;;;gerado
+guapore;Kaká;VOL;1995-11-16;BR;D;;;;gerado
+guapore;Paulinho;VOL;2000-06-19;BR;D;;;;gerado
+guapore;Ramon Andrade;MC;2000-09-05;BR;D;;;;gerado
+guapore;Rafael Macedo;MC;2000-04-27;BR;E;;;;gerado
+guapore;Jonathan Rocha;MEI;2003-08-01;BR;D;;;;gerado
+guapore;Marcos Gomes;MEI;2001-09-08;BR;D;;;;gerado
+guapore;Matheus Pires;PD;1998-07-08;BR;E;;;;gerado
+guapore;Felipe Oliveira;PD;2003-12-09;BR;E;;;;gerado
+guapore;Dudu;PE;2004-11-12;BR;D;;;;gerado
+guapore;Alan Martins;PE;2000-06-02;BR;D;;;;gerado
+guapore;Gustavo Lopes;ATA;2007-03-24;BR;D;;;;gerado
+guapore;Biel;ATA;2002-01-28;BR;D;;;;gerado
+guarany-de-bage;Paraíba;GOL;1997-11-23;BR;D;;;;gerado
+guarany-de-bage;Wellington Melo;GOL;2004-11-15;BR;E;;;;gerado
+guarany-de-bage;Wellington Costa;GOL;2004-05-04;BR;D;;;;gerado
+guarany-de-bage;Wesley Queiroz;ZAG;2000-09-09;BR;D;;;;gerado
+guarany-de-bage;Maranhão;ZAG;2003-09-14;BR;E;;;;gerado
+guarany-de-bage;Tiaguinho;ZAG;1996-12-01;BR;D;;;;gerado
+guarany-de-bage;Goiano;ZAG;1998-12-19;BR;D;;;;gerado
+guarany-de-bage;Diego Ribeiro;LD;1998-11-03;BR;D;;;;gerado
+guarany-de-bage;Eduardo Carvalho;LD;1995-10-02;BR;E;;;;gerado
+guarany-de-bage;Alan Melo;LE;1999-10-13;BR;E;;;;gerado
+guarany-de-bage;João Farias;LE;2004-10-22;BR;E;;;;gerado
+guarany-de-bage;Gui;VOL;2001-09-09;BR;D;;;;gerado
+guarany-de-bage;Juan Martins;VOL;2002-11-17;BR;E;;;;gerado
+guarany-de-bage;Gabriel Nunes;VOL;2004-10-08;BR;D;;;;gerado
+guarany-de-bage;Marquinhos;MC;2000-06-06;BR;D;;;;gerado
+guarany-de-bage;Elias Pereira;MC;2006-02-10;BR;D;;;;gerado
+guarany-de-bage;Rafael Araújo;MEI;2007-08-08;BR;D;;;;gerado
+guarany-de-bage;Luan Silva;MEI;2000-10-03;BR;D;;;;gerado
+guarany-de-bage;Erick Souza;PD;2003-08-10;BR;E;;;;gerado
+guarany-de-bage;Douglas Castro;PD;2008-09-02;BR;E;;;;gerado
+guarany-de-bage;Daniel Melo;PE;1997-01-02;BR;E;;;;gerado
+guarany-de-bage;Cearense;PE;2005-11-03;BR;D;;;;gerado
+guarany-de-bage;Zé Carlos;ATA;2001-04-23;BR;D;;;;gerado
+guarany-de-bage;Caio Pires;ATA;2002-03-08;BR;D;;;;gerado
+humaita;Pelezinho;GOL;2004-06-08;BR;E;;;;gerado
+humaita;Neto;GOL;2002-05-09;BR;D;;;;gerado
+humaita;Biel;GOL;2004-08-04;BR;D;;;;gerado
+humaita;Rafael Melo;ZAG;2003-08-17;BR;D;;;;gerado
+humaita;João Castro;ZAG;2003-10-04;BR;D;;;;gerado
+humaita;Arthur Farias;ZAG;1998-07-04;BR;D;;;;gerado
+humaita;Caio Ribeiro;ZAG;2000-11-01;BR;E;;;;gerado
+humaita;Dudu;LD;2005-05-13;BR;D;;;;gerado
+humaita;Kauã Cardoso;LD;2005-09-16;BR;D;;;;gerado
+humaita;Wesley Araújo;LE;2001-04-04;BR;D;;;;gerado
+humaita;Diego Fonseca;LE;1996-12-17;BR;E;;;;gerado
+humaita;Wesley Sales;VOL;1995-03-17;BR;D;;;;gerado
+humaita;José Queiroz;VOL;2004-09-18;BR;E;;;;gerado
+humaita;Gustavo Ribeiro;VOL;2001-08-04;BR;D;;;;gerado
+humaita;Juninho;MC;2001-10-13;BR;D;;;;gerado
+humaita;Wesley Pinheiro;MC;2007-11-05;BR;D;;;;gerado
+humaita;Fábio Carvalho;MEI;2002-01-04;BR;D;;;;gerado
+humaita;Tinga;MEI;1997-07-27;BR;D;;;;gerado
+humaita;Baiano;PD;1996-10-22;BR;E;;;;gerado
+humaita;Robson Moura;PD;1997-04-13;BR;D;;;;gerado
+humaita;Vinícius Nunes;PE;2005-10-13;BR;D;;;;gerado
+humaita;Alan Moura;PE;2001-09-13;BR;D;;;;gerado
+humaita;Anderson Mendes;ATA;2002-10-08;BR;D;;;;gerado
+humaita;Léo;ATA;2001-01-02;BR;D;;;;gerado
+iape;Juninho;GOL;2004-06-21;BR;D;;;;gerado
+iape;Jonathan Pires;GOL;2003-11-16;BR;E;;;;gerado
+iape;Bruno Mendes;GOL;1998-09-27;BR;D;;;;gerado
+iape;Careca;ZAG;2005-05-08;BR;D;;;;gerado
+iape;Gustavo Moreira;ZAG;2000-12-04;BR;D;;;;gerado
+iape;Zé Carlos;ZAG;1999-11-05;BR;D;;;;gerado
+iape;Yuri Ribeiro;ZAG;2008-09-17;BR;E;;;;gerado
+iape;Rafael Mendes;LD;1996-07-14;BR;D;;;;gerado
+iape;Guilherme Araújo;LD;1996-06-03;BR;E;;;;gerado
+iape;Alan Campos;LE;2007-06-11;BR;E;;;;gerado
+iape;Vinícius Oliveira;LE;1999-02-11;BR;E;;;;gerado
+iape;Jonathan Souza;VOL;2008-05-16;BR;E;;;;gerado
+iape;Diego Queiroz;VOL;2002-09-16;BR;D;;;;gerado
+iape;Biel;VOL;1998-01-08;BR;E;;;;gerado
+iape;Pernambuco;MC;1995-01-28;BR;D;;;;gerado
+iape;Vitinho;MC;2001-12-27;BR;D;;;;gerado
+iape;Jefferson Assis;MEI;2002-01-28;BR;D;;;;gerado
+iape;Moisés Brito;MEI;2002-10-01;BR;D;;;;gerado
+iape;Daniel Souza;PD;2008-01-22;BR;E;;;;gerado
+iape;Léo;PD;2003-03-10;BR;E;;;;gerado
+iape;Pedro Melo;PE;2000-08-25;BR;D;;;;gerado
+iape;Kaká;PE;1996-01-06;BR;D;;;;gerado
+iape;Nathan Moura;ATA;2000-02-08;BR;D;;;;gerado
+iape;Douglas Rocha;ATA;2002-04-18;BR;D;;;;gerado
+iguatu;Ryan Sales;GOL;2002-01-28;BR;E;;;;gerado
+iguatu;Nenê;GOL;2005-03-01;BR;D;;;;gerado
+iguatu;Henrique Castro;GOL;1999-10-11;BR;D;;;;gerado
+iguatu;Maranhão;ZAG;2002-05-06;BR;D;;;;gerado
+iguatu;Erick Cavalcante;ZAG;2000-04-12;BR;E;;;;gerado
+iguatu;Ryan Castro;ZAG;1997-05-10;BR;D;;;;gerado
+iguatu;Elias Almeida;ZAG;2003-05-16;BR;D;;;;gerado
+iguatu;Kauã Costa;LD;2003-10-02;BR;D;;;;gerado
+iguatu;Cauê Siqueira;LD;1999-10-06;BR;D;;;;gerado
+iguatu;Gustavo Queiroz;LE;2004-12-13;BR;E;;;;gerado
+iguatu;Moisés Rezende;LE;2001-01-15;BR;E;;;;gerado
+iguatu;Didi;VOL;2001-05-23;BR;D;;;;gerado
+iguatu;Cearense;VOL;2000-02-07;BR;D;;;;gerado
+iguatu;Bahia;VOL;2001-07-05;BR;D;;;;gerado
+iguatu;André Dias;MC;2002-06-06;BR;E;;;;gerado
+iguatu;Pedrinho;MC;2000-01-07;BR;D;;;;gerado
+iguatu;Everton Macedo;MEI;1999-05-24;BR;D;;;;gerado
+iguatu;Wellington Almeida;MEI;2000-04-04;BR;E;;;;gerado
+iguatu;Breno Cavalcante;PD;2002-08-03;BR;E;;;;gerado
+iguatu;Juan Batista;PD;2005-05-13;BR;E;;;;gerado
+iguatu;Felipe Silva;PE;2000-09-26;BR;D;;;;gerado
+iguatu;Gabriel Pinheiro;PE;2004-07-09;BR;D;;;;gerado
+iguatu;Ramon Pires;ATA;2001-01-28;BR;D;;;;gerado
+iguatu;Yuri Lima;ATA;1998-06-24;BR;D;;;;gerado
+imperatriz;João Castro;GOL;1997-07-10;BR;D;;;;gerado
+imperatriz;Cearense;GOL;1996-07-09;BR;D;;;;gerado
+imperatriz;Bahia;GOL;2008-12-03;BR;D;;;;gerado
+imperatriz;Moisés Nunes;ZAG;2000-02-26;BR;D;;;;gerado
+imperatriz;Leonardo Cavalcante;ZAG;2005-07-23;BR;D;;;;gerado
+imperatriz;Caio Farias;ZAG;2001-01-06;BR;D;;;;gerado
+imperatriz;Kaká;ZAG;2005-02-27;BR;D;;;;gerado
+imperatriz;Kaio Lopes;LD;2000-01-03;BR;E;;;;gerado
+imperatriz;Breno Araújo;LD;2000-11-03;BR;D;;;;gerado
+imperatriz;Edu;LE;2000-03-21;BR;E;;;;gerado
+imperatriz;Igor Campos;LE;1999-04-23;BR;E;;;;gerado
+imperatriz;Alan Tavares;VOL;1995-02-25;BR;D;;;;gerado
+imperatriz;Goiano;VOL;1998-02-09;BR;D;;;;gerado
+imperatriz;Wellington Castro;VOL;2001-08-03;BR;D;;;;gerado
+imperatriz;Leonardo Nascimento;MC;1997-01-25;BR;D;;;;gerado
+imperatriz;Eduardo Melo;MC;2000-11-10;BR;D;;;;gerado
+imperatriz;Douglas Assis;MEI;1998-08-16;BR;D;;;;gerado
+imperatriz;Pelezinho;MEI;2000-11-17;BR;D;;;;gerado
+imperatriz;Ruan Costa;PD;2000-11-24;BR;E;;;;gerado
+imperatriz;Henrique Duarte;PD;1996-10-16;BR;E;;;;gerado
+imperatriz;Kaio Costa;PE;2007-03-15;BR;D;;;;gerado
+imperatriz;Careca;PE;2000-12-05;BR;D;;;;gerado
+imperatriz;Diego Sales;ATA;2000-04-03;BR;E;;;;gerado
+imperatriz;Igor Cavalcante;ATA;2000-03-26;BR;E;;;;gerado
+independencia;Gustavo Ribeiro;GOL;2003-01-16;BR;D;;;;gerado
+independencia;Cristiano Nunes;GOL;1999-09-27;BR;D;;;;gerado
+independencia;Biel;GOL;2003-07-13;BR;D;;;;gerado
+independencia;Maicon Silva;ZAG;1997-02-24;BR;D;;;;gerado
+independencia;Danilo Pinheiro;ZAG;2001-01-16;BR;D;;;;gerado
+independencia;Fabinho;ZAG;2002-11-22;BR;D;;;;gerado
+independencia;Maicon Teixeira;ZAG;2001-11-27;BR;E;;;;gerado
+independencia;Jonathan Martins;LD;2001-06-10;BR;D;;;;gerado
+independencia;Gaúcho;LD;2001-11-28;BR;D;;;;gerado
+independencia;Patrick Souza;LE;2003-07-26;BR;E;;;;gerado
+independencia;Cristiano Lima;LE;2004-09-12;BR;D;;;;gerado
+independencia;Henrique Rezende;VOL;1999-09-26;BR;D;;;;gerado
+independencia;Edu;VOL;1997-07-11;BR;D;;;;gerado
+independencia;Henrique Queiroz;VOL;2001-04-23;BR;E;;;;gerado
+independencia;Carlos Duarte;MC;2000-07-10;BR;D;;;;gerado
+independencia;Diego Costa;MC;2000-05-14;BR;D;;;;gerado
+independencia;Otávio Oliveira;MEI;1997-08-02;BR;D;;;;gerado
+independencia;Kauã Teixeira;MEI;2006-11-11;BR;E;;;;gerado
+independencia;Igor Teixeira;PD;2007-06-26;BR;E;;;;gerado
+independencia;Baiano;PD;2001-12-08;BR;E;;;;gerado
+independencia;Victor Dias;PE;1997-01-22;BR;D;;;;gerado
+independencia;Gui;PE;1999-07-21;BR;D;;;;gerado
+independencia;Moisés Pinheiro;ATA;2001-03-02;BR;D;;;;gerado
+independencia;Maicon Barbosa;ATA;2001-11-23;BR;E;;;;gerado
+inhumas;Wellington Teixeira;GOL;2005-06-24;BR;D;;;;gerado
+inhumas;Daniel Oliveira;GOL;2006-04-04;BR;D;;;;gerado
+inhumas;Luizinho;GOL;1997-08-26;BR;D;;;;gerado
+inhumas;Guilherme Gomes;ZAG;1999-09-10;BR;E;;;;gerado
+inhumas;Yuri Nunes;ZAG;1999-03-23;BR;D;;;;gerado
+inhumas;Kaio Melo;ZAG;2005-08-27;BR;D;;;;gerado
+inhumas;Rodrigo Campos;ZAG;2004-11-09;BR;D;;;;gerado
+inhumas;Juan Ferreira;LD;2003-08-20;BR;D;;;;gerado
+inhumas;Leonardo Silva;LD;2005-06-06;BR;E;;;;gerado
+inhumas;Robinho;LE;2001-02-08;BR;E;;;;gerado
+inhumas;Yuri Santos;LE;2003-12-04;BR;E;;;;gerado
+inhumas;Baiano;VOL;2002-07-09;BR;D;;;;gerado
+inhumas;Pernambuco;VOL;1999-07-23;BR;D;;;;gerado
+inhumas;Tiaguinho;VOL;2004-08-01;BR;D;;;;gerado
+inhumas;Breno Santos;MC;1998-12-15;BR;D;;;;gerado
+inhumas;Lucas Bezerra;MC;1998-08-25;BR;D;;;;gerado
+inhumas;Bahia;MEI;2001-03-14;BR;D;;;;gerado
+inhumas;Wellington Martins;MEI;1997-03-15;BR;D;;;;gerado
+inhumas;Biel;PD;2003-06-20;BR;E;;;;gerado
+inhumas;Eduardo Siqueira;PD;2000-03-17;BR;E;;;;gerado
+inhumas;Fábio Costa;PE;1999-06-04;BR;D;;;;gerado
+inhumas;Samuel Martins;PE;2002-02-27;BR;E;;;;gerado
+inhumas;Renan Queiroz;ATA;1999-05-17;BR;D;;;;gerado
+inhumas;Igor Assis;ATA;2001-06-09;BR;D;;;;gerado
+ivinhema;Yuri Costa;GOL;1997-08-08;BR;D;;;;gerado
+ivinhema;Nathan Nascimento;GOL;1997-07-11;BR;E;;;;gerado
+ivinhema;Gustavo Pereira;GOL;2002-01-01;BR;D;;;;gerado
+ivinhema;Nenê;ZAG;2003-12-17;BR;D;;;;gerado
+ivinhema;Paraíba;ZAG;1998-01-13;BR;D;;;;gerado
+ivinhema;Zé Carlos;ZAG;2002-10-17;BR;D;;;;gerado
+ivinhema;Kaká;ZAG;2003-06-22;BR;D;;;;gerado
+ivinhema;Jefferson Lima;LD;2003-01-08;BR;D;;;;gerado
+ivinhema;Wesley Ribeiro;LD;2004-09-26;BR;D;;;;gerado
+ivinhema;Alisson Almeida;LE;2000-04-20;BR;E;;;;gerado
+ivinhema;Breno Teixeira;LE;2000-10-25;BR;E;;;;gerado
+ivinhema;Eduardo Batista;VOL;2003-10-07;BR;D;;;;gerado
+ivinhema;Wellington Lopes;VOL;1997-09-04;BR;D;;;;gerado
+ivinhema;Guilherme Carvalho;VOL;1999-03-12;BR;D;;;;gerado
+ivinhema;Danilo Gomes;MC;2002-01-15;BR;D;;;;gerado
+ivinhema;Ramon Fonseca;MC;1996-01-07;BR;D;;;;gerado
+ivinhema;Tiaguinho;MEI;2000-10-18;BR;E;;;;gerado
+ivinhema;Vitinho;MEI;2002-03-07;BR;D;;;;gerado
+ivinhema;Alan Rocha;PD;2001-03-03;BR;E;;;;gerado
+ivinhema;Marcos Carvalho;PD;2001-07-26;BR;E;;;;gerado
+ivinhema;Gustavo Teixeira;PE;2005-08-23;BR;E;;;;gerado
+ivinhema;Rodrigo Brito;PE;2005-06-06;BR;D;;;;gerado
+ivinhema;Samuel Mendes;ATA;2002-12-22;BR;D;;;;gerado
+ivinhema;Leonardo Dias;ATA;2004-01-09;BR;E;;;;gerado
+jacuipense;José Lima;GOL;2007-08-09;BR;E;;;;gerado
+jacuipense;Gustavo Gomes;GOL;2004-06-08;BR;E;;;;gerado
+jacuipense;Jefferson Pires;GOL;2005-06-05;BR;D;;;;gerado
+jacuipense;Jefferson Oliveira;ZAG;2001-11-17;BR;D;;;;gerado
+jacuipense;Wesley Farias;ZAG;2006-05-09;BR;D;;;;gerado
+jacuipense;Douglas Ribeiro;ZAG;1998-09-04;BR;E;;;;gerado
+jacuipense;Leonardo Barbosa;ZAG;2000-02-10;BR;D;;;;gerado
+jacuipense;Léo;LD;2002-02-11;BR;D;;;;gerado
+jacuipense;Juninho;LD;2002-11-23;BR;D;;;;gerado
+jacuipense;Alan Lima;LE;2003-05-07;BR;E;;;;gerado
+jacuipense;Samuel Nunes;LE;2004-01-05;BR;D;;;;gerado
+jacuipense;Arthur Lopes;VOL;2000-08-06;BR;E;;;;gerado
+jacuipense;Dudu;VOL;2000-09-21;BR;D;;;;gerado
+jacuipense;Diego Bezerra;VOL;2007-07-19;BR;E;;;;gerado
+jacuipense;Willian Santos;MC;2004-07-22;BR;D;;;;gerado
+jacuipense;Pelezinho;MC;2000-03-19;BR;E;;;;gerado
+jacuipense;Elias Pereira;MEI;2008-10-05;BR;D;;;;gerado
+jacuipense;André Fonseca;MEI;1998-07-11;BR;D;;;;gerado
+jacuipense;Edu;PD;2006-12-21;BR;E;;;;gerado
+jacuipense;Henrique Souza;PD;2002-03-04;BR;E;;;;gerado
+jacuipense;Paraíba;PE;2001-06-06;BR;D;;;;gerado
+jacuipense;Ryan Vieira;PE;1999-10-16;BR;E;;;;gerado
+jacuipense;Gustavo Pinheiro;ATA;2005-05-07;BR;D;;;;gerado
+jacuipense;Otávio Moura;ATA;2003-04-01;BR;D;;;;gerado
+juazeirense;Nathan Freitas;GOL;2000-05-11;BR;D;;;;gerado
+juazeirense;Victor Castro;GOL;2002-04-19;BR;D;;;;gerado
+juazeirense;Alan Assis;GOL;1999-06-06;BR;E;;;;gerado
+juazeirense;Fabinho;ZAG;2006-04-24;BR;D;;;;gerado
+juazeirense;Victor Teixeira;ZAG;1999-06-07;BR;E;;;;gerado
+juazeirense;Wellington Oliveira;ZAG;2002-08-19;BR;E;;;;gerado
+juazeirense;Tiaguinho;ZAG;2002-07-16;BR;D;;;;gerado
+juazeirense;Henrique Melo;LD;1995-10-07;BR;D;;;;gerado
+juazeirense;Douglas Vieira;LD;1999-12-02;BR;D;;;;gerado
+juazeirense;Bahia;LE;2001-09-27;BR;E;;;;gerado
+juazeirense;Maicon Rezende;LE;2001-06-04;BR;E;;;;gerado
+juazeirense;Douglas Fonseca;VOL;2000-05-01;BR;D;;;;gerado
+juazeirense;Patrick Farias;VOL;1994-07-27;BR;D;;;;gerado
+juazeirense;Paulinho;VOL;2007-10-17;BR;D;;;;gerado
+juazeirense;Elias Queiroz;MC;2000-04-07;BR;E;;;;gerado
+juazeirense;Renan Pereira;MC;1997-07-06;BR;E;;;;gerado
+juazeirense;Juan Rocha;MEI;2002-01-01;BR;D;;;;gerado
+juazeirense;Wesley Queiroz;MEI;2003-10-16;BR;D;;;;gerado
+juazeirense;Patrick Mendes;PD;2005-06-13;BR;E;;;;gerado
+juazeirense;José Almeida;PD;2001-04-05;BR;E;;;;gerado
+juazeirense;Alisson Lopes;PE;2003-11-27;BR;D;;;;gerado
+juazeirense;Cauê Macedo;PE;1996-02-12;BR;D;;;;gerado
+juazeirense;Nathan Pereira;ATA;2003-04-06;BR;D;;;;gerado
+juazeirense;Mineiro;ATA;1999-11-01;BR;D;;;;gerado
+lagarto;Jonathan Moura;GOL;2004-12-10;BR;D;;;;gerado
+lagarto;Kauã Moreira;GOL;1999-06-13;BR;D;;;;gerado
+lagarto;André Vieira;GOL;2000-12-16;BR;D;;;;gerado
+lagarto;José Lopes;ZAG;2000-06-03;BR;D;;;;gerado
+lagarto;Luizinho;ZAG;2003-04-27;BR;E;;;;gerado
+lagarto;Paulinho;ZAG;2003-01-17;BR;D;;;;gerado
+lagarto;Yuri Assis;ZAG;2000-12-02;BR;D;;;;gerado
+lagarto;Jonathan Monteiro;LD;2003-06-27;BR;D;;;;gerado
+lagarto;Pernambuco;LD;1995-11-16;BR;D;;;;gerado
+lagarto;Lucas Tavares;LE;1997-01-25;BR;E;;;;gerado
+lagarto;Ruan Ferreira;LE;2002-02-16;BR;E;;;;gerado
+lagarto;Robson Souza;VOL;1999-10-08;BR;D;;;;gerado
+lagarto;Baiano;VOL;1999-11-14;BR;D;;;;gerado
+lagarto;Edu;VOL;2001-06-21;BR;D;;;;gerado
+lagarto;Luan Dias;MC;2007-01-17;BR;D;;;;gerado
+lagarto;Willian Pinheiro;MC;2002-06-17;BR;D;;;;gerado
+lagarto;Felipe Bezerra;MEI;2006-11-02;BR;D;;;;gerado
+lagarto;José Batista;MEI;2004-04-28;BR;D;;;;gerado
+lagarto;Fabinho;PD;1997-09-20;BR;E;;;;gerado
+lagarto;Didi;PD;2000-06-07;BR;E;;;;gerado
+lagarto;Yuri Costa;PE;1997-02-16;BR;D;;;;gerado
+lagarto;Henrique Almeida;PE;2001-03-01;BR;E;;;;gerado
+lagarto;Arthur Duarte;ATA;1999-12-23;BR;D;;;;gerado
+lagarto;Diego Macedo;ATA;2004-09-06;BR;D;;;;gerado
+laguna;João Castro;GOL;2002-02-10;BR;D;;;;gerado
+laguna;Bruninho;GOL;1996-05-17;BR;E;;;;gerado
+laguna;Ramon Dias;GOL;2001-01-27;BR;D;;;;gerado
+laguna;Breno Pereira;ZAG;1998-11-26;BR;E;;;;gerado
+laguna;Otávio Rezende;ZAG;1998-04-24;BR;D;;;;gerado
+laguna;Marquinhos;ZAG;1995-09-16;BR;D;;;;gerado
+laguna;Rafael Rezende;ZAG;2000-05-25;BR;D;;;;gerado
+laguna;Fabinho;LD;2006-02-10;BR;E;;;;gerado
+laguna;Gustavo Duarte;LD;2002-11-15;BR;E;;;;gerado
+laguna;Ruan Barbosa;LE;2002-08-13;BR;D;;;;gerado
+laguna;Nathan Santos;LE;2003-10-24;BR;E;;;;gerado
+laguna;Gui;VOL;2000-12-22;BR;D;;;;gerado
+laguna;Robinho;VOL;2000-06-22;BR;D;;;;gerado
+laguna;Gaúcho;VOL;2001-04-17;BR;D;;;;gerado
+laguna;Matheus Moreira;MC;2002-01-15;BR;D;;;;gerado
+laguna;Dudu;MC;2006-12-01;BR;D;;;;gerado
+laguna;Ruan Silva;MEI;2001-08-04;BR;D;;;;gerado
+laguna;Victor Pereira;MEI;2000-09-15;BR;D;;;;gerado
+laguna;André Nunes;PD;2002-02-09;BR;E;;;;gerado
+laguna;Eduardo Assis;PD;2005-04-16;BR;D;;;;gerado
+laguna;Vinícius Castro;PE;2008-12-04;BR;D;;;;gerado
+laguna;Danilo Silva;PE;2000-09-23;BR;D;;;;gerado
+laguna;Breno Rezende;ATA;2004-07-23;BR;D;;;;gerado
+laguna;Fábio Tavares;ATA;2003-02-20;BR;D;;;;gerado
+luverdense;Ruan Lima;GOL;2003-08-01;BR;D;;;;gerado
+luverdense;Dudu;GOL;2002-02-21;BR;D;;;;gerado
+luverdense;Thiago Rocha;GOL;2000-10-21;BR;D;;;;gerado
+luverdense;Victor Queiroz;ZAG;2007-08-09;BR;E;;;;gerado
+luverdense;Kauã Pires;ZAG;1998-06-18;BR;D;;;;gerado
+luverdense;Jonathan Dias;ZAG;2005-06-19;BR;D;;;;gerado
+luverdense;Bruninho;ZAG;2000-04-25;BR;D;;;;gerado
+luverdense;Willian Lopes;LD;2001-10-10;BR;D;;;;gerado
+luverdense;Lucas Batista;LD;2001-08-08;BR;D;;;;gerado
+luverdense;Luizinho;LE;2005-05-28;BR;D;;;;gerado
+luverdense;Tinga;LE;1998-02-18;BR;D;;;;gerado
+luverdense;Rafael Batista;VOL;2002-02-26;BR;D;;;;gerado
+luverdense;Cearense;VOL;1996-10-18;BR;D;;;;gerado
+luverdense;João Teixeira;VOL;1998-11-09;BR;D;;;;gerado
+luverdense;Capixaba;MC;1998-10-02;BR;D;;;;gerado
+luverdense;Cristiano Siqueira;MC;2001-05-15;BR;E;;;;gerado
+luverdense;Wellington Freitas;MEI;2007-09-27;BR;D;;;;gerado
+luverdense;Alan Moreira;MEI;2000-09-25;BR;E;;;;gerado
+luverdense;Baiano;PD;2001-04-16;BR;D;;;;gerado
+luverdense;Arthur Pereira;PD;1999-03-25;BR;E;;;;gerado
+luverdense;Juninho;PE;2000-04-24;BR;D;;;;gerado
+luverdense;Ruan Mendes;PE;2004-07-26;BR;D;;;;gerado
+luverdense;Samuel Moreira;ATA;2007-01-24;BR;D;;;;gerado
+luverdense;Luan Rocha;ATA;1995-08-21;BR;D;;;;gerado
+madureira;Samuel Pinheiro;GOL;1997-10-04;BR;D;;;;gerado
+maguary-pe;Willian Batista;GOL;2004-09-13;BR;D;;;;gerado
+maguary-pe;Wellington Macedo;GOL;1999-08-26;BR;D;;;;gerado
+maguary-pe;Arthur Rocha;GOL;2003-10-25;BR;D;;;;gerado
+maguary-pe;Dudu;ZAG;1999-08-08;BR;D;;;;gerado
+maguary-pe;Vitinho;ZAG;2003-05-05;BR;D;;;;gerado
+maguary-pe;Guilherme Araújo;ZAG;2000-11-02;BR;D;;;;gerado
+maguary-pe;Alisson Sales;ZAG;2004-02-19;BR;D;;;;gerado
+maguary-pe;Pedrinho;LD;1999-06-13;BR;E;;;;gerado
+maguary-pe;Wesley Fonseca;LD;2007-09-03;BR;E;;;;gerado
+maguary-pe;Kauã Vieira;LE;2001-12-02;BR;E;;;;gerado
+maguary-pe;Patrick Macedo;LE;1999-02-13;BR;D;;;;gerado
+maguary-pe;Bruno Rezende;VOL;2002-10-15;BR;D;;;;gerado
+maguary-pe;Gustavo Carvalho;VOL;2000-04-26;BR;D;;;;gerado
+maguary-pe;Neto;VOL;1998-07-19;BR;D;;;;gerado
+maguary-pe;Guilherme Melo;MC;2007-01-11;BR;D;;;;gerado
+maguary-pe;Wellington Carvalho;MC;2004-05-12;BR;D;;;;gerado
+maguary-pe;Yuri Ferreira;MEI;1999-11-18;BR;D;;;;gerado
+maguary-pe;Potiguar;MEI;2002-05-15;BR;E;;;;gerado
+maguary-pe;Gabriel Gomes;PD;1998-07-13;BR;E;;;;gerado
+maguary-pe;Caio Teixeira;PD;2002-01-25;BR;E;;;;gerado
+maguary-pe;Danilo Lima;PE;2001-12-10;BR;D;;;;gerado
+maguary-pe;Davi Tavares;PE;1998-02-05;BR;D;;;;gerado
+maguary-pe;Maranhão;ATA;1998-07-26;BR;D;;;;gerado
+maguary-pe;Luan Dias;ATA;2001-10-08;BR;E;;;;gerado
+manauara;Vinícius Sales;GOL;1997-11-12;BR;E;;;;gerado
+manauara;Everton Freitas;GOL;1998-03-03;BR;E;;;;gerado
+manauara;Luan Monteiro;GOL;2000-09-11;BR;E;;;;gerado
+manauara;Leonardo Martins;ZAG;1998-12-23;BR;E;;;;gerado
+manauara;Maranhão;ZAG;1998-02-11;BR;D;;;;gerado
+manauara;Rodrigo Andrade;ZAG;2002-08-09;BR;D;;;;gerado
+manauara;Gabriel Monteiro;ZAG;1997-01-17;BR;D;;;;gerado
+manauara;Otávio Bezerra;LD;1994-11-15;BR;E;;;;gerado
+manauara;Nathan Batista;LD;2000-10-01;BR;D;;;;gerado
+manauara;Pelezinho;LE;1996-10-19;BR;E;;;;gerado
+manauara;Otávio Campos;LE;1997-08-17;BR;E;;;;gerado
+manauara;Wesley Queiroz;VOL;1999-09-14;BR;D;;;;gerado
+manauara;Otávio Tavares;VOL;2003-02-04;BR;E;;;;gerado
+manauara;Vitinho;VOL;1997-10-04;BR;E;;;;gerado
+manauara;Wesley Teixeira;MC;2002-03-18;BR;E;;;;gerado
+manauara;Paraíba;MC;2005-10-07;BR;E;;;;gerado
+manauara;Gabriel Castro;MEI;2008-11-19;BR;D;;;;gerado
+manauara;João Andrade;MEI;1998-06-08;BR;D;;;;gerado
+manauara;Rodrigo Macedo;PD;2002-01-03;BR;E;;;;gerado
+manauara;Vinícius Queiroz;PD;1996-07-03;BR;E;;;;gerado
+manauara;Robinho;PE;1997-02-24;BR;E;;;;gerado
+manauara;Guilherme Oliveira;PE;2002-04-10;BR;D;;;;gerado
+manauara;Careca;ATA;2000-04-07;BR;E;;;;gerado
+manauara;Nenê;ATA;1998-12-28;BR;D;;;;gerado
+manaus;Eduardo Campos;GOL;2002-11-16;BR;E;;;;gerado
+manaus;Alisson Andrade;GOL;2001-07-11;BR;D;;;;gerado
+manaus;Gaúcho;GOL;1997-02-17;BR;E;;;;gerado
+manaus;Ryan Freitas;ZAG;2000-01-16;BR;D;;;;gerado
+manaus;Elias Rezende;ZAG;2000-08-18;BR;D;;;;gerado
+manaus;Luan Souza;ZAG;2001-03-28;BR;E;;;;gerado
+manaus;Alan Pereira;ZAG;1999-02-24;BR;D;;;;gerado
+manaus;Maicon Fonseca;LD;2003-06-12;BR;E;;;;gerado
+manaus;Robinho;LD;2001-12-06;BR;D;;;;gerado
+manaus;Daniel Vieira;LE;2006-11-12;BR;E;;;;gerado
+manaus;Goiano;LE;1998-02-14;BR;E;;;;gerado
+manaus;Pedro Moreira;VOL;2005-08-24;BR;D;;;;gerado
+manaus;Robson Araújo;VOL;2008-12-08;BR;D;;;;gerado
+manaus;Lucas Lima;VOL;1999-02-07;BR;E;;;;gerado
+manaus;Igor Assis;MC;2001-11-13;BR;D;;;;gerado
+manaus;José Tavares;MC;2005-08-14;BR;D;;;;gerado
+manaus;Ramon Pires;MEI;2004-11-01;BR;D;;;;gerado
+manaus;Diego Carvalho;MEI;2005-01-01;BR;D;;;;gerado
+manaus;Careca;PD;1999-02-21;BR;D;;;;gerado
+manaus;Alisson Teixeira;PD;2004-07-28;BR;E;;;;gerado
+manaus;Kauã Cavalcante;PE;1996-08-22;BR;E;;;;gerado
+manaus;Edu;PE;2006-01-03;BR;D;;;;gerado
+manaus;Tinga;ATA;2005-06-10;BR;D;;;;gerado
+manaus;Otávio Pereira;ATA;2003-06-20;BR;D;;;;gerado
+maracana-ce;Nathan Rezende;GOL;2004-06-18;BR;D;;;;gerado
+maracana-ce;Rafael Assis;GOL;2002-01-09;BR;D;;;;gerado
+maracana-ce;Fábio Siqueira;GOL;2003-04-04;BR;D;;;;gerado
+maracana-ce;Caio Campos;ZAG;1996-04-25;BR;E;;;;gerado
+maracana-ce;Davi Oliveira;ZAG;2004-09-08;BR;D;;;;gerado
+maracana-ce;Breno Macedo;ZAG;2005-04-03;BR;D;;;;gerado
+maracana-ce;Wesley Oliveira;ZAG;2002-10-17;BR;D;;;;gerado
+maracana-ce;Luizinho;LD;1998-07-27;BR;D;;;;gerado
+maracana-ce;Robson Souza;LD;2000-06-16;BR;E;;;;gerado
+maracana-ce;Caio Vieira;LE;1996-06-25;BR;E;;;;gerado
+maracana-ce;Renan Costa;LE;2003-06-10;BR;E;;;;gerado
+maracana-ce;Wesley Castro;VOL;2002-08-18;BR;D;;;;gerado
+maracana-ce;Bahia;VOL;2005-10-16;BR;D;;;;gerado
+maracana-ce;Eduardo Barbosa;VOL;2001-02-11;BR;E;;;;gerado
+maracana-ce;Danilo Farias;MC;1998-04-23;BR;D;;;;gerado
+maracana-ce;Fabinho;MC;1997-12-19;BR;E;;;;gerado
+maracana-ce;Alisson Barbosa;MEI;1995-03-13;BR;E;;;;gerado
+maracana-ce;Gaúcho;MEI;1996-10-25;BR;D;;;;gerado
+maracana-ce;Guilherme Siqueira;PD;1998-11-12;BR;E;;;;gerado
+maracana-ce;Fábio Rezende;PD;1996-06-27;BR;E;;;;gerado
+maracana-ce;Ryan Pereira;PE;1996-05-11;BR;D;;;;gerado
+maracana-ce;Goiano;PE;1999-02-10;BR;D;;;;gerado
+maracana-ce;Maranhão;ATA;2002-11-23;BR;D;;;;gerado
+maracana-ce;Cearense;ATA;2001-06-19;BR;D;;;;gerado
+mixto;Nenê;GOL;2004-10-20;BR;D;;;;gerado
+mixto;Pernambuco;GOL;1999-01-20;BR;D;;;;gerado
+mixto;Nathan Tavares;GOL;1997-11-10;BR;E;;;;gerado
+mixto;João Carvalho;ZAG;1998-10-05;BR;D;;;;gerado
+mixto;João Pereira;ZAG;1998-02-04;BR;E;;;;gerado
+mixto;Léo;ZAG;2004-10-27;BR;D;;;;gerado
+mixto;Potiguar;ZAG;1998-04-25;BR;E;;;;gerado
+mixto;Cauê Mendes;LD;1998-06-12;BR;D;;;;gerado
+mixto;Gui;LD;2006-05-25;BR;D;;;;gerado
+mixto;Guilherme Pires;LE;2000-08-27;BR;E;;;;gerado
+mixto;Diego Costa;LE;2003-11-22;BR;E;;;;gerado
+mixto;Victor Andrade;VOL;2005-08-21;BR;D;;;;gerado
+mixto;Igor Dias;VOL;2001-02-06;BR;D;;;;gerado
+mixto;Alan Queiroz;VOL;2004-01-01;BR;D;;;;gerado
+mixto;Marcos Lima;MC;1996-08-20;BR;D;;;;gerado
+mixto;Paraíba;MC;2005-05-07;BR;D;;;;gerado
+mixto;Bahia;MEI;2000-10-24;BR;D;;;;gerado
+mixto;Leonardo Almeida;MEI;1998-12-09;BR;D;;;;gerado
+mixto;Dudu;PD;2002-11-08;BR;E;;;;gerado
+mixto;Kaká;PD;2004-09-22;BR;E;;;;gerado
+mixto;Pelezinho;PE;2000-10-01;BR;D;;;;gerado
+mixto;Breno Silva;PE;2000-10-10;BR;D;;;;gerado
+mixto;Caio Vieira;ATA;2005-06-05;BR;D;;;;gerado
+mixto;Ruan Santos;ATA;2000-06-16;BR;D;;;;gerado
+monte-roraima;Yuri Assis;GOL;2001-08-18;BR;D;;;;gerado
+monte-roraima;Paulinho;GOL;2002-11-19;BR;D;;;;gerado
+monte-roraima;Renan Barbosa;GOL;2004-09-08;BR;E;;;;gerado
+monte-roraima;Erick Brito;ZAG;2004-06-22;BR;E;;;;gerado
+monte-roraima;Felipe Carvalho;ZAG;2007-03-12;BR;D;;;;gerado
+monte-roraima;Douglas Campos;ZAG;2003-06-04;BR;D;;;;gerado
+monte-roraima;Guilherme Freitas;ZAG;2005-02-20;BR;D;;;;gerado
+monte-roraima;Gustavo Batista;LD;2005-08-16;BR;D;;;;gerado
+monte-roraima;Fabinho;LD;2005-03-05;BR;D;;;;gerado
+monte-roraima;Dudu;LE;2002-07-28;BR;D;;;;gerado
+monte-roraima;Patrick Moreira;LE;1998-03-28;BR;D;;;;gerado
+monte-roraima;Pernambuco;VOL;2003-08-17;BR;D;;;;gerado
+monte-roraima;Gabriel Costa;VOL;1994-08-04;BR;D;;;;gerado
+monte-roraima;Wesley Nascimento;VOL;2000-06-26;BR;E;;;;gerado
+monte-roraima;Caio Rocha;MC;2006-11-15;BR;D;;;;gerado
+monte-roraima;Rafinha;MC;2005-08-27;BR;D;;;;gerado
+monte-roraima;Luizinho;MEI;2004-05-12;BR;D;;;;gerado
+monte-roraima;Baiano;MEI;1998-11-05;BR;D;;;;gerado
+monte-roraima;Diego Lopes;PD;2003-07-18;BR;E;;;;gerado
+monte-roraima;Anderson Duarte;PD;1998-01-13;BR;E;;;;gerado
+monte-roraima;João Pinheiro;PE;2000-01-26;BR;D;;;;gerado
+monte-roraima;Potiguar;PE;2004-01-24;BR;D;;;;gerado
+monte-roraima;Diego Duarte;ATA;1999-04-04;BR;D;;;;gerado
+monte-roraima;Mineiro;ATA;2002-09-22;BR;E;;;;gerado
+moto-club;Paulinho;GOL;2000-02-06;BR;E;;;;gerado
+moto-club;Elias Cardoso;GOL;2007-07-11;BR;D;;;;gerado
+moto-club;Victor Duarte;GOL;1999-03-16;BR;D;;;;gerado
+moto-club;Maranhão;ZAG;2006-05-27;BR;E;;;;gerado
+moto-club;Douglas Moreira;ZAG;2007-02-21;BR;E;;;;gerado
+moto-club;Gabriel Oliveira;ZAG;2005-11-17;BR;D;;;;gerado
+moto-club;Ramon Araújo;ZAG;2002-10-20;BR;E;;;;gerado
+moto-club;Dudu;LD;2000-02-14;BR;D;;;;gerado
+moto-club;Jefferson Batista;LD;1998-10-19;BR;E;;;;gerado
+moto-club;Renan Lima;LE;2000-01-23;BR;E;;;;gerado
+moto-club;Pedro Cavalcante;LE;1998-03-03;BR;E;;;;gerado
+moto-club;Kaká;VOL;2001-12-03;BR;D;;;;gerado
+moto-club;Alisson Pereira;VOL;1998-04-27;BR;D;;;;gerado
+moto-club;Renan Barbosa;VOL;2002-04-17;BR;D;;;;gerado
+moto-club;Cristiano Costa;MC;2000-05-24;BR;D;;;;gerado
+moto-club;Cristiano Ribeiro;MC;2003-11-07;BR;E;;;;gerado
+moto-club;André Lopes;MEI;2006-09-23;BR;E;;;;gerado
+moto-club;Eduardo Duarte;MEI;2007-10-14;BR;D;;;;gerado
+moto-club;Douglas Melo;PD;2005-04-03;BR;E;;;;gerado
+moto-club;Robinho;PD;2007-08-23;BR;E;;;;gerado
+moto-club;Ruan Assis;PE;2004-03-25;BR;E;;;;gerado
+moto-club;Cauê Nunes;PE;1996-09-15;BR;D;;;;gerado
+moto-club;Luizinho;ATA;2006-12-21;BR;D;;;;gerado
+moto-club;Maicon Dias;ATA;2003-07-06;BR;D;;;;gerado
+nacional-am;Gabriel Batista;GOL;2000-09-13;BR;D;;;;gerado
+nacional-am;Douglas Martins;GOL;2005-08-28;BR;D;;;;gerado
+nacional-am;Dudu;GOL;2002-10-08;BR;D;;;;gerado
+nacional-am;André Santos;ZAG;2003-12-28;BR;D;;;;gerado
+nacional-am;Gui;ZAG;2006-11-01;BR;D;;;;gerado
+nacional-am;Nathan Barbosa;ZAG;2002-09-17;BR;D;;;;gerado
+nacional-am;Elias Teixeira;ZAG;2006-01-02;BR;E;;;;gerado
+nacional-am;Nathan Castro;LD;1998-02-04;BR;D;;;;gerado
+nacional-am;Robinho;LD;2004-02-24;BR;D;;;;gerado
+nacional-am;Kauã Rezende;LE;2001-11-21;BR;E;;;;gerado
+nacional-am;Kauã Castro;LE;1998-01-25;BR;E;;;;gerado
+nacional-am;Daniel Moreira;VOL;2003-08-09;BR;D;;;;gerado
+nacional-am;Kaio Costa;VOL;2003-06-07;BR;D;;;;gerado
+nacional-am;Gaúcho;VOL;2001-08-21;BR;D;;;;gerado
+nacional-am;Pedrinho;MC;1999-09-12;BR;D;;;;gerado
+nacional-am;Elias Monteiro;MC;2004-02-27;BR;D;;;;gerado
+nacional-am;Wellington Carvalho;MEI;2001-12-15;BR;D;;;;gerado
+nacional-am;Vitinho;MEI;2004-11-04;BR;E;;;;gerado
+nacional-am;Everton Dias;PD;2001-04-22;BR;D;;;;gerado
+nacional-am;Pelezinho;PD;2003-04-14;BR;E;;;;gerado
+nacional-am;Arthur Teixeira;PE;2003-08-02;BR;D;;;;gerado
+nacional-am;Leonardo Siqueira;PE;1999-06-02;BR;D;;;;gerado
+nacional-am;Everton Mendes;ATA;1995-10-14;BR;D;;;;gerado
+nacional-am;Diego Cavalcante;ATA;2002-10-26;BR;D;;;;gerado
+nova-iguacu;Paulinho;GOL;2003-11-14;BR;D;;;;gerado
+nova-iguacu;Pedro Assis;GOL;1996-09-22;BR;D;;;;gerado
+nova-iguacu;Dudu;GOL;1994-02-18;BR;E;;;;gerado
+nova-iguacu;Igor Pires;ZAG;2001-12-11;BR;D;;;;gerado
+nova-iguacu;André Siqueira;ZAG;2002-02-17;BR;D;;;;gerado
+nova-iguacu;Otávio Pinheiro;ZAG;2002-12-03;BR;E;;;;gerado
+nova-iguacu;Rodrigo Dias;ZAG;1999-07-05;BR;E;;;;gerado
+nova-iguacu;Gaúcho;LD;1998-08-16;BR;D;;;;gerado
+nova-iguacu;Igor Carvalho;LD;2003-10-20;BR;D;;;;gerado
+nova-iguacu;Mineiro;LE;1999-11-18;BR;E;;;;gerado
+nova-iguacu;Fábio Moura;LE;2006-03-14;BR;E;;;;gerado
+nova-iguacu;Ryan Campos;VOL;2002-02-20;BR;D;;;;gerado
+nova-iguacu;Ruan Oliveira;VOL;2002-08-11;BR;E;;;;gerado
+nova-iguacu;Robinho;VOL;2005-08-20;BR;D;;;;gerado
+nova-iguacu;Thiago Moreira;MC;2001-08-09;BR;D;;;;gerado
+nova-iguacu;Gustavo Siqueira;MC;1996-05-11;BR;D;;;;gerado
+nova-iguacu;Thiago Almeida;MEI;1998-02-15;BR;D;;;;gerado
+nova-iguacu;Douglas Duarte;MEI;2002-12-17;BR;D;;;;gerado
+nova-iguacu;Vinícius Fonseca;PD;2003-10-02;BR;E;;;;gerado
+nova-iguacu;André Batista;PD;2002-08-28;BR;E;;;;gerado
+nova-iguacu;Bruno Brito;PE;2006-12-11;BR;D;;;;gerado
+nova-iguacu;Ramon Vieira;PE;2000-01-11;BR;D;;;;gerado
+nova-iguacu;Jonathan Campos;ATA;2006-01-18;BR;D;;;;gerado
+nova-iguacu;Alan Brito;ATA;2004-04-26;BR;D;;;;gerado
+operario-ceov;João Pinheiro;GOL;1998-08-19;BR;D;;;;gerado
+operario-ceov;Jonathan Gomes;GOL;2003-12-04;BR;D;;;;gerado
+operario-ceov;Yuri Duarte;GOL;2002-07-04;BR;D;;;;gerado
+operario-ceov;Alan Ferreira;ZAG;1998-08-10;BR;D;;;;gerado
+operario-ceov;Juninho;ZAG;2002-04-20;BR;D;;;;gerado
+operario-ceov;Fábio Moreira;ZAG;1999-07-10;BR;D;;;;gerado
+operario-ceov;Felipe Batista;ZAG;2004-01-06;BR;D;;;;gerado
+operario-ceov;Ryan Moura;LD;2005-08-03;BR;D;;;;gerado
+operario-ceov;Baiano;LD;2000-11-19;BR;E;;;;gerado
+operario-ceov;Ryan Monteiro;LE;1996-02-16;BR;E;;;;gerado
+operario-ceov;Alan Pereira;LE;2002-03-06;BR;E;;;;gerado
+operario-ceov;Caio Tavares;VOL;2004-02-26;BR;D;;;;gerado
+operario-ceov;Maicon Macedo;VOL;2000-04-07;BR;D;;;;gerado
+operario-ceov;Daniel Fonseca;VOL;1995-06-17;BR;D;;;;gerado
+operario-ceov;Zé Carlos;MC;2001-06-14;BR;E;;;;gerado
+operario-ceov;Thiago Pires;MC;2000-10-28;BR;D;;;;gerado
+operario-ceov;Dudu;MEI;1999-11-18;BR;D;;;;gerado
+operario-ceov;Robson Rocha;MEI;2000-11-19;BR;D;;;;gerado
+operario-ceov;Breno Lopes;PD;1997-09-03;BR;E;;;;gerado
+operario-ceov;Paraíba;PD;2002-02-19;BR;E;;;;gerado
+operario-ceov;Caio Teixeira;PE;1998-05-09;BR;D;;;;gerado
+operario-ceov;Marcos Ribeiro;PE;2002-10-03;BR;D;;;;gerado
+operario-ceov;Kaio Andrade;ATA;2001-06-23;BR;D;;;;gerado
+operario-ceov;Bruno Moreira;ATA;1996-08-12;BR;D;;;;gerado
+operario-ms;Otávio Rocha;GOL;1998-06-27;BR;D;;;;gerado
+operario-ms;Diego Carvalho;GOL;1999-09-14;BR;D;;;;gerado
+operario-ms;Davi Monteiro;GOL;1998-03-09;BR;D;;;;gerado
+operario-ms;Jefferson Carvalho;ZAG;2002-08-11;BR;D;;;;gerado
+operario-ms;Carlos Ferreira;ZAG;2004-05-01;BR;D;;;;gerado
+operario-ms;Edu;ZAG;1996-11-14;BR;D;;;;gerado
+operario-ms;Robinho;ZAG;2000-10-26;BR;E;;;;gerado
+operario-ms;Cearense;LD;2006-06-06;BR;D;;;;gerado
+operario-ms;Potiguar;LD;2004-04-10;BR;E;;;;gerado
+operario-ms;Ruan Castro;LE;2001-12-27;BR;E;;;;gerado
+operario-ms;Jefferson Mendes;LE;2002-03-09;BR;E;;;;gerado
+operario-ms;Matheus Souza;VOL;2000-03-24;BR;D;;;;gerado
+operario-ms;Pelezinho;VOL;2005-09-15;BR;E;;;;gerado
+operario-ms;Felipe Fonseca;VOL;1996-03-08;BR;D;;;;gerado
+operario-ms;Pedro Cardoso;MC;2002-09-28;BR;D;;;;gerado
+operario-ms;Nathan Melo;MC;2001-03-21;BR;E;;;;gerado
+operario-ms;Kauã Costa;MEI;2005-10-01;BR;D;;;;gerado
+operario-ms;Danilo Silva;MEI;1995-07-24;BR;D;;;;gerado
+operario-ms;Guilherme Bezerra;PD;2004-02-10;BR;E;;;;gerado
+operario-ms;Caio Monteiro;PD;2001-08-09;BR;E;;;;gerado
+operario-ms;Danilo Melo;PE;2001-11-14;BR;E;;;;gerado
+operario-ms;Pedro Souza;PE;1999-08-23;BR;D;;;;gerado
+operario-ms;Yuri Queiroz;ATA;2000-11-09;BR;E;;;;gerado
+operario-ms;Douglas Gomes;ATA;2007-12-01;BR;D;;;;gerado
+oratorio;Douglas Carvalho;GOL;2004-07-09;BR;D;;;;gerado
+oratorio;Thiago Silva;GOL;2000-03-14;BR;D;;;;gerado
+oratorio;Douglas Araújo;GOL;1999-02-04;BR;D;;;;gerado
+oratorio;Igor Melo;ZAG;2003-04-25;BR;D;;;;gerado
+oratorio;Cristiano Rocha;ZAG;1997-02-02;BR;D;;;;gerado
+oratorio;Gustavo Macedo;ZAG;2003-03-15;BR;E;;;;gerado
+oratorio;Léo;ZAG;1996-09-16;BR;D;;;;gerado
+oratorio;Breno Gomes;LD;2000-08-25;BR;D;;;;gerado
+oratorio;Everton Macedo;LD;1996-02-28;BR;E;;;;gerado
+oratorio;Capixaba;LE;2002-12-28;BR;D;;;;gerado
+oratorio;José Lopes;LE;1999-04-07;BR;E;;;;gerado
+oratorio;Bahia;VOL;2005-01-25;BR;D;;;;gerado
+oratorio;Juninho;VOL;2006-09-18;BR;D;;;;gerado
+oratorio;Luan Bezerra;VOL;2004-12-13;BR;D;;;;gerado
+oratorio;Arthur Lima;MC;2004-10-10;BR;D;;;;gerado
+oratorio;Luizinho;MC;2001-02-28;BR;D;;;;gerado
+oratorio;Bruno Duarte;MEI;1996-09-02;BR;D;;;;gerado
+oratorio;Danilo Moreira;MEI;1994-04-14;BR;D;;;;gerado
+oratorio;Alisson Martins;PD;2000-11-22;BR;D;;;;gerado
+oratorio;Rodrigo Brito;PD;2002-10-27;BR;E;;;;gerado
+oratorio;Gustavo Cardoso;PE;2000-10-03;BR;D;;;;gerado
+oratorio;Daniel Souza;PE;2000-08-13;BR;D;;;;gerado
+oratorio;Pernambuco;ATA;1998-09-03;BR;D;;;;gerado
+oratorio;Bruninho;ATA;2000-07-01;BR;E;;;;gerado
+parnahyba;Wesley Melo;GOL;2002-12-04;BR;D;;;;gerado
+parnahyba;Dudu;GOL;2003-11-08;BR;D;;;;gerado
+parnahyba;Zé Carlos;GOL;2006-06-17;BR;D;;;;gerado
+parnahyba;Willian Fonseca;ZAG;1996-05-20;BR;E;;;;gerado
+parnahyba;Eduardo Tavares;ZAG;1998-10-21;BR;D;;;;gerado
+parnahyba;Luan Moura;ZAG;2000-03-11;BR;D;;;;gerado
+parnahyba;Robinho;ZAG;1995-11-26;BR;E;;;;gerado
+parnahyba;Fabinho;LD;2001-07-27;BR;D;;;;gerado
+parnahyba;Pedrinho;LD;2001-10-24;BR;D;;;;gerado
+parnahyba;Cearense;LE;2000-04-06;BR;E;;;;gerado
+parnahyba;Patrick Brito;LE;2003-12-03;BR;D;;;;gerado
+parnahyba;Anderson Oliveira;VOL;1998-09-26;BR;D;;;;gerado
+parnahyba;Paulinho;VOL;2000-04-22;BR;D;;;;gerado
+parnahyba;Eduardo Nunes;VOL;2005-04-11;BR;D;;;;gerado
+parnahyba;Kaio Tavares;MC;1999-01-20;BR;D;;;;gerado
+parnahyba;Pelezinho;MC;2000-01-17;BR;D;;;;gerado
+parnahyba;Ramon Lima;MEI;2005-01-11;BR;D;;;;gerado
+parnahyba;Jonathan Costa;MEI;2002-08-16;BR;D;;;;gerado
+parnahyba;Maranhão;PD;2003-09-11;BR;E;;;;gerado
+parnahyba;Gaúcho;PD;2003-04-08;BR;D;;;;gerado
+parnahyba;Guilherme Pereira;PE;1996-12-17;BR;D;;;;gerado
+parnahyba;Lucas Dias;PE;1997-09-15;BR;D;;;;gerado
+parnahyba;Careca;ATA;2000-06-14;BR;E;;;;gerado
+parnahyba;Samuel Freitas;ATA;2005-06-28;BR;D;;;;gerado
+piaui;Wesley Lima;GOL;1997-02-03;BR;D;;;;gerado
+piaui;Zé Carlos;GOL;2005-05-26;BR;D;;;;gerado
+piaui;Carlos Fonseca;GOL;2008-07-05;BR;D;;;;gerado
+piaui;Leonardo Rocha;ZAG;2001-12-14;BR;D;;;;gerado
+piaui;Rafinha;ZAG;1998-10-19;BR;D;;;;gerado
+piaui;Kaio Macedo;ZAG;2004-11-19;BR;D;;;;gerado
+piaui;João Cavalcante;ZAG;2001-03-11;BR;D;;;;gerado
+piaui;Bruno Andrade;LD;2003-01-13;BR;D;;;;gerado
+piaui;Mineiro;LD;2003-11-26;BR;E;;;;gerado
+piaui;Everton Moura;LE;2002-11-13;BR;E;;;;gerado
+piaui;Patrick Cardoso;LE;1997-03-15;BR;E;;;;gerado
+piaui;Tinga;VOL;2001-08-18;BR;D;;;;gerado
+piaui;Luan Costa;VOL;2002-10-11;BR;D;;;;gerado
+piaui;Everton Rezende;VOL;2005-01-04;BR;D;;;;gerado
+piaui;Victor Campos;MC;1997-02-19;BR;E;;;;gerado
+piaui;Gustavo Rezende;MC;2000-11-27;BR;E;;;;gerado
+piaui;Vinícius Rezende;MEI;1998-07-21;BR;E;;;;gerado
+piaui;Renan Nascimento;MEI;2006-10-19;BR;D;;;;gerado
+piaui;Ruan Ferreira;PD;1995-09-21;BR;E;;;;gerado
+piaui;Rafael Gomes;PD;2005-04-08;BR;D;;;;gerado
+piaui;Juan Almeida;PE;1998-07-05;BR;D;;;;gerado
+piaui;Careca;PE;1998-09-22;BR;D;;;;gerado
+piaui;Vinícius Lopes;ATA;2003-07-18;BR;D;;;;gerado
+piaui;Kaká;ATA;2002-12-21;BR;E;;;;gerado
+porto-ba;Samuel Martins;GOL;2002-04-07;BR;D;;;;gerado
+porto-ba;Willian Rezende;GOL;2002-06-05;BR;D;;;;gerado
+porto-ba;Rodrigo Almeida;GOL;1998-07-17;BR;D;;;;gerado
+porto-ba;Gustavo Barbosa;ZAG;2003-06-06;BR;D;;;;gerado
+porto-ba;Samuel Cardoso;ZAG;2006-04-14;BR;D;;;;gerado
+porto-ba;Alan Castro;ZAG;1998-08-18;BR;D;;;;gerado
+porto-ba;Yuri Teixeira;ZAG;2001-10-14;BR;D;;;;gerado
+porto-ba;Jonathan Freitas;LD;2002-12-06;BR;D;;;;gerado
+porto-ba;Renan Sales;LD;2004-01-13;BR;D;;;;gerado
+porto-ba;Ruan Mendes;LE;1999-07-12;BR;E;;;;gerado
+porto-ba;Biel;LE;2004-07-16;BR;E;;;;gerado
+porto-ba;Gui;VOL;1996-09-21;BR;D;;;;gerado
+porto-ba;Cauê Tavares;VOL;1999-04-14;BR;E;;;;gerado
+porto-ba;Douglas Cardoso;VOL;2001-02-28;BR;D;;;;gerado
+porto-ba;Dudu;MC;1997-03-22;BR;D;;;;gerado
+porto-ba;Vitinho;MC;2002-04-21;BR;D;;;;gerado
+porto-ba;Patrick Vieira;MEI;1997-03-19;BR;D;;;;gerado
+porto-ba;Nathan Costa;MEI;2003-06-04;BR;D;;;;gerado
+porto-ba;Kauã Siqueira;PD;2007-12-08;BR;D;;;;gerado
+porto-ba;Igor Melo;PD;1998-12-06;BR;E;;;;gerado
+porto-ba;Maicon Assis;PE;2004-05-16;BR;D;;;;gerado
+porto-ba;Danilo Moura;PE;2004-07-18;BR;D;;;;gerado
+porto-ba;Daniel Vieira;ATA;2000-12-05;BR;D;;;;gerado
+porto-ba;Rodrigo Pinheiro;ATA;2003-10-04;BR;D;;;;gerado
+portuguesa-sp;Wesley Tavares;GOL;1997-07-02;BR;E;;;;gerado
+portuguesa-sp;Juninho;LD;1997-08-20;BR;D;;;;gerado
+portuguesa-sp;Rafael Dias;LD;2003-08-07;BR;E;;;;gerado
+portuguesa-sp;André Campos;LE;2004-09-07;BR;E;;;;gerado
+portuguesa-sp;Pedro Fonseca;LE;2005-06-24;BR;D;;;;gerado
+portuguesa-sp;Victor Oliveira;VOL;2005-09-05;BR;D;;;;gerado
+portuguesa-sp;Willian Pinheiro;VOL;2000-10-25;BR;D;;;;gerado
+pouso-alegre;Tinga;GOL;2002-08-17;BR;D;;;;gerado
+pouso-alegre;José Assis;GOL;1998-04-07;BR;E;;;;gerado
+pouso-alegre;Ramon Assis;GOL;1995-09-08;BR;E;;;;gerado
+pouso-alegre;Pedro Teixeira;ZAG;2000-10-01;BR;D;;;;gerado
+pouso-alegre;Gui;ZAG;1997-06-18;BR;D;;;;gerado
+pouso-alegre;Rafinha;ZAG;2003-11-10;BR;D;;;;gerado
+pouso-alegre;Alan Rocha;ZAG;2003-07-28;BR;D;;;;gerado
+pouso-alegre;Nenê;LD;2007-05-04;BR;D;;;;gerado
+pouso-alegre;Maranhão;LD;2002-07-01;BR;D;;;;gerado
+pouso-alegre;Wesley Cardoso;LE;2005-10-20;BR;E;;;;gerado
+pouso-alegre;Fábio Bezerra;LE;1998-11-04;BR;E;;;;gerado
+pouso-alegre;Goiano;VOL;2003-04-01;BR;D;;;;gerado
+pouso-alegre;Bruninho;VOL;2001-08-01;BR;E;;;;gerado
+pouso-alegre;Wesley Farias;VOL;2006-08-08;BR;D;;;;gerado
+pouso-alegre;Alisson Siqueira;MC;1997-02-05;BR;D;;;;gerado
+pouso-alegre;Luan Santos;MC;2001-03-10;BR;E;;;;gerado
+pouso-alegre;Pernambuco;MEI;1999-05-18;BR;D;;;;gerado
+pouso-alegre;Juninho;MEI;2004-12-07;BR;D;;;;gerado
+pouso-alegre;Robinho;PD;2005-07-22;BR;E;;;;gerado
+pouso-alegre;Caio Martins;PD;2002-03-23;BR;E;;;;gerado
+pouso-alegre;Arthur Vieira;PE;2002-07-09;BR;D;;;;gerado
+pouso-alegre;Eduardo Siqueira;PE;2000-12-10;BR;D;;;;gerado
+pouso-alegre;Matheus Nunes;ATA;2004-12-03;BR;D;;;;gerado
+pouso-alegre;Neto;ATA;2000-02-12;BR;D;;;;gerado
+primavera-ac;Juninho;GOL;2003-01-02;BR;D;;;;gerado
+primavera-ac;Pedro Macedo;GOL;2004-10-01;BR;D;;;;gerado
+primavera-ac;Rafael Sales;GOL;2004-04-05;BR;D;;;;gerado
+primavera-ac;Pernambuco;ZAG;1999-04-13;BR;D;;;;gerado
+primavera-ac;Jefferson Cavalcante;ZAG;1997-02-01;BR;D;;;;gerado
+primavera-ac;Breno Batista;ZAG;2006-10-25;BR;D;;;;gerado
+primavera-ac;Carlos Nascimento;ZAG;1997-08-14;BR;D;;;;gerado
+primavera-ac;Everton Nunes;LD;2001-09-22;BR;D;;;;gerado
+primavera-ac;Willian Martins;LD;2003-02-18;BR;D;;;;gerado
+primavera-ac;José Almeida;LE;2001-02-13;BR;E;;;;gerado
+primavera-ac;Cauê Cardoso;LE;2001-06-09;BR;E;;;;gerado
+primavera-ac;Kaká;VOL;2001-08-13;BR;D;;;;gerado
+primavera-ac;Diego Siqueira;VOL;1997-07-22;BR;D;;;;gerado
+primavera-ac;Fábio Queiroz;VOL;2004-10-06;BR;D;;;;gerado
+primavera-ac;Victor Freitas;MC;2001-07-08;BR;D;;;;gerado
+primavera-ac;Kaio Sales;MC;2001-05-03;BR;D;;;;gerado
+primavera-ac;Baiano;MEI;2001-11-17;BR;E;;;;gerado
+primavera-ac;Thiago Costa;MEI;2001-01-13;BR;D;;;;gerado
+primavera-ac;Jefferson Macedo;PD;2002-04-23;BR;D;;;;gerado
+primavera-ac;Jonathan Barbosa;PD;2003-08-18;BR;E;;;;gerado
+primavera-ac;Douglas Almeida;PE;1999-01-26;BR;D;;;;gerado
+primavera-ac;Felipe Fonseca;PE;2005-12-05;BR;D;;;;gerado
+primavera-ac;Careca;ATA;2005-01-27;BR;D;;;;gerado
+primavera-ac;Didi;ATA;2001-05-28;BR;D;;;;gerado
+real-noroeste;José Bezerra;GOL;1998-01-20;BR;D;;;;gerado
+real-noroeste;Anderson Almeida;GOL;1998-10-09;BR;D;;;;gerado
+real-noroeste;Baiano;GOL;1998-07-10;BR;D;;;;gerado
+real-noroeste;Gustavo Silva;ZAG;2003-03-24;BR;D;;;;gerado
+real-noroeste;Paraíba;ZAG;2003-05-27;BR;D;;;;gerado
+real-noroeste;Alisson Santos;ZAG;2007-07-07;BR;D;;;;gerado
+real-noroeste;Gui;ZAG;2003-04-03;BR;D;;;;gerado
+real-noroeste;Kaká;LD;2001-11-11;BR;D;;;;gerado
+real-noroeste;Juan Siqueira;LD;2006-08-20;BR;D;;;;gerado
+real-noroeste;Otávio Farias;LE;2003-12-23;BR;E;;;;gerado
+real-noroeste;Fábio Andrade;LE;2000-08-03;BR;E;;;;gerado
+real-noroeste;Davi Castro;VOL;2001-03-08;BR;D;;;;gerado
+real-noroeste;Bruninho;VOL;1998-04-08;BR;D;;;;gerado
+real-noroeste;Anderson Macedo;VOL;2001-03-01;BR;D;;;;gerado
+real-noroeste;Samuel Souza;MC;1999-04-14;BR;E;;;;gerado
+real-noroeste;Ramon Ferreira;MC;1999-11-23;BR;D;;;;gerado
+real-noroeste;Henrique Castro;MEI;1998-03-02;BR;D;;;;gerado
+real-noroeste;Diego Gomes;MEI;1998-09-25;BR;E;;;;gerado
+real-noroeste;Rodrigo Santos;PD;2000-03-23;BR;E;;;;gerado
+real-noroeste;André Barbosa;PD;2003-04-17;BR;E;;;;gerado
+real-noroeste;João Rezende;PE;2001-11-21;BR;D;;;;gerado
+real-noroeste;Samuel Freitas;PE;2005-11-16;BR;D;;;;gerado
+real-noroeste;Ruan Assis;ATA;2005-10-10;BR;E;;;;gerado
+real-noroeste;Victor Bezerra;ATA;1999-03-06;BR;D;;;;gerado
+rio-branco;Lucas Oliveira;GOL;2001-11-13;BR;D;;;;gerado
+rio-branco;Luan Bezerra;GOL;1999-08-23;BR;E;;;;gerado
+rio-branco;José Cardoso;GOL;2008-05-17;BR;D;;;;gerado
+rio-branco;Gustavo Teixeira;ZAG;2006-08-01;BR;D;;;;gerado
+rio-branco;Jonathan Ferreira;ZAG;2001-10-08;BR;D;;;;gerado
+rio-branco;Careca;ZAG;2002-02-23;BR;D;;;;gerado
+rio-branco;Gaúcho;ZAG;2007-08-27;BR;D;;;;gerado
+rio-branco;Danilo Duarte;LD;2002-02-13;BR;E;;;;gerado
+rio-branco;Kauã Sales;LD;1998-10-15;BR;D;;;;gerado
+rio-branco;Robson Assis;LE;2007-12-02;BR;E;;;;gerado
+rio-branco;Robson Freitas;LE;1999-02-24;BR;D;;;;gerado
+rio-branco;José Ribeiro;VOL;2000-06-04;BR;D;;;;gerado
+rio-branco;Caio Farias;VOL;1998-06-24;BR;D;;;;gerado
+rio-branco;Rodrigo Souza;VOL;2004-06-02;BR;D;;;;gerado
+rio-branco;Bruninho;MC;2001-12-25;BR;E;;;;gerado
+rio-branco;Ruan Rocha;MC;2003-08-07;BR;D;;;;gerado
+rio-branco;Baiano;MEI;2001-05-11;BR;E;;;;gerado
+rio-branco;Caio Nascimento;MEI;2002-12-13;BR;D;;;;gerado
+rio-branco;Felipe Assis;PD;1999-01-22;BR;E;;;;gerado
+rio-branco;Cauê Melo;PD;2001-04-13;BR;D;;;;gerado
+rio-branco;Marcos Castro;PE;2003-01-09;BR;D;;;;gerado
+rio-branco;Capixaba;PE;2000-08-11;BR;E;;;;gerado
+rio-branco;Kaio Carvalho;ATA;1998-02-05;BR;D;;;;gerado
+rio-branco;Nathan Pires;ATA;1999-09-11;BR;D;;;;gerado
+sampaio-correa-rj;Vitinho;GOL;2001-10-21;BR;D;;;;gerado
+sampaio-correa-rj;Tiaguinho;GOL;2006-10-09;BR;D;;;;gerado
+sampaio-correa-rj;Daniel Teixeira;GOL;2004-04-05;BR;D;;;;gerado
+sampaio-correa-rj;Neto;ZAG;2004-09-15;BR;D;;;;gerado
+sampaio-correa-rj;Jefferson Lima;ZAG;1995-07-08;BR;D;;;;gerado
+sampaio-correa-rj;Luan Gomes;ZAG;2003-12-14;BR;D;;;;gerado
+sampaio-correa-rj;Ramon Oliveira;ZAG;2006-02-14;BR;E;;;;gerado
+sampaio-correa-rj;Samuel Ribeiro;LD;1999-11-27;BR;D;;;;gerado
+sampaio-correa-rj;Maicon Almeida;LD;2002-11-18;BR;D;;;;gerado
+sampaio-correa-rj;Marquinhos;LE;2002-11-14;BR;E;;;;gerado
+sampaio-correa-rj;Juan Fonseca;LE;2000-11-27;BR;E;;;;gerado
+sampaio-correa-rj;Igor Pereira;VOL;2001-11-05;BR;E;;;;gerado
+sampaio-correa-rj;Victor Lima;VOL;1997-02-28;BR;D;;;;gerado
+sampaio-correa-rj;Guilherme Siqueira;VOL;1997-02-06;BR;D;;;;gerado
+sampaio-correa-rj;Daniel Assis;MC;2003-01-06;BR;D;;;;gerado
+sampaio-correa-rj;Juan Siqueira;MC;2002-12-06;BR;D;;;;gerado
+sampaio-correa-rj;Erick Rezende;MEI;2007-04-26;BR;E;;;;gerado
+sampaio-correa-rj;Thiago Cardoso;MEI;1995-12-02;BR;D;;;;gerado
+sampaio-correa-rj;Pedro Cardoso;PD;1997-11-27;BR;E;;;;gerado
+sampaio-correa-rj;Rafael Costa;PD;2002-03-10;BR;E;;;;gerado
+sampaio-correa-rj;Jonathan Teixeira;PE;1999-05-11;BR;E;;;;gerado
+sampaio-correa-rj;Otávio Tavares;PE;2005-07-03;BR;D;;;;gerado
+sampaio-correa-rj;Dudu;ATA;2007-03-16;BR;D;;;;gerado
+sampaio-correa-rj;Nathan Bezerra;ATA;2000-12-04;BR;E;;;;gerado
+santa-catarina;Henrique Tavares;GOL;2003-05-06;BR;E;;;;gerado
+santa-catarina;Otávio Tavares;GOL;2004-02-19;BR;D;;;;gerado
+santa-catarina;Patrick Sales;GOL;1998-10-08;BR;E;;;;gerado
+santa-catarina;Robinho;ZAG;1998-11-20;BR;E;;;;gerado
+santa-catarina;Robson Cardoso;ZAG;2001-03-03;BR;D;;;;gerado
+santa-catarina;Juninho;ZAG;2002-10-04;BR;D;;;;gerado
+santa-catarina;Gustavo Martins;ZAG;2002-05-14;BR;D;;;;gerado
+santa-catarina;Gaúcho;LD;1998-12-22;BR;E;;;;gerado
+santa-catarina;José Oliveira;LD;2003-07-07;BR;D;;;;gerado
+santa-catarina;Cristiano Andrade;LE;2007-06-13;BR;D;;;;gerado
+santa-catarina;Cristiano Oliveira;LE;1999-07-15;BR;E;;;;gerado
+santa-catarina;André Gomes;VOL;2002-11-14;BR;D;;;;gerado
+santa-catarina;André Campos;VOL;2006-11-22;BR;D;;;;gerado
+santa-catarina;Toninho;VOL;2001-12-04;BR;E;;;;gerado
+santa-catarina;Wesley Freitas;MC;1999-07-15;BR;E;;;;gerado
+santa-catarina;Elias Fonseca;MC;1994-11-23;BR;D;;;;gerado
+santa-catarina;Pedro Moreira;MEI;2003-03-06;BR;D;;;;gerado
+santa-catarina;Mineiro;MEI;1998-03-15;BR;D;;;;gerado
+santa-catarina;Guilherme Carvalho;PD;2000-01-23;BR;E;;;;gerado
+santa-catarina;Daniel Monteiro;PD;2003-01-09;BR;D;;;;gerado
+santa-catarina;Neto;PE;2003-04-23;BR;E;;;;gerado
+santa-catarina;Daniel Pereira;PE;2003-10-08;BR;E;;;;gerado
+santa-catarina;Maranhão;ATA;2004-08-06;BR;D;;;;gerado
+santa-catarina;Thiago Brito;ATA;2000-01-17;BR;D;;;;gerado
+sao-jose-poa;Matheus Mendes;GOL;2001-01-26;BR;D;;;;gerado
+sao-jose-poa;Caio Tavares;GOL;2000-11-10;BR;E;;;;gerado
+sao-jose-poa;Tinga;GOL;2005-12-22;BR;E;;;;gerado
+sao-jose-poa;Samuel Lopes;ZAG;1999-04-23;BR;D;;;;gerado
+sao-jose-poa;Luizinho;ZAG;2007-05-28;BR;D;;;;gerado
+sao-jose-poa;Kaká;ZAG;2004-08-14;BR;D;;;;gerado
+sao-jose-poa;Fabinho;ZAG;2000-02-24;BR;D;;;;gerado
+sao-jose-poa;Pedro Ribeiro;LD;1998-08-05;BR;D;;;;gerado
+sao-jose-poa;Elias Barbosa;LD;2004-08-10;BR;D;;;;gerado
+sao-jose-poa;Moisés Farias;LE;1999-02-25;BR;D;;;;gerado
+sao-jose-poa;Cristiano Nascimento;LE;2001-03-04;BR;E;;;;gerado
+sao-jose-poa;Vitinho;VOL;2001-02-27;BR;D;;;;gerado
+sao-jose-poa;Luan Freitas;VOL;1999-04-11;BR;D;;;;gerado
+sao-jose-poa;Samuel Pinheiro;VOL;1999-02-24;BR;E;;;;gerado
+sao-jose-poa;Pedro Tavares;MC;2002-05-22;BR;D;;;;gerado
+sao-jose-poa;Igor Lopes;MC;2002-05-07;BR;D;;;;gerado
+sao-jose-poa;Willian Lopes;MEI;1999-04-24;BR;D;;;;gerado
+sao-jose-poa;Cauê Gomes;MEI;2007-09-25;BR;D;;;;gerado
+sao-jose-poa;Wellington Tavares;PD;1996-02-11;BR;E;;;;gerado
+sao-jose-poa;Careca;PD;2004-09-17;BR;E;;;;gerado
+sao-jose-poa;Capixaba;PE;2006-09-12;BR;D;;;;gerado
+sao-jose-poa;Vinícius Castro;PE;2004-10-28;BR;D;;;;gerado
+sao-jose-poa;Kaio Moreira;ATA;1998-09-20;BR;D;;;;gerado
+sao-jose-poa;Pedrinho;ATA;2002-04-09;BR;D;;;;gerado
+sao-joseense;Victor Fonseca;GOL;1999-09-27;BR;D;;;;gerado
+sao-joseense;Douglas Melo;GOL;1997-08-09;BR;E;;;;gerado
+sao-joseense;Yuri Queiroz;GOL;2000-08-26;BR;D;;;;gerado
+sao-joseense;Pedro Barbosa;ZAG;2002-01-07;BR;D;;;;gerado
+sao-joseense;Nathan Carvalho;ZAG;2002-08-25;BR;E;;;;gerado
+sao-joseense;Juan Lima;ZAG;1999-12-06;BR;E;;;;gerado
+sao-joseense;Henrique Castro;ZAG;2000-12-10;BR;E;;;;gerado
+sao-joseense;Maicon Mendes;LD;1998-08-02;BR;D;;;;gerado
+sao-joseense;Moisés Fonseca;LD;2005-10-19;BR;E;;;;gerado
+sao-joseense;Fábio Souza;LE;2003-02-05;BR;E;;;;gerado
+sao-joseense;Edu;LE;2001-04-12;BR;E;;;;gerado
+sao-joseense;Juninho;VOL;2002-10-09;BR;D;;;;gerado
+sao-joseense;Arthur Cardoso;VOL;1997-06-07;BR;D;;;;gerado
+sao-joseense;Dudu;VOL;2002-04-11;BR;D;;;;gerado
+sao-joseense;Rafael Barbosa;MC;1996-09-18;BR;D;;;;gerado
+sao-joseense;Maranhão;MC;2000-03-13;BR;D;;;;gerado
+sao-joseense;Rafinha;MEI;1999-12-26;BR;E;;;;gerado
+sao-joseense;Fabinho;MEI;2001-09-05;BR;E;;;;gerado
+sao-joseense;Daniel Cardoso;PD;1996-04-26;BR;D;;;;gerado
+sao-joseense;Diego Batista;PD;2006-02-18;BR;E;;;;gerado
+sao-joseense;Luan Carvalho;PE;2000-06-21;BR;D;;;;gerado
+sao-joseense;Anderson Siqueira;PE;2006-12-21;BR;D;;;;gerado
+sao-joseense;Bahia;ATA;2002-06-20;BR;E;;;;gerado
+sao-joseense;Guilherme Barbosa;ATA;2000-03-21;BR;E;;;;gerado
+sao-raimundo-rr;Pernambuco;GOL;2002-08-02;BR;E;;;;gerado
+sao-raimundo-rr;Everton Costa;GOL;2003-06-23;BR;D;;;;gerado
+sao-raimundo-rr;Felipe Pires;GOL;2003-05-22;BR;D;;;;gerado
+sao-raimundo-rr;Ruan Araújo;ZAG;1999-06-20;BR;E;;;;gerado
+sao-raimundo-rr;Gui;ZAG;2006-06-26;BR;D;;;;gerado
+sao-raimundo-rr;Bahia;ZAG;2001-02-15;BR;E;;;;gerado
+sao-raimundo-rr;Rafinha;ZAG;2004-11-04;BR;D;;;;gerado
+sao-raimundo-rr;Danilo Rocha;LD;1999-08-06;BR;D;;;;gerado
+sao-raimundo-rr;Matheus Lopes;LD;2001-09-28;BR;E;;;;gerado
+sao-raimundo-rr;Careca;LE;2000-07-01;BR;E;;;;gerado
+sao-raimundo-rr;Ramon Moura;LE;2005-03-23;BR;E;;;;gerado
+sao-raimundo-rr;Felipe Lopes;VOL;2005-10-03;BR;D;;;;gerado
+sao-raimundo-rr;Ryan Freitas;VOL;2000-08-07;BR;D;;;;gerado
+sao-raimundo-rr;Ramon Fonseca;VOL;2003-10-21;BR;D;;;;gerado
+sao-raimundo-rr;Willian Nascimento;MC;2002-09-08;BR;D;;;;gerado
+sao-raimundo-rr;Matheus Castro;MC;2003-08-04;BR;D;;;;gerado
+sao-raimundo-rr;Luizinho;MEI;2000-03-20;BR;E;;;;gerado
+sao-raimundo-rr;Arthur Santos;MEI;2000-04-28;BR;E;;;;gerado
+sao-raimundo-rr;Otávio Lima;PD;1995-04-28;BR;E;;;;gerado
+sao-raimundo-rr;Wellington Assis;PD;1994-04-26;BR;D;;;;gerado
+sao-raimundo-rr;Daniel Almeida;PE;2000-04-21;BR;D;;;;gerado
+sao-raimundo-rr;Kaká;PE;2004-01-20;BR;E;;;;gerado
+sao-raimundo-rr;Davi Souza;ATA;2004-10-06;BR;D;;;;gerado
+sao-raimundo-rr;Mineiro;ATA;2003-01-22;BR;D;;;;gerado
+sergipe;Baiano;GOL;2005-01-04;BR;D;;;;gerado
+sergipe;Diego Queiroz;GOL;1997-03-24;BR;E;;;;gerado
+sergipe;Cristiano Farias;GOL;1997-04-14;BR;D;;;;gerado
+sergipe;Willian Souza;ZAG;1997-12-03;BR;D;;;;gerado
+sergipe;Fábio Cardoso;ZAG;1996-11-27;BR;E;;;;gerado
+sergipe;Thiago Assis;ZAG;2001-08-11;BR;D;;;;gerado
+sergipe;Igor Sales;ZAG;1997-12-14;BR;D;;;;gerado
+sergipe;Toninho;LD;2002-04-04;BR;D;;;;gerado
+sergipe;Douglas Gomes;LD;2005-10-15;BR;D;;;;gerado
+sergipe;Goiano;LE;2002-02-07;BR;D;;;;gerado
+sergipe;Pedro Cavalcante;LE;1995-12-21;BR;D;;;;gerado
+sergipe;Vinícius Gomes;VOL;2005-05-06;BR;D;;;;gerado
+sergipe;Luizinho;VOL;2002-12-08;BR;D;;;;gerado
+sergipe;Ruan Pinheiro;VOL;2003-07-23;BR;D;;;;gerado
+sergipe;Capixaba;MC;1999-11-18;BR;D;;;;gerado
+sergipe;Pedrinho;MC;2002-06-17;BR;D;;;;gerado
+sergipe;Victor Costa;MEI;1999-11-03;BR;E;;;;gerado
+sergipe;Mineiro;MEI;2003-09-11;BR;D;;;;gerado
+sergipe;Luan Silva;PD;2005-01-02;BR;E;;;;gerado
+sergipe;Marcos Moreira;PD;2002-01-07;BR;E;;;;gerado
+sergipe;Pelezinho;PE;2004-05-17;BR;D;;;;gerado
+sergipe;Maranhão;PE;1997-03-02;BR;E;;;;gerado
+sergipe;Vinícius Tavares;ATA;2006-06-18;BR;D;;;;gerado
+sergipe;Patrick Pereira;ATA;2008-09-11;BR;D;;;;gerado
+serra-branca;Dudu;GOL;1999-07-13;BR;D;;;;gerado
+serra-branca;Luizinho;GOL;1998-11-09;BR;E;;;;gerado
+serra-branca;Bruno Lopes;GOL;2004-05-16;BR;D;;;;gerado
+serra-branca;Matheus Batista;ZAG;2000-04-25;BR;E;;;;gerado
+serra-branca;Nenê;ZAG;1996-01-13;BR;D;;;;gerado
+serra-branca;Elias Castro;ZAG;2000-11-22;BR;D;;;;gerado
+serra-branca;Zé Carlos;ZAG;2000-04-24;BR;D;;;;gerado
+serra-branca;Neto;LD;1997-10-23;BR;D;;;;gerado
+serra-branca;Eduardo Teixeira;LD;2003-05-01;BR;D;;;;gerado
+serra-branca;Rodrigo Rezende;LE;2003-12-11;BR;D;;;;gerado
+serra-branca;Davi Gomes;LE;1995-10-20;BR;E;;;;gerado
+serra-branca;Cauê Ferreira;VOL;2000-11-06;BR;D;;;;gerado
+serra-branca;Vinícius Vieira;VOL;2006-05-14;BR;D;;;;gerado
+serra-branca;Leonardo Sales;VOL;1997-06-24;BR;D;;;;gerado
+serra-branca;Ramon Mendes;MC;1998-10-08;BR;D;;;;gerado
+serra-branca;Douglas Fonseca;MC;2001-03-13;BR;D;;;;gerado
+serra-branca;Cristiano Gomes;MEI;1996-08-20;BR;D;;;;gerado
+serra-branca;Henrique Carvalho;MEI;2005-11-14;BR;E;;;;gerado
+serra-branca;Gustavo Sales;PD;2000-09-02;BR;E;;;;gerado
+serra-branca;Biel;PD;2005-10-17;BR;E;;;;gerado
+serra-branca;João Almeida;PE;1999-01-24;BR;E;;;;gerado
+serra-branca;Baiano;PE;2001-10-14;BR;D;;;;gerado
+serra-branca;Guilherme Souza;ATA;1996-09-18;BR;D;;;;gerado
+serra-branca;Careca;ATA;2002-05-10;BR;D;;;;gerado
+sousa-pb;Eduardo Castro;GOL;2000-07-06;BR;D;;;;gerado
+sousa-pb;Rafinha;GOL;2005-02-11;BR;E;;;;gerado
+sousa-pb;Gabriel Melo;GOL;2001-02-21;BR;E;;;;gerado
+sousa-pb;Baiano;ZAG;2005-04-07;BR;D;;;;gerado
+sousa-pb;Paraíba;ZAG;2005-10-08;BR;D;;;;gerado
+sousa-pb;Robson Brito;ZAG;1999-12-13;BR;D;;;;gerado
+sousa-pb;Leonardo Batista;ZAG;1999-03-28;BR;D;;;;gerado
+sousa-pb;Wesley Nunes;LD;2005-02-21;BR;E;;;;gerado
+sousa-pb;André Assis;LD;2004-07-02;BR;D;;;;gerado
+sousa-pb;Everton Moreira;LE;1999-08-21;BR;E;;;;gerado
+sousa-pb;Alisson Santos;LE;1998-04-19;BR;D;;;;gerado
+sousa-pb;Otávio Martins;VOL;2000-12-21;BR;D;;;;gerado
+sousa-pb;Ruan Oliveira;VOL;2000-10-09;BR;D;;;;gerado
+sousa-pb;João Rezende;VOL;1997-03-11;BR;E;;;;gerado
+sousa-pb;Fabinho;MC;2002-06-18;BR;D;;;;gerado
+sousa-pb;Wellington Almeida;MC;2008-01-13;BR;D;;;;gerado
+sousa-pb;Bruninho;MEI;2005-08-14;BR;E;;;;gerado
+sousa-pb;Everton Gomes;MEI;2001-01-04;BR;D;;;;gerado
+sousa-pb;Patrick Lopes;PD;1996-03-12;BR;E;;;;gerado
+sousa-pb;Everton Melo;PD;2001-09-18;BR;D;;;;gerado
+sousa-pb;João Martins;PE;1994-03-17;BR;D;;;;gerado
+sousa-pb;Willian Nunes;PE;2003-04-07;BR;E;;;;gerado
+sousa-pb;Erick Duarte;ATA;2000-11-23;BR;D;;;;gerado
+sousa-pb;Lucas Moreira;ATA;2001-07-12;BR;E;;;;gerado
+tirol;Douglas Andrade;GOL;2001-07-09;BR;D;;;;gerado
+tirol;Elias Duarte;GOL;2000-11-28;BR;D;;;;gerado
+tirol;Léo;GOL;1997-06-09;BR;D;;;;gerado
+tirol;Gustavo Ribeiro;ZAG;2006-06-08;BR;D;;;;gerado
+tirol;Bruno Cardoso;ZAG;2003-04-15;BR;D;;;;gerado
+tirol;Pelezinho;ZAG;2001-08-21;BR;E;;;;gerado
+tirol;Renan Pires;ZAG;2003-07-17;BR;E;;;;gerado
+tirol;Patrick Santos;LD;1995-08-17;BR;D;;;;gerado
+tirol;Cristiano Sales;LD;2001-07-21;BR;D;;;;gerado
+tirol;Paulinho;LE;2001-02-24;BR;D;;;;gerado
+tirol;Juan Cardoso;LE;2000-03-20;BR;E;;;;gerado
+tirol;Ruan Nunes;VOL;2002-11-13;BR;D;;;;gerado
+tirol;Cauê Tavares;VOL;2000-12-13;BR;D;;;;gerado
+tirol;Ryan Rezende;VOL;1995-01-23;BR;D;;;;gerado
+tirol;Tinga;MC;2001-06-25;BR;D;;;;gerado
+tirol;Ryan Macedo;MC;2001-06-08;BR;D;;;;gerado
+tirol;Renan Macedo;MEI;2002-01-23;BR;D;;;;gerado
+tirol;Willian Assis;MEI;2006-03-09;BR;E;;;;gerado
+tirol;Potiguar;PD;2000-11-03;BR;E;;;;gerado
+tirol;Wesley Gomes;PD;2004-06-18;BR;E;;;;gerado
+tirol;Leonardo Melo;PE;2002-01-20;BR;D;;;;gerado
+tirol;Ramon Duarte;PE;2005-03-28;BR;D;;;;gerado
+tirol;Vinícius Carvalho;ATA;2008-07-20;BR;E;;;;gerado
+tirol;Eduardo Souza;ATA;1997-06-12;BR;D;;;;gerado
+tocantinopolis;Kauã Cavalcante;GOL;1996-05-15;BR;D;;;;gerado
+tocantinopolis;Goiano;GOL;2004-07-01;BR;D;;;;gerado
+tocantinopolis;Vitinho;GOL;2001-03-11;BR;D;;;;gerado
+tocantinopolis;Dudu;ZAG;2001-04-16;BR;D;;;;gerado
+tocantinopolis;Ramon Araújo;ZAG;2005-10-07;BR;D;;;;gerado
+tocantinopolis;Renan Pires;ZAG;1998-09-07;BR;D;;;;gerado
+tocantinopolis;Gustavo Siqueira;ZAG;2007-02-06;BR;D;;;;gerado
+tocantinopolis;Carlos Costa;LD;2004-01-19;BR;D;;;;gerado
+tocantinopolis;Leonardo Dias;LD;2000-08-25;BR;E;;;;gerado
+tocantinopolis;Pedrinho;LE;1997-06-20;BR;E;;;;gerado
+tocantinopolis;Everton Queiroz;LE;2003-04-15;BR;E;;;;gerado
+tocantinopolis;João Batista;VOL;2002-03-20;BR;E;;;;gerado
+tocantinopolis;Anderson Vieira;VOL;2000-10-07;BR;D;;;;gerado
+tocantinopolis;Arthur Campos;VOL;1999-07-02;BR;D;;;;gerado
+tocantinopolis;Alisson Queiroz;MC;1998-05-26;BR;D;;;;gerado
+tocantinopolis;Victor Fonseca;MC;2001-01-05;BR;D;;;;gerado
+tocantinopolis;Anderson Nunes;MEI;1996-06-09;BR;D;;;;gerado
+tocantinopolis;Robson Santos;MEI;2003-11-04;BR;D;;;;gerado
+tocantinopolis;Moisés Pires;PD;1999-02-11;BR;E;;;;gerado
+tocantinopolis;Marcos Pires;PD;1998-01-24;BR;E;;;;gerado
+tocantinopolis;João Castro;PE;1997-02-08;BR;D;;;;gerado
+tocantinopolis;Victor Oliveira;PE;2000-11-18;BR;E;;;;gerado
+tocantinopolis;Edu;ATA;2001-05-27;BR;D;;;;gerado
+tocantinopolis;Guilherme Sales;ATA;2003-06-13;BR;D;;;;gerado
+trem;Fabinho;GOL;2003-11-12;BR;E;;;;gerado
+trem;Rafael Lopes;GOL;1997-09-14;BR;D;;;;gerado
+trem;Breno Oliveira;GOL;2003-01-02;BR;D;;;;gerado
+trem;Ryan Rezende;ZAG;2003-07-11;BR;D;;;;gerado
+trem;Alan Moreira;ZAG;2004-10-13;BR;E;;;;gerado
+trem;José Siqueira;ZAG;1995-01-03;BR;D;;;;gerado
+trem;Lucas Santos;ZAG;2004-02-09;BR;D;;;;gerado
+trem;Guilherme Gomes;LD;1995-03-18;BR;D;;;;gerado
+trem;Pedrinho;LD;2002-12-07;BR;D;;;;gerado
+trem;Otávio Macedo;LE;2000-01-26;BR;D;;;;gerado
+trem;Caio Oliveira;LE;1999-02-23;BR;E;;;;gerado
+trem;Bruno Monteiro;VOL;2001-10-23;BR;D;;;;gerado
+trem;Danilo Teixeira;VOL;2000-07-17;BR;D;;;;gerado
+trem;Luizinho;VOL;2005-04-05;BR;D;;;;gerado
+trem;Robson Pires;MC;2005-05-25;BR;D;;;;gerado
+trem;Cauê Sales;MC;1997-04-06;BR;E;;;;gerado
+trem;Thiago Tavares;MEI;1997-09-08;BR;D;;;;gerado
+trem;Jefferson Castro;MEI;2002-01-06;BR;D;;;;gerado
+trem;Diego Nascimento;PD;2002-04-26;BR;E;;;;gerado
+trem;Igor Martins;PD;1997-01-26;BR;E;;;;gerado
+trem;Erick Ferreira;PE;1996-01-12;BR;E;;;;gerado
+trem;Victor Costa;PE;2004-03-19;BR;E;;;;gerado
+trem;Didi;ATA;2000-09-26;BR;E;;;;gerado
+trem;Jonathan Pinheiro;ATA;2003-09-04;BR;D;;;;gerado
+tuna-luso;Toninho;GOL;2004-04-05;BR;E;;;;gerado
+tuna-luso;Didi;GOL;1998-07-06;BR;D;;;;gerado
+tuna-luso;Anderson Queiroz;GOL;2006-04-25;BR;D;;;;gerado
+tuna-luso;José Dias;ZAG;2001-10-03;BR;D;;;;gerado
+tuna-luso;André Lima;ZAG;1999-09-22;BR;D;;;;gerado
+tuna-luso;Carlos Bezerra;ZAG;1999-04-10;BR;D;;;;gerado
+tuna-luso;Diego Dias;ZAG;2003-06-02;BR;D;;;;gerado
+tuna-luso;Thiago Melo;LD;1998-12-28;BR;E;;;;gerado
+tuna-luso;Everton Oliveira;LD;1997-01-18;BR;D;;;;gerado
+tuna-luso;Juninho;LE;2003-06-06;BR;E;;;;gerado
+tuna-luso;Lucas Moreira;LE;2000-06-08;BR;E;;;;gerado
+tuna-luso;Fabinho;VOL;2000-12-14;BR;D;;;;gerado
+tuna-luso;Renan Souza;VOL;2001-10-04;BR;E;;;;gerado
+tuna-luso;Felipe Lopes;VOL;2004-08-11;BR;D;;;;gerado
+tuna-luso;Alisson Mendes;MC;2000-07-05;BR;E;;;;gerado
+tuna-luso;Douglas Nunes;MC;2002-09-23;BR;E;;;;gerado
+tuna-luso;Cristiano Lopes;MEI;1996-11-10;BR;D;;;;gerado
+tuna-luso;Leonardo Tavares;MEI;1999-10-05;BR;D;;;;gerado
+tuna-luso;Alan Macedo;PD;1997-08-13;BR;E;;;;gerado
+tuna-luso;Douglas Moreira;PD;2006-11-17;BR;E;;;;gerado
+tuna-luso;Dudu;PE;2001-10-03;BR;D;;;;gerado
+tuna-luso;Luan Mendes;PE;2002-09-28;BR;E;;;;gerado
+tuna-luso;Leonardo Monteiro;ATA;2007-05-22;BR;D;;;;gerado
+tuna-luso;Alisson Almeida;ATA;2005-09-11;BR;D;;;;gerado
+uberlandia;Erick Melo;GOL;1999-08-18;BR;D;;;;gerado
+uberlandia;Potiguar;GOL;2000-11-13;BR;D;;;;gerado
+uberlandia;Fábio Vieira;GOL;1995-04-13;BR;D;;;;gerado
+uberlandia;Eduardo Moura;ZAG;2000-04-01;BR;D;;;;gerado
+uberlandia;Caio Pereira;ZAG;2000-01-27;BR;E;;;;gerado
+uberlandia;Paraíba;ZAG;1998-01-23;BR;D;;;;gerado
+uberlandia;Marcos Teixeira;ZAG;1996-12-05;BR;D;;;;gerado
+uberlandia;Felipe Santos;LD;2008-10-24;BR;D;;;;gerado
+uberlandia;Daniel Gomes;LD;1998-09-22;BR;D;;;;gerado
+uberlandia;Biel;LE;2000-11-22;BR;E;;;;gerado
+uberlandia;Ruan Pereira;LE;2000-08-18;BR;D;;;;gerado
+uberlandia;Samuel Rocha;VOL;2004-02-27;BR;D;;;;gerado
+uberlandia;Diego Macedo;VOL;2003-09-25;BR;D;;;;gerado
+uberlandia;Luizinho;VOL;1998-12-24;BR;D;;;;gerado
+uberlandia;Moisés Andrade;MC;1997-10-06;BR;D;;;;gerado
+uberlandia;Thiago Assis;MC;1997-02-15;BR;D;;;;gerado
+uberlandia;Pedrinho;MEI;2004-06-11;BR;D;;;;gerado
+uberlandia;Davi Pinheiro;MEI;2006-07-21;BR;D;;;;gerado
+uberlandia;Fábio Farias;PD;2002-04-24;BR;E;;;;gerado
+uberlandia;Felipe Lima;PD;1998-02-12;BR;E;;;;gerado
+uberlandia;Igor Nunes;PE;2002-04-09;BR;D;;;;gerado
+uberlandia;Kaio Oliveira;PE;2000-07-11;BR;D;;;;gerado
+uberlandia;Thiago Freitas;ATA;2003-06-14;BR;D;;;;gerado
+uberlandia;Everton Pires;ATA;2001-06-07;BR;D;;;;gerado
+uniao-rondonopolis;Baiano;GOL;2002-01-11;BR;D;;;;gerado
+uniao-rondonopolis;Robson Almeida;GOL;1998-05-14;BR;D;;;;gerado
+uniao-rondonopolis;José Pires;GOL;2001-07-23;BR;D;;;;gerado
+uniao-rondonopolis;Diego Sales;ZAG;2002-02-07;BR;D;;;;gerado
+uniao-rondonopolis;Nathan Castro;ZAG;2007-04-11;BR;E;;;;gerado
+uniao-rondonopolis;Ryan Barbosa;ZAG;2002-04-07;BR;D;;;;gerado
+uniao-rondonopolis;Pedro Martins;ZAG;2004-11-06;BR;D;;;;gerado
+uniao-rondonopolis;Gaúcho;LD;2000-07-21;BR;D;;;;gerado
+uniao-rondonopolis;Diego Dias;LD;2001-07-13;BR;E;;;;gerado
+uniao-rondonopolis;Pedro Fonseca;LE;2002-05-17;BR;E;;;;gerado
+uniao-rondonopolis;Marcos Bezerra;LE;2000-05-25;BR;E;;;;gerado
+uniao-rondonopolis;Samuel Carvalho;VOL;2000-07-22;BR;E;;;;gerado
+uniao-rondonopolis;Nenê;VOL;1999-12-27;BR;D;;;;gerado
+uniao-rondonopolis;Fábio Pires;VOL;1998-02-26;BR;D;;;;gerado
+uniao-rondonopolis;Edu;MC;2001-09-15;BR;D;;;;gerado
+uniao-rondonopolis;Nathan Dias;MC;1999-06-10;BR;D;;;;gerado
+uniao-rondonopolis;Daniel Vieira;MEI;1999-12-26;BR;D;;;;gerado
+uniao-rondonopolis;Felipe Moreira;MEI;1995-09-04;BR;D;;;;gerado
+uniao-rondonopolis;Pernambuco;PD;2003-01-26;BR;E;;;;gerado
+uniao-rondonopolis;Goiano;PD;2006-04-01;BR;D;;;;gerado
+uniao-rondonopolis;Paraíba;PE;2001-10-10;BR;D;;;;gerado
+uniao-rondonopolis;Yuri Campos;PE;2002-02-02;BR;D;;;;gerado
+uniao-rondonopolis;Marcos Carvalho;ATA;1999-10-14;BR;D;;;;gerado
+uniao-rondonopolis;Fábio Araújo;ATA;2005-01-13;BR;D;;;;gerado
+vitoria-es;Paulinho;GOL;1999-04-22;BR;D;;;;gerado
+vitoria-es;Rafinha;GOL;1996-12-11;BR;D;;;;gerado
+vitoria-es;Victor Assis;GOL;2002-07-26;BR;D;;;;gerado
+vitoria-es;Diego Duarte;ZAG;2002-01-06;BR;D;;;;gerado
+vitoria-es;Willian Moreira;ZAG;2001-07-14;BR;E;;;;gerado
+vitoria-es;Bahia;ZAG;2007-03-27;BR;D;;;;gerado
+vitoria-es;Ramon Gomes;ZAG;2001-03-02;BR;D;;;;gerado
+vitoria-es;Léo;LD;1996-07-03;BR;E;;;;gerado
+vitoria-es;Arthur Moura;LD;1999-05-03;BR;D;;;;gerado
+vitoria-es;Moisés Macedo;LE;2002-06-03;BR;E;;;;gerado
+vitoria-es;Marcos Teixeira;LE;1996-02-13;BR;D;;;;gerado
+vitoria-es;Potiguar;VOL;2001-06-02;BR;D;;;;gerado
+vitoria-es;Tinga;VOL;2006-10-23;BR;D;;;;gerado
+vitoria-es;Vinícius Pires;VOL;2001-10-11;BR;D;;;;gerado
+vitoria-es;Jonathan Martins;MC;2000-05-10;BR;D;;;;gerado
+vitoria-es;Ryan Batista;MC;2001-07-28;BR;D;;;;gerado
+vitoria-es;Victor Cardoso;MEI;1999-11-24;BR;D;;;;gerado
+vitoria-es;Alisson Costa;MEI;2001-03-11;BR;D;;;;gerado
+vitoria-es;Pedrinho;PD;2002-09-11;BR;E;;;;gerado
+vitoria-es;Breno Souza;PD;2004-02-03;BR;E;;;;gerado
+vitoria-es;Eduardo Lima;PE;2001-10-23;BR;D;;;;gerado
+vitoria-es;Dudu;PE;2002-02-07;BR;D;;;;gerado
+vitoria-es;Anderson Dias;ATA;2004-09-02;BR;D;;;;gerado
+vitoria-es;Maicon Costa;ATA;2000-03-19;BR;D;;;;gerado
+xv-de-piracicaba;Potiguar;GOL;2000-03-18;BR;D;;;;gerado
+xv-de-piracicaba;Nathan Martins;GOL;1995-09-13;BR;D;;;;gerado
+xv-de-piracicaba;Cristiano Martins;GOL;2003-07-28;BR;D;;;;gerado
+xv-de-piracicaba;Elias Freitas;ZAG;2000-01-13;BR;E;;;;gerado
+xv-de-piracicaba;Luan Andrade;ZAG;1995-11-10;BR;D;;;;gerado
+xv-de-piracicaba;Nathan Araújo;ZAG;2002-04-05;BR;D;;;;gerado
+xv-de-piracicaba;Everton Andrade;ZAG;2002-11-14;BR;D;;;;gerado
+xv-de-piracicaba;Ramon Campos;LD;2002-08-26;BR;D;;;;gerado
+xv-de-piracicaba;Jonathan Farias;LD;1996-12-10;BR;D;;;;gerado
+xv-de-piracicaba;Elias Souza;LE;1998-01-04;BR;E;;;;gerado
+xv-de-piracicaba;Paulinho;LE;1998-04-28;BR;E;;;;gerado
+xv-de-piracicaba;Kauã Rezende;VOL;1999-11-17;BR;E;;;;gerado
+xv-de-piracicaba;Bruninho;VOL;2002-05-23;BR;D;;;;gerado
+xv-de-piracicaba;Nathan Silva;VOL;2001-03-06;BR;D;;;;gerado
+xv-de-piracicaba;Maicon Souza;MC;1998-03-23;BR;D;;;;gerado
+xv-de-piracicaba;Moisés Teixeira;MC;1997-07-02;BR;D;;;;gerado
+xv-de-piracicaba;Danilo Siqueira;MEI;2006-08-20;BR;D;;;;gerado
+xv-de-piracicaba;Thiago Lopes;MEI;1998-08-28;BR;D;;;;gerado
+xv-de-piracicaba;Fabinho;PD;2002-07-17;BR;E;;;;gerado
+xv-de-piracicaba;Douglas Dias;PD;1996-07-21;BR;E;;;;gerado
+xv-de-piracicaba;Juninho;PE;2004-04-05;BR;D;;;;gerado
+xv-de-piracicaba;Carlos Bezerra;PE;2003-04-08;BR;D;;;;gerado
+xv-de-piracicaba;Elias Carvalho;ATA;2005-10-15;BR;D;;;;gerado
+xv-de-piracicaba;Igor Andrade;ATA;2005-12-09;BR;D;;;;gerado
