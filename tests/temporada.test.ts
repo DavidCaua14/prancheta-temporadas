@@ -8,13 +8,13 @@ import { estados, forcaDoTime, simularAte, temporadaAcabou, type Contexto, type 
 import { paraDia } from "@/lib/tp/save/formato";
 
 const indice = JSON.parse(readFileSync("public/tp/data/real@1/index.json", "utf8")) as { season: number; competitions: Competicao[] };
-const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8")) as { clubs: [number, string, string, string][]; players: [number, number, string, string, string, string, string, number, number, number][] };
+const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8")) as { clubs: [number, string, string, string][]; players: [number, number, string, string, string, string, string, number, number, number, number?][] };
 
 function mundo(semente: number): Mundo {
   const jog = new Map<number, Jogador[]>();
-  for (const [id, clube, nome, nascimento, posicao, pe, nacionalidade, geral, potencial, numero] of br.players) {
+  for (const [id, clube, nome, nascimento, posicao, pe, nacionalidade, geral, potencial, numero, exata] of br.players) {
     const l = jog.get(clube) ?? [];
-    l.push({ id, clube, nome, nascimento, posicao: posicao as Jogador["posicao"], pe, nacionalidade, geral, potencial, numero });
+    l.push({ id, clube, nome, nascimento, posicao: posicao as Jogador["posicao"], pe, nacionalidade, geral, potencial, numero, ...(exata === 0 ? { exata: false } : {}) });
     jog.set(clube, l);
   }
   const forca = new Map([...jog].map(([c, l]) => [c, forcaDoTime(l)]));

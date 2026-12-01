@@ -91,7 +91,7 @@ export async function carregarClubes(pais: string, p: { id: string; versao: numb
 }
 
 /** Linha de jogador no <pais>.json: [id, clube, nome, nascimento, posição, pé, nacionalidade, geral, potencial, número]. */
-type LinhaJogador = [number, number, string, string, string, string, string, number, number, number];
+type LinhaJogador = [number, number, string, string, string, string, string, number, number, number, number?];
 
 export type Jogador = {
   id: number;
@@ -104,13 +104,15 @@ export type Jogador = {
   geral: number;
   potencial: number;
   numero: number;
+  /** false = só sabemos o setor (defensor/meia/atacante): joga em qualquer vaga do setor sem perder rendimento. */
+  exata?: boolean;
   /** Quanto a nota geral mudou desde a temporada anterior (só depois da 1ª temporada). */
   variacao?: number;
 };
 
 export async function carregarJogadores(pais: string, p: { id: string; versao: number } = PACOTE_ATUAL): Promise<Jogador[]> {
   const j = await buscar<{ players?: LinhaJogador[] }>(`${base(p)}/${pais}.json`);
-  return (j.players ?? []).map(([id, clube, nome, nascimento, posicao, pe, nacionalidade, geral, potencial, numero]) => ({
+  return (j.players ?? []).map(([id, clube, nome, nascimento, posicao, pe, nacionalidade, geral, potencial, numero, exata]) => ({
     id,
     clube,
     nome,
@@ -121,5 +123,6 @@ export async function carregarJogadores(pais: string, p: { id: string; versao: n
     geral,
     potencial,
     numero,
+    ...(exata === 0 ? { exata: false } : {}),
   }));
 }

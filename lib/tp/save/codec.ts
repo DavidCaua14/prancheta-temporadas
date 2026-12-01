@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type Save } from "./formato";
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9 } as const;
 
 class Escritor {
   private buf = new Uint8Array(256);
@@ -185,6 +185,17 @@ export function codificar(s: Save): Uint8Array {
       }
     }
   });
+  if (s.escalacao) {
+    const x = s.escalacao;
+    e.bloco(ETQ.escalacao, (b) => {
+      b.uv(x.formacao);
+      b.uv(x.postura);
+      b.uv(x.marcacao);
+      b.uv(x.ritmo);
+      b.uv(x.xi.length);
+      for (const id of x.xi) b.uv(id);
+    });
+  }
   return e.fim();
 }
 
@@ -246,6 +257,13 @@ export function decodificar(bin: Uint8Array): Save {
         } else if (d.acao === 5) d.clube = b.uv();
         return d;
       });
+    }
+    else if (etq === ETQ.escalacao) {
+      const formacao = b.uv();
+      const postura = b.uv();
+      const marcacao = b.uv();
+      const ritmo = b.uv();
+      s.escalacao = { formacao, postura, marcacao, ritmo, xi: Array.from({ length: b.uv() }, () => b.uv()) };
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }

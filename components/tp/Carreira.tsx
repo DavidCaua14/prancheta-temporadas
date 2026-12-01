@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { avancar, carregar, decidir, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { avancar, carregar, decidir, enviarAgora, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
@@ -94,6 +94,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     // a liga só muda com o pacote/temporada; os placares vêm do save a cada render
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, c?.save.decisoes.length, Boolean(c)]);
+
+  // checkpoint: ao sair ou esconder a aba, o save do aparelho sobe para a nuvem (se mudou)
+  useEffect(() => {
+    if (!uid) return;
+    const sair = () => {
+      if (document.visibilityState === "hidden") void enviarAgora(uid);
+    };
+    document.addEventListener("visibilitychange", sair);
+    return () => document.removeEventListener("visibilitychange", sair);
+  }, [uid]);
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
@@ -291,10 +301,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   <Icon name="chevron-right" className="h-4 w-4 shrink-0" />
                 </Link>
               )}
-              <Link href="/mercado" className="btn btn-paper mt-3 w-full">
-                <Icon name="swap" className="h-5 w-5" />
-                Mercado de transferências
-              </Link>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <Link href="/escalacao" className="btn btn-paper">
+                  <Icon name="clipboard" className="h-5 w-5 shrink-0" />
+                  Escalação
+                </Link>
+                <Link href="/mercado" className="btn btn-paper">
+                  <Icon name="swap" className="h-5 w-5 shrink-0" />
+                  Mercado
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -2,6 +2,7 @@ import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Com
 import type { Save } from "@/lib/tp/save/formato";
 import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
+import { FORMACOES, efeitoTatico, escalacaoValida, forcaDaEscalacao, type Escalacao } from "@/lib/tp/tatica";
 import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
@@ -25,6 +26,8 @@ export type Liga = {
   salarioDe: (j: Jogador) => number;
   /** Dinheiro do seu clube nesta temporada. */
   financas: Financas;
+  /** Escalação em uso (a salva, completada se alguém saiu; ou a automática). */
+  escalacao?: Escalacao;
 };
 
 // regiões na ordem do mapa, para montar grupos regionais (como a CBF faz na Série D)
@@ -82,6 +85,15 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     elencos.set(j.clube, l);
   }
   const forca = new Map([...elencos].map(([c, l]) => [c, forcaDoTime(l)]));
+  // seu clube joga com a sua escalação (fora de posição rende menos) e a sua tática
+  const meuClube = cargoAtual(save)?.clube;
+  const escalacao = meuClube ? escalacaoValida(save.escalacao, elencos.get(meuClube) ?? []) : undefined;
+  const mods = new Map<number, { ataque: number; exposicao: number }>();
+  if (meuClube && escalacao) {
+    const porId = new Map((elencos.get(meuClube) ?? []).map((j) => [j.id, j]));
+    forca.set(meuClube, forcaDaEscalacao(FORMACOES[escalacao.formacao], escalacao.xi.map((id) => porId.get(id))).geral);
+    mods.set(meuClube, efeitoTatico(escalacao));
+  }
 
   const primeira = save.temporada === indice.season;
   const divisoes: Record<string, number[]> =
@@ -102,7 +114,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     const ids = divisoes[c.id] ?? [];
     const grupos = c.format === "groups+knockout" ? (primeira && c.groupsList ? c.groupsList : gruposRegionais(ids, clubes, c.groups ?? 16)) : undefined;
     const sobem = sobeDe(c);
-    ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: ids, grupos, forca, rebaixa: primeira || sobem === undefined ? undefined : sobem });
+    ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: ids, grupos, forca, mods, rebaixa: primeira || sobem === undefined ? undefined : sobem });
   }
   // salários: o acertado na contratação vale até o fim; os outros, pelo mercado
   const contratado = new Map<number, number>();
@@ -132,5 +144,6 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     todos,
     salarioDe,
     financas: financas(folhaInicial, folhaAtual, gasto),
+    escalacao,
   };
 }

@@ -100,8 +100,8 @@ for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).
     const ovr = Number(o.ovr) || est.ovr;
     const pot = Math.max(ovr, Number(o.pot) || est.pot);
     porClube.set(o.clube, (porClube.get(o.clube) ?? 0) + 1);
-    // [id, clube, nome, nascimento, posição, pé, nacionalidade, geral, potencial, número]
-    linhasJog.push([id, ids[o.clube], o.nome, o.nascimento || "", o.posicao, o.pe || "D", (o.nacionalidade || "BR").toUpperCase(), ovr, pot, Number(o.numero) || 0]);
+    // [id, clube, nome, nascimento, posição, pé, nacionalidade, geral, potencial, número, posição exata (1/0)]
+    linhasJog.push([id, ids[o.clube], o.nome, o.nascimento || "", o.posicao, o.pe || "D", (o.nacionalidade || "BR").toUpperCase(), ovr, pot, Number(o.numero) || 0, o.pos_exata === "0" ? 0 : 1]);
   }
 }
 

@@ -250,7 +250,8 @@ function posicaoFina(setor, rotulos) {
 const pe = (v) => (/left/i.test(v) ? "E" : /both|ambidex/i.test(v) ? "A" : /right/i.test(v) ? "D" : "");
 
 // ─── 5) grava as planilhas, preservando o que o dono escreveu ───
-const COLS = ["clube", "nome", "posicao", "nascimento", "nacionalidade", "pe", "ovr", "pot", "numero", "fonte"];
+// pos_exata: 1 = posição detalhada (Wikidata); 0 = só o setor da Wikipédia (defensor/meia/atacante)
+const COLS = ["clube", "nome", "posicao", "nascimento", "nacionalidade", "pe", "ovr", "pot", "numero", "fonte", "pos_exata"];
 const resumo = [];
 for (const serie of [...new Set(clubes.map((c) => c.serie))].sort()) {
   const arq = join(SRC, `jogadores-${serie}.csv`);
@@ -269,7 +270,8 @@ for (const serie of [...new Set(clubes.map((c) => c.serie))].sort()) {
     if (!e || doDono.has(c.id)) continue; // clube com elenco do dono: não mexe
     for (const j of e.jogadores) {
       const d = dados[j.artigo] ?? {};
-      novas.push([c.id, j.nome.replace(/;/g, ","), posicaoFina(j.posicao, d.pos ?? ""), d.nasc ?? "", j.nacionalidade, pe(d.pe ?? ""), "", "", j.numero, `wikipedia-en ${e.revisao.slice(0, 10)}`].join(";"));
+      const exata = j.posicao === "GOL" || Boolean(d.pos) ? 1 : 0;
+      novas.push([c.id, j.nome.replace(/;/g, ","), posicaoFina(j.posicao, d.pos ?? ""), d.nasc ?? "", j.nacionalidade, pe(d.pe ?? ""), "", "", j.numero, `wikipedia-en ${e.revisao.slice(0, 10)}`, exata].join(";"));
     }
   }
   writeFileSync(arq, [COLS.join(";"), ...manter, ...novas].join("\n") + "\n");

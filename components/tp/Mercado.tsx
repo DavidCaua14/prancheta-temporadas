@@ -8,7 +8,7 @@ import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
-import { carregar, contratar, decidir, type Carregada } from "@/lib/tp/carreira";
+import { carregar, contratar, decidir, enviarAgora, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm, type Posicao } from "@/lib/tp/data/rate";
 import { janelaAberta, pedidoDoClube, proximaJanela, reais, responderOferta, respostaDoJogador, valorDeMercado, type Resposta, type RespostaJogador } from "@/lib/tp/mercado";
@@ -58,6 +58,15 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
       vivo = false;
     };
   }, [router]);
+
+  useEffect(() => {
+    if (!uid) return;
+    const sair = () => {
+      if (document.visibilityState === "hidden") void enviarAgora(uid);
+    };
+    document.addEventListener("visibilitychange", sair);
+    return () => document.removeEventListener("visibilitychange", sair);
+  }, [uid]);
 
   const meu = c ? cargoAtual(c.save)?.clube : undefined;
   const meuClube = meu && liga ? liga.clubes.get(meu) : undefined;

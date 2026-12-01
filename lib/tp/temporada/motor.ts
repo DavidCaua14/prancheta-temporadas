@@ -5,6 +5,7 @@
  */
 import type { Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
+import { melhorFormacao } from "@/lib/tp/tatica";
 import { paraDia, type Dia } from "@/lib/tp/save/formato";
 
 // ─── tipos ───────────────────────────────────────────────────────────────
@@ -53,8 +54,17 @@ type Def = Competicao & {
 
 const SETOR: Record<string, "G" | "D" | "M" | "A"> = { GOL: "G", ZAG: "D", LD: "D", LE: "D", VOL: "M", MC: "M", MEI: "M", PD: "A", PE: "A", ATA: "A" };
 
-/** Força do time: média dos 11 melhores num 4-3-3 (1 goleiro, 4 defensores, 3 meias, 3 atacantes). */
+/**
+ * Força do time: escalação automática na melhor formação para o elenco (mesma conta da sua escalação,
+ * com desconto para quem joga fora de posição).
+ */
 export function forcaDoTime(jogadores: Jogador[]): number {
+  if (!jogadores.length) return 40;
+  return melhorFormacao(jogadores).forca;
+}
+
+/** Conta antiga (11 melhores num 4-3-3 sem encaixe), mantida só como referência. */
+export function forcaSimples(jogadores: Jogador[]): number {
   if (!jogadores.length) return 40;
   const vagas = { G: 1, D: 4, M: 3, A: 3 };
   const ord = [...jogadores].sort((a, b) => b.geral - a.geral);
@@ -88,10 +98,15 @@ function poisson(lambda: number, r: () => number): number {
 }
 
 /** Simulação rápida (nível "Completo, sem narração" virá do motor do online na Fase 2). */
-export function simularPlacar(forcaCasa: number, forcaFora: number, semente: number): Placar {
+type Mod = { ataque: number; exposicao: number };
+const NEUTRO: Mod = { ataque: 1, exposicao: 1 };
+
+export function simularPlacar(forcaCasa: number, forcaFora: number, semente: number, modCasa: Mod = NEUTRO, modFora: Mod = NEUTRO): Placar {
   const r = rng(semente);
   const d = (forcaCasa - forcaFora + 2.5) / 12;
-  return [Math.min(15, poisson(1.25 * Math.exp(d), r)), Math.min(15, poisson(1.25 * Math.exp(-d), r))];
+  const lc = 1.25 * Math.exp(d) * modCasa.ataque * modFora.exposicao;
+  const lf = 1.25 * Math.exp(-d) * modFora.ataque * modCasa.exposicao;
+  return [Math.min(15, poisson(lc, r)), Math.min(15, poisson(lf, r))];
 }
 
 /** Pênaltis: quem vence (determinístico). O mais forte tem um pouco mais de chance. */
@@ -178,6 +193,8 @@ export type Contexto = {
   grupos?: number[][]; // grupos (Série D)
   forca: Map<number, number>;
   rebaixa?: number; // troca o número de rebaixados do regulamento (mantém o tamanho das séries)
+  /** Tática de um clube (só o seu, por enquanto): multiplica os gols que ele faz e os que ele deixa fazer. */
+  mods?: Map<number, { ataque: number; exposicao: number }>;
 };
 
 /** Monta a competição até onde os resultados permitem. */
@@ -401,7 +418,7 @@ export function simularAte(m: Mundo, ate: Dia): Record<string, Uint8Array> {
       const ate_i = Math.max(...pendentes.map((g) => g.i));
       for (let i = bytes.length; i <= ate_i; i++) {
         const g = e.jogos[i];
-        const [a, b] = simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:${ctx.temporada}:jogo:${c.id}:${i}`));
+        const [a, b] = simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:${ctx.temporada}:jogo:${c.id}:${i}`), ctx.mods?.get(g.casa), ctx.mods?.get(g.fora));
         bytes.push((a << 4) | b);
       }
       bytes = bytes.slice();

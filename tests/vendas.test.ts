@@ -11,11 +11,11 @@ import { propostasRecebidas } from "@/lib/tp/vendas";
 const indice = JSON.parse(readFileSync("public/tp/data/real@1/index.json", "utf8")) as IndicePacote;
 const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8"));
 const clubes: Clube[] = br.clubs.map((c: unknown[]) => ({ id: c[0], nome: c[1], sigla: c[2], competicao: c[3], cor1: c[4], cor2: c[5], capacidade: c[6], reputacao: c[7], uf: c[8], cidade: c[9], estadio: c[10], escudo: c[11] }));
-const jog: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1], nome: p[2], nascimento: p[3], posicao: p[4], pe: p[5], nacionalidade: p[6], geral: p[7], potencial: p[8], numero: p[9] }));
+const jog: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1], nome: p[2], nascimento: p[3], posicao: p[4], pe: p[5], nacionalidade: p[6], geral: p[7], potencial: p[8], numero: p[9], ...(p[10] === 0 ? { exata: false } : {}) }));
 const MEU = clubes.find((c) => c.nome === "Goiás")!;
 
 const save = (dia: number, decisoes: Save["decisoes"] = []): Save => ({
-  formato: 6,
+  formato: 7,
   pacote: { id: "real", versao: 1 },
   semente: 4,
   temporada: 2026,

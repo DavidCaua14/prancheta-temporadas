@@ -6,7 +6,7 @@ import type { Jogador } from "@/lib/tp/data/pacote";
 import { NOTA_MAX, NOTA_MIN, anoNascimento, notasNoAno } from "@/lib/tp/temporada/evolucao";
 
 const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8"));
-const jogadores: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1], nome: p[2], nascimento: p[3], posicao: p[4], pe: p[5], nacionalidade: p[6], geral: p[7], potencial: p[8], numero: p[9] }));
+const jogadores: Jogador[] = br.players.map((p: unknown[]) => ({ id: p[0], clube: p[1], nome: p[2], nascimento: p[3], posicao: p[4], pe: p[5], nacionalidade: p[6], geral: p[7], potencial: p[8], numero: p[9], ...(p[10] === 0 ? { exata: false } : {}) }));
 const ANO = 2026;
 const media = (l: number[]) => l.reduce((a, b) => a + b, 0) / Math.max(1, l.length);
 

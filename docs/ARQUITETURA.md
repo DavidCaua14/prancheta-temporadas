@@ -67,6 +67,29 @@ clube (`avancar` em `lib/tp/carreira.ts`).
 - **Save:** contratação é uma decisão (`acao` 2) com valor e salário. "Possíveis reforços" filtra quem viria e cabe.
 - Testes: `tests/mercado.test.ts`.
 
+### Escalação e tática (`lib/tp/tatica.ts`, tela `/escalacao`)
+
+- Reaproveita do online: as 14 formações (com as posições no campo), o encaixe por posição (verde = na posição,
+  amarelo = adaptado ≥ 80%, vermelho = improvisado) e os textos das opções de tática.
+- Você escolhe formação, titulares (toque na vaga, depois no reserva ou em outro titular), postura (5), marcação
+  (3) e ritmo (3). "Escalar os melhores" refaz pela escalação automática. Linha, amplitude e passe entram com a
+  partida ao vivo (dependem de atributos que o motor rápido não usa).
+- **Força na simulação:** todos os times usam a mesma conta: escalação automática na melhor formação para o elenco,
+  com desconto de quem joga fora de posição (`melhorFormacao`); o seu usa a sua escalação.
+- **Tática na simulação:** multiplica os gols que o time faz e os que deixa fazer (Retranca 0,75/0,72 … Tudo pra
+  frente 1,25/1,30; pressão +4% ataque −5% exposição; ritmo acelerado ±8% nos dois).
+- **Posição aproximada:** jogador que só tem o setor na Wikipédia (defensor/meia/atacante; coluna `pos_exata` = 0,
+  ~1.300 jogadores) joga em qualquer vaga do setor sem desconto. Sem isso, elencos reais perdiam força para os
+  genéricos.
+- Save formato 7: bloco de escalação (formação, 11 ids, postura, marcação, ritmo). Quem saiu do elenco é trocado
+  pelo melhor disponível para a vaga.
+- Testes: `tests/tatica.test.ts`.
+
+### Nuvem: no máximo 1 envio a cada 3 minutos (spec, R4)
+
+O save vai para o aparelho na hora; para a nuvem, no máximo a cada 3 minutos. Fim de temporada e sair/esconder a
+aba enviam na hora (se mudou). Entre um e outro, a carreira mostra "nuvem pendente".
+
 ### Venda (`lib/tp/vendas.ts`)
 
 - Com a janela aberta, uma rodada de propostas por semana. Compradores: clubes com reputação ≥ a do seu − 5,

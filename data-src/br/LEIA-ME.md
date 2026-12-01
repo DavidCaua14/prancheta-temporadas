@@ -31,6 +31,7 @@ Depois de editar: `node scripts/tp/build-pack.mjs`. Se algo estiver errado, ele 
 | `ovr`, `pot` | Nota geral e potencial (1–99) se quiser fixar. Vazio = o jogo estima pela divisão, idade e posição | não |
 | `numero` | Número da camisa | não |
 | `fonte` | De onde veio (site, súmula, Wikipédia...) | recomendado |
+| `pos_exata` | `1` = posição exata; `0` = só o setor (defensor/meia/atacante): joga em qualquer vaga do setor sem perder rendimento. Vazio = `1` | não |
 
 Dica: 22 a 30 jogadores por clube. Para trocar um jogador de clube, mude só a coluna `clube`.
 

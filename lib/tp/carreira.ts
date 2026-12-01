@@ -59,16 +59,32 @@ export function resumir(s: Save, clubes: Map<number, Clube>, comps: Map<string, 
 export type EstadoNuvem = "sincronizado" | "pendente" | "conflito" | "sem-conexao";
 
 /** Salva no aparelho e tenta copiar para a nuvem. O jogo nunca espera a nuvem para seguir. */
-export async function salvar(uid: string, s: Save, resumo: Resumo): Promise<{ local: SaveLocal; nuvem: EstadoNuvem }> {
+export async function salvar(uid: string, s: Save, resumo: Resumo, agora = false): Promise<{ local: SaveLocal; nuvem: EstadoNuvem }> {
   const anterior = await lerLocal(uid);
   const { arquivo, checksum: ck, bytes } = await empacotar(s);
   const local: SaveLocal = { chave: chaveLocal(uid), slot: 0, arquivo, checksum: ck, bytes, resumo, atualizado: Date.now(), nuvem: anterior?.nuvem ?? null, usuario: uid };
   await gravarLocal(local);
-  return { local, nuvem: await sincronizar(uid, local) };
+  return { local, nuvem: await sincronizar(uid, local, agora) };
 }
 
-export async function sincronizar(uid: string, local: SaveLocal): Promise<EstadoNuvem> {
+/** Envios para a nuvem: no máximo 1 a cada 3 minutos (spec, R4), salvo nos checkpoints (`agora`). */
+export const INTERVALO_NUVEM_MS = 3 * 60 * 1000;
+const chaveEnvio = (uid: string) => `tp:ultimo-envio:${uid}`;
+
+function podeEnviar(uid: string): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem(chaveEnvio(uid)) ?? 0) >= INTERVALO_NUVEM_MS;
+  } catch {
+    return true;
+  }
+}
+
+export async function sincronizar(uid: string, local: SaveLocal, agora = false): Promise<EstadoNuvem> {
   if (local.nuvem?.checksum === local.checksum) return "sincronizado";
+  if (!agora && !podeEnviar(uid)) return "pendente"; // salvo no aparelho; sobe no próximo checkpoint
+  try {
+    localStorage.setItem(chaveEnvio(uid), String(Date.now()));
+  } catch {}
   const r = await enviar(uid, local);
   if ("ok" in r) {
     await gravarLocal({ ...local, nuvem: { versao: r.versao, checksum: local.checksum } });
@@ -171,7 +187,7 @@ export async function virar(uid: string, save: Save, liga: Liga, escolha: number
   const comps = liga.comps;
   const divisaoDe = new Map<number, string>();
   for (const [comp, ids] of Object.entries(novo.divisoes ?? {})) for (const id of ids) divisaoDe.set(id, comp);
-  const r = await salvar(uid, novo, resumir(novo, liga.clubes, comps, divisaoDe));
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, comps, divisaoDe), true); // fim de temporada: checkpoint
   return { save: novo, ...r };
 }
 
@@ -199,6 +215,19 @@ export async function contratar(
   salario: number,
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Checkpoint (sair da página, fim de temporada): envia o save do aparelho se ele mudou. */
+export async function enviarAgora(uid: string): Promise<EstadoNuvem | null> {
+  const local = await lerLocal(uid);
+  return local ? sincronizar(uid, local, true) : null;
+}
+
+/** Salva escalação e tática do seu clube. */
+export async function salvarEscalacao(uid: string, save: Save, liga: Liga, escalacao: NonNullable<Save["escalacao"]>): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, escalacao };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

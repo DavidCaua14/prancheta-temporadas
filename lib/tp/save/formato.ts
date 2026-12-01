@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 6; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas
+export const FORMATO = 7; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -60,6 +60,8 @@ export type Save = {
   confianca: number;
   /** Decisões do técnico sobre jogadores (promover, dispensar, contratar, pôr à venda, vender, recusar proposta), em ordem. */
   decisoes: { id: number; ano: number; acao: number; valor?: number; salario?: number; clube?: number }[];
+  /** Escalação e tática do seu clube (ausente = automática). */
+  escalacao?: { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
 };
 
 export const CONFIANCA_INICIAL = 60;
