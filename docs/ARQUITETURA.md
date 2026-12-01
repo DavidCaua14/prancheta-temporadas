@@ -51,7 +51,7 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
 - Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
 - Desempate: pontos, vitórias, saldo, gols pró.
-- Ainda não: Copa do Brasil, Web Worker, venda dos seus jogadores, transferências entre clubes do computador.
+- Ainda não: Copa do Brasil, Web Worker, transferências entre clubes do computador, empréstimos.
 
 ### Mercado (`lib/tp/mercado.ts`, tela `/mercado`)
 
@@ -66,6 +66,19 @@ clube (`avancar` em `lib/tp/carreira.ts`).
 - **Janelas:** 10/jan–31/mar e julho. Livre pode ser contratado sempre. Elenco até 32.
 - **Save:** contratação é uma decisão (`acao` 2) com valor e salário. "Possíveis reforços" filtra quem viria e cabe.
 - Testes: `tests/mercado.test.ts`.
+
+### Venda (`lib/tp/vendas.ts`)
+
+- Com a janela aberta, uma rodada de propostas por semana. Compradores: clubes com reputação ≥ a do seu − 5,
+  para quem o jogador seria titular (nota ≥ nível do time − 3) e que podem pagar (3× a folha deles).
+- Chance por jogador por semana: 3% (+3% se ainda vai crescer); **à venda: 35%**, com valor um pouco menor.
+  Valor: 90–115% do valor de mercado (à venda: 80–100%). No máximo 3 novas por semana; 1 por jogador (a maior).
+- Proposta vale 2 semanas. **Aceitar** (vende), **Recusar**, ou **Pedir +20%**: o comprador paga se couber no
+  máximo dele (5–30% acima da oferta), senão desiste.
+- Venda devolve o dinheiro à verba e tira o salário da folha. Save formato 6: decisões `listar`/`tirarDaVenda`,
+  `vender` (valor e comprador) e `recusarProposta` (comprador). As propostas são recalculadas.
+- Com a janela aberta, a carreira mostra "Avançar 1 semana" (time da Série D só joga em abril).
+- Testes: `tests/vendas.test.ts`.
 
 ### Categorias de base (`lib/tp/temporada/elencos.ts`)
 

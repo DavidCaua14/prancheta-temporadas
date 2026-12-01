@@ -176,6 +176,12 @@ export function codificar(s: Save): Uint8Array {
         // contratação: valor pago e salário mensal (em reais)
         b.uv(d.valor ?? 0);
         b.uv(d.salario ?? 0);
+      } else if (d.acao === 4) {
+        // venda: valor recebido e clube comprador
+        b.uv(d.valor ?? 0);
+        b.uv(d.clube ?? 0);
+      } else if (d.acao === 5) {
+        b.uv(d.clube ?? 0); // proposta recusada: de qual clube
       }
     }
   });
@@ -234,7 +240,10 @@ export function decodificar(bin: Uint8Array): Save {
         if (d.acao === 2) {
           d.valor = b.uv();
           d.salario = b.uv();
-        }
+        } else if (d.acao === 4) {
+          d.valor = b.uv();
+          d.clube = b.uv();
+        } else if (d.acao === 5) d.clube = b.uv();
         return d;
       });
     }

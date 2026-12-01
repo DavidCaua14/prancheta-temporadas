@@ -117,7 +117,8 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     meu && doAno.length
       ? folha(jogadoresNoAno({ ...save, decisoes: save.decisoes.filter((d) => d.ano < save.temporada) }, indice.season, jogadores0, clubes).filter((j) => j.clube === meu && !j.base))
       : folhaAtual;
-  const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar ? (d.valor ?? 0) : 0), 0);
+  // gasto líquido: contratações menos vendas (venda devolve dinheiro à verba)
+  const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar ? (d.valor ?? 0) : d.acao === ACAO.vender ? -(d.valor ?? 0) : 0), 0);
 
   return {
     mundo: { comps: indice.competitions, ctx, resultados: save.resultados },

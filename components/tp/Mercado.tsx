@@ -8,12 +8,13 @@ import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
-import { carregar, contratar, type Carregada } from "@/lib/tp/carreira";
+import { carregar, contratar, decidir, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm, type Posicao } from "@/lib/tp/data/rate";
 import { janelaAberta, pedidoDoClube, proximaJanela, reais, responderOferta, respostaDoJogador, valorDeMercado, type Resposta, type RespostaJogador } from "@/lib/tp/mercado";
-import { cargoAtual } from "@/lib/tp/save/formato";
-import { LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
+import { cargoAtual, deDia } from "@/lib/tp/save/formato";
+import { propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
+import { ACAO, LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 
@@ -65,6 +66,34 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
   const folhaLivre = fin ? fin.tetoFolha - fin.folhaAtual : 0;
   const elencoTam = meu && liga ? (liga.elencos.get(meu)?.length ?? 0) : 0;
   const aberta = c ? janelaAberta(c.save.dia) : false;
+  const propostas = useMemo(() => (c && liga ? propostasRecebidas(c.save, liga) : []), [c, liga]);
+  const [vendendo, setVendendo] = useState(false);
+
+  async function responder(p: PropostaRecebida, como: "aceitar" | "mais" | "recusar") {
+    if (!uid || !c || !liga) return;
+    setVendendo(true);
+    try {
+      let r;
+      if (como === "recusar") {
+        r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id });
+        setAviso(`Proposta do ${p.comprador.nome} por ${p.jogador.nome} recusada.`);
+      } else {
+        const pedido = como === "mais" ? Math.round((p.valor * 1.2) / 10_000) * 10_000 : p.valor;
+        if (pedido <= p.maximo) {
+          r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.vender, { valor: pedido, clube: p.comprador.id });
+          setAviso(`${p.jogador.nome} vendido ao ${p.comprador.nome} por ${reais(pedido)}. O dinheiro já está na sua verba.`);
+        } else {
+          r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id });
+          setAviso(`O ${p.comprador.nome} achou caro e desistiu de ${p.jogador.nome}.`);
+        }
+      }
+      setC(r);
+      setLiga(await montarLiga(r.save));
+    } catch {
+      setAviso("Não deu para salvar. Tente de novo.");
+    }
+    setVendendo(false);
+  }
 
   const lista = useMemo(() => {
     if (!liga || !c) return [];
@@ -130,6 +159,43 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
               </div>
             ))}
           </dl>
+
+          {/* propostas pelos seus jogadores */}
+          {propostas.length > 0 && (
+            <div id="propostas" className="border-b-[3px] border-[var(--ink)] bg-[var(--sun)] p-3 sm:p-4">
+              <p className="t-heading text-lg">Propostas pelos seus jogadores</p>
+              <ul className="mt-2 grid grid-cols-1 gap-2 [&>*]:min-w-0">
+                {propostas.map((p) => (
+                  <li key={p.chave} className="rounded-xl border-[3px] border-[var(--ink)] bg-white p-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <EscudoClube clube={p.comprador} className="h-10 w-10 shrink-0" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-extrabold">
+                          {p.comprador.nome} quer {p.jogador.nome}
+                        </span>
+                        <span className="block truncate text-xs font-bold opacity-65">
+                          {p.jogador.posicao} · {idadeEm(p.jogador.nascimento, c.save.temporada) || "—"} anos · nota {p.jogador.geral} · vale até{" "}
+                          {deDia(p.expira).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" })}
+                        </span>
+                      </span>
+                      <span className="t-heading shrink-0 text-base">{reais(p.valor)}</span>
+                    </div>
+                    <div className="mt-2 grid grid-cols-3 gap-1.5">
+                      <button type="button" disabled={vendendo} onClick={() => responder(p, "aceitar")} className="btn btn-green btn-sm">
+                        Aceitar
+                      </button>
+                      <button type="button" disabled={vendendo} onClick={() => responder(p, "mais")} className="btn btn-paper btn-sm" title="O clube paga se puder; se não, desiste">
+                        Pedir +20%
+                      </button>
+                      <button type="button" disabled={vendendo} onClick={() => responder(p, "recusar")} className="btn btn-paper btn-sm">
+                        Recusar
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="grid gap-2 p-3 sm:p-4">
             <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_10rem]">

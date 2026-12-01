@@ -17,6 +17,8 @@ import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
 import { estados, temporadaAcabou } from "@/lib/tp/temporada/motor";
 import { ACAO, LIMITE_ELENCO } from "@/lib/tp/temporada/elencos";
+import { janelaAberta } from "@/lib/tp/mercado";
+import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
 import { Virada } from "./Virada";
@@ -95,6 +97,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
+  const propostasVenda = useMemo(() => (liga && c ? propostasRecebidas(c.save, liga) : []), [liga, c]);
+  const aVenda = useMemo(() => (c ? aVendaNoAno(c.save) : new Set<number>()), [c]);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
   const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
   const obj = liga && clube ? objetivo(clube, compAtual, liga) : null;
@@ -134,11 +138,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setAvancando(false);
   }
 
-  async function continuar() {
+  async function continuar(dias?: number) {
     if (!uid || !c || !liga) return;
     setAvancando(true);
     try {
-      const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } });
+      const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias);
       setC(r);
     } catch {
       setErro("Não deu para salvar neste aparelho. Tente de novo.");
@@ -266,13 +270,27 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </div>
               )}
 
-              <button type="button" onClick={continuar} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg mt-5 w-full disabled:opacity-70">
+              <button type="button" onClick={() => continuar()} disabled={!liga || avancando || acabou || c.nuvem === "conflito"} className="btn btn-green btn-lg mt-5 w-full disabled:opacity-70">
                 <Icon name="play" className="h-5 w-5" />
                 {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : "Continuar"}
               </button>
+              {!acabou && janelaAberta(c.save.dia) && (
+                <button type="button" onClick={() => continuar(7)} disabled={!liga || avancando || c.nuvem === "conflito"} className="btn btn-paper mt-2 w-full disabled:opacity-70">
+                  Avançar 1 semana
+                </button>
+              )}
               <p className="mt-2 text-center text-xs font-bold opacity-60">
-                {acabou ? "Veja o balanço da temporada logo abaixo." : "Avança até o próximo jogo do seu time."}
+                {acabou ? "Veja o balanço da temporada logo abaixo." : janelaAberta(c.save.dia) ? "Janela de transferências aberta: avance semana a semana para receber propostas." : "Avança até o próximo jogo do seu time."}
               </p>
+              {propostasVenda.length > 0 && (
+                <Link href="/mercado#propostas" className="mt-3 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-3 py-2 text-sm font-extrabold">
+                  <Icon name="bolt" className="h-4 w-4 shrink-0" />
+                  <span className="min-w-0 flex-1">
+                    {propostasVenda.length === 1 ? "1 proposta" : `${propostasVenda.length} propostas`} pelos seus jogadores
+                  </span>
+                  <Icon name="chevron-right" className="h-4 w-4 shrink-0" />
+                </Link>
+              )}
               <Link href="/mercado" className="btn btn-paper mt-3 w-full">
                 <Icon name="swap" className="h-5 w-5" />
                 Mercado de transferências
@@ -328,6 +346,18 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                     </span>
                   )}
                   <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                  {!gerenciar && aVenda.has(j.id) && <span className="shrink-0 rounded-md bg-[var(--sun)] px-1.5 text-[0.6rem] font-extrabold uppercase">À venda</span>}
+                  {gerenciar && (
+                    <button
+                      type="button"
+                      disabled={avancando}
+                      onClick={() => decisao(j.id, aVenda.has(j.id) ? ACAO.tirarDaVenda : ACAO.listar)}
+                      aria-pressed={aVenda.has(j.id)}
+                      className={`shrink-0 rounded-lg border-2 border-[var(--ink)] px-2 py-0.5 text-xs font-extrabold ${aVenda.has(j.id) ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
+                    >
+                      À venda
+                    </button>
+                  )}
                   {gerenciar &&
                     (confirmar === j.id ? (
                       <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--red)] px-2 py-0.5 text-xs font-extrabold text-white">

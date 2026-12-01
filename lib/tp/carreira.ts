@@ -145,14 +145,16 @@ export async function resolverConflito(uid: string, manter: "aparelho" | "nuvem"
 }
 
 /**
- * "Continuar": simula tudo até o próximo jogo do seu clube (inclusive). Se o seu clube não tem mais
+ * "Continuar": simula tudo até o próximo jogo do seu clube (inclusive), ou só `dias` dias. Se o seu clube não tem mais
  * jogos na temporada, simula até o fim dela. Salva no aparelho e tenta copiar para a nuvem.
  */
-export async function avancar(uid: string, save: Save, liga: Liga): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+export async function avancar(uid: string, save: Save, liga: Liga, dias?: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   const es = estados(liga.mundo);
   const cargo = cargoAtual(save);
   const prox = cargo ? proximoJogo(es, cargo.clube) : null;
-  const ate = prox ? prox.jogo.data : paraDia(save.temporada, 12, 31);
+  let ate = prox ? prox.jogo.data : paraDia(save.temporada, 12, 31);
+  // "Avançar N dias" (ex.: uma semana de mercado): para antes do próximo jogo, se ele estiver longe
+  if (dias !== undefined) ate = Math.min(ate, save.dia + dias);
   const resultados = simularAte(liga.mundo, ate);
   const novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
   liga.mundo.resultados = resultados;
@@ -173,9 +175,16 @@ export async function virar(uid: string, save: Save, liga: Liga, escolha: number
   return { save: novo, ...r };
 }
 
-/** Promover um jovem da base ou dispensar um jogador (vira livre). Fica registrado no save. */
-export async function decidir(uid: string, save: Save, liga: Liga, id: number, acao: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
-  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao }] };
+/** Decisão sobre um jogador (promover, dispensar, pôr/tirar à venda, vender, recusar proposta). Fica no save. */
+export async function decidir(
+  uid: string,
+  save: Save,
+  liga: Liga,
+  id: number,
+  acao: number,
+  extra: { valor?: number; clube?: number } = {},
+): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
