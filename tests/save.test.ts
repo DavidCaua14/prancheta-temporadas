@@ -19,7 +19,7 @@ function saveComTemporada(): Save {
   );
   const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
   return {
-    formato: 4,
+    formato: 5,
     pacote: { id: "real", versao: 1 },
     semente: 42,
     temporada: 2026,
@@ -30,6 +30,7 @@ function saveComTemporada(): Save {
     divisoes: { "br-a": [101, 102, 140], "br-d": [103, 200, 201] },
     historico: [{ ano: 2025, clube: 101, comp: "br-d", pos: 2, fase: 3, marcos: 10, rep: 14 }],
     confianca: 45,
+    decisoes: [{ id: 2_600_000 + 1010, ano: 2026, acao: 0 }, { id: 100123, ano: 2026, acao: 1 }],
   };
 }
 

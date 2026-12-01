@@ -69,6 +69,7 @@ const clubePorSlug = new Map(clubes.map((o) => [o.id, o]));
 const linhasJog = [];
 const porClube = new Map();
 const semIdade = [];
+const vistosJog = new Set();
 for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).sort()) {
   const [cab, ...linhas] = readFileSync(join(SRC, arq), "utf8").trim().split("\n");
   const cols = cab.split(";");
@@ -84,7 +85,10 @@ for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).
     if (!o.nome) erros.push(`${onde}: sem nome`);
     if (!POSICOES.includes(o.posicao)) erros.push(`${onde}: posição "${o.posicao}" (use ${POSICOES.join(", ")})`);
     if (o.nascimento && !/^\d{4}(-\d{2}-\d{2})?$/.test(o.nascimento)) erros.push(`${onde}: nascimento "${o.nascimento}" (use AAAA-MM-DD ou AAAA)`);
-    const chave = `${o.clube}|${o.nome}|${o.nascimento}`;
+    // homônimos no mesmo clube sem data: a 2ª ocorrência ganha "#2" (os ids que já existiam não mudam)
+    let chave = `${o.clube}|${o.nome}|${o.nascimento}`;
+    for (let k = 2; vistosJog.has(chave); k++) chave = `${o.clube}|${o.nome}|${o.nascimento}#${k}`;
+    vistosJog.add(chave);
     if (!(chave in idsJog)) idsJog[chave] = proxJog++;
     const id = idsJog[chave];
     let idade = idadeEm(o.nascimento || "", TEMPORADA);

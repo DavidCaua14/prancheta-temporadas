@@ -43,3 +43,6 @@ por `node scripts/tp/gerar-genericos.mjs`. **Não edite esse arquivo:** coloque 
 e rode o gerador de novo; os genéricos daquele clube somem sozinhos.
 
 Jogador real sem nascimento fica com 26 anos até alguém preencher.
+
+Elenco marcado na Wikipédia como de temporada antiga (ex.: "2024 season team") é ignorado e o clube fica com
+genéricos (hoje: Águia de Marabá).

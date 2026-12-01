@@ -118,7 +118,7 @@ const POS_FS = { GK: "GOL", DF: "ZAG", MF: "MC", FW: "ATA" };
 
 function arg(t, nome) {
   // aceita [[Artigo|Nome]] dentro do valor (o "|" do link não encerra o parâmetro)
-  return t.match(new RegExp(`\\|\\s*${nome}\\s*=\\s*((?:\\[\\[[^\\]]*\\]\\]|[^|}])*)`))?.[1]?.trim() ?? "";
+  return t.match(new RegExp(`\\|\\s*${nome}\\s*=\\s*((?:\\[\\[[^\\]]*\\]\\]|\\{\\{[^{}]*\\}\\}|[^|}])*)`))?.[1]?.trim() ?? "";
 }
 
 /** Só o elenco principal: sem base, emprestados, "outros sob contrato" e reservas. */
@@ -136,15 +136,26 @@ function secaoElenco(texto) {
 }
 
 const elencos = {}; // clube → jogadores
+const desatualizados = new Set();
 for (const c of clubes) {
   const t = titulosEn[c.id];
   const art = t && artigos[t];
   if (!art) continue;
   const sec = secaoElenco(art.texto);
+  // elenco marcado como de uma temporada antiga ("2024 season team"): desatualizado, fica de fora
+  const anoMarcado = sec.slice(0, 300).match(/(20\d\d)\s+season/i)?.[1];
+  if (anoMarcado && Number(anoMarcado) < 2025) {
+    console.log(`Elenco desatualizado (${anoMarcado}) ignorado: ${c.nome}`);
+    desatualizados.add(c.id);
+    continue;
+  }
   const jogadores = [];
   for (const m of sec.matchAll(/\{\{\s*(?:Fs player|Football squad player|fs player)\s*\|([^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*)\}\}/gi)) {
     const corpo = `|${m[1]}`;
-    const nomeBruto = arg(corpo, "name");
+    // {{Abbr|Curto|Completo}} → Curto; {{sortname|Nome|Sobrenome}} → Nome Sobrenome
+    const nomeBruto = arg(corpo, "name")
+      .replace(/\{\{\s*abbr\s*\|([^|}]*)\|[^}]*\}\}/gi, "$1")
+      .replace(/\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)(?:\|[^}]*)?\}\}/gi, "$1 $2");
     const link = nomeBruto.match(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/);
     const nome = (link ? (link[2] ?? link[1].replace(/\s*\(.*\)$/, "")) : nomeBruto).replace(/'''?|<[^>]+>|\{\{[^}]*\}\}/g, "").trim();
     if (!nome) continue;
@@ -249,7 +260,7 @@ for (const serie of [...new Set(clubes.map((c) => c.serie))].sort()) {
   // mantém: linhas do dono, e linhas da Wikipédia de clubes que agora não vieram
   const manter = antigos.filter((l) => {
     const v = l.split(";");
-    return !(v[9] ?? "").startsWith("wikipedia-en") || !comElenco.has(v[0]);
+    return !(v[9] ?? "").startsWith("wikipedia-en") || (!comElenco.has(v[0]) && !desatualizados.has(v[0]));
   });
   const doDono = new Set(manter.filter((l) => !(l.split(";")[9] ?? "").startsWith("wikipedia-en")).map((l) => l.split(";")[0]));
   const novas = [];

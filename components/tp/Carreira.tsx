@@ -9,12 +9,13 @@ import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { avancar, carregar, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { avancar, carregar, decidir, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
 import { estados, temporadaAcabou } from "@/lib/tp/temporada/motor";
+import { ACAO, LIMITE_ELENCO } from "@/lib/tp/temporada/elencos";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
 import { Virada } from "./Virada";
@@ -40,6 +41,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [resolvendo, setResolvendo] = useState(false);
   const [liga, setLiga] = useState<Liga | null>(null);
   const [avancando, setAvancando] = useState(false);
+  const [gerenciar, setGerenciar] = useState(false);
+  const [confirmar, setConfirmar] = useState<number | null>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -87,7 +90,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     };
     // a liga só muda com o pacote/temporada; os placares vêm do save a cada render
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, Boolean(c)]);
+  }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, c?.save.decisoes.length, Boolean(c)]);
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
@@ -103,6 +106,18 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     const ord = [...ids].sort((a, b) => (forca.get(b) ?? 0) - (forca.get(a) ?? 0));
     return 5 - Math.min(4, Math.floor((ord.indexOf(clube.id) / ord.length) * 5));
   }, [liga, clube, compAtual]);
+
+  async function decisao(id: number, acao: number) {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      setC(await decidir(uid, c.save, liga, id, acao));
+      setConfirmar(null);
+    } catch {
+      setErro("Não deu para salvar a decisão. Tente de novo.");
+    }
+    setAvancando(false);
+  }
 
   async function comecar(escolha: number | null) {
     if (!uid || !c || !liga) return;
@@ -277,7 +292,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
           <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
             <h2 className="t-heading text-xl">Elenco</h2>
-            {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
+            <span className="flex items-center gap-2">
+              {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
+              {elenco && elenco.length > 0 && (
+                <button type="button" onClick={() => setGerenciar((g) => !g)} aria-pressed={gerenciar} className="btn btn-paper btn-sm">
+                  {gerenciar ? "Pronto" : "Gerenciar"}
+                </button>
+              )}
+            </span>
           </div>
           {elenco === null ? (
             <p className="p-5 text-center font-bold opacity-60">Carregando...</p>
@@ -301,11 +323,67 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                     </span>
                   )}
                   <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                  {gerenciar &&
+                    (confirmar === j.id ? (
+                      <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--red)] px-2 py-0.5 text-xs font-extrabold text-white">
+                        Confirmar
+                      </button>
+                    ) : (
+                      <button type="button" onClick={() => setConfirmar(j.id)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-white px-2 py-0.5 text-xs font-extrabold hover:bg-[var(--cream)]">
+                        Dispensar
+                      </button>
+                    ))}
                 </li>
               ))}
             </ul>
           )}
         </section>
+
+        {/* categorias de base (spec, seção 10.8) */}
+        {liga && clube && (
+          <section className="mt-5 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
+            <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+              <h2 className="t-heading text-xl">Categorias de base</h2>
+              <span className="tag !mt-0">{(liga.base.get(clube.id) ?? []).length} jovens</span>
+            </div>
+            {(liga.base.get(clube.id) ?? []).length === 0 ? (
+              <p className="p-5 text-center text-sm font-bold opacity-70">Nenhum jovem esperando. Uma nova turma chega no começo de cada temporada.</p>
+            ) : (
+              <ul className="divide-y-2 divide-[var(--cream)]">
+                {[...(liga.base.get(clube.id) ?? [])]
+                  .sort((a, b) => b.potencial - a.potencial)
+                  .map((j) => {
+                    const cheio = (elenco?.length ?? 0) >= LIMITE_ELENCO;
+                    return (
+                      <li key={j.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:px-6">
+                        <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
+                          {j.posicao}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-bold">{j.nome}</span>
+                          <span className="block text-xs font-semibold opacity-60">
+                            {idadeEm(j.nascimento, c.save.temporada)} anos · potencial {"★".repeat(j.potencial >= 74 ? 5 : j.potencial >= 66 ? 4 : j.potencial >= 58 ? 3 : j.potencial >= 50 ? 2 : 1)}
+                          </span>
+                        </span>
+                        <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                        <span className="flex w-full shrink-0 gap-2 min-[420px]:w-auto">
+                          <button type="button" disabled={avancando || cheio} title={cheio ? `Elenco cheio (${LIMITE_ELENCO}): dispense alguém antes` : undefined} onClick={() => decisao(j.id, ACAO.promover)} className="btn btn-green btn-sm flex-1 disabled:opacity-60">
+                            Promover
+                          </button>
+                          <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="btn btn-paper btn-sm flex-1">
+                            Dispensar
+                          </button>
+                        </span>
+                      </li>
+                    );
+                  })}
+              </ul>
+            )}
+            <p className="border-t-[3px] border-[var(--cream)] px-4 py-2 text-xs font-semibold opacity-60 sm:px-6">
+              Quem não for promovido até os 21 anos deixa o clube. Elenco principal: até {LIMITE_ELENCO} jogadores.
+            </p>
+          </section>
+        )}
 
         {/* histórico da carreira */}
         {liga && c.save.historico.length > 0 && (

@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type Save } from "./formato";
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8 } as const;
 
 class Escritor {
   private buf = new Uint8Array(256);
@@ -166,6 +166,14 @@ export function codificar(s: Save): Uint8Array {
     }
   });
   e.bloco(ETQ.diretoria, (b) => b.uv(s.confianca));
+  e.bloco(ETQ.decisoes, (b) => {
+    b.uv(s.decisoes.length);
+    for (const d of s.decisoes) {
+      b.uv(d.id);
+      b.uv(d.ano);
+      b.uv(d.acao);
+    }
+  });
   return e.fim();
 }
 
@@ -174,7 +182,7 @@ export function decodificar(bin: Uint8Array): Save {
   if (l.u8() !== 0x54 || l.u8() !== 0x50) throw new Error("não é um save do Temporadas");
   const formato = l.u8();
   if (formato > FORMATO) throw new Error("save de uma versão mais nova do jogo");
-  const s: Partial<Save> = { formato, cargos: [], resultados: {}, historico: [], confianca: CONFIANCA_INICIAL };
+  const s: Partial<Save> = { formato, cargos: [], resultados: {}, historico: [], confianca: CONFIANCA_INICIAL, decisoes: [] };
   while (!l.acabou) {
     const etq = l.u8();
     const b = new Leitor(l.bytes());
@@ -215,6 +223,8 @@ export function decodificar(bin: Uint8Array): Save {
       s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));
     } else if (etq === ETQ.diretoria) {
       s.confianca = b.uv();
+    } else if (etq === ETQ.decisoes) {
+      s.decisoes = Array.from({ length: b.uv() }, () => ({ id: b.uv(), ano: b.uv(), acao: b.uv() }));
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }

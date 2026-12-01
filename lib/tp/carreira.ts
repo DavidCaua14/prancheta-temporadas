@@ -39,6 +39,7 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     resultados: {},
     historico: [],
     confianca: CONFIANCA_INICIAL,
+    decisoes: [],
   };
 }
 
@@ -169,5 +170,12 @@ export async function virar(uid: string, save: Save, liga: Liga, escolha: number
   const divisaoDe = new Map<number, string>();
   for (const [comp, ids] of Object.entries(novo.divisoes ?? {})) for (const id of ids) divisaoDe.set(id, comp);
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, comps, divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Promover um jovem da base ou dispensar um jogador (vira livre). Fica registrado no save. */
+export async function decidir(uid: string, save: Save, liga: Liga, id: number, acao: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

@@ -1,6 +1,6 @@
 import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao, type IndicePacote, type Jogador } from "@/lib/tp/data/pacote";
 import type { Save } from "@/lib/tp/save/formato";
-import { notasNoAno } from "./evolucao";
+import { LIVRE, jogadoresNoAno, type JogadorNoAno } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
 /** Tudo que a tela precisa para mostrar e avançar a temporada de uma carreira. */
@@ -13,6 +13,10 @@ export type Liga = {
   divisaoDe: Map<number, string>;
   /** Clubes de cada série nesta temporada. */
   divisoes: Record<string, number[]>;
+  /** Jovens na base de cada clube (só o seu clube usa a base; os outros promovem direto). */
+  base: Map<number, JogadorNoAno[]>;
+  /** Jogadores sem clube (dispensados; sem aposentadoria eles continuam no mundo). */
+  livres: JogadorNoAno[];
 };
 
 // regiões na ordem do mapa, para montar grupos regionais (como a CBF faz na Série D)
@@ -43,22 +47,6 @@ export function gruposRegionais(ids: number[], clubes: Map<number, Clube>, n: nu
   return out;
 }
 
-/**
- * Notas de todos os jogadores no início da temporada do save (evolução ano a ano desde o pacote).
- * O técnico ajuda os jovens do clube onde trabalhou em cada ano, conforme o atributo "Jovens".
- */
-function evoluirTodos(save: Save, anoPacote: number, jogadores: Jogador[]): Jogador[] {
-  const clubeNoAno = new Map(save.historico.map((h) => [h.ano, h.clube]));
-  const jovens = save.tecnico.atributos[2] ?? 5;
-  const empurrao = Math.max(0, ((jovens - 5) / 15) * 1.5);
-  return jogadores.map((j) => {
-    const bonus = (ano: number) => (clubeNoAno.get(ano) === j.clube ? empurrao : 0);
-    const agora = notasNoAno(j, anoPacote, save.temporada, save.semente, bonus);
-    const antes = notasNoAno(j, anoPacote, save.temporada - 1, save.semente, bonus);
-    return { ...j, geral: agora.geral, potencial: agora.potencial, variacao: agora.geral - antes.geral };
-  });
-}
-
 /** Quantos clubes sobem de uma série, pelo regulamento. */
 export function quantosSobem(c: Competicao): number {
   const x = c as Competicao & { playoff?: { promote: number }; secondStage?: { groups: number[][]; promotePerGroup: number } };
@@ -74,7 +62,11 @@ export async function montarLiga(save: Save): Promise<Liga> {
 /** Mesma coisa, com os dados já em mãos (usado nos testes). */
 export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], jogadores0: Jogador[]): Liga {
   const clubes = new Map(lista.map((c) => [c.id, c]));
-  const jogadores = save.temporada > indice.season ? evoluirTodos(save, indice.season, jogadores0) : jogadores0;
+  const todos = jogadoresNoAno(save, indice.season, jogadores0, clubes);
+  const jogadores = todos.filter((j) => j.clube !== LIVRE && !j.base);
+  const base = new Map<number, JogadorNoAno[]>();
+  for (const j of todos) if (j.base) base.set(j.clube, [...(base.get(j.clube) ?? []), j]);
+  const livres = todos.filter((j) => j.clube === LIVRE);
   const elencos = new Map<number, Jogador[]>();
   for (const j of jogadores) {
     const l = elencos.get(j.clube) ?? [];
@@ -111,5 +103,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     elencos,
     divisaoDe,
     divisoes,
+    base,
+    livres,
   };
 }

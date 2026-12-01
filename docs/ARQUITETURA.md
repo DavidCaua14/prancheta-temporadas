@@ -51,7 +51,21 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
 - Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
 - Desempate: pontos, vitórias, saldo, gols pró.
-- Ainda não: Copa do Brasil, Web Worker, categorias de base, mercado.
+- Ainda não: Copa do Brasil, Web Worker, mercado.
+
+### Categorias de base (`lib/tp/temporada/elencos.ts`)
+
+- Todo início de temporada (a 1ª inclusive) cada clube recebe 3 jovens de 16–18 anos (o seu, 4), com nomes
+  inventados (`lib/tp/data/nomes.ts`), sempre os mesmos na mesma carreira. Clube maior forma melhor: nota
+  28 + 0,3×reputação, potencial nota + 8–26 + 0,1×reputação.
+- **Seu clube:** os jovens ficam na base até você **promover** (elenco principal, até 32) ou **dispensar**. Quem não
+  for promovido até os 21 sai. Você também pode dispensar qualquer jogador do elenco ("Gerenciar").
+- **Outros clubes:** promovem todos e dispensam os de menor valor para não passar de 32 (ou do tamanho real
+  inicial, se maior). No 1º ano ninguém é dispensado.
+- **Sem aposentadoria:** dispensado vira **livre** (clube 0) e continua no mundo (para o mercado).
+- O save guarda só as **suas decisões** (`decisoes`: id, ano, ação). O resto é recalculado ano a ano junto com a
+  evolução. Nível médio dos elencos em 10 anos: 53,5 → 55,4 (sem a base caía para 48).
+- Testes: `tests/base.test.ts`.
 
 ### Evolução dos jogadores (`lib/tp/temporada/evolucao.ts`)
 
