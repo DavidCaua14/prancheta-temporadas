@@ -51,7 +51,26 @@ clube (`avancar` em `lib/tp/carreira.ts`).
   vantagem de casa. É o nível "rápido" da spec; o motor do online entra na Fase 2 (partida ao vivo).
 - Datas: cada série espalha as rodadas igualmente entre `start` e `end` (aproximação das datas reais).
 - Desempate: pontos, vitórias, saldo, gols pró.
-- Ainda não: virada de temporada (acesso/rebaixamento aplicados), reputação, diretoria, Copa do Brasil, Web Worker.
+- Ainda não: Copa do Brasil, Web Worker, evolução dos jogadores entre temporadas.
+
+### Virada de temporada (`lib/tp/temporada/virada.ts`)
+
+- **Objetivo da diretoria** pelo tamanho do clube na série atual (os 20% maiores: título/acesso; até 60%: meio
+  da tabela/2ª fase/sair dos grupos; o resto: não cair/boa campanha). Na Série D usa a reputação (como na escolha
+  do primeiro clube).
+- **Diretoria:** confiança começa em 60 (e em 60 a cada clube novo). Objetivo cumprido +15 (título +10), falhou −25.
+  Abaixo de 30, demissão; entre 30 e o resto, aviso.
+- **Reputação do técnico** (0–100, começa em 0): objetivo cumprido +4 +2×peso da série (A 4, B 3, C 2, D 1),
+  título +5×peso, acesso +7, falhou −4, queda −6, demissão −4.
+- **Propostas:** quem cumpre recebe até 3 de clubes maiores que o atual com reputação até a do técnico +22;
+  demitido recebe até 3 de clubes até a reputação +12 (e precisa aceitar uma). Contrato de 1 temporada.
+- **Acessos e quedas** aplicados entre as séries. **Decisão do dono:** 2026 segue a regra real (C rebaixa 2, D
+  sobe 6), então de 2027 em diante a Série C tem 24 clubes e a D 92; para os tamanhos não mudarem mais, a partir de
+  2027 cada série rebaixa o mesmo número que sobe da série de baixo (C rebaixa 6). Série D de 2027 em diante:
+  16 grupos montados por região (`gruposRegionais`).
+- **Save formato 4:** clubes de cada série (`divisoes`, ~250 B), histórico da carreira (~10 B por temporada) e
+  confiança. Os placares zeram a cada temporada. 10 temporadas: ~0,3 KB.
+- Testes: `tests/virada.test.ts` (10 temporadas seguidas com tamanhos estáveis, progressão e demissões).
 - Testes: `npm test` (calendário de cada formato, determinismo, gols por jogo, clubes grandes acima dos pequenos,
   ida e volta e tamanho do save).
 

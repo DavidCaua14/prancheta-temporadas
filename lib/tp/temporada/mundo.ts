@@ -1,4 +1,4 @@
-import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao, type Jogador } from "@/lib/tp/data/pacote";
+import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao, type IndicePacote, type Jogador } from "@/lib/tp/data/pacote";
 import type { Save } from "@/lib/tp/save/formato";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
@@ -8,10 +8,55 @@ export type Liga = {
   clubes: Map<number, Clube>;
   comps: Map<string, Competicao>;
   elencos: Map<number, Jogador[]>;
+  /** Série de cada clube nesta temporada (muda com acessos e quedas). */
+  divisaoDe: Map<number, string>;
+  /** Clubes de cada série nesta temporada. */
+  divisoes: Record<string, number[]>;
 };
+
+// regiões na ordem do mapa, para montar grupos regionais (como a CBF faz na Série D)
+const REGIAO: Record<string, number> = {
+  AC: 0, AM: 0, AP: 0, PA: 0, RO: 0, RR: 0, TO: 0,
+  AL: 1, BA: 1, CE: 1, MA: 1, PB: 1, PE: 1, PI: 1, RN: 1, SE: 1,
+  DF: 2, GO: 2, MT: 2, MS: 2,
+  ES: 3, MG: 3, RJ: 3, SP: 3,
+  PR: 4, RS: 4, SC: 4,
+};
+
+/** Grupos regionais: ordena por região e estado e corta em `n` grupos (os primeiros ficam com 1 a mais). */
+export function gruposRegionais(ids: number[], clubes: Map<number, Clube>, n: number): number[][] {
+  const ord = [...ids].sort((a, b) => {
+    const ca = clubes.get(a)!;
+    const cb = clubes.get(b)!;
+    return (REGIAO[ca.uf] ?? 9) - (REGIAO[cb.uf] ?? 9) || ca.uf.localeCompare(cb.uf) || a - b;
+  });
+  const base = Math.floor(ord.length / n);
+  const extra = ord.length % n;
+  const out: number[][] = [];
+  let k = 0;
+  for (let g = 0; g < n; g++) {
+    const tam = base + (g < extra ? 1 : 0);
+    out.push(ord.slice(k, k + tam));
+    k += tam;
+  }
+  return out;
+}
+
+/** Quantos clubes sobem de uma série, pelo regulamento. */
+export function quantosSobem(c: Competicao): number {
+  const x = c as Competicao & { playoff?: { promote: number }; secondStage?: { groups: number[][]; promotePerGroup: number } };
+  if (x.format === "round-robin+groups" && x.secondStage) return x.secondStage.groups.length * x.secondStage.promotePerGroup;
+  return (x.promote ?? 0) + (x.playoff?.promote ?? 0);
+}
 
 export async function montarLiga(save: Save): Promise<Liga> {
   const [indice, lista, jogadores] = await Promise.all([carregarIndice(save.pacote), carregarClubes("br", save.pacote), carregarJogadores("br", save.pacote)]);
+  return montarLigaDe(save, indice, lista, jogadores);
+}
+
+/** Mesma coisa, com os dados já em mãos (usado nos testes). */
+export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], jogadores: Jogador[]): Liga {
+  const clubes = new Map(lista.map((c) => [c.id, c]));
   const elencos = new Map<number, Jogador[]>();
   for (const j of jogadores) {
     const l = elencos.get(j.clube) ?? [];
@@ -19,14 +64,34 @@ export async function montarLiga(save: Save): Promise<Liga> {
     elencos.set(j.clube, l);
   }
   const forca = new Map([...elencos].map(([c, l]) => [c, forcaDoTime(l)]));
+
+  const primeira = save.temporada === indice.season;
+  const divisoes: Record<string, number[]> =
+    save.divisoes ?? Object.fromEntries(indice.competitions.map((c) => [c.id, lista.filter((x) => x.competicao === c.id).map((x) => x.id)]));
+  const divisaoDe = new Map<number, string>();
+  for (const [comp, ids] of Object.entries(divisoes)) for (const id of ids) divisaoDe.set(id, comp);
+
+  // a partir da 2ª temporada, cada série rebaixa o mesmo número que sobe da série de baixo (tamanhos estáveis)
+  const ordem = [...indice.competitions].sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
+  const sobeDe = (comp: Competicao) => {
+    const abaixo = ordem[ordem.indexOf(comp) + 1];
+    if (!abaixo) return undefined;
+    return quantosSobem(abaixo);
+  };
+
   const ctx = new Map<string, Contexto>();
   for (const c of indice.competitions) {
-    ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: lista.filter((x) => x.competicao === c.id).map((x) => x.id), grupos: c.groupsList, forca });
+    const ids = divisoes[c.id] ?? [];
+    const grupos = c.format === "groups+knockout" ? (primeira && c.groupsList ? c.groupsList : gruposRegionais(ids, clubes, c.groups ?? 16)) : undefined;
+    const sobem = sobeDe(c);
+    ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: ids, grupos, forca, rebaixa: primeira || sobem === undefined ? undefined : sobem });
   }
   return {
     mundo: { comps: indice.competitions, ctx, resultados: save.resultados },
-    clubes: new Map(lista.map((c) => [c.id, c])),
+    clubes,
     comps: new Map(indice.competitions.map((c) => [c.id, c])),
     elencos,
+    divisaoDe,
+    divisoes,
   };
 }

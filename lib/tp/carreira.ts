@@ -2,11 +2,12 @@ import type { Clube, Competicao } from "@/lib/tp/data/pacote";
 import { PACOTE_ATUAL } from "@/lib/tp/data/pacote";
 import { novaSemente, rng, semente as sem } from "@/lib/tp/rng";
 import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
-import { ATRIBUTOS_TECNICO, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
+import { ATRIBUTOS_TECNICO, CONFIANCA_INICIAL, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
 import { chaveLocal, gravarLocal, lerLocal, type Resumo, type SaveLocal } from "@/lib/tp/save/local";
 import { baixarArquivo, enviar, lerLinha } from "@/lib/tp/save/nuvem";
 import { estados, proximoJogo, simularAte } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
+import { aplicarVirada, balanco } from "@/lib/tp/temporada/virada";
 
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
 
@@ -36,15 +37,18 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     tecnico: { ...t, reputacao: REPUTACAO_INICIAL, atributos: atributosIniciais(seed, t) },
     cargos: [{ clube: clube.id, inicio: dia, fim: 0, titulos: 0 }],
     resultados: {},
+    historico: [],
+    confianca: CONFIANCA_INICIAL,
   };
 }
 
-export function resumir(s: Save, clubes: Map<number, Clube>, comps: Map<string, Competicao>): Resumo {
+export function resumir(s: Save, clubes: Map<number, Clube>, comps: Map<string, Competicao>, divisaoDe?: Map<number, string>): Resumo {
   const cargo = cargoAtual(s);
   const clube = cargo ? clubes.get(cargo.clube) : undefined;
+  const comp = clube ? (divisaoDe?.get(clube.id) ?? clube.competicao) : "";
   return {
     c: (clube?.nome ?? "Sem clube").slice(0, 32),
-    l: (clube ? (comps.get(clube.competicao)?.name ?? "") : "").slice(0, 24),
+    l: (comps.get(comp)?.name ?? "").slice(0, 24),
     s: s.temporada,
     r: s.tecnico.reputacao,
     t: s.cargos.reduce((n, c) => n + c.titulos, 0),
@@ -151,6 +155,19 @@ export async function avancar(uid: string, save: Save, liga: Liga): Promise<{ sa
   const resultados = simularAte(liga.mundo, ate);
   const novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
   liga.mundo.resultados = resultados;
-  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps));
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Fim de temporada: aplica a virada (com a proposta aceita, ou null para ficar) e salva. */
+export async function virar(uid: string, save: Save, liga: Liga, escolha: number | null): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const es = estados({ ...liga.mundo, resultados: save.resultados });
+  const b = balanco(save, liga, es);
+  if (!b) throw new Error("sem cargo");
+  const novo = aplicarVirada(save, liga, es, b, escolha);
+  const comps = liga.comps;
+  const divisaoDe = new Map<number, string>();
+  for (const [comp, ids] of Object.entries(novo.divisoes ?? {})) for (const id of ids) divisaoDe.set(id, comp);
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, comps, divisaoDe));
   return { save: novo, ...r };
 }

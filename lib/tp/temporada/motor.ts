@@ -31,6 +31,7 @@ export type EstadoCompeticao = {
   jogos: Jogo[]; // todos os jogos já conhecidos (fases seguintes aparecem quando a anterior termina)
   placares: (Placar | undefined)[];
   tabelas: { nome: string; linhas: Linha[] }[]; // tabelas da fase mais recente com tabela
+  classificacao: Linha[]; // tabela da fase de pontos corridos (Série C: primeira fase; Série D: vazia, ver tabelas dos grupos)
   confrontos: Confronto[];
   fim: boolean;
   campeao?: number;
@@ -174,8 +175,9 @@ export type Contexto = {
   temporada: number;
   semente: number;
   clubes: number[]; // clubes da competição
-  grupos?: number[][]; // grupos reais (Série D)
+  grupos?: number[][]; // grupos (Série D)
   forca: Map<number, number>;
+  rebaixa?: number; // troca o número de rebaixados do regulamento (mantém o tamanho das séries)
 };
 
 /** Monta a competição até onde os resultados permitem. */
@@ -185,7 +187,8 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
   const jogos: Jogo[] = [];
   const confrontos: Confronto[] = [];
   let tabelas: EstadoCompeticao["tabelas"] = [];
-  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, confrontos, fim: false, sobem: [], descem: [] };
+  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, classificacao: [], confrontos, fim: false, sobem: [], descem: [] };
+  const rebaixa = ctx.rebaixa ?? c.relegate ?? 0;
 
   const R = totalRodadas(c, ctx.clubes.length, ctx.grupos);
   const ini = c.start ? paraDia(ctx.temporada, +c.start.slice(0, 2), +c.start.slice(3, 5)) : paraDia(ctx.temporada, 4, 1);
@@ -242,7 +245,7 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
         gb += g.casa === a ? p[1] : p[0];
       }
       if (todos) {
-        cf.vencedor = ga > gb ? a : gb > ga ? b : penaltis(a, b, f(a), f(b), hash32(`${ctx.semente}:pen:${def.id}:${chave}`));
+        cf.vencedor = ga > gb ? a : gb > ga ? b : penaltis(a, b, f(a), f(b), hash32(`${ctx.semente}:${ctx.temporada}:pen:${def.id}:${chave}`));
         vencedores.push(cf.vencedor);
         perdedores.push(cf.vencedor === a ? b : a);
       }
@@ -259,9 +262,10 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
     const t = fasePontos(ctx.clubes, c.legs ?? 2, (k) => `Rodada ${k + 1}`);
     const linhasParciais = tabela(ctx.clubes, jogos, placares);
     tabelas = [{ nome: c.name, linhas: t ?? linhasParciais }];
+    st.classificacao = t ?? linhasParciais;
     if (t) {
       st.campeao = t[0].clube;
-      st.descem = c.relegate ? t.slice(-c.relegate).map((l) => l.clube) : [];
+      st.descem = rebaixa ? t.slice(-rebaixa).map((l) => l.clube) : [];
       st.sobem = c.promote ? t.slice(0, c.promote).map((l) => l.clube) : [];
       if (c.playoff) {
         const pares = c.playoff.pairs.map(([x, y]) => [t[x - 1].clube, t[y - 1].clube] as [number, number]);
@@ -275,8 +279,9 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
   } else if (c.format === "round-robin+groups" && c.secondStage) {
     const t = fasePontos(ctx.clubes, c.legs ?? 1, (k) => `Primeira fase · Rodada ${k + 1}`);
     tabelas = [{ nome: "Primeira fase", linhas: t ?? tabela(ctx.clubes, jogos, placares) }];
+    st.classificacao = tabelas[0].linhas;
     if (t) {
-      st.descem = c.relegate ? t.slice(-c.relegate).map((l) => l.clube) : [];
+      st.descem = rebaixa ? t.slice(-rebaixa).map((l) => l.clube) : [];
       const de = jogos.length;
       const grupos = c.secondStage.groups.map((g) => g.map((pos) => t[pos - 1].clube));
       // os dois grupos jogam nas mesmas datas
@@ -396,7 +401,7 @@ export function simularAte(m: Mundo, ate: Dia): Record<string, Uint8Array> {
       const ate_i = Math.max(...pendentes.map((g) => g.i));
       for (let i = bytes.length; i <= ate_i; i++) {
         const g = e.jogos[i];
-        const [a, b] = simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:jogo:${c.id}:${i}`));
+        const [a, b] = simularPlacar(ctx.forca.get(g.casa) ?? 50, ctx.forca.get(g.fora) ?? 50, hash32(`${ctx.semente}:${ctx.temporada}:jogo:${c.id}:${i}`));
         bytes.push((a << 4) | b);
       }
       bytes = bytes.slice();

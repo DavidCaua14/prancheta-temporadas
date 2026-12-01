@@ -1,6 +1,6 @@
 import { hash32 } from "@/lib/tp/rng";
 import { limparAvatar } from "@/lib/tp/tecnico";
-import { FORMATO, type Cargo, type Save } from "./formato";
+import { CONFIANCA_INICIAL, FORMATO, type Cargo, type Save } from "./formato";
 
 /**
  * Save em binário (spec, seção 7.2): inteiros pequenos em varint, texto só para nomes,
@@ -8,7 +8,7 @@ import { FORMATO, type Cargo, type Save } from "./formato";
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7 } as const;
 
 class Escritor {
   private buf = new Uint8Array(256);
@@ -136,6 +136,36 @@ export function codificar(s: Save): Uint8Array {
       b.bytes(s.resultados[id]);
     }
   });
+  if (s.divisoes) {
+    const divs = s.divisoes;
+    e.bloco(ETQ.divisoes, (b) => {
+      const ids = Object.keys(divs).sort();
+      b.uv(ids.length);
+      for (const id of ids) {
+        b.txt(id);
+        const l = [...divs[id]].sort((x, y) => x - y);
+        b.uv(l.length);
+        let ant = 0;
+        for (const v of l) {
+          b.uv(v - ant); // diferenças: ids próximos ocupam 1 byte
+          ant = v;
+        }
+      }
+    });
+  }
+  e.bloco(ETQ.historico, (b) => {
+    b.uv(s.historico.length);
+    for (const h of s.historico) {
+      b.uv(h.ano);
+      b.uv(h.clube);
+      b.txt(h.comp);
+      b.uv(h.pos);
+      b.uv(h.fase);
+      b.uv(h.marcos);
+      b.uv(h.rep);
+    }
+  });
+  e.bloco(ETQ.diretoria, (b) => b.uv(s.confianca));
   return e.fim();
 }
 
@@ -144,7 +174,7 @@ export function decodificar(bin: Uint8Array): Save {
   if (l.u8() !== 0x54 || l.u8() !== 0x50) throw new Error("não é um save do Temporadas");
   const formato = l.u8();
   if (formato > FORMATO) throw new Error("save de uma versão mais nova do jogo");
-  const s: Partial<Save> = { formato, cargos: [], resultados: {} };
+  const s: Partial<Save> = { formato, cargos: [], resultados: {}, historico: [], confianca: CONFIANCA_INICIAL };
   while (!l.acabou) {
     const etq = l.u8();
     const b = new Leitor(l.bytes());
@@ -172,6 +202,19 @@ export function decodificar(bin: Uint8Array): Save {
         const id = b.txt();
         s.resultados![id] = Uint8Array.from(b.bytes());
       }
+    }
+    else if (etq === ETQ.divisoes) {
+      s.divisoes = {};
+      const n = b.uv();
+      for (let k = 0; k < n; k++) {
+        const id = b.txt();
+        let ant = 0;
+        s.divisoes[id] = Array.from({ length: b.uv() }, () => (ant += b.uv()));
+      }
+    } else if (etq === ETQ.historico) {
+      s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));
+    } else if (etq === ETQ.diretoria) {
+      s.confianca = b.uv();
     }
     // etiqueta desconhecida: já foi pulada ao ler o bloco
   }

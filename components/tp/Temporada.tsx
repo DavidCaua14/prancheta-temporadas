@@ -46,7 +46,7 @@ export function Temporada({ es, clube, clubes }: { es: EstadoCompeticao[]; clube
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4 [&>*]:min-w-0">
       {prox ? (
         <div className="rounded-2xl border-[3px] border-[var(--ink)] bg-white p-3 shadow-[0_4px_0_var(--ink)]">
           <p className="text-center text-[0.65rem] font-extrabold uppercase tracking-[0.14em] opacity-60">

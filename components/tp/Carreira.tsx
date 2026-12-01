@@ -9,16 +9,17 @@ import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { avancar, carregar, resolverConflito, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
-import { estrelas, expectativa } from "@/lib/tp/clube";
+import { avancar, carregar, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
 import { estados, temporadaAcabou } from "@/lib/tp/temporada/motor";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
+import { balanco, objetivo } from "@/lib/tp/temporada/virada";
+import { Virada } from "./Virada";
 import { EscudoClube } from "./EscudoClube";
-import { FimDeTemporada, Temporada } from "./Temporada";
+import { Temporada } from "./Temporada";
 
 const NUVEM: Record<EstadoNuvem, { texto: string; cor: string }> = {
   sincronizado: { texto: "Salvo na nuvem", cor: "bg-[var(--grass)]" },
@@ -75,7 +76,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         const cl = cargo ? (l.clubes.get(cargo.clube) ?? null) : null;
         setLiga(l);
         setClube(cl);
-        setDivisao(cl ? (l.comps.get(cl.competicao)?.name ?? "") : "");
+        setDivisao(cl ? (l.comps.get(l.divisaoDe.get(cl.id) ?? "")?.name ?? "") : "");
         setElenco(
           [...(cargo ? (l.elencos.get(cargo.clube) ?? []) : [])].sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral),
         );
@@ -90,6 +91,32 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
   const acabou = es.length > 0 && temporadaAcabou(es);
+  const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
+  const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
+  const obj = liga && clube ? objetivo(clube, compAtual, liga) : null;
+  // força do elenco em estrelas, comparando com os clubes da mesma série
+  const estrelasSerie = useMemo(() => {
+    if (!liga || !clube) return 0;
+    const forca = liga.mundo.ctx.get(compAtual)?.forca;
+    const ids = liga.divisoes[compAtual] ?? [];
+    if (!forca || !ids.length) return 0;
+    const ord = [...ids].sort((a, b) => (forca.get(b) ?? 0) - (forca.get(a) ?? 0));
+    return 5 - Math.min(4, Math.floor((ord.indexOf(clube.id) / ord.length) * 5));
+  }, [liga, clube, compAtual]);
+
+  async function comecar(escolha: number | null) {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      const r = await virar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, escolha);
+      setLiga(null);
+      setC(r);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setErro("Não deu para começar a nova temporada. Tente de novo.");
+    }
+    setAvancando(false);
+  }
 
   async function continuar() {
     if (!uid || !c || !liga) return;
@@ -134,10 +161,12 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const dica = !clube
     ? "Carregando o vestiário..."
     : acabou
-      ? "Temporada encerrada, professor! Veja como foi a campanha. A próxima temporada chega numa próxima atualização."
+      ? bal?.demitido
+        ? "Que fase, professor... A diretoria te demitiu. Escolha uma das propostas e bola pra frente!"
+        : "Temporada encerrada! Veja o balanço, as propostas e comece a próxima temporada."
       : jogou
         ? "Bora pro próximo jogo! Aperte Continuar e eu te conto o resultado."
-        : `Bem-vindo ao ${clube.nome}, professor! Objetivo da diretoria: ${expectativa(clube).texto}. Aperte Continuar para ir ao primeiro jogo.`;
+        : `Temporada ${c.save.temporada} no ${clube.nome}, professor! Objetivo da diretoria: ${obj?.texto}. Aperte Continuar para ir ao primeiro jogo.`;
 
   return (
     <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_280px] lg:pt-4">
@@ -179,8 +208,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 {[
                   ["Data", data],
                   ["Estilo", ESTILOS[t.estilo]?.nome ?? "—"],
-                  ["Objetivo", clube ? expectativa(clube).texto : "—"],
-                  ["Elenco", clube ? `${"★".repeat(estrelas(clube))}${"☆".repeat(5 - estrelas(clube))}` : "—"],
+                  ["Objetivo", obj?.texto ?? "—"],
+                  ["Elenco", estrelasSerie ? `${"★".repeat(estrelasSerie)}${"☆".repeat(5 - estrelasSerie)}` : "—"],
                 ].map(([k, v]) => (
                   <div key={k} className="min-w-0 rounded-xl bg-[var(--cream)] px-3 py-2">
                     <dt className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-55">{k}</dt>
@@ -226,7 +255,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 {avancando ? "Jogando..." : acabou ? "Temporada encerrada" : "Continuar"}
               </button>
               <p className="mt-2 text-center text-xs font-bold opacity-60">
-                {acabou ? "A próxima temporada chega numa próxima atualização." : "Avança até o próximo jogo do seu time."}
+                {acabou ? "Veja o balanço da temporada logo abaixo." : "Avança até o próximo jogo do seu time."}
               </p>
             </div>
           </div>
@@ -236,12 +265,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         {liga && clube && es.length > 0 && (
           <section className="mt-5 rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
             <h2 className="t-heading mb-3 text-xl">Temporada {c.save.temporada}</h2>
-            {acabou && (
-              <div className="mb-4">
-                <FimDeTemporada es={es} clube={clube.id} clubes={liga.clubes} />
-              </div>
+            {acabou && bal ? (
+              <Virada b={bal} es={es} clube={clube} liga={liga} ano={c.save.temporada} ocupado={avancando} onComecar={comecar} />
+            ) : (
+              <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
             )}
-            <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
           </section>
         )}
 
@@ -270,6 +298,32 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             </ul>
           )}
         </section>
+
+        {/* histórico da carreira */}
+        {liga && c.save.historico.length > 0 && (
+          <section className="mt-5 rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
+            <h2 className="t-heading text-xl">Histórico</h2>
+            <ul className="mt-3 grid gap-2">
+              {[...c.save.historico].reverse().map((h) => {
+                const cl = liga.clubes.get(h.clube);
+                const marcas = [h.marcos & 1 ? "Campeão" : "", h.marcos & 2 ? "Acesso" : "", h.marcos & 4 ? "Rebaixado" : "", h.marcos & 16 ? "Demitido" : ""].filter(Boolean);
+                return (
+                  <li key={h.ano} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+                    <span className="t-heading w-12 shrink-0 text-sm">{h.ano}</span>
+                    {cl && <EscudoClube clube={cl} className="h-8 w-8 shrink-0" />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-extrabold">{cl?.nome}</span>
+                      <span className="block truncate text-xs font-bold opacity-65">
+                        {liga.comps.get(h.comp)?.name} · {marcas.length ? marcas.join(" · ") : h.marcos & 8 ? "Objetivo cumprido" : "Objetivo não cumprido"}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-xs font-extrabold opacity-70">Rep. {h.rep}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {/* divulgação: espaço "career" (spec, seção 4.2) */}
         <a

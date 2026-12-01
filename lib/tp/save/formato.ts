@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 3; // 2: sai o "passado" do técnico · 3: placares da temporada
+export const FORMATO = 4; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -30,6 +30,19 @@ export type TecnicoSave = {
   atributos: number[]; // na ordem de ATRIBUTOS_TECNICO
 };
 
+/** Uma temporada no histórico da carreira (~10 bytes no arquivo). */
+export type Passagem = {
+  ano: number;
+  clube: number;
+  comp: string; // competição principal em que o clube jogou
+  pos: number; // colocação na fase de pontos (ou no grupo, na Série D)
+  fase: number; // até onde chegou no mata-mata: 0 = não jogou mata-mata, 1 = 2ª fase... (ver virada.ts)
+  marcos: number; // bits: 1 título, 2 acesso, 4 queda, 8 objetivo cumprido, 16 demitido
+  rep: number; // reputação do técnico no fim da temporada
+};
+
+export const MARCO = { titulo: 1, acesso: 2, queda: 4, cumpriu: 8, demitido: 16 } as const;
+
 export type Save = {
   formato: number;
   pacote: { id: string; versao: number };
@@ -40,7 +53,14 @@ export type Save = {
   cargos: Cargo[]; // o último com fim = 0 é o emprego atual
   /** Placares da temporada atual por competição: 1 byte por jogo (casa << 4 | fora), na ordem dos jogos. */
   resultados: Record<string, Uint8Array>;
+  /** Clubes de cada série nesta temporada (ausente = os do pacote, na 1ª temporada). */
+  divisoes?: Record<string, number[]>;
+  historico: Passagem[];
+  /** Confiança da diretoria no técnico, 0–100. */
+  confianca: number;
 };
+
+export const CONFIANCA_INICIAL = 60;
 
 const BASE = Date.UTC(2000, 0, 1);
 export const paraDia = (ano: number, mes: number, d: number): Dia => Math.round((Date.UTC(ano, mes - 1, d) - BASE) / 86400000);
