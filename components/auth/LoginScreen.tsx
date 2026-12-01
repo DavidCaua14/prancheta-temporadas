@@ -14,7 +14,7 @@ import { GoogleLogo } from "./GoogleLogo";
 type Status = "verificando" | "parado" | "indo" | "desligado" | "erro";
 
 // o escudo da parede muda a cada visita (sempre um clube de acesso: é onde a carreira começa)
-const LOGIN_CLUBS = ["itabaiana", "paysandu", "santa-cruz", "figueirense", "portuguesa", "guarani", "joinville", "gama", "treze", "volta-redonda"];
+const LOGIN_CLUBS = ["itabaiana", "paysandu", "abc", "figueirense", "portuguesa", "guarani", "joinville", "gama", "treze", "volta-redonda"];
 
 /**
  * Login do Temporadas, igual ao online: um botão só, conta Google, sem senha.
