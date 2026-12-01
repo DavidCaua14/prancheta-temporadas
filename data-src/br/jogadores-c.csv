@@ -1,0 +1,507 @@
+clube;nome;posicao;nascimento;nacionalidade;pe;ovr;pot;numero;fonte
+amazonas;João Lopes;GOL;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Renan;GOL;1989-05-18;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Victor Lube;GOL;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Axel Lopes;GOL;1992-08-03;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Joílson;ZAG;1991-05-25;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Bruno Ramires;ZAG;1999-02-26;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Marcondes;ZAG;1993-03-03;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Diego Ivo;ZAG;1989-04-06;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Bryan;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Rafael Furlan;ZAG;1994-09-20;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Ítalo Silva;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Alyson;ZAG;1996-04-05;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Kauan Vitor;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Cicinho;LD;1988-12-26;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Iury;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Raylison;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Iverton;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Jhonny Lucas;MC;2000-08-12;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Phillipe Guimarães;MC;1991-03-18;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Riquelme;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Fabinho;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Pablo;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Cauê Araújo;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Tonhão;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Yaider Mena;MC;;CO;;;;;wikipedia-en 2026-11-26
+amazonas;Felipe Pelles;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Júlio Simas;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Guga;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Guilherme Brito;MC;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Adrien Graffin;ATA;;US;;;;;wikipedia-en 2026-11-26
+amazonas;Ronan;ATA;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Kauê Fernandes;ATA;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Geuvânio;ATA;1992-04-05;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Vinícius Leite;ATA;1993-10-25;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Ronaldo;ATA;1991-04-10;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Bernardo Daciolo;ATA;;BR;;;;;wikipedia-en 2026-11-26
+amazonas;Ezequiel;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Matheus Keyser;GOL;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Luiz Fabiano;GOL;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Fabian Volpi;GOL;1997-07-11;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Éverton Alemão;ZAG;1993-06-01;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Léo Duarte;ZAG;1999-03-23;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Jackson;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Jean Pierre;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Gabriel Jesus;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Kayque;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Guilherme Lazaroni;ZAG;1992-11-18;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Da Rocha;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Vavá;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Vitão;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;João Vinícius;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Augusto Potiguar;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Barba;MC;1999-01-29;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Matheus Barbosa;MC;1994-08-18;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Marquinho;MC;2002-04-05;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Gaudencio;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Pedro Peçanha;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Esquerdinha;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Elvinho;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Rick;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Warley;MC;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Giovani Albuquerque;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Renan Bernabé;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Betinho;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Marcelinho;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Matheuzinho;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Nicolas;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Vinícius Popó;ATA;2001-02-25;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Saymon;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Cléo Silva;ATA;1989-11-21;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Gabriel Silva;ATA;;BR;;;;;wikipedia-en 2026-11-26
+barra-sc;Lucas Vargas;ATA;;BR;;;;;wikipedia-en 2026-11-26
+botafogo-pb;Diogo Mateus;ZAG;1993-02-13;BR;;;;2;wikipedia-en 2026-11-26
+botafogo-pb;Yan Souto;ZAG;2001-10-05;BR;;;;3;wikipedia-en 2026-11-26
+botafogo-pb;Saimon Tormen;ZAG;1991-03-03;BR;;;;4;wikipedia-en 2026-11-26
+botafogo-pb;Jhonata Varela;MC;2000-07-04;BR;;;;5;wikipedia-en 2026-11-26
+botafogo-pb;Patric Calmon;ZAG;1994-07-05;BR;;;;6;wikipedia-en 2026-11-26
+botafogo-pb;Dudu Hatamoto;ATA;2003-08-06;BR;;;;7;wikipedia-en 2026-11-26
+botafogo-pb;Igor Maduro;MC;;BR;;;;8;wikipedia-en 2026-11-26
+botafogo-pb;Nenê;MC;1981-07-19;BR;;;;10;wikipedia-en 2026-11-26
+botafogo-pb;Diego Tavares;ZAG;1991-07-06;BR;;;;11;wikipedia-en 2026-11-26
+botafogo-pb;Igor Morais;ZAG;;BR;;;;14;wikipedia-en 2026-11-26
+botafogo-pb;Kayon;ATA;;BR;;;;15;wikipedia-en 2026-11-26
+botafogo-pb;Bull;ZAG;;BR;;;;16;wikipedia-en 2026-11-26
+botafogo-pb;Jonas Toró;ATA;1999-05-30;BR;;;;17;wikipedia-en 2026-11-26
+botafogo-pb;Giovanni Piccolomo;MC;1994-04-04;BR;;;;18;wikipedia-en 2026-11-26
+botafogo-pb;Gustavo Balotelli;ATA;1996-06-25;BR;;;;19;wikipedia-en 2026-11-26
+botafogo-pb;Thallyson;MC;;BR;;;;20;wikipedia-en 2026-11-26
+botafogo-pb;Leandro Nink;GOL;2004-11-14;BR;;;;21;wikipedia-en 2026-11-26
+botafogo-pb;Léo Pereira;ZAG;;BR;;;;22;wikipedia-en 2026-11-26
+botafogo-pb;Max Walef;GOL;1993-10-23;BR;;;;23;wikipedia-en 2026-11-26
+botafogo-pb;Caio Garcia;MC;;BR;;;;25;wikipedia-en 2026-11-26
+botafogo-pb;Luiz Daniel;GOL;;BR;;;;27;wikipedia-en 2026-11-26
+botafogo-pb;Lucas Cândido;MC;1993-12-25;BR;;;;28;wikipedia-en 2026-11-26
+botafogo-pb;Lucas Matheus;ATA;;BR;;;;30;wikipedia-en 2026-11-26
+botafogo-pb;Gustavo;MC;;BR;;;;32;wikipedia-en 2026-11-26
+botafogo-pb;Júlio Vaz;ZAG;1997-07-28;BR;;;;33;wikipedia-en 2026-11-26
+botafogo-pb;Edilson;GOL;;BR;;;;34;wikipedia-en 2026-11-26
+botafogo-pb;Dhônata;ZAG;;BR;;;;35;wikipedia-en 2026-11-26
+botafogo-pb;Ed Carlos;MC;2001-03-19;BR;;;;37;wikipedia-en 2026-11-26
+botafogo-pb;Riquelmo;MC;;BR;;;;47;wikipedia-en 2026-11-26
+botafogo-pb;Rodolfo;ATA;1992-05-21;BR;;;;77;wikipedia-en 2026-11-26
+botafogo-pb;Deivid Andrade;GOL;;BR;;;;84;wikipedia-en 2026-11-26
+botafogo-pb;Lucas Sena;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+botafogo-pb;Felipe Azevedo;ATA;1987-01-10;BR;;;;;wikipedia-en 2026-11-26
+brusque;Matheus Nogueira;GOL;;BR;;;;1;wikipedia-en 2026-11-26
+brusque;Jeferson;ZAG;1996-06-22;BR;;;;2;wikipedia-en 2026-11-26
+brusque;João Maistro;ZAG;;BR;;;;3;wikipedia-en 2026-11-26
+brusque;Cipriano;ZAG;2002-11-09;BR;;;;4;wikipedia-en 2026-11-26
+brusque;Bernardo Lemes;MC;2002-01-08;BR;;;;5;wikipedia-en 2026-11-26
+brusque;Raimar;ZAG;2002-05-27;BR;;;;6;wikipedia-en 2026-11-26
+brusque;Gazão;MC;;BR;;;;7;wikipedia-en 2026-11-26
+brusque;Jonatan Lucca;MC;1994-06-02;BR;;;;8;wikipedia-en 2026-11-26
+brusque;Marlyson;ATA;1997-12-17;BR;;;;9;wikipedia-en 2026-11-26
+brusque;João Pedro;ATA;2000-04-20;BR;;;;10;wikipedia-en 2026-11-26
+brusque;Petterson Novaes;ATA;2004-01-04;BR;;;;11;wikipedia-en 2026-11-26
+brusque;Paulo Gianezini;GOL;;BR;;;;12;wikipedia-en 2026-11-26
+brusque;Renan Henrique;ATA;;BR;;;;13;wikipedia-en 2026-11-26
+brusque;Ryan Santos;ZAG;;BR;;;;14;wikipedia-en 2026-11-26
+brusque;Rafael Milhorim;ZAG;;BR;;;;15;wikipedia-en 2026-11-26
+brusque;Davi Gabriel;ZAG;;BR;;;;16;wikipedia-en 2026-11-26
+brusque;Adrianinho;ATA;2004-06-14;BR;;;;17;wikipedia-en 2026-11-26
+brusque;Álvaro;ATA;1997-09-09;BR;;;;18;wikipedia-en 2026-11-26
+brusque;Macário;ATA;;BR;;;;19;wikipedia-en 2026-11-26
+brusque;Ariel Palácio;MC;1998-07-04;BR;;;;20;wikipedia-en 2026-11-26
+brusque;Udeh Clinton;ATA;2002-01-15;NG;;;;21;wikipedia-en 2026-11-26
+brusque;Pedro Medeiros;MC;;BR;;;;22;wikipedia-en 2026-11-26
+brusque;Italo Lucas;ZAG;;BR;;;;23;wikipedia-en 2026-11-26
+brusque;Alex Paulino;MC;;BR;;;;24;wikipedia-en 2026-11-26
+brusque;José Vinicius;GOL;;BR;;;;25;wikipedia-en 2026-11-26
+brusque;Leonardo Ataíde;ZAG;2004-01-19;BR;;;;26;wikipedia-en 2026-11-26
+brusque;Lucas Moura;GOL;;BR;;;;;wikipedia-en 2026-11-26
+brusque;Alisson Cassiano;ZAG;1994-05-28;BR;;;;;wikipedia-en 2026-11-26
+brusque;Rafa Fonseca;MC;;BR;;;;;wikipedia-en 2026-11-26
+brusque;Leonardo;MC;;BR;;;;;wikipedia-en 2026-11-26
+brusque;João Vithor;MC;;BR;;;;;wikipedia-en 2026-11-26
+caxias;Marcelo Dal Soler;GOL;;BR;;;;1;wikipedia-en 2026-11-26
+caxias;Vitor Gabriel;ZAG;;BR;;;;2;wikipedia-en 2026-11-26
+caxias;Ianson;ZAG;1995-07-15;BR;;;;3;wikipedia-en 2026-11-26
+caxias;Mancha;ZAG;;BR;;;;4;wikipedia-en 2026-11-26
+caxias;Breno Santos;MC;;BR;;;;5;wikipedia-en 2026-11-26
+caxias;Roberto;ZAG;1990-12-04;BR;;;;6;wikipedia-en 2026-11-26
+caxias;Dentinho;ATA;1997-01-01;BR;;;;7;wikipedia-en 2026-11-26
+caxias;Marcelo Freitas;MC;2002-02-01;BR;;;;8;wikipedia-en 2026-11-26
+caxias;Diego Quirino;ATA;1993-10-14;BR;;;;9;wikipedia-en 2026-11-26
+caxias;Matheus Anjos;MC;1998-12-21;BR;;;;10;wikipedia-en 2026-11-26
+caxias;Vitor Feijão;ATA;1996-08-01;BR;;;;11;wikipedia-en 2026-11-26
+caxias;Gabriel Toebe;GOL;;BR;;;;12;wikipedia-en 2026-11-26
+caxias;Windson;ZAG;;BR;;;;13;wikipedia-en 2026-11-26
+caxias;Maurício;ZAG;;BR;;;;14;wikipedia-en 2026-11-26
+caxias;Grígor;MC;;BR;;;;15;wikipedia-en 2026-11-26
+caxias;Gaspar;ATA;2002-07-31;BR;;;;16;wikipedia-en 2026-11-26
+caxias;Felipe Albuquerque;ZAG;1999-09-27;BR;;;;17;wikipedia-en 2026-11-26
+caxias;Salatiel;ATA;1992-09-20;BR;;;;18;wikipedia-en 2026-11-26
+caxias;Jhonatan Ribeiro;ATA;;BR;;;;19;wikipedia-en 2026-11-26
+caxias;Ravanelli;MC;1997-08-29;BR;;;;20;wikipedia-en 2026-11-26
+caxias;Calyson;ATA;;BR;;;;21;wikipedia-en 2026-11-26
+caxias;Matheus Nunes;MC;2003-05-05;BR;;;;22;wikipedia-en 2026-11-26
+caxias;André;ZAG;;BR;;;;23;wikipedia-en 2026-11-26
+caxias;Vitinho;ZAG;;BR;;;;24;wikipedia-en 2026-11-26
+caxias;João Lucas;ATA;;BR;;;;25;wikipedia-en 2026-11-26
+confianca;Matheus Emiliano;GOL;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Cadu;GOL;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Marcos Paulo;GOL;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Lucas Cunha;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Ícaro;ZAG;1993-08-05;BR;;;;;wikipedia-en 2026-11-26
+confianca;Eduardo Moura;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Renilson;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Marcelo;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Weriton;ZAG;1992-02-28;BR;;;;;wikipedia-en 2026-11-26
+confianca;Alisson;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;João Mandovani;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Kelvyn;ZAG;1999-05-07;BR;;;;;wikipedia-en 2026-11-26
+confianca;Valdir;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Mateus Ludke;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Adryan;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Guilherme Nunes;MC;1998-07-12;BR;;;;;wikipedia-en 2026-11-26
+confianca;Madison;MC;1998-07-08;BR;;;;;wikipedia-en 2026-11-26
+confianca;Moisés;MC;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Fabrício Oya;MC;1999-07-23;BR;;;;;wikipedia-en 2026-11-26
+confianca;Gabriel Zeca;MC;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Lorran;MC;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Paulo Henrique;MC;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Welder;ATA;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Maikon Aquino;ATA;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Luiz Thiago;ATA;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Danielzinho;ATA;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Iago;ATA;;BR;;;;;wikipedia-en 2026-11-26
+confianca;Sassá;ATA;1994-01-11;BR;;;;;wikipedia-en 2026-11-26
+ferroviaria;Lucas Rodrigues;ZAG;;BR;;;;2;wikipedia-en 2026-11-26
+ferroviaria;Erik;ZAG;;BR;;;;3;wikipedia-en 2026-11-26
+ferroviaria;Guilherme Ferreira;ZAG;;BR;;;;4;wikipedia-en 2026-11-26
+ferroviaria;Ricardinho;MC;1989-03-27;BR;;;;5;wikipedia-en 2026-11-26
+ferroviaria;Rhuan;ZAG;;BR;;;;6;wikipedia-en 2026-11-26
+ferroviaria;Fábio Soares;ATA;;BR;;;;7;wikipedia-en 2026-11-26
+ferroviaria;Alencar;MC;2002-08-07;BR;;;;8;wikipedia-en 2026-11-26
+ferroviaria;Denilson Silva;ATA;1998-03-07;BR;;;;9;wikipedia-en 2026-11-26
+ferroviaria;Albano;MC;1997-06-09;BR;;;;10;wikipedia-en 2026-11-26
+ferroviaria;Vitor Barreto;ATA;;BR;;;;11;wikipedia-en 2026-11-26
+ferroviaria;Fábio Rampi;GOL;1989-01-23;BR;;;;12;wikipedia-en 2026-11-26
+ferroviaria;Gustavo Medina;ZAG;;BR;;;;13;wikipedia-en 2026-11-26
+ferroviaria;Jhonatan Garcia;MC;;BR;;;;14;wikipedia-en 2026-11-26
+ferroviaria;Fernandinho;MC;;BR;;;;15;wikipedia-en 2026-11-26
+ferroviaria;Vinícius Meireles;MC;;BR;;;;16;wikipedia-en 2026-11-26
+ferroviaria;Rafael Carrilho;MC;;BR;;;;18;wikipedia-en 2026-11-26
+ferroviaria;Thiago;ATA;;BR;;;;19;wikipedia-en 2026-11-26
+ferroviaria;David Souza;MC;;BR;;;;20;wikipedia-en 2026-11-26
+ferroviaria;Alan Stence;MC;2002-07-03;BR;;;;21;wikipedia-en 2026-11-26
+ferroviaria;Felipe Rodrigues;ZAG;1995-10-31;BR;;;;22;wikipedia-en 2026-11-26
+ferroviaria;Arthur Schilling;MC;;BR;;;;23;wikipedia-en 2026-11-26
+ferroviaria;Igor;GOL;;BR;;;;24;wikipedia-en 2026-11-26
+ferroviaria;Vinicius Kauê;ZAG;2003-03-01;BR;;;;26;wikipedia-en 2026-11-26
+ferroviaria;Igor Henrique;MC;1991-12-20;BR;;;;27;wikipedia-en 2026-11-26
+ferroviaria;Denilson Chaves;ATA;;BR;;;;28;wikipedia-en 2026-11-26
+ferroviaria;Eduardo Oliveira;ZAG;;BR;;;;29;wikipedia-en 2026-11-26
+ferroviaria;Raoni;MC;;BR;;;;30;wikipedia-en 2026-11-26
+ferroviaria;Denis Júnior;GOL;1998-08-10;BR;;;;31;wikipedia-en 2026-11-26
+ferroviaria;Pedro Estevam;ATA;;BR;;;;33;wikipedia-en 2026-11-26
+ferroviaria;Gustavo Jundi;GOL;;BR;;;;34;wikipedia-en 2026-11-26
+ferroviaria;Douglas Skilo;ATA;;BR;;;;36;wikipedia-en 2026-11-26
+ferroviaria;Gadu;ZAG;;BR;;;;39;wikipedia-en 2026-11-26
+ferroviaria;Zé Vitor;ZAG;2002-06-10;BR;;;;40;wikipedia-en 2026-11-26
+ferroviaria;Carlão;ZAG;;BR;;;;44;wikipedia-en 2026-11-26
+ferroviaria;Juninho;MC;1995-09-03;BR;;;;77;wikipedia-en 2026-11-26
+ferroviaria;Maranhão;ATA;1996-04-01;BR;;;;99;wikipedia-en 2026-11-26
+figueirense;Fabrício;GOL;1986-01-07;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Antônio;GOL;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Vinícius Barreta;GOL;1999-04-16;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Igo Gabriel;GOL;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Zé Luiz;ZAG;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Jhonnathan;ZAG;2001-03-04;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Léo Maia;ZAG;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Wesley Costa;ZAG;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Léo Renz;MC;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Pedro Melo;MC;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Nicolas Porto;MC;;BR;;;;;wikipedia-en 2026-11-30
+figueirense;Thyerry;ATA;;BR;;;;;wikipedia-en 2026-11-30
+guarani-sp;Mateus Claus;GOL;1994-08-03;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Andrey Ventura;GOL;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Fred Conte;GOL;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Edson Rogério;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Maurício Antônio;ZAG;1992-02-06;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Rafael Donato;ZAG;1989-03-17;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Raphael Rodrigues;ZAG;1999-01-19;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Rian;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Yan Henrique;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Ynaiã;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Carlos Eduardo;MC;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Igor Pereira;MC;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Nathan Melo;MC;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Willian Farias;MC;1993-05-16;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Diego Torres;MC;1990-11-06;AR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Isaque;MC;1997-04-22;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Kauã Jesus;MC;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;João Paulo;MC;1964-09-07;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Kewen;ATA;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Lucca;ATA;1990-02-14;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Rafael Freitas;ATA;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Éverton Brito;ATA;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Matheus Guilherme;ATA;;BR;;;;;wikipedia-en 2026-11-26
+guarani-sp;Neto Costa;ATA;;BR;;;;;wikipedia-en 2026-11-26
+inter-de-limeira;Saulo;GOL;1985-08-10;BR;;;;1;wikipedia-en 2026-11-26
+inter-de-limeira;Yan Silva;ZAG;;BR;;;;2;wikipedia-en 2026-11-26
+inter-de-limeira;Lucas Santos;ZAG;;BR;;;;4;wikipedia-en 2026-11-26
+inter-de-limeira;Ronaldo Henrique;MC;1994-06-27;BR;;;;5;wikipedia-en 2026-11-26
+inter-de-limeira;João Victor;ZAG;2002-04-06;BR;;;;6;wikipedia-en 2026-11-26
+inter-de-limeira;Rafael Oller;ATA;1995-02-24;BR;;;;7;wikipedia-en 2026-11-26
+inter-de-limeira;Luiz Guilherme;MC;;BR;;;;8;wikipedia-en 2026-11-26
+inter-de-limeira;Miguel Bianconi;ATA;1992-05-14;BR;;;;9;wikipedia-en 2026-11-26
+inter-de-limeira;Claudinho;MC;2000-11-18;BR;;;;10;wikipedia-en 2026-11-26
+inter-de-limeira;Gustavo Bochecha;MC;1996-06-08;BR;;;;11;wikipedia-en 2026-11-26
+inter-de-limeira;Pedro Nagel;GOL;;BR;;;;12;wikipedia-en 2026-11-26
+inter-de-limeira;Nassom;ZAG;;BR;;;;14;wikipedia-en 2026-11-26
+inter-de-limeira;Robinho;ATA;;BR;;;;16;wikipedia-en 2026-11-26
+inter-de-limeira;Vitor Leque;ATA;2001-01-19;BR;;;;19;wikipedia-en 2026-11-26
+inter-de-limeira;Fabricio Dias;MC;;BR;;;;20;wikipedia-en 2026-11-26
+inter-de-limeira;Gabriel Dias;ZAG;1994-05-10;BR;;;;21;wikipedia-en 2026-11-26
+inter-de-limeira;Juan Tavares;ZAG;2002-04-25;BR;;;;22;wikipedia-en 2026-11-26
+inter-de-limeira;Emerson Junior;GOL;;BR;;;;23;wikipedia-en 2026-11-26
+inter-de-limeira;Renan;GOL;1997-11-14;BR;;;;24;wikipedia-en 2026-11-26
+inter-de-limeira;Lucas Buchecha;MC;;BR;;;;25;wikipedia-en 2026-11-26
+inter-de-limeira;Marco Antônio;PD;1997-10-01;BR;;;;26;wikipedia-en 2026-11-26
+inter-de-limeira;Gabriel Santiago;MC;;BR;;;;27;wikipedia-en 2026-11-26
+inter-de-limeira;Cristiano Vidal;LD;1996-08-23;BR;;;;28;wikipedia-en 2026-11-26
+inter-de-limeira;Heitor Roca;ZAG;;BR;;;;29;wikipedia-en 2026-11-26
+inter-de-limeira;Robson;ZAG;1993-04-06;BR;;;;30;wikipedia-en 2026-11-26
+inter-de-limeira;Emerson Santos;MC;1992-02-27;BR;;;;31;wikipedia-en 2026-11-26
+inter-de-limeira;Richard;ATA;;BR;;;;32;wikipedia-en 2026-11-26
+inter-de-limeira;Léo Paraíso;ZAG;;BR;;;;34;wikipedia-en 2026-11-26
+inter-de-limeira;Romarinho;MC;;BR;;;;35;wikipedia-en 2026-11-26
+inter-de-limeira;Alemão;LD;1990-10-18;BR;;;;44;wikipedia-en 2026-11-26
+inter-de-limeira;Felipe Saraiva;ATA;1998-03-09;BR;;;;98;wikipedia-en 2026-11-26
+inter-de-limeira;Getúlio;ATA;1997-06-10;BR;;;;99;wikipedia-en 2026-11-26
+inter-de-limeira;César Morais;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+inter-de-limeira;Alef;MC;1995-01-28;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Jefferson;GOL;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Léo Souza;GOL;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Geaze;GOL;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;William;GOL;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Ligger;ZAG;1988-05-18;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Yann Motta;ZAG;1999-11-24;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Lucas Rafael;ZAG;1998-03-25;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Betão;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Caio Felipe;ZAG;1999-02-02;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Júlio Henrique;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Manoel;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Isaque;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Gustavo Fagundes;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Gustavo Cintra;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Tito;ZAG;1997-03-05;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Dyego;MC;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Fabrício Moura;MC;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Cleiton;MC;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Gustavo Crecci;MC;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Ricardo Cerqueira;MC;2002-12-29;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Renatinho;MC;1992-01-31;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Victor Luis;MC;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Everton Kanela;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Leilson;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Luan Silva;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Denílson;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Tarcísio;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Brandon Mondaca;ATA;;CL;;;;;wikipedia-en 2026-11-26
+itabaiana;Elimar;ATA;;BR;;;;;wikipedia-en 2026-11-26
+itabaiana;Rodrigo Alves;ATA;1995-09-10;BR;;;;;wikipedia-en 2026-11-26
+ituano;Lucas Wingert;GOL;1999-05-04;BR;;;;;wikipedia-en 2026-11-26
+ituano;Saulo;GOL;1995-04-20;BR;;;;;wikipedia-en 2026-11-26
+ituano;Wesley;GOL;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Lucas Dias;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Matheus Mancini;ZAG;1994-09-14;BR;;;;;wikipedia-en 2026-11-26
+ituano;Léo Coltro;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Leandro Sergipe;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Richard;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Guilherme Dal Pian;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Thassio;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Lucas Mota;ZAG;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Guilherme Xavier;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Marthã;MC;1997-06-20;BR;;;;;wikipedia-en 2026-11-26
+ituano;Lipe;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Nelsinho;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Fernando Canesin;MC;1992-02-27;BR;;;;;wikipedia-en 2026-11-26
+ituano;Lucas Stefanello;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Victor Silva;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Felipe Muranga;MC;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Léo Passos;ATA;1999-03-13;BR;;;;;wikipedia-en 2026-11-26
+ituano;Neto Berola;ATA;1987-11-18;BR;;;;;wikipedia-en 2026-11-26
+ituano;Bruno Alves;ATA;1992-09-13;BR;;;;;wikipedia-en 2026-11-26
+ituano;Marlinho;ATA;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Alason Carioca;ATA;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Bruno Mezenga;ATA;1988-08-08;BR;;;;;wikipedia-en 2026-11-26
+ituano;Gabriel Razera;ATA;;BR;;;;;wikipedia-en 2026-11-26
+ituano;Luan;ATA;;BR;;;;;wikipedia-en 2026-11-26
+maranhao;Jean;GOL;;BR;;;;1;wikipedia-en 2026-11-26
+maranhao;Ball;ZAG;;BR;;;;2;wikipedia-en 2026-11-26
+maranhao;Edson Fernando;ZAG;;BR;;;;3;wikipedia-en 2026-11-26
+maranhao;Iran;ZAG;1995-11-29;BR;;;;4;wikipedia-en 2026-11-26
+maranhao;Railson;MC;;BR;;;;5;wikipedia-en 2026-11-26
+maranhao;Lucas Santos;ZAG;;BR;;;;6;wikipedia-en 2026-11-26
+maranhao;Felipe Sales;ATA;;BR;;;;7;wikipedia-en 2026-11-26
+maranhao;Erverson;ATA;;BR;;;;9;wikipedia-en 2026-11-26
+maranhao;Jorge Rocha;MC;;BR;;;;10;wikipedia-en 2026-11-26
+maranhao;Pimentinha;ATA;1987-09-13;BR;;;;11;wikipedia-en 2026-11-26
+maranhao;Lucão;ZAG;;BR;;;;13;wikipedia-en 2026-11-26
+maranhao;Almeida;ZAG;;BR;;;;15;wikipedia-en 2026-11-26
+maranhao;André Radija;ZAG;;BR;;;;16;wikipedia-en 2026-11-26
+maranhao;Kleberson;ATA;;BR;;;;17;wikipedia-en 2026-11-26
+maranhao;Rodrigo Negueba;ZAG;;BR;;;;18;wikipedia-en 2026-11-26
+maranhao;Rafael Texieira;ATA;;BR;;;;19;wikipedia-en 2026-11-26
+maranhao;Vagalume;MC;;BR;;;;20;wikipedia-en 2026-11-26
+maranhao;Pedro Lucas;MC;;BR;;;;21;wikipedia-en 2026-11-26
+maranhao;Rodrigo;MC;1994-02-11;BR;;;;22;wikipedia-en 2026-11-26
+maranhao;Cauê;GOL;;BR;;;;23;wikipedia-en 2026-11-26
+maranhao;Ronald Makalysten;ATA;;BR;;;;24;wikipedia-en 2026-11-26
+maranhao;Maurício Maranhão;ZAG;;BR;;;;25;wikipedia-en 2026-11-26
+maranhao;Luis Gustavo;MC;;BR;;;;26;wikipedia-en 2026-11-26
+maranhao;Peu;MC;;BR;;;;27;wikipedia-en 2026-11-26
+maranhao;Felipe Cruz;ATA;2000-04-23;BR;;;;29;wikipedia-en 2026-11-26
+maranhao;Victor Guilherme;GOL;;BR;;;;;wikipedia-en 2026-11-26
+maringa;Gabriel Affonso;GOL;1998-11-15;BR;;;;1;wikipedia-en 2026-11-29
+maringa;Gabriel Souza;ZAG;;BR;;;;2;wikipedia-en 2026-11-29
+maringa;Gabriel Santos;ZAG;;BR;;;;3;wikipedia-en 2026-11-29
+maringa;Wendel Lomar;ZAG;;BR;;;;4;wikipedia-en 2026-11-29
+maringa;Kelvi Gomes;MC;;BR;;;;5;wikipedia-en 2026-11-29
+maringa;Thiago Rosa;ZAG;;BR;;;;6;wikipedia-en 2026-11-29
+maringa;Edison Negueba;ATA;;BR;;;;7;wikipedia-en 2026-11-29
+maringa;Adeílson Maranhão;MC;;BR;;;;8;wikipedia-en 2026-11-29
+maringa;Giovane Gomes;ATA;1995-03-20;BR;;;;9;wikipedia-en 2026-11-29
+maringa;Guilherme Pira;ATA;2000-07-07;BR;;;;10;wikipedia-en 2026-11-29
+maringa;Danielzinho;MC;;BR;;;;11;wikipedia-en 2026-11-29
+maringa;Romário;GOL;;BR;;;;12;wikipedia-en 2026-11-29
+maringa;Keven;ZAG;;BR;;;;13;wikipedia-en 2026-11-29
+maringa;Felipe;ZAG;;BR;;;;14;wikipedia-en 2026-11-29
+maringa;Rian Patric;ATA;;BR;;;;16;wikipedia-en 2026-11-29
+maringa;Iago Santana;ATA;;BR;;;;17;wikipedia-en 2026-11-29
+maringa;Jonathan;ZAG;;BR;;;;18;wikipedia-en 2026-11-29
+maringa;Julio Rodrigues;ATA;;BR;;;;19;wikipedia-en 2026-11-29
+maringa;Bruno Cheron;MC;;BR;;;;20;wikipedia-en 2026-11-29
+maringa;Ronald Camarão;ATA;;BR;;;;21;wikipedia-en 2026-11-29
+maringa;Paulinho;MC;;BR;;;;23;wikipedia-en 2026-11-29
+maringa;Neto;GOL;;BR;;;;25;wikipedia-en 2026-11-29
+maringa;Lucas Bonifácio;MC;;BR;;;;28;wikipedia-en 2026-11-29
+maringa;Raí Natalino;ATA;;BR;;;;29;wikipedia-en 2026-11-29
+maringa;Ronald Carvalho;ZAG;;BR;;;;30;wikipedia-en 2026-11-29
+maringa;Pedrinho;ATA;;BR;;;;35;wikipedia-en 2026-11-29
+maringa;Serginho;MC;1990-12-03;BR;;;;37;wikipedia-en 2026-11-29
+maringa;Jesiel;ZAG;1994-05-03;BR;;;;44;wikipedia-en 2026-11-29
+maringa;Rafinha;ATA;;BR;;;;77;wikipedia-en 2026-11-29
+maringa;Caíque;ATA;2000-07-03;BR;;;;99;wikipedia-en 2026-11-29
+paysandu;Marcão;GOL;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Matheus Nogueira;GOL;1997-09-20;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Rafael Santos;GOL;1989-03-14;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Castro;ZAG;1995-02-13;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Edílson;ZAG;1995-04-13;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Eduardo Biazus;ZAG;2001-03-13;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Iarley;ZAG;1974-03-29;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Raphael Borges;ZAG;1999-01-19;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Renan Castro;ZAG;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Brian;MC;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Henrico;MC;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Lucas Mila;MC;2003-01-28;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Marcinho;MC;1995-07-28;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Matheus Vargas;MC;1996-06-18;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Riquelmy;MC;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Ítalo;ATA;1996-07-11;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Juninho;ATA;;BR;;;;;wikipedia-en 2026-11-29
+paysandu;Nicolás Schiappacasse;PE;1999-01-12;UY;;;;;wikipedia-en 2026-11-29
+paysandu;Thalyson;ATA;;BR;;;;;wikipedia-en 2026-11-29
+santa-cruz;Thiago Coelho;GOL;1995-05-26;BR;;;;1;wikipedia-en 2026-11-26
+santa-cruz;Thiago Ennes;ZAG;1996-03-05;BR;;;;2;wikipedia-en 2026-11-26
+santa-cruz;Eurico;ZAG;1994-04-16;BR;;;;3;wikipedia-en 2026-11-26
+santa-cruz;William Alves;ZAG;1987-04-29;BR;;;;4;wikipedia-en 2026-11-26
+santa-cruz;Pedro Favela;MC;;BR;;;;5;wikipedia-en 2026-11-26
+santa-cruz;Alex Ruan;ZAG;1993-02-05;BR;;;;6;wikipedia-en 2026-11-26
+santa-cruz;Fabinho;MC;1986-11-19;BR;;;;7;wikipedia-en 2026-11-26
+santa-cruz;Arilson;MC;1993-11-30;BR;;;;8;wikipedia-en 2026-11-26
+santa-cruz;Matheus Cadorini;ATA;2002-09-01;BR;;;;9;wikipedia-en 2026-11-26
+santa-cruz;Cassiano Bouzon;ATA;;BR;;;;10;wikipedia-en 2026-11-26
+santa-cruz;Matheus Melo;MC;;BR;;;;11;wikipedia-en 2026-11-26
+santa-cruz;Rokenedy;GOL;2002-08-16;BR;;;;12;wikipedia-en 2026-11-26
+santa-cruz;Matheus Vinícius;ZAG;;BR;;;;13;wikipedia-en 2026-11-26
+santa-cruz;Andrey;MC;1998-02-15;BR;;;;15;wikipedia-en 2026-11-26
+santa-cruz;Ronald;ATA;1997-02-05;BR;;;;17;wikipedia-en 2026-11-26
+santa-cruz;Willian Júnior;MC;;BR;;;;18;wikipedia-en 2026-11-26
+santa-cruz;Renato;ATA;1990-01-19;BR;;;;19;wikipedia-en 2026-11-26
+santa-cruz;Patrick Allan;MC;;BR;;;;20;wikipedia-en 2026-11-26
+santa-cruz;Tiago Marques;ATA;1988-03-03;BR;;;;23;wikipedia-en 2026-11-26
+santa-cruz;Gabriel Souza;GOL;;BR;;;;25;wikipedia-en 2026-11-26
+santa-cruz;Silva;MC;1995-09-07;BR;;;;26;wikipedia-en 2026-11-26
+santa-cruz;Eron;ATA;1998-07-16;BR;;;;28;wikipedia-en 2026-11-26
+santa-cruz;Alex Sandro;ATA;1995-08-20;BR;;;;29;wikipedia-en 2026-11-26
+santa-cruz;Zé Mário;ZAG;1992-02-20;BR;;;;31;wikipedia-en 2026-11-26
+santa-cruz;João Pedro;MC;;BR;;;;32;wikipedia-en 2026-11-26
+santa-cruz;Everaldo;ATA;1994-05-28;BR;;;;37;wikipedia-en 2026-11-26
+santa-cruz;Rodrigues;ZAG;;BR;;;;60;wikipedia-en 2026-11-26
+volta-redonda;Avelino;GOL;;BR;;;;1;wikipedia-en 2026-11-26
+volta-redonda;Wellington Silva;LD;1988-03-06;BR;;;;2;wikipedia-en 2026-11-26
+volta-redonda;Lucas Adell;ZAG;;BR;;;;3;wikipedia-en 2026-11-26
+volta-redonda;Fabrício;ZAG;1990-02-20;BR;;;;4;wikipedia-en 2026-11-26
+volta-redonda;Bruno Barra;MC;1986-04-11;BR;;;;5;wikipedia-en 2026-11-26
+volta-redonda;Jean Victor;ZAG;;BR;;;;6;wikipedia-en 2026-11-26
+volta-redonda;Marquinhos;ATA;;BR;;;;7;wikipedia-en 2026-11-26
+volta-redonda;Dener;MC;1992-03-13;BR;;;;8;wikipedia-en 2026-11-26
+volta-redonda;Yamilo Zuniga;ATA;;CO;;;;9;wikipedia-en 2026-11-26
+volta-redonda;Luciano Naninho;MC;;BR;;;;10;wikipedia-en 2026-11-26
+volta-redonda;Bernardo Carvalho;MC;;BR;;;;11;wikipedia-en 2026-11-26
+volta-redonda;Heitor Silva;GOL;;BR;;;;12;wikipedia-en 2026-11-26
+volta-redonda;Alan Ferreira;ZAG;;BR;;;;13;wikipedia-en 2026-11-26
+volta-redonda;Matheus Régis;ATA;;BR;;;;14;wikipedia-en 2026-11-26
+volta-redonda;Lucas Rocha;ZAG;1995-06-19;BR;;;;15;wikipedia-en 2026-11-26
+volta-redonda;Du Fernandes;MC;2001-06-11;BR;;;;16;wikipedia-en 2026-11-26
+volta-redonda;Wagninho;MC;;BR;;;;17;wikipedia-en 2026-11-26
+volta-redonda;Andrey;ATA;;BR;;;;19;wikipedia-en 2026-11-26
+volta-redonda;Juninho;ZAG;;BR;;;;20;wikipedia-en 2026-11-26
+volta-redonda;Henrique Silva;MC;;BR;;;;21;wikipedia-en 2026-11-26
+volta-redonda;Levi;ATA;;BR;;;;22;wikipedia-en 2026-11-26
+volta-redonda;Wendel;ATA;;BR;;;;23;wikipedia-en 2026-11-26
+volta-redonda;Juliano Fabro;MC;;BR;;;;25;wikipedia-en 2026-11-26
+volta-redonda;Rafael Furtado;ATA;1999-12-09;BR;;;;28;wikipedia-en 2026-11-26
+volta-redonda;Caetano;MC;;BR;;;;29;wikipedia-en 2026-11-26
+volta-redonda;Juninho Ramos;MC;;BR;;;;30;wikipedia-en 2026-11-26
+volta-redonda;Deivity;GOL;;BR;;;;45;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Cleiton;ZAG;;BR;;;;2;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Willian Gomes;ZAG;;BR;;;;3;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Reinaldo;ZAG;;BR;;;;4;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Robson Lopes;MC;;BR;;;;5;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Felipe Ferreira;ATA;1994-04-25;BR;;;;7;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Vinicius Charopem;ATA;;BR;;;;9;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Léo Rafael;MC;2001-04-25;BR;;;;10;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Allison;MC;;BR;;;;11;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Edu Araújo;GOL;;BR;;;;12;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Pedro Lucas;ATA;;BR;;;;15;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Lucas Ramos;MC;2001-01-03;BR;;;;16;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Henrique;ATA;1993-08-23;BR;;;;17;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Dudu;MC;;BR;;;;20;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Léo Gobo;ZAG;;BR;;;;21;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Walce;ZAG;1999-02-02;BR;;;;22;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Dionísio;MC;1994-04-17;BR;;;;27;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Gustavo Simões;ATA;;BR;;;;28;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Zé Carlos;GOL;1985-09-09;BR;;;;35;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Kauan Bruno;MC;;BR;;;;40;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Adilson Júnior;ZAG;;BR;;;;41;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Ramon Vinicius;MC;2000-05-13;BR;;;;43;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Wesllen;ZAG;;BR;;;;44;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Nathan Zamith;MC;;BR;;;;79;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Marcelinho;ATA;1996-07-17;BR;;;;80;wikipedia-en 2026-11-26
+ypiranga-de-erechim;Lucas Maticoli;GOL;;BR;;;;85;wikipedia-en 2026-11-26

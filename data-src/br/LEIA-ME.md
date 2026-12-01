@@ -33,4 +33,9 @@ Depois de editar: `node scripts/tp/build-pack.mjs`. Se algo estiver errado, ele 
 | `fonte` | De onde veio (site, súmula, Wikipédia...) | recomendado |
 
 Dica: 22 a 30 jogadores por clube. Para trocar um jogador de clube, mude só a coluna `clube`.
-`jogadores-d.csv` está vazia: a Wikipédia e o Wikidata não têm os elencos atuais da Série D.
+
+As linhas com `fonte` começando em `wikipedia-en` vêm de `scripts/tp/wiki-elencos.mjs` e são trocadas quando o
+script roda de novo. **Se você escrever o elenco de um clube à mão (outra fonte), o script não mexe mais nesse clube.**
+
+Faltam elenco: 70 clubes da Série D e 2 da Série C (Anápolis e Floresta-CE). Sem elenco, o clube não aparece para
+escolha. Jogador sem nascimento fica com 26 anos até alguém preencher.

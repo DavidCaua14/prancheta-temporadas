@@ -23,7 +23,7 @@ mkdirSync(CACHE, { recursive: true });
 async function pedir(url, opcoes = {}) {
   for (let t = 0; t < 8; t++) {
     const r = await fetch(url, { ...opcoes, headers: { ...UA, ...(opcoes.headers ?? {}) } });
-    if (r.status === 429 || r.status === 503) {
+    if ([429, 502, 503, 504].includes(r.status)) {
       const espera = Number(r.headers.get("retry-after")) || 30 * (t + 1);
       console.log(`Pediram para esperar ${espera}s...`);
       await dormir(espera * 1000);
@@ -70,10 +70,13 @@ const titulosEn = await comCache("en-titulos.json", async () => {
       .slice(i, i + 80)
       .map((c) => `("${c.id}" "${esc(c.wiki)}"@pt)`)
       .join(" ");
-    const b = await sparql(`SELECT ?id ?en WHERE { VALUES (?id ?nome) { ${vals} }
+    const b = await sparql(`SELECT ?id ?en ?c WHERE { VALUES (?id ?nome) { ${vals} }
       ?a schema:about ?c; schema:isPartOf <https://pt.wikipedia.org/>; schema:name ?nome.
       ?e schema:about ?c; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?en. }`);
-    for (const x of b) out[x.id.value] = x.en.value;
+    for (const x of b) {
+      out[x.id.value] = x.en.value;
+      out[`qid:${x.id.value}`] = x.c.value.split("/").pop();
+    }
     await dormir(2000);
   }
   return out;
@@ -101,18 +104,35 @@ const artigos = await comCache("en-artigos.json", async () => {
 
 // ─── 3) lê "Current squad" ───
 const NAC = { BRA: "BR", ARG: "AR", URU: "UY", PAR: "PY", CHI: "CL", COL: "CO", PER: "PE", ECU: "EC", BOL: "BO", VEN: "VE", MEX: "MX", USA: "US", POR: "PT", ESP: "ES", ITA: "IT", FRA: "FR", GER: "DE", ENG: "GB", SCO: "GB", WAL: "GB", NED: "NL", JPN: "JP", ANG: "AO", CRC: "CR", PAN: "PA", HON: "HN", CMR: "CM", NGA: "NG", GHA: "GH", SEN: "SN", CIV: "CI", MOZ: "MZ", BEL: "BE", SUI: "CH", CRO: "HR", SRB: "RS", CPV: "CV", GNB: "GW", HAI: "HT", CAN: "CA", AUS: "AU", KOR: "KR", CHN: "CN", RUS: "RU", UKR: "UA", POL: "PL", ROU: "RO", GRE: "GR", TUR: "TR", MAR: "MA", ALG: "DZ", TUN: "TN", EGY: "EG", RSA: "ZA", ISR: "IL", DEN: "DK", SWE: "SE", NOR: "NO", AUT: "AT", CZE: "CZ", SVK: "SK", SVN: "SI", HUN: "HU", BUL: "BG", IRL: "IE", NZL: "NZ", GUA: "GT", SLV: "SV", DOM: "DO", CUB: "CU", JAM: "JM", TRI: "TT", GUY: "GY", SUR: "SR", STP: "ST", GEQ: "GQ", COD: "CD", CGO: "CG", MLI: "ML", BFA: "BF", GUI: "GN", TOG: "TG", BEN: "BJ", GAB: "GA", ZAM: "ZM", ZIM: "ZW", KEN: "KE", UGA: "UG", TAN: "TZ", ETH: "ET", SUD: "SD", LBR: "LR", SLE: "SL", GAM: "GM", MTN: "MR", NIG: "NE", CHA: "TD", CTA: "CF", RWA: "RW", BDI: "BI", MAD: "MG", MRI: "MU", COM: "KM", LBY: "LY", IRN: "IR", IRQ: "IQ", KSA: "SA", QAT: "QA", UAE: "AE", LIB: "LB", SYR: "SY", JOR: "JO", PLE: "PS", IND: "IN", PAK: "PK", THA: "TH", VIE: "VN", IDN: "ID", MAS: "MY", PHI: "PH", NIR: "GB", ISL: "IS", FIN: "FI", EST: "EE", LVA: "LV", LTU: "LT", BLR: "BY", MDA: "MD", GEO: "GE", ARM: "AM", AZE: "AZ", KAZ: "KZ", UZB: "UZ", ALB: "AL", MKD: "MK", MNE: "ME", BIH: "BA", KOS: "XK", LUX: "LU", CYP: "CY", MLT: "MT", AND: "AD", NCA: "NI", PUR: "PR", BER: "BM", CUW: "CW", ARU: "AW", GLP: "GP", MTQ: "MQ", GUF: "GF" };
+// nomes em inglês usados em nat= (a Wikipédia aceita código ou nome do país)
+const PAIS_EN = { Brazil: "BR", Argentina: "AR", Uruguay: "UY", Paraguay: "PY", Chile: "CL", Colombia: "CO", Peru: "PE", Ecuador: "EC", Bolivia: "BO", Venezuela: "VE", Mexico: "MX", "United States": "US", Portugal: "PT", Spain: "ES", Italy: "IT", France: "FR", Germany: "DE", England: "GB", Scotland: "GB", Wales: "GB", "Northern Ireland": "GB", Netherlands: "NL", Japan: "JP", Angola: "AO", "Costa Rica": "CR", Panama: "PA", Honduras: "HN", Cameroon: "CM", Nigeria: "NG", Ghana: "GH", Senegal: "SN", "Ivory Coast": "CI", "Côte d'Ivoire": "CI", Mozambique: "MZ", Belgium: "BE", Switzerland: "CH", Croatia: "HR", Serbia: "RS", "Cape Verde": "CV", "Guinea-Bissau": "GW", Haiti: "HT", Canada: "CA", Australia: "AU", "South Korea": "KR", China: "CN", Russia: "RU", Ukraine: "UA", Poland: "PL", Romania: "RO", Greece: "GR", Turkey: "TR", Morocco: "MA", Algeria: "DZ", Tunisia: "TN", Egypt: "EG", "South Africa": "ZA", Israel: "IL", Denmark: "DK", Sweden: "SE", Norway: "NO", Austria: "AT", "Czech Republic": "CZ", Slovakia: "SK", Slovenia: "SI", Hungary: "HU", Bulgaria: "BG", "Republic of Ireland": "IE", Guatemala: "GT", "El Salvador": "SV", "Dominican Republic": "DO", Cuba: "CU", Jamaica: "JM", "Trinidad and Tobago": "TT", Guyana: "GY", Suriname: "SR", "São Tomé and Príncipe": "ST", "Equatorial Guinea": "GQ", "DR Congo": "CD", Mali: "ML", "Burkina Faso": "BF", Guinea: "GN", Togo: "TG", Benin: "BJ", Gabon: "GA", Zambia: "ZM", Zimbabwe: "ZW", Kenya: "KE", Iran: "IR", "Saudi Arabia": "SA", Qatar: "QA", Lebanon: "LB", Palestine: "PS", Albania: "AL", Montenegro: "ME", "Bosnia and Herzegovina": "BA", Georgia: "GE", Armenia: "AM", Nicaragua: "NI", "Puerto Rico": "PR", "East Timor": "TL", Timor: "TL" };
+function codigoPais(nat) {
+  const v = nat.replace(/\{\{[^}]*\}\}/g, "").trim();
+  if (PAIS_EN[v]) return PAIS_EN[v];
+  const u = v.toUpperCase();
+  if (NAC[u]) return NAC[u];
+  if (/^[A-Z]{2}$/.test(u)) return u;
+  return "BR";
+}
 const POS_FS = { GK: "GOL", DF: "ZAG", MF: "MC", FW: "ATA" };
 
 function arg(t, nome) {
-  return t.match(new RegExp(`\\|\\s*${nome}\\s*=\\s*([^|}]*(?:\\[\\[[^\\]]*\\]\\][^|}]*)*)`))?.[1]?.trim() ?? "";
+  // aceita [[Artigo|Nome]] dentro do valor (o "|" do link não encerra o parâmetro)
+  return t.match(new RegExp(`\\|\\s*${nome}\\s*=\\s*((?:\\[\\[[^\\]]*\\]\\]|[^|}])*)`))?.[1]?.trim() ?? "";
 }
 
+/** Só o elenco principal: sem base, emprestados, "outros sob contrato" e reservas. */
 function secaoElenco(texto) {
-  const m = texto.match(/\n(==+)\s*(Current squad|First[- ]team squad|First team|Squad|Current roster|Players)\s*\1/i);
+  const m =
+    texto.match(/\n(==+)\s*(Current squad|First[- ]team squad|First[- ]team|Current first[- ]team squad|Professional squad|Main squad)\s*\1/i) ??
+    texto.match(/\n(==+)\s*(Squad|Current roster|Players|Roster)\s*\1/i);
   if (!m) return "";
   const ini = m.index + m[0].length;
-  const fim = texto.slice(ini).search(/\n==[^=]|\n===\s*(Out on loan|On loan|Loaned out|Reserves|Youth|Under-|B team)/i);
-  return fim < 0 ? texto.slice(ini) : texto.slice(ini, ini + fim);
+  const resto = texto.slice(ini);
+  // termina no próximo título de mesmo nível ou acima, ou num subtítulo de base/empréstimo/reservas
+  const nivel = m[1].length;
+  const fim = [...resto.matchAll(/\n(=+)\s*([^=\n]+?)\s*\1/g)].find((h) => h[1].length <= nivel || /loan|youth|reserve|academy|under-?\d|u-?\d\d|b team|other players|contract|retired|notable|former/i.test(h[2]));
+  return fim ? resto.slice(0, fim.index) : resto;
 }
 
 const elencos = {}; // clube → jogadores
@@ -128,12 +148,11 @@ for (const c of clubes) {
     const link = nomeBruto.match(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/);
     const nome = (link ? (link[2] ?? link[1].replace(/\s*\(.*\)$/, "")) : nomeBruto).replace(/'''?|<[^>]+>|\{\{[^}]*\}\}/g, "").trim();
     if (!nome) continue;
-    const nat = arg(corpo, "nat").toUpperCase();
     jogadores.push({
       nome,
       artigo: link ? link[1].trim() : "",
       numero: arg(corpo, "no").replace(/\D/g, ""),
-      nacionalidade: NAC[nat] ?? (nat.length === 2 ? nat : nat ? nat.slice(0, 2) : "BR"),
+      nacionalidade: codigoPais(arg(corpo, "nat")),
       posicao: POS_FS[arg(corpo, "pos").toUpperCase()] ?? "MC",
     });
   }
@@ -144,9 +163,9 @@ for (const c of clubes) {
 const artigosJog = [...new Set(Object.values(elencos).flatMap((e) => e.jogadores.map((j) => j.artigo).filter(Boolean)))];
 const dados = await comCache("en-jogadores.json", async () => {
   const out = {};
-  for (let i = 0; i < artigosJog.length; i += 250) {
+  for (let i = 0; i < artigosJog.length; i += 100) {
     const vals = artigosJog
-      .slice(i, i + 250)
+      .slice(i, i + 100)
       .map((a) => `"${esc(a)}"@en`)
       .join(" ");
     const b = await sparql(`SELECT ?nome ?nasc (GROUP_CONCAT(DISTINCT ?posL; separator="|") AS ?pos) ?pe WHERE {
@@ -157,11 +176,44 @@ const dados = await comCache("en-jogadores.json", async () => {
       OPTIONAL { ?p wdt:P552 ?peI. ?peI rdfs:label ?pe. FILTER(lang(?pe) = "en") }
     } GROUP BY ?nome ?nasc ?pe`);
     for (const x of b) out[x.nome.value] = { nasc: x.nasc?.value?.slice(0, 10) ?? "", pos: x.pos?.value ?? "", pe: x.pe?.value ?? "" };
-    console.log(`Wikidata: ${Math.min(i + 250, artigosJog.length)}/${artigosJog.length}`);
+    console.log(`Wikidata: ${Math.min(i + 100, artigosJog.length)}/${artigosJog.length}`);
     await dormir(2000);
   }
   return out;
 });
+
+// ─── 4b) quem não tem artigo em inglês: procura no Wikidata pelo nome + vínculo com o mesmo clube ───
+const semArtigo = Object.entries(elencos).flatMap(([clube, e]) =>
+  e.jogadores.filter((j) => !dados[j.artigo]?.nasc && titulosEn[`qid:${clube}`]).map((j) => [titulosEn[`qid:${clube}`], j.nome]),
+);
+const porNomeClube = await comCache("wd-nome-clube.json", async () => {
+  const out = {};
+  for (let i = 0; i < semArtigo.length; i += 80) {
+    const vals = semArtigo
+      .slice(i, i + 80)
+      .map(([q, n]) => `(wd:${q} "${esc(n)}")`)
+      .join(" ");
+    const b = await sparql(`SELECT ?c ?n (SAMPLE(?nasc) AS ?d) (GROUP_CONCAT(DISTINCT ?posL; separator="|") AS ?pos) (COUNT(DISTINCT ?p) AS ?k) WHERE {
+      VALUES (?c ?n) { ${vals} }
+      ?p wdt:P54 ?c; wdt:P569 ?nasc.
+      { ?p rdfs:label ?l } UNION { ?p skos:altLabel ?l }
+      FILTER(STR(?l) = ?n)
+      OPTIONAL { ?p wdt:P413 ?posI. ?posI rdfs:label ?posL. FILTER(lang(?posL) = "en") }
+    } GROUP BY ?c ?n`);
+    for (const x of b) if (x.k.value === "1") out[`${x.c.value.split("/").pop()}|${x.n.value}`] = { nasc: x.d.value.slice(0, 10), pos: x.pos?.value ?? "", pe: "" };
+    console.log(`Wikidata (nome + clube): ${Math.min(i + 80, semArtigo.length)}/${semArtigo.length}`);
+    await dormir(2000);
+  }
+  return out;
+});
+for (const [clube, e] of Object.entries(elencos))
+  for (const j of e.jogadores) {
+    const extra = porNomeClube[`${titulosEn[`qid:${clube}`]}|${j.nome}`];
+    if (!dados[j.artigo]?.nasc && extra) {
+      j.artigo = j.artigo || `wd:${clube}:${j.nome}`;
+      dados[j.artigo] = extra;
+    }
+  }
 
 /** Posição do Wikidata (inglês) → posição do jogo, respeitando o setor da Wikipédia. */
 function posicaoFina(setor, rotulos) {

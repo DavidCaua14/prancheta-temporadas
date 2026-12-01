@@ -193,7 +193,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 <Icon name="play" className="h-5 w-5" />
                 Continuar
               </button>
-              <p className="mt-2 text-center text-xs font-bold opacity-60">Elenco, partidas e calendário chegam nas próximas etapas.</p>
+              <p className="mt-2 text-center text-xs font-bold opacity-60">Partidas e calendário chegam nas próximas etapas.</p>
             </div>
           </div>
         </section>

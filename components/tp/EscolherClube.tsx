@@ -10,7 +10,7 @@ import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { novaCarreira, resumir, salvar, temCarreira } from "@/lib/tp/carreira";
 import { estrelas, expectativa, orcamentoMensal, reais } from "@/lib/tp/clube";
-import { carregarClubes, carregarIndice, type Clube, type Competicao } from "@/lib/tp/data/pacote";
+import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { RASCUNHO_TECNICO, validarTecnico, type NovoTecnico } from "@/lib/tp/tecnico";
 import { EscudoClube } from "./EscudoClube";
 
@@ -50,12 +50,14 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
       }
       if (!t) return router.replace("/tecnico/novo");
       try {
-        const [indice, lista] = await Promise.all([carregarIndice(), carregarClubes("br")]);
+        const [indice, lista, jogadores] = await Promise.all([carregarIndice(), carregarClubes("br"), carregarJogadores("br")]);
+        // só dá para começar em clube com elenco real cadastrado
+        const comElenco = new Set(jogadores.map((j) => j.clube));
         if (!vivo) return;
         const serieD = indice.competitions.find((c) => c.id === "br-d") ?? null;
         setComp(serieD);
         setTemporada(indice.season);
-        setClubes(lista.filter((c) => c.competicao === "br-d"));
+        setClubes(lista.filter((c) => c.competicao === "br-d" && comElenco.has(c.id)));
       } catch {
         if (vivo) setErro("Não deu para carregar os clubes. Confira a internet e recarregue a página.");
       }
