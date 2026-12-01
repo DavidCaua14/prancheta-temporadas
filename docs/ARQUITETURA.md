@@ -205,7 +205,8 @@ Brasfoot faz). O formato do catálogo serve para os dois casos.
 ## Próximos passos
 
 1. ~~Arquitetura~~ (este arquivo) e ~~banco~~ (migração aplicada).
-2. ~~Login com Google em `/entrar`~~ (falta ligar o Google no painel: `docs/LOGIN.md`).
-3. `/tecnico/novo`.
-4. Catálogo piloto: uma divisão de acesso + estadual, com formato real.
-5. Motor: partida → rodada → temporada.
+2. ~~Login com Google em `/entrar`~~ (`docs/LOGIN.md`).
+3. ~~`/tecnico/novo`~~: nome, nacionalidade e boneco (`components/tecnico/AvatarSvg.tsx`).
+4. `/carreira/nova`: escolher o primeiro clube (modesto).
+5. Catálogo piloto: uma divisão de acesso + estadual, com formato real.
+6. Motor: partida → rodada → temporada.

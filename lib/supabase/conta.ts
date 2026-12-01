@@ -1,30 +1,6 @@
 "use client";
 
-import type { User } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
-import { supabase } from "./cliente";
-
-export type Sessao = { estado: "carregando" } | { estado: "fora" } | { estado: "dentro"; usuario: User };
-
-/** Sessão atual, atualizada quando o jogador entra ou sai (inclusive em outra aba). */
-export function useSessao(): Sessao {
-  const [sessao, setSessao] = useState<Sessao>({ estado: "carregando" });
-  useEffect(() => {
-    const sb = supabase();
-    let vivo = true;
-    sb.auth.getSession().then(({ data }) => {
-      if (vivo) setSessao(data.session ? { estado: "dentro", usuario: data.session.user } : { estado: "fora" });
-    });
-    const { data } = sb.auth.onAuthStateChange((_evento, s) => {
-      setSessao(s ? { estado: "dentro", usuario: s.user } : { estado: "fora" });
-    });
-    return () => {
-      vivo = false;
-      data.subscription.unsubscribe();
-    };
-  }, []);
-  return sessao;
-}
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, supabase } from "./cliente";
 
 /** Para onde mandar o jogador logado: criar técnico (primeira vez) ou carreira. */
 export async function destinoAposLogin(): Promise<"/tecnico/novo" | "/carreira"> {
@@ -46,4 +22,16 @@ export function entrarComGoogle() {
       queryParams: { prompt: "select_account" },
     },
   });
+}
+
+/** O Google está ligado no Supabase? (null = não deu para saber, ex.: sem internet) */
+export async function googleLigado(): Promise<boolean | null> {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
+    if (!r.ok) return null;
+    const j = (await r.json()) as { external?: { google?: boolean } };
+    return j.external?.google ?? null;
+  } catch {
+    return null;
+  }
 }

@@ -21,8 +21,10 @@ npm run dev
 - `app/page.tsx` — tela inicial (mesma estrutura da do online: cabeçalho, destaque, faixa de números, seções, dúvidas, chamada final, rodapé)
 - `app/entrar/` — login e cadastro com Google (Supabase Auth, igual ao online). Configuração: `docs/LOGIN.md`
 - `app/auth/callback/` — volta do Google: troca o código pela sessão e segue para o técnico ou a carreira
-- `app/tecnico/novo/` — criação do técnico (próxima etapa; hoje só confirma o login)
-- `lib/supabase/` — cliente do Supabase no navegador, sessão (`useSessao`) e destino após o login
+- `app/tecnico/novo/` — criação do técnico em 3 passos (nome e nacionalidade, visual, contrato), com rascunho salvo no aparelho
+- `components/tecnico/AvatarSvg.tsx` — boneco cartoon do técnico, todo em vetor
+- `lib/tecnico.ts` — opções do boneco, países, validação e leitura/gravação na tabela `tecnicos`
+- `lib/supabase/` — cliente do Supabase no navegador e destino após o login
 - `app/carreira/` — início da carreira (próxima etapa)
 - `components/landing/` — seções da tela inicial; `LeagueExplorer` é a vitrine de clubes por liga
 - `components/Crest.tsx` — escudo oficial (com plaquinha clara) e `CrestArt`, que encaixa escudos reais nos escudos em branco das artes
