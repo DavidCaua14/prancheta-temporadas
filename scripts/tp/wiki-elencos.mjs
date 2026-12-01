@@ -1,0 +1,217 @@
+#!/usr/bin/env node
+/**
+ * Elencos reais a partir da Wikipédia em inglês (seção "Current squad", CC BY-SA) + Wikidata (CC0)
+ * para nascimento, nacionalidade e posição detalhada.
+ *
+ * Uso: NODE_USE_ENV_PROXY=1 node scripts/tp/wiki-elencos.mjs [--local]
+ *   --local  usa o cache (data-src/.cache) em vez de baixar de novo.
+ *
+ * Grava data-src/br/jogadores-<série>.csv. Rodar de novo troca SÓ as linhas com fonte "wikipedia-en"
+ * dos clubes que têm elenco na Wikipédia; linhas que o dono escreveu (outra fonte) ficam.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const LOCAL = process.argv.includes("--local");
+const RAIZ = new URL("../../", import.meta.url).pathname;
+const SRC = join(RAIZ, "data-src/br");
+const CACHE = join(RAIZ, "data-src/.cache");
+const UA = { "User-Agent": "PranchetaTemporadas/0.1 (scripts de dados)" };
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+mkdirSync(CACHE, { recursive: true });
+
+async function pedir(url, opcoes = {}) {
+  for (let t = 0; t < 8; t++) {
+    const r = await fetch(url, { ...opcoes, headers: { ...UA, ...(opcoes.headers ?? {}) } });
+    if (r.status === 429 || r.status === 503) {
+      const espera = Number(r.headers.get("retry-after")) || 30 * (t + 1);
+      console.log(`Pediram para esperar ${espera}s...`);
+      await dormir(espera * 1000);
+      continue;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status} em ${url.slice(0, 80)}`);
+    return r.json();
+  }
+  throw new Error("recusado depois de várias tentativas");
+}
+
+const sparql = (q) =>
+  pedir("https://query.wikidata.org/sparql", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/sparql-results+json" },
+    body: new URLSearchParams({ query: q }),
+  }).then((j) => j.results.bindings);
+
+const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+const comCache = async (nome, fazer) => {
+  const arq = join(CACHE, nome);
+  if (LOCAL && existsSync(arq)) return JSON.parse(readFileSync(arq, "utf8"));
+  const v = await fazer();
+  writeFileSync(arq, JSON.stringify(v));
+  return v;
+};
+
+// ─── clubes das planilhas ───
+const clubes = [];
+for (const arq of readdirSync(SRC).filter((f) => /^clubes-.*\.csv$/.test(f)).sort()) {
+  const [cab, ...linhas] = readFileSync(join(SRC, arq), "utf8").trim().split("\n");
+  const cols = cab.split(";");
+  for (const l of linhas) {
+    const o = Object.fromEntries(cols.map((c, i) => [c, (l.split(";")[i] ?? "").trim()]));
+    if (o.id && o.wiki) clubes.push({ ...o, serie: arq.match(/clubes-(.*)\.csv/)[1] });
+  }
+}
+
+// ─── 1) artigo em inglês de cada clube (pela ligação do Wikidata) ───
+const titulosEn = await comCache("en-titulos.json", async () => {
+  const out = {};
+  for (let i = 0; i < clubes.length; i += 80) {
+    const vals = clubes
+      .slice(i, i + 80)
+      .map((c) => `("${c.id}" "${esc(c.wiki)}"@pt)`)
+      .join(" ");
+    const b = await sparql(`SELECT ?id ?en WHERE { VALUES (?id ?nome) { ${vals} }
+      ?a schema:about ?c; schema:isPartOf <https://pt.wikipedia.org/>; schema:name ?nome.
+      ?e schema:about ?c; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?en. }`);
+    for (const x of b) out[x.id.value] = x.en.value;
+    await dormir(2000);
+  }
+  return out;
+});
+
+// ─── 2) texto dos artigos em inglês ───
+const artigos = await comCache("en-artigos.json", async () => {
+  const out = {};
+  const titulos = [...new Set(Object.values(titulosEn))];
+  for (let i = 0; i < titulos.length; i += 50) {
+    const j = await pedir(
+      `https://en.wikipedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", formatversion: "2", prop: "revisions", rvprop: "content|timestamp", rvslots: "main", redirects: "1", titles: titulos.slice(i, i + 50).join("|") })}`,
+    );
+    const norm = new Map([...(j.query.normalized ?? []), ...(j.query.redirects ?? [])].map((n) => [n.to, n.from]));
+    for (const p of j.query.pages) {
+      let pedido = p.title;
+      while (norm.has(pedido)) pedido = norm.get(pedido);
+      out[pedido] = { texto: p.revisions?.[0]?.slots?.main?.content ?? "", revisao: p.revisions?.[0]?.timestamp ?? "" };
+    }
+    console.log(`${Object.keys(out).length}/${titulos.length} artigos em inglês`);
+    await dormir(3000);
+  }
+  return out;
+});
+
+// ─── 3) lê "Current squad" ───
+const NAC = { BRA: "BR", ARG: "AR", URU: "UY", PAR: "PY", CHI: "CL", COL: "CO", PER: "PE", ECU: "EC", BOL: "BO", VEN: "VE", MEX: "MX", USA: "US", POR: "PT", ESP: "ES", ITA: "IT", FRA: "FR", GER: "DE", ENG: "GB", SCO: "GB", WAL: "GB", NED: "NL", JPN: "JP", ANG: "AO", CRC: "CR", PAN: "PA", HON: "HN", CMR: "CM", NGA: "NG", GHA: "GH", SEN: "SN", CIV: "CI", MOZ: "MZ", BEL: "BE", SUI: "CH", CRO: "HR", SRB: "RS", CPV: "CV", GNB: "GW", HAI: "HT", CAN: "CA", AUS: "AU", KOR: "KR", CHN: "CN", RUS: "RU", UKR: "UA", POL: "PL", ROU: "RO", GRE: "GR", TUR: "TR", MAR: "MA", ALG: "DZ", TUN: "TN", EGY: "EG", RSA: "ZA", ISR: "IL", DEN: "DK", SWE: "SE", NOR: "NO", AUT: "AT", CZE: "CZ", SVK: "SK", SVN: "SI", HUN: "HU", BUL: "BG", IRL: "IE", NZL: "NZ", GUA: "GT", SLV: "SV", DOM: "DO", CUB: "CU", JAM: "JM", TRI: "TT", GUY: "GY", SUR: "SR", STP: "ST", GEQ: "GQ", COD: "CD", CGO: "CG", MLI: "ML", BFA: "BF", GUI: "GN", TOG: "TG", BEN: "BJ", GAB: "GA", ZAM: "ZM", ZIM: "ZW", KEN: "KE", UGA: "UG", TAN: "TZ", ETH: "ET", SUD: "SD", LBR: "LR", SLE: "SL", GAM: "GM", MTN: "MR", NIG: "NE", CHA: "TD", CTA: "CF", RWA: "RW", BDI: "BI", MAD: "MG", MRI: "MU", COM: "KM", LBY: "LY", IRN: "IR", IRQ: "IQ", KSA: "SA", QAT: "QA", UAE: "AE", LIB: "LB", SYR: "SY", JOR: "JO", PLE: "PS", IND: "IN", PAK: "PK", THA: "TH", VIE: "VN", IDN: "ID", MAS: "MY", PHI: "PH", NIR: "GB", ISL: "IS", FIN: "FI", EST: "EE", LVA: "LV", LTU: "LT", BLR: "BY", MDA: "MD", GEO: "GE", ARM: "AM", AZE: "AZ", KAZ: "KZ", UZB: "UZ", ALB: "AL", MKD: "MK", MNE: "ME", BIH: "BA", KOS: "XK", LUX: "LU", CYP: "CY", MLT: "MT", AND: "AD", NCA: "NI", PUR: "PR", BER: "BM", CUW: "CW", ARU: "AW", GLP: "GP", MTQ: "MQ", GUF: "GF" };
+const POS_FS = { GK: "GOL", DF: "ZAG", MF: "MC", FW: "ATA" };
+
+function arg(t, nome) {
+  return t.match(new RegExp(`\\|\\s*${nome}\\s*=\\s*([^|}]*(?:\\[\\[[^\\]]*\\]\\][^|}]*)*)`))?.[1]?.trim() ?? "";
+}
+
+function secaoElenco(texto) {
+  const m = texto.match(/\n(==+)\s*(Current squad|First[- ]team squad|First team|Squad|Current roster|Players)\s*\1/i);
+  if (!m) return "";
+  const ini = m.index + m[0].length;
+  const fim = texto.slice(ini).search(/\n==[^=]|\n===\s*(Out on loan|On loan|Loaned out|Reserves|Youth|Under-|B team)/i);
+  return fim < 0 ? texto.slice(ini) : texto.slice(ini, ini + fim);
+}
+
+const elencos = {}; // clube → jogadores
+for (const c of clubes) {
+  const t = titulosEn[c.id];
+  const art = t && artigos[t];
+  if (!art) continue;
+  const sec = secaoElenco(art.texto);
+  const jogadores = [];
+  for (const m of sec.matchAll(/\{\{\s*(?:Fs player|Football squad player|fs player)\s*\|([^{}]*(?:\{\{[^{}]*\}\}[^{}]*)*)\}\}/gi)) {
+    const corpo = `|${m[1]}`;
+    const nomeBruto = arg(corpo, "name");
+    const link = nomeBruto.match(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/);
+    const nome = (link ? (link[2] ?? link[1].replace(/\s*\(.*\)$/, "")) : nomeBruto).replace(/'''?|<[^>]+>|\{\{[^}]*\}\}/g, "").trim();
+    if (!nome) continue;
+    const nat = arg(corpo, "nat").toUpperCase();
+    jogadores.push({
+      nome,
+      artigo: link ? link[1].trim() : "",
+      numero: arg(corpo, "no").replace(/\D/g, ""),
+      nacionalidade: NAC[nat] ?? (nat.length === 2 ? nat : nat ? nat.slice(0, 2) : "BR"),
+      posicao: POS_FS[arg(corpo, "pos").toUpperCase()] ?? "MC",
+    });
+  }
+  if (jogadores.length) elencos[c.id] = { jogadores, revisao: art.revisao };
+}
+
+// ─── 4) Wikidata: nascimento e posição detalhada de quem tem artigo ───
+const artigosJog = [...new Set(Object.values(elencos).flatMap((e) => e.jogadores.map((j) => j.artigo).filter(Boolean)))];
+const dados = await comCache("en-jogadores.json", async () => {
+  const out = {};
+  for (let i = 0; i < artigosJog.length; i += 250) {
+    const vals = artigosJog
+      .slice(i, i + 250)
+      .map((a) => `"${esc(a)}"@en`)
+      .join(" ");
+    const b = await sparql(`SELECT ?nome ?nasc (GROUP_CONCAT(DISTINCT ?posL; separator="|") AS ?pos) ?pe WHERE {
+      VALUES ?nome { ${vals} }
+      ?a schema:isPartOf <https://en.wikipedia.org/>; schema:name ?nome; schema:about ?p.
+      OPTIONAL { ?p wdt:P569 ?nasc. }
+      OPTIONAL { ?p wdt:P413 ?posI. ?posI rdfs:label ?posL. FILTER(lang(?posL) = "en") }
+      OPTIONAL { ?p wdt:P552 ?peI. ?peI rdfs:label ?pe. FILTER(lang(?pe) = "en") }
+    } GROUP BY ?nome ?nasc ?pe`);
+    for (const x of b) out[x.nome.value] = { nasc: x.nasc?.value?.slice(0, 10) ?? "", pos: x.pos?.value ?? "", pe: x.pe?.value ?? "" };
+    console.log(`Wikidata: ${Math.min(i + 250, artigosJog.length)}/${artigosJog.length}`);
+    await dormir(2000);
+  }
+  return out;
+});
+
+/** Posição do Wikidata (inglês) → posição do jogo, respeitando o setor da Wikipédia. */
+function posicaoFina(setor, rotulos) {
+  const r = rotulos.toLowerCase();
+  if (setor === "GOL" || /goalkeeper/.test(r)) return "GOL";
+  if (setor === "ZAG") {
+    if (/right[- ]back|right wing-back/.test(r)) return "LD";
+    if (/left[- ]back|left wing-back/.test(r)) return "LE";
+    if (/full[- ]back|wing-back/.test(r)) return "LD";
+    return "ZAG";
+  }
+  if (setor === "MC") {
+    if (/defensive midfielder|holding/.test(r)) return "VOL";
+    if (/attacking midfielder|playmaker/.test(r)) return "MEI";
+    if (/left winger|left midfielder/.test(r)) return "PE";
+    if (/right winger|right midfielder|winger/.test(r)) return "PD";
+    return "MC";
+  }
+  if (/left winger/.test(r)) return "PE";
+  if (/right winger|winger/.test(r)) return "PD";
+  return "ATA";
+}
+const pe = (v) => (/left/i.test(v) ? "E" : /both|ambidex/i.test(v) ? "A" : /right/i.test(v) ? "D" : "");
+
+// ─── 5) grava as planilhas, preservando o que o dono escreveu ───
+const COLS = ["clube", "nome", "posicao", "nascimento", "nacionalidade", "pe", "ovr", "pot", "numero", "fonte"];
+const resumo = [];
+for (const serie of [...new Set(clubes.map((c) => c.serie))].sort()) {
+  const arq = join(SRC, `jogadores-${serie}.csv`);
+  const antigos = existsSync(arq) ? readFileSync(arq, "utf8").trim().split("\n").slice(1).filter(Boolean) : [];
+  const daSerie = clubes.filter((c) => c.serie === serie);
+  const comElenco = new Set(daSerie.filter((c) => elencos[c.id]).map((c) => c.id));
+  // mantém: linhas do dono, e linhas da Wikipédia de clubes que agora não vieram
+  const manter = antigos.filter((l) => {
+    const v = l.split(";");
+    return !(v[9] ?? "").startsWith("wikipedia-en") || !comElenco.has(v[0]);
+  });
+  const doDono = new Set(manter.filter((l) => !(l.split(";")[9] ?? "").startsWith("wikipedia-en")).map((l) => l.split(";")[0]));
+  const novas = [];
+  for (const c of daSerie) {
+    const e = elencos[c.id];
+    if (!e || doDono.has(c.id)) continue; // clube com elenco do dono: não mexe
+    for (const j of e.jogadores) {
+      const d = dados[j.artigo] ?? {};
+      novas.push([c.id, j.nome.replace(/;/g, ","), posicaoFina(j.posicao, d.pos ?? ""), d.nasc ?? "", j.nacionalidade, pe(d.pe ?? ""), "", "", j.numero, `wikipedia-en ${e.revisao.slice(0, 10)}`].join(";"));
+    }
+  }
+  writeFileSync(arq, [COLS.join(";"), ...manter, ...novas].join("\n") + "\n");
+  resumo.push(`Série ${serie.toUpperCase()}: ${comElenco.size}/${daSerie.length} clubes com elenco na Wikipédia, ${novas.length} jogadores`);
+}
+console.log(resumo.join("\n"));
+const semNasc = Object.values(elencos).flatMap((e) => e.jogadores).filter((j) => !dados[j.artigo]?.nasc).length;
+console.log(`Sem nascimento (sem artigo ou sem data no Wikidata): ${semNasc}`);
