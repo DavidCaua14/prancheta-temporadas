@@ -28,6 +28,12 @@ const ORDEM_SERIES = "ABCD";
 
 // Nomes de arquivo de escudo que não saem direto do nome do clube.
 const ALIAS_ESCUDO = {
+  "internacional-rs": "internacional",
+  "vila-nova-go": "vila-nova",
+  "barra-sc": "barra",
+  "floresta-ce": "floresta",
+  "guarani-sp": "guarani",
+  "sao-luiz-rs": "sao-luiz",
   "red-bull-bragantino": "bragantino",
   "inter-de-limeira": "inter-limeira",
   "ypiranga-de-erechim": "ypiranga-rs",
@@ -113,7 +119,8 @@ function reputacao(classificacao, capacidade) {
 }
 
 function escudo(id) {
-  for (const c of [ALIAS_ESCUDO[id], id, id.replace(/-[a-z]{2}$/, "")]) {
+  // não tira a sigla do estado (ex.: "porto-ba" → "porto" pegaria o FC Porto): use ALIAS_ESCUDO
+  for (const c of [ALIAS_ESCUDO[id], id]) {
     if (c && existsSync(join(ESCUDOS, `${c}-128.webp`))) return c;
   }
   return "";

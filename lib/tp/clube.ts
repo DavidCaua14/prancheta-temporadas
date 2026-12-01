@@ -1,4 +1,5 @@
 import type { Clube } from "@/lib/tp/data/pacote";
+import { hash32, rng } from "@/lib/tp/rng";
 
 /**
  * Números derivados do clube (até existirem elencos no pacote, saem da reputação e do estádio).
@@ -29,3 +30,19 @@ export function expectativa(c: Clube): { texto: string; nivel: 0 | 1 | 2 } {
 
 export const reais = (v: number) =>
   v >= 1_000_000 ? `R$ ${(v / 1_000_000).toFixed(1).replace(".", ",")} mi` : `R$ ${Math.round(v / 1000)} mil`;
+
+/**
+ * Propostas do primeiro emprego: poucos clubes, sorteados pela conta (mesma conta → mesmos clubes,
+ * em qualquer aparelho e depois de recarregar). Assim ninguém fica sorteando até cair o clube que quer.
+ */
+export const QTD_PROPOSTAS = 5;
+
+export function propostasIniciais(clubes: Clube[], usuario: string, qtd = QTD_PROPOSTAS): Clube[] {
+  const r = rng(hash32(`propostas:${usuario}`));
+  const pool = [...clubes].sort((a, b) => a.id - b.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, qtd).sort((a, b) => b.reputacao - a.reputacao || a.nome.localeCompare(b.nome, "pt"));
+}

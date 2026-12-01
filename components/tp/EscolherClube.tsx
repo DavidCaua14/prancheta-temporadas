@@ -2,21 +2,22 @@
 /* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { AvatarSvg } from "@/components/tecnico/AvatarSvg";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { novaCarreira, resumir, salvar, temCarreira } from "@/lib/tp/carreira";
-import { estrelas, expectativa, orcamentoMensal, reais } from "@/lib/tp/clube";
+import { QTD_PROPOSTAS, estrelas, expectativa, orcamentoMensal, propostasIniciais, reais } from "@/lib/tp/clube";
 import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { RASCUNHO_TECNICO, validarTecnico, type NovoTecnico } from "@/lib/tp/tecnico";
 import { EscudoClube } from "./EscudoClube";
 
-type Ordem = "fortes" | "fracos" | "nome";
-
-/** Escolha do primeiro clube: só divisões baixas (spec, seção 10.1). Hoje: Série D do Brasil. */
+/**
+ * Escolha do primeiro clube: só divisões baixas (spec, seção 10.1). Hoje: Série D do Brasil.
+ * O técnico recebe poucas propostas, sorteadas pela conta (lib/tp/clube.ts → propostasIniciais).
+ */
 export function EscolherClube({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
   const [uid, setUid] = useState<string | null>(null);
@@ -26,9 +27,6 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
   const [temporada, setTemporada] = useState(0);
   const [erro, setErro] = useState<string | null>(null);
 
-  const [busca, setBusca] = useState("");
-  const [uf, setUf] = useState("");
-  const [ordem, setOrdem] = useState<Ordem>("fortes");
   const [escolhido, setEscolhido] = useState<Clube | null>(null);
   const [assinando, setAssinando] = useState(false);
 
@@ -57,7 +55,7 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
         const serieD = indice.competitions.find((c) => c.id === "br-d") ?? null;
         setComp(serieD);
         setTemporada(indice.season);
-        setClubes(lista.filter((c) => c.competicao === "br-d" && comElenco.has(c.id)));
+        setClubes(propostasIniciais(lista.filter((c) => c.competicao === "br-d" && comElenco.has(c.id)), s.user.id));
       } catch {
         if (vivo) setErro("Não deu para carregar os clubes. Confira a internet e recarregue a página.");
       }
@@ -69,25 +67,6 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
       vivo = false;
     };
   }, [router]);
-
-  const ufs = useMemo(() => [...new Set(clubes.map((c) => c.uf))].sort(), [clubes]);
-
-  const lista = useMemo(() => {
-    const q = busca
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .trim();
-    const norm = (s: string) =>
-      s
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .toLowerCase();
-    const l = clubes.filter((c) => (!uf || c.uf === uf) && (!q || norm(`${c.nome} ${c.cidade}`).includes(q)));
-    return l.sort((a, b) =>
-      ordem === "nome" ? a.nome.localeCompare(b.nome, "pt") : ordem === "fortes" ? b.reputacao - a.reputacao || a.nome.localeCompare(b.nome, "pt") : a.reputacao - b.reputacao || a.nome.localeCompare(b.nome, "pt"),
-    );
-  }, [clubes, busca, uf, ordem]);
 
   async function assinar() {
     if (!uid || !tecnico || !escolhido || !comp) return;
@@ -108,7 +87,7 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
 
   const dica = escolhido
     ? `${escolhido.nome}! Objetivo da diretoria: ${expectativa(escolhido).texto}. Bora assinar?`
-    : "Todo técnico começa por baixo. Escolha um clube da Série D para começar sua carreira.";
+    : `Chegaram ${QTD_PROPOSTAS} propostas da Série D, professor! Escolha onde começar sua carreira.`;
 
   if (!tecnico && !erro) {
     return (
@@ -132,54 +111,13 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
               <span className="tag !mt-0 !bg-white">
                 {comp?.name ?? "Série D"} {temporada || ""}
               </span>
-              <span className="tag !mt-0 !bg-white">{clubes.length} clubes</span>
+              <span className="tag !mt-0 !bg-white">{clubes.length} propostas</span>
             </div>
           </div>
 
           <div className="p-4 sm:p-6">
-            <h1 className="t-heading text-2xl">Onde sua carreira começa?</h1>
-
-            <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_9rem]">
-              <input
-                value={busca}
-                onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar clube ou cidade"
-                aria-label="Buscar clube ou cidade"
-                className="h-11 w-full min-w-0 rounded-xl border-[3px] border-[var(--ink)] bg-white px-4 font-bold outline-none focus:shadow-[0_0_0_3px_var(--sky)]"
-              />
-              <select
-                value={uf}
-                onChange={(e) => setUf(e.target.value)}
-                aria-label="Estado"
-                className="h-11 w-full rounded-xl border-[3px] border-[var(--ink)] bg-white px-3 font-bold outline-none focus:shadow-[0_0_0_3px_var(--sky)]"
-              >
-                <option value="">Todos os estados</option>
-                {ufs.map((u) => (
-                  <option key={u} value={u}>
-                    {u}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Ordenar">
-              {(
-                [
-                  ["fortes", "Mais fortes"],
-                  ["fracos", "Mais fracos"],
-                  ["nome", "A–Z"],
-                ] as const
-              ).map(([id, rot]) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={ordem === id}
-                  onClick={() => setOrdem(id)}
-                  className={`rounded-lg border-[3px] border-[var(--ink)] px-3 py-1 text-xs font-extrabold ${ordem === id ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
-                >
-                  {rot}
-                </button>
-              ))}
-            </div>
+            <h1 className="t-heading text-2xl">Quem quer você</h1>
+            <p className="mt-1 text-sm font-semibold opacity-70">Estes clubes procuraram você para a temporada. Escolha um.</p>
 
             {erro && (
               <p role="alert" className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
@@ -187,28 +125,29 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
               </p>
             )}
 
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {lista.map((c) => (
+            <ul className="mt-4 grid gap-2">
+              {clubes.map((c) => (
                 <li key={c.id}>
                   <button
                     type="button"
                     onClick={() => setEscolhido(c)}
                     className="flex w-full min-w-0 items-center gap-3 rounded-xl border-[3px] border-[var(--ink)] bg-white p-2.5 text-left transition-transform hover:bg-[var(--cream)] active:translate-y-0.5"
                   >
-                    <EscudoClube clube={c} className="h-12 w-12 shrink-0" />
+                    <EscudoClube clube={c} className="h-14 w-14 shrink-0" />
                     <span className="min-w-0 flex-1">
                       <span className="t-heading block truncate text-base">{c.nome}</span>
                       <span className="block truncate text-xs font-bold opacity-65">
                         {c.cidade} · {c.uf}
                       </span>
                       <Estrelas n={estrelas(c)} />
+                      <span className="mt-1 block truncate text-xs font-extrabold">Objetivo: {expectativa(c).texto}</span>
                     </span>
                     <Icon name="chevron-right" className="h-5 w-5 shrink-0 opacity-50" />
                   </button>
                 </li>
               ))}
             </ul>
-            {lista.length === 0 && !erro && <p className="mt-6 text-center font-bold opacity-60">Nenhum clube encontrado.</p>}
+            {clubes.length === 0 && !erro && <p className="mt-6 text-center font-bold opacity-60">Nenhuma proposta por enquanto.</p>}
 
             <a
               href={ONLINE_URL("loading")}
