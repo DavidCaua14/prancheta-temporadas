@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -137,6 +137,23 @@ export function codificar(s: Save): Uint8Array {
       b.bytes(s.resultados[id]);
     }
   });
+  // listas de clubes por chave (divisões e vagas): ids ordenados, gravados como diferenças
+  const listas = (etq: number, divs: Record<string, number[]>) =>
+    e.bloco(etq, (b) => {
+      const ids = Object.keys(divs).sort();
+      b.uv(ids.length);
+      for (const id of ids) {
+        b.txt(id);
+        const l = [...divs[id]].sort((x, y) => x - y);
+        b.uv(l.length);
+        let ant = 0;
+        for (const v of l) {
+          b.uv(v - ant);
+          ant = v;
+        }
+      }
+    });
+  if (s.vagas) listas(ETQ.vagas, s.vagas);
   if (s.divisoes) {
     const divs = s.divisoes;
     e.bloco(ETQ.divisoes, (b) => {
@@ -269,6 +286,14 @@ export function decodificar(bin: Uint8Array): Save {
         const id = b.txt();
         let ant = 0;
         s.divisoes[id] = Array.from({ length: b.uv() }, () => (ant += b.uv()));
+      }
+    } else if (etq === ETQ.vagas) {
+      s.vagas = {};
+      const n = b.uv();
+      for (let k = 0; k < n; k++) {
+        const id = b.txt();
+        let ant = 0;
+        s.vagas[id] = Array.from({ length: b.uv() }, () => (ant += b.uv()));
       }
     } else if (etq === ETQ.historico) {
       s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));

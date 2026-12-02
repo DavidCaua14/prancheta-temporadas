@@ -22,6 +22,10 @@ export type FaseDef = {
   entram?: string[];
   // pontos
   grupos?: number;
+  /** Grupos montados por fichas (ex.: os 3 primeiros do grupo A formam o grupo C). */
+  gruposFichas?: string[][];
+  /** Dias da semana desta fase (ex.: final num sábado). */
+  dias?: string[];
   /** Grupos do regulamento (ids dos clubes). */
   gruposFixos?: number[][];
   /** todos: todos contra todos no grupo; cruzado: só contra os de outros grupos; potes: pote inteiro + alguns de outros potes. */
@@ -71,6 +75,8 @@ export type SaidaFases = {
 
 const LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const DIA_MS = 86400000;
+const SEMANA: Record<string, number> = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+const diasDe = (F: FaseDef, api: Api) => (F.dias ? F.dias.map((d) => SEMANA[d]) : api.dias);
 const BASE = Date.UTC(2000, 0, 1);
 const semana = (d: Dia) => new Date(BASE + d * DIA_MS).getUTCDay();
 
@@ -110,7 +116,18 @@ function embaralhar<T>(l: T[], r: () => number): T[] {
 }
 
 /** Rodadas sem repetir clube: emparelhamentos perfeitos (quando possível) com as arestas dadas. */
+const AGENDA = new Map<string, [number, number][][]>();
 function agendar(arestas: [number, number][], semente: number): [number, number][][] {
+  const chave = `${semente}|${arestas.map((e) => e.join("-")).join(",")}`;
+  const pronto = AGENDA.get(chave);
+  if (pronto) return pronto;
+  const r = agendarSemCache(arestas, semente);
+  if (AGENDA.size > 200) AGENDA.clear();
+  AGENDA.set(chave, r);
+  return r;
+}
+
+function agendarSemCache(arestas: [number, number][], semente: number): [number, number][][] {
   const total = arestas.length;
   for (let tent = 0; tent < 60; tent++) {
     const r = rng(semente + tent * 7919);
@@ -226,6 +243,10 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
   function resolver(fichas: string[], k: number): number[] | null {
     const out: number[] = [];
     for (const f of fichas) {
+      if (/^#\d+$/.test(f)) {
+        out.push(+f.slice(1));
+        continue;
+      }
       if (f === "N") {
         out.push(...(api.entradas?.[k] ?? (k === 0 ? api.participantes : [])));
         continue;
@@ -255,15 +276,15 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
         const a = +m[1];
         const b = m[2] ? +m[2] : a;
         for (let i = a; i <= b; i++) if (p.geral[i - 1]) out.push(p.geral[i - 1].clube);
-      } else if ((m = ficha.match(/^(\d+)\*$/))) {
+      } else if ((m = ficha.match(/^(\d+)\*(?::(\d+))?$/))) {
+        // n-ésimos colocados dos grupos, do melhor para o pior (":k" = só os k melhores)
         const pos = +m[1];
-        out.push(
-          ...p.grupos
-            .map((g) => g.linhas[pos - 1])
-            .filter(Boolean)
-            .sort(desempenho)
-            .map((l) => l.clube),
-        );
+        const l = p.grupos
+          .map((g) => g.linhas[pos - 1])
+          .filter(Boolean)
+          .sort(desempenho)
+          .map((x) => x.clube);
+        out.push(...(m[2] ? l.slice(0, +m[2]) : l));
       } else if ((m = ficha.match(/^([A-Z])(\d+)$/))) {
         const g = p.grupos[LETRAS.indexOf(m[1])];
         const l = g?.linhas[+m[2] - 1];
@@ -289,13 +310,19 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
     if (F.tipo === "pontos") {
       // grupos
       let grupos: number[][];
-      if (F.gruposFixos) grupos = F.gruposFixos.map((g) => g.filter((id) => quem.includes(id)));
+      if (F.gruposFichas) {
+        const gs = F.gruposFichas.map((g) => resolver(g, k));
+        if (gs.some((g) => !g)) break;
+        grupos = gs as number[][];
+      } else if (F.gruposFixos) grupos = F.gruposFixos.map((g) => g.filter((id) => quem.includes(id)));
       else if ((F.grupos ?? 1) > 1) {
         const n = F.grupos!;
         const r = r0(`grupos:${k}`);
+        // potes pela força (como o ranking da confederação): os mais fortes ficam em grupos diferentes
+        const ord = [...quem].sort((a, b) => api.forca(b) - api.forca(a) || a - b);
         grupos = Array.from({ length: n }, () => [] as number[]);
-        for (let p = 0; p * n < quem.length; p++) {
-          const pote = embaralhar(quem.slice(p * n, p * n + n), r);
+        for (let p = 0; p * n < ord.length; p++) {
+          const pote = embaralhar(ord.slice(p * n, p * n + n), r);
           pote.forEach((id, g) => grupos[g].push(id));
         }
       } else grupos = [quem];
@@ -344,7 +371,7 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
         rods = mandos([...rods, ...escolhidos.map((c) => c.flat())]);
       }
       if (turnos === 2) rods = [...rods, ...rods.map((r) => r.map(([a, b]) => [b, a] as [number, number]))];
-      const datas = datasDaJanela(api.temporada, F.datas, rods.length, api.dias, api.pausa, ultimaData);
+      const datas = datasDaJanela(api.temporada, F.datas, rods.length, diasDe(F, api), api.pausa, ultimaData);
       const variasPontos = fases.filter((x) => x.tipo === "pontos").length > 1;
       const pre = variasPontos || fases.length > 1 ? `${F.nome} · ` : "";
       const nomeG = (gi: number) => `${variasPontos ? `${F.nome} · ` : ""}Grupo ${LETRAS[gi]}`;
@@ -412,7 +439,7 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
       for (let i = 0; i < quem.length / 2; i++) pares.push([quem[i], quem[quem.length - 1 - i]]);
     }
     if (!pares.length) break;
-    const datas = datasDaJanela(api.temporada, F.datas, legs, api.dias, api.pausa, ultimaData);
+    const datas = datasDaJanela(api.temporada, F.datas, legs, diasDe(F, api), api.pausa, ultimaData);
     for (let perna = 0; perna < legs; perna++) {
       pares.forEach(([a, b], i) => {
         const chave = `${F.nome}#${i}`;

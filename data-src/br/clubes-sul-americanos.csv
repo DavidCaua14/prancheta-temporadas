@@ -1,0 +1,78 @@
+id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao;wiki;nivel
+boston-river;Boston River;BOS;URU;Montevidéu;;Estádio Complejo Rentistas;10000;55;#ffffff;#000000;;Libertadores/Sul-Americana 2026;Boston River;sa
+huachipato;Huachipato;HUA;CHI;Talcahuano;;Estádio CAP;10500;55;#0000ff;#000000;;Libertadores/Sul-Americana 2026;Club Deportivo Huachipato;sa
+carabobo;Carabobo;CAR;VEN;Valencia;;Estadio Misael Delgado;10000;47;#650028;#000000;;Libertadores/Sul-Americana 2026;Carabobo Fútbol Club;sa
+libertad-equ;Libertad-EQU;LIB;EQU;;;;;59;#ff8000;#ff8000;;Libertadores/Sul-Americana 2026;Libertad Fútbol Club;sa
+always-ready;Always Ready;ALW;BOL;La Paz;;Estádio Municipal de El Alto;;52;#ffffff;#000000;;Libertadores/Sul-Americana 2026;Club Always Ready;sa
+caracas;Caracas;CAR;VEN;Caracas;;Estádio Olímpico de la Universidad Central de Venezuela;24900;44;#ff0000;#000000;;Libertadores/Sul-Americana 2026;Caracas Fútbol Club;sa
+liverpool;Liverpool;LIV;URU;Montevidéu;;Estádio Belvedere;10000;58;#0053f2;#000000;;Libertadores/Sul-Americana 2026;Liverpool Fútbol Club;sa
+san-antonio-bulo-bulo;San Antonio Bulo Bulo;SAN;BOL;;;;;46;#0099ff;#ffffff;;Libertadores/Sul-Americana 2026;Club Deportivo San Antonio Bulo Bulo;sa
+the-strongest;The Strongest;THE;BOL;La Paz;;Estádio Hernando Siles;38000;50;#ffce09;#000000;;Libertadores/Sul-Americana 2026;Club The Strongest;sa
+bolivar;Bolívar;BOL;BOL;La Paz;;Estádio Libertador Simón Bolivar;25000;56;#80afff;#80afff;;Libertadores/Sul-Americana 2026;Club Bolívar;sa
+guabira;Guabirá;GUA;BOL;Montero;;Estádio Gilberto Parada;18000;46;#ff0000;#ff0000;;Libertadores/Sul-Americana 2026;Club Deportivo Guabirá;sa
+racing-uru;Racing-URU;RAC;URU;Montevidéu;;Estádio Parque Osvaldo Roberto;8500;65;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Racing Club de Montevideo;sa
+santa-fe;Santa Fe;SFE;COL;Bogotá;;Estádio El Campín;39512;65;#ff0000;#ffffff;;Libertadores/Sul-Americana 2026;Independiente Santa Fe;sa
+platense;Platense;PLA;ARG;Vicente López;;Estádio Ciudad de Vicente López;28530;68;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Atlético Platense;sa
+river-plate;River Plate;RIV;ARG;Buenos Aires;;Estádio Mâs Monumental;84567;82;#ffffff;#000000;;Libertadores/Sul-Americana 2026;Club Atlético River Plate;sa
+penarol;Peñarol;PEN;URU;Montevidéu;;Estádio Campeón del Siglo;45000;73;#000000;#ffe517;;Libertadores/Sul-Americana 2026;Club Atlético Peñarol;sa
+monagas;Monagas;MON;VEN;Maturín;;Estádio Monumental de Maturín;52000;44;#020a2e;#020a2e;;Libertadores/Sul-Americana 2026;Monagas Sport Club;sa
+recoleta;Recoleta;REC;PAR;Assunção;;Estadio Roque F. Batelhana;6000;54;#ffff00;#ffff00;;Libertadores/Sul-Americana 2026;Recoleta Football Club;sa
+boca-juniors;Boca Juniors;BOC;ARG;Buenos Aires;;La Bombonera;58840;86;;#ffffff;;Libertadores/Sul-Americana 2026;Club Atlético Boca Juniors;sa
+academia-puerto-cabello;Academia Puerto Cabello;PUE;VEN;Puerto Cabello;;;;44;#ff6600;#ff6600;;Libertadores/Sul-Americana 2026;Academia Puerto Cabello;sa
+deportivo-tachira;Deportivo Táchira;TAC;VEN;San Cristóbal;;Estádio Polideportivo de Pueblo Nuevo;42500;45;#ffee00;#000000;;Libertadores/Sul-Americana 2026;Deportivo Táchira Fútbol Club;sa
+universitario;Universitario;UNI;PER;Lima;;Estadio Monumental U;80093;62;#fdf4d9;#fefaeb;;Libertadores/Sul-Americana 2026;Club Universitario de Deportes;sa
+2-de-mayo;2 de Mayo;2MA;PAR;Pedro Juan Caballero;;Monumental Río Parapití;18000;55;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Sportivo 2 de Mayo;sa
+independiente-petrolero;Independiente Petrolero;IND;BOL;Sucre;;Estádio Olímpico Patria;30700;46;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Independiente Petrolero;sa
+estudiantes;Estudiantes;EST;ARG;La Plata;;Estádio Jorge Luis Hirschi;30018;76;#ffffff;#000000;;Libertadores/Sul-Americana 2026;Club Estudiantes de La Plata;sa
+juventud;Juventud;JUV;URU;Las Piedras;;Estadio Parque Artigas Las Piedras;12000;56;#ffffff;#0000ff;;Libertadores/Sul-Americana 2026;Club Atlético Juventud (Uruguai);sa
+san-lorenzo;San Lorenzo;SLO;ARG;Buenos Aires;;Estádio Pedro Bidegain;50000;70;#0000ff;#0000ff;;Libertadores/Sul-Americana 2026;Club Atlético San Lorenzo de Almagro;sa
+argentinos-juniors;Argentinos Juniors;ARG;ARG;Buenos Aires;;Estádio Diego Armando Maradona;24000;65;#ff0000;#ff0000;;Libertadores/Sul-Americana 2026;Asociación Atlética Argentinos Juniors;sa
+u-catolica-equ;U. Católica-EQU;CAT;EQU;Quito;;Estádio Olímpico Atahualpa;35742;60;#009fff;#ffffff;;Libertadores/Sul-Americana 2026;Club Deportivo Universidad Católica (Equador);sa
+coquimbo-unido;Coquimbo Unido;COQ;CHI;Coquimbo;;Estádio Municipal Francisco Sánchez Rumoroso;17750;58;#ffff00;#000000;;Libertadores/Sul-Americana 2026;Coquimbo Unido;sa
+independiente-rivadavia;Independiente Rivadavia;IND;ARG;Mendoza;;Estádio Bautista Gargantini;14000;68;#000040;#000040;;Libertadores/Sul-Americana 2026;Club Sportivo Independiente Rivadavia;sa
+barracas-central;Barracas Central;BAR;ARG;Buenos Aires;;;;64;#ff0000;#ff0000;;Libertadores/Sul-Americana 2026;Club Atlético Barracas Central;sa
+deportivo-cuenca;Deportivo Cuenca;CUE;EQU;Cuenca;;Estádio Alejandro Serrano Aguilar;22000;55;#ff0000;#000000;;Libertadores/Sul-Americana 2026;Club Deportivo Cuenca;sa
+barcelona;Barcelona;BAR;EQU;Guaiaquil;;Estádio Monumental Isidro Romero Carbo;60;64;#ffe000;#000000;;Libertadores/Sul-Americana 2026;Barcelona Sporting Club;sa
+macara;Macará;MAC;EQU;Ambato;;Estádio Bellavista;18000;55;#0099ff;#000055;;Libertadores/Sul-Americana 2026;Club Deportivo Macará;sa
+ldu-quito;LDU Quito;LDU;EQU;Quito;;Estádio de Liga Deportiva Universitaria;41596;71;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Liga Deportiva Universitaria (Quito);sa
+independiente-del-valle;Independiente del Valle;IND;EQU;Quito;;Estádio Rumiñahui;8000;71;#000000;#000000;;Libertadores/Sul-Americana 2026;Independiente del Valle;sa
+racing;Racing;RAC;ARG;Avellaneda;;Estádio Juan Domingo Perón;55880;74;;;;Libertadores/Sul-Americana 2026;Racing Club;sa
+sportivo-trinidense;Sportivo Trinidense;TRI;PAR;Assunção;;Estadio Martín Torres;3000;54;#0000ff;#000055;;Libertadores/Sul-Americana 2026;Club Sportivo Trinidense;sa
+universidad-central;Universidad Central;CEN;VEN;Caracas;;Estádio Olímpico de la Universidad Central de Venezuela;24900;50;#0000ff;#0000ff;;Libertadores/Sul-Americana 2026;Universidad Central de Venezuela Fútbol Club;sa
+rosario-central;Rosario Central;ROS;ARG;Rosário;;Estádio Gigante de Arroyito;46000;74;#0000ff;#0000ff;;Libertadores/Sul-Americana 2026;Club Atlético Rosario Central;sa
+lanus;Lanús;LAN;ARG;Lanús;;Estádio Ciudad de Lanús-Néstor Díaz Pérez;49584;74;#800000;#800000;;Libertadores/Sul-Americana 2026;Club Atlético Lanús;sa
+junior;Junior;JUN;COL;Barranquilla;;Estádio Metropolitano Roberto Meléndez;65000;66;#ffffff;#000040;;Libertadores/Sul-Americana 2026;Club Junior FC;sa
+independiente-medellin;Independiente Medellín;IND;COL;Medellín;;Unidad Deportiva Atanasio Girardot;46000;62;#ff0000;#000049;;Libertadores/Sul-Americana 2026;Deportivo Independiente Medellín;sa
+deportes-tolima;Deportes Tolima;TOL;COL;Ibagué;;Estádio Manuel Murillo Toro;30279;59;#590222;#590222;;Libertadores/Sul-Americana 2026;Club Deportes Tolima;sa
+atletico-nacional;Atlético Nacional;NAC;COL;Medellín;;Estádio Atanasio Girardot;44826;64;#ffffff;#289741;;Libertadores/Sul-Americana 2026;Atlético Nacional;sa
+millonarios;Millonarios;MIL;COL;Bogotá;;Estádio El Campín;39512;62;#0000dd;#ffffff;;Libertadores/Sul-Americana 2026;Millonarios Fútbol Club;sa
+america-de-cali;América de Cali;AME;COL;Cáli;;Estádio Olímpico Pascual Guerrero;42200;60;#e10000;#f91010;;Libertadores/Sul-Americana 2026;América de Cali;sa
+universidad-catolica;Universidad Católica;CAT;CHI;Santiago;;Claro Arena;20000;62;#ffffff;#0066cc;;Libertadores/Sul-Americana 2026;Club Deportivo Universidad Católica;sa
+deportivo-riestra;Deportivo Riestra;RIE;ARG;Buenos Aires;;Estádio Guillermo Laza;;64;#000000;#000000;;Libertadores/Sul-Americana 2026;Club Deportivo Riestra;sa
+montevideo-city-torque;Montevideo City Torque;MON;URU;Montevidéu;;Estadio Municipal Casto Martínez Laguarda;3810;55;#64cfff;#64cfff;;Libertadores/Sul-Americana 2026;Montevideo City Torque;sa
+nacional;Nacional;NAC;URU;Montevidéu;;Estádio Gran Parque Central;37000;61;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Nacional de Football;sa
+alianza-atletico;Alianza Atlético;ALI;PER;Sullana;;Estádio Campeones del 36;8000;50;#254ef8;#ffffff;;Libertadores/Sul-Americana 2026;Club Alianza Atlético de Sullana;sa
+garcilaso;Garcilaso;GAR;PER;Cusco;;Estádio Inca Garcilaso de la Vega;34500;50;#ffffff;#5bc6ff;;Libertadores/Sul-Americana 2026;Club Deportivo Garcilaso;sa
+alianza-lima;Alianza Lima;ALI;PER;Lima;;Estádio Alejandro Villanueva;33938;56;#ffffff;#071241;;Libertadores/Sul-Americana 2026;Club Alianza Lima;sa
+metropolitanos;Metropolitanos;MET;VEN;Caracas;;Estádio Brígido Iriarte;10000;44;#39009e;#39009e;;Libertadores/Sul-Americana 2026;Metropolitanos Fútbol Club;sa
+cusco;Cusco;CUS;PER;Cusco;;Estádio Inca Garcilaso de la Vega;34500;56;#edbe52;#eacf75;;Libertadores/Sul-Americana 2026;Cusco Fútbol Club;sa
+cienciano;Cienciano;CIE;PER;Cusco;;Estádio Inca Garcilaso de la Vega;34500;50;#ed0011;#ffffff;;Libertadores/Sul-Americana 2026;Club Sportivo Cienciano;sa
+melgar;Melgar;MEL;PER;Arequipa;;Estádio Arequipa;40370;50;#ff0000;#000000;;Libertadores/Sul-Americana 2026;Foot Ball Club Melgar;sa
+nacional-par;Nacional-PAR;NAC;PAR;Obrero (Assunção);;Estadio Arsenio Erico;10000;54;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Nacional;sa
+sporting-cristal;Sporting Cristal;SPO;PER;Lima;;Estádio San Martín de Porres;13000;57;#6bc5fd;#ffffff;;Libertadores/Sul-Americana 2026;Club Sporting Cristal;sa
+olimpia;Olimpia;OLI;PAR;Assunção;;Estádio Ueno Osvaldo Domínguez Dibb;46;62;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Olimpia;sa
+guarani;Guaraní;GUA;PAR;Assunção;;Estádio Rogelio Livieres;8000;57;#ffdd00;#000000;;Libertadores/Sul-Americana 2026;Club Guaraní;sa
+orense;Orense;ORE;EQU;Machala;;Estádio 9 de Maio;16500;55;#053d1c;#ffffff;;Libertadores/Sul-Americana 2026;Orense Sporting Club;sa
+deportivo-la-guaira;Deportivo La Guaira;GUA;VEN;Caracas;;Estádio Olímpico de la Universidad Central de Venezuela;24900;50;#ff7400;#ff7400;;Libertadores/Sul-Americana 2026;Deportivo La Guaira;sa
+cobresal;Cobresal;COB;CHI;El Salvador;;Estádio El Cobre;20752;52;#ffffff;#ff6600;;Libertadores/Sul-Americana 2026;Club de Deportes Cobresal;sa
+nacional-potosi;Nacional Potosí;NAC;BOL;Potosí;;Estádio Víctor Agustín Ugarte;32000;49;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Atlético Nacional Potosí;sa
+palestino;Palestino;PAL;CHI;Santiago;;Estádio Municipal de La Cisterna;12000;52;#ffffff;#ffffff;;Libertadores/Sul-Americana 2026;Club Deportivo Palestino;sa
+o-higgins;O'Higgins;OHI;CHI;Rancagua;;Estádio El Teniente;20;55;#83ccf9;#83ccf9;;Libertadores/Sul-Americana 2026;Club Deportivo O'Higgins;sa
+universidad-de-chile;Universidad de Chile;CHI;CHI;Santiago;;Estádio Nacional de Chile;46190;57;#0000c0;#0000c0;;Libertadores/Sul-Americana 2026;Club Universidad de Chile;sa
+atletico-bucaramanga;Atlético Bucaramanga;BUC;COL;Bucaramanga;;Estádio Américo Montanini;25000;56;;;;Libertadores/Sul-Americana 2026;Atlético Bucaramanga;sa
+audax-italiano;Audax Italiano;AUD;CHI;La Florida;;Estádio Municipal de La Florida;12000;52;#00b058;#00b058;;Libertadores/Sul-Americana 2026;Audax Italiano La Florida;sa
+tigre;Tigre;TIG;ARG;Victoria;;Estádio Monumental Victoria;26282;64;#0000ff;#0000ff;;Libertadores/Sul-Americana 2026;Club Atlético Tigre;sa
+defensor-sporting;Defensor Sporting;DEF;URU;Montevidéu;;Estádio Luis Franzini;18000;55;#6000bf;#6000bf;;Libertadores/Sul-Americana 2026;Defensor Sporting Club;sa
+libertad;Libertad;LIB;PAR;Assunção;;Estádio Dr. Nicolás Leoz;10000;64;#000000;#000000;;Libertadores/Sul-Americana 2026;Club Libertad;sa
+cerro-porteno;Cerro Porteño;CER;PAR;Assunção;;Estádio General Pablo Rojas;;68;#ff0000;#ffffff;;Libertadores/Sul-Americana 2026;Club Cerro Porteño;sa
+blooming;Blooming;BLO;BOL;Santa Cruz de la Sierra;;Estádio Ramón Tahuichi Aguilera;35180;46;#0099ff;#000050;;Libertadores/Sul-Americana 2026;Club Social, Cultural y Deportivo Blooming;sa

@@ -1,106 +1,2867 @@
 [
-  {
-    "id": "br-a",
-    "country": "br",
-    "type": "league",
-    "tier": 1,
-    "name": "Série A",
-    "teams": 20,
-    "format": "round-robin",
-    "legs": 2,
-    "relegate": 4,
-    "source": "Regulamento da Série A 2026 (Wikipédia, CC BY-SA)",
-    "start": "01-28",
-    "end": "12-02",
-    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
+ {
+  "id": "br-a",
+  "country": "br",
+  "type": "league",
+  "tier": 1,
+  "name": "Série A",
+  "teams": 20,
+  "format": "round-robin",
+  "legs": 2,
+  "relegate": 4,
+  "source": "Regulamento da Série A 2026 (Wikipédia, CC BY-SA)",
+  "start": "01-28",
+  "end": "12-02",
+  "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim",
+  "categoria": "nacional",
+  "dias": [
+   "dom"
+  ],
+  "pausa": [
+   "06-04",
+   "07-22"
+  ],
+  "pausaAno": 2026
+ },
+ {
+  "id": "br-b",
+  "country": "br",
+  "type": "league",
+  "tier": 2,
+  "name": "Série B",
+  "teams": 20,
+  "format": "round-robin",
+  "legs": 2,
+  "promote": 2,
+  "playoff": {
+   "positions": [
+    3,
+    6
+   ],
+   "pairs": [
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "legs": 2,
+   "promote": 2
   },
-  {
-    "id": "br-b",
-    "country": "br",
-    "type": "league",
-    "tier": 2,
-    "name": "Série B",
-    "teams": 20,
-    "format": "round-robin",
-    "legs": 2,
-    "promote": 2,
-    "playoff": {
-      "positions": [
-        3,
-        6
-      ],
-      "pairs": [
-        [
-          3,
-          6
-        ],
-        [
-          4,
-          5
-        ]
-      ],
-      "legs": 2,
-      "promote": 2
-    },
-    "relegate": 4,
-    "source": "Regulamento da Série B 2026 (Wikipédia, CC BY-SA)",
-    "start": "03-21",
-    "end": "11-28",
-    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
+  "relegate": 4,
+  "source": "Regulamento da Série B 2026 (Wikipédia, CC BY-SA)",
+  "start": "03-21",
+  "end": "11-28",
+  "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim",
+  "categoria": "nacional",
+  "dias": [
+   "dom"
+  ]
+ },
+ {
+  "id": "br-c",
+  "country": "br",
+  "type": "league",
+  "tier": 3,
+  "name": "Série C",
+  "teams": 20,
+  "format": "round-robin+groups",
+  "legs": 1,
+  "advance": 8,
+  "secondStage": {
+   "groups": [
+    [
+     1,
+     4,
+     5,
+     8
+    ],
+    [
+     2,
+     3,
+     6,
+     7
+    ]
+   ],
+   "legs": 2,
+   "promotePerGroup": 2,
+   "finalLegs": 2
   },
-  {
-    "id": "br-c",
-    "country": "br",
-    "type": "league",
-    "tier": 3,
-    "name": "Série C",
-    "teams": 20,
-    "format": "round-robin+groups",
-    "legs": 1,
-    "advance": 8,
-    "secondStage": {
-      "groups": [
-        [
-          1,
-          4,
-          5,
-          8
-        ],
-        [
-          2,
-          3,
-          6,
-          7
-        ]
-      ],
-      "legs": 2,
-      "promotePerGroup": 2,
-      "finalLegs": 2
-    },
-    "relegate": 2,
-    "source": "Regulamento da Série C 2026 (Wikipédia, CC BY-SA)",
-    "start": "04-04",
-    "end": "10-24",
-    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
+  "relegate": 2,
+  "source": "Regulamento da Série C 2026 (Wikipédia, CC BY-SA)",
+  "start": "04-04",
+  "end": "10-24",
+  "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim",
+  "categoria": "nacional",
+  "dias": [
+   "dom"
+  ]
+ },
+ {
+  "id": "br-d",
+  "country": "br",
+  "type": "league",
+  "tier": 4,
+  "name": "Série D",
+  "teams": 96,
+  "format": "groups+knockout",
+  "groups": 16,
+  "teamsPerGroup": 6,
+  "groupLegs": 2,
+  "advancePerGroup": 4,
+  "knockoutLegs": 2,
+  "promote": 6,
+  "promoteRule": "semifinalistas + 2 vencedores dos playoffs entre eliminados nas quartas",
+  "source": "Regulamento da Série D 2026 (Wikipédia, CC BY-SA)",
+  "start": "04-11",
+  "end": "09-19",
+  "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim",
+  "categoria": "nacional",
+  "dias": [
+   "dom"
+  ]
+ },
+ {
+  "id": "est-ac",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "AC",
+  "name": "Campeonato Acreano",
+  "nomeCompleto": "Campeonato Acreano 2026",
+  "teams": 5,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "galvez",
+   "independencia",
+   "vasco-ac",
+   "humaita",
+   "santa-cruz-ac"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-28"
+    ],
+    "turnos": 2
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ],
+    "entram": [
+     "G1-2"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G2"
+     ]
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-al",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "AL",
+  "name": "Campeonato Alagoano",
+  "nomeCompleto": "Campeonato Alagoano 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "asa",
+   "coruripe",
+   "crb",
+   "cruzeiro-al",
+   "csa",
+   "cse",
+   "murici",
+   "penedense"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-ap",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "AP",
+  "name": "Campeonato Amapaense",
+  "nomeCompleto": "Campeonato Amapaense 2026",
+  "teams": 4,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "trem",
+   "oratorio",
+   "independente",
+   "santos-ap"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-28"
+    ],
+    "turnos": 2
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ],
+    "entram": [
+     "G1-2"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G2"
+     ]
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-am",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "AM",
+  "name": "Barezão",
+  "nomeCompleto": "Campeonato Amazonense 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "amazonas",
+   "manaus",
+   "manauara",
+   "nacional-am",
+   "sao-raimundo-am",
+   "princesa-do-solimoes",
+   "parintins",
+   "itacoatiara"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-01"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-ba",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "BA",
+  "name": "Baianão",
+  "nomeCompleto": "Campeonato Baiano 2026",
+  "teams": 10,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "atletico-ba",
+   "bahia",
+   "bahia-de-feira",
+   "barcelona-de-ilheus",
+   "galicia",
+   "jacuipense",
+   "jequie",
+   "juazeirense",
+   "porto-ba",
+   "vitoria"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-01"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-08",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-df",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "DF",
+  "name": "Campeonato Brasiliense",
+  "nomeCompleto": "Campeonato Brasiliense 2026",
+  "teams": 4,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "gama",
+   "capital",
+   "ceilandia",
+   "brasiliense"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-28"
+    ],
+    "turnos": 2
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ],
+    "entram": [
+     "G1-2"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G2"
+     ]
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-es",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "ES",
+  "name": "Campeonato Capixaba",
+  "nomeCompleto": "Campeonato Capixaba 2026",
+  "teams": 10,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "capixaba",
+   "desportiva-ferroviaria",
+   "forte",
+   "porto-vitoria",
+   "real-noroeste",
+   "rio-branco",
+   "rio-branco-es",
+   "serra",
+   "vilavelhense",
+   "vitoria-es"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ]
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "G1-8"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G8"
+     ],
+     [
+      "G2",
+      "G7"
+     ],
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ],
+    "vantagem": true
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-rj",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "RJ",
+  "name": "Carioca",
+  "nomeCompleto": "Campeonato Carioca 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "bangu",
+   "boavista",
+   "botafogo",
+   "flamengo",
+   "fluminense",
+   "madureira",
+   "marica",
+   "nova-iguacu",
+   "portuguesa-rj",
+   "sampaio-correa-rj",
+   "vasco",
+   "volta-redonda"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ],
+    "modo": "cruzado",
+    "grupos": 2
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-18",
+     "02-22"
+    ],
+    "entram": [
+     "A1",
+     "A4",
+     "A2",
+     "A3",
+     "B1",
+     "B4",
+     "B2",
+     "B3"
+    ],
+    "pares": [
+     [
+      "A1",
+      "A4"
+     ],
+     [
+      "A2",
+      "A3"
+     ],
+     [
+      "B1",
+      "B4"
+     ],
+     [
+      "B2",
+      "B3"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-08",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-sc",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "SC",
+  "name": "Catarinense",
+  "nomeCompleto": "Campeonato Catarinense 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "avai",
+   "barra-sc",
+   "brusque",
+   "camboriu",
+   "carlos-renaux",
+   "chapecoense",
+   "concordia",
+   "criciuma",
+   "figueirense",
+   "joinville",
+   "marcilio-dias",
+   "santa-catarina"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ],
+    "modo": "cruzado",
+    "grupos": 2
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "A1",
+     "A4",
+     "A2",
+     "A3",
+     "B1",
+     "B4",
+     "B2",
+     "B3"
+    ],
+    "pares": [
+     [
+      "A1",
+      "A4"
+     ],
+     [
+      "A2",
+      "A3"
+     ],
+     [
+      "B1",
+      "B4"
+     ],
+     [
+      "B2",
+      "B3"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "pares": [
+     [
+      "V1",
+      "V4"
+     ],
+     [
+      "V3",
+      "V2"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-ce",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "CE",
+  "name": "Cearense",
+  "nomeCompleto": "Campeonato Cearense 2026",
+  "teams": 10,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "ceara",
+   "ferroviario-ce",
+   "floresta-ce",
+   "fortaleza",
+   "horizonte",
+   "iguatu",
+   "maracana-ce",
+   "maranguape",
+   "quixada",
+   "tirol"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-01"
+    ],
+    "grupos": 2
+   },
+   {
+    "nome": "Segunda fase",
+    "tipo": "pontos",
+    "datas": [
+     "02-04",
+     "02-15"
+    ],
+    "modo": "cruzado",
+    "gruposFichas": [
+     [
+      "A1",
+      "A2",
+      "A3"
+     ],
+     [
+      "B1",
+      "B2",
+      "B3"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "A1",
+     "B2",
+     "B1",
+     "A2"
+    ],
+    "pares": [
+     [
+      "A1",
+      "B2"
+     ],
+     [
+      "B1",
+      "A2"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-rs",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "RS",
+  "name": "Gauchão",
+  "nomeCompleto": "Campeonato Gaúcho 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "avenida",
+   "caxias",
+   "guarany-de-bage",
+   "gremio",
+   "internacional-rs",
+   "inter-sm",
+   "juventude",
+   "monsoon",
+   "sao-jose-poa",
+   "novo-hamburgo",
+   "sao-luiz-rs",
+   "ypiranga-de-erechim"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ],
+    "modo": "cruzado",
+    "grupos": 2
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-18",
+     "02-22"
+    ],
+    "entram": [
+     "A1",
+     "B4",
+     "A2",
+     "B3",
+     "B1",
+     "A4",
+     "B2",
+     "A3"
+    ],
+    "pares": [
+     [
+      "A1",
+      "B4"
+     ],
+     [
+      "A2",
+      "B3"
+     ],
+     [
+      "B1",
+      "A4"
+     ],
+     [
+      "B2",
+      "A3"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-go",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "GO",
+  "name": "Goianão",
+  "nomeCompleto": "Campeonato Goiano 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "abecat",
+   "anapolina",
+   "anapolis",
+   "aparecidense",
+   "atletico-go",
+   "goias",
+   "vila-nova-go",
+   "centro-oeste",
+   "crac",
+   "goiatuba",
+   "inhumas",
+   "jataiense"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ],
+    "modo": "cruzado",
+    "grupos": 3
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "G1-8"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G8"
+     ],
+     [
+      "G2",
+      "G7"
+     ],
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-ma",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "MA",
+  "name": "Campeonato Maranhense",
+  "nomeCompleto": "Campeonato Maranhense 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "iape",
+   "itz",
+   "luminense",
+   "maranhao",
+   "moto-club",
+   "sampaio-correa",
+   "imperatriz",
+   "tuntum"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-mt",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "MT",
+  "name": "Campeonato Mato-Grossense",
+  "nomeCompleto": "Campeonato Mato-Grossense 2026",
+  "teams": 6,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "primavera-ac",
+   "cuiaba",
+   "mixto",
+   "operario-ceov",
+   "luverdense",
+   "uniao-rondonopolis"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-22"
+    ],
+    "turnos": 2
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-mg",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "MG",
+  "name": "Mineiro",
+  "nomeCompleto": "Campeonato Mineiro 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "america-mg",
+   "athletic",
+   "atletico-mg",
+   "betim",
+   "cruzeiro",
+   "democrata-gv",
+   "itabirito",
+   "north",
+   "pouso-alegre",
+   "tombense",
+   "uberlandia",
+   "urt"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ],
+    "modo": "cruzado",
+    "grupos": 3
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "1*",
+     "2*:1"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-08",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-pa",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "PA",
+  "name": "Parazão",
+  "nomeCompleto": "Campeonato Paraense 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "amazonia-independente",
+   "bragantino-pa",
+   "cameta",
+   "capitao-poco",
+   "castanhal",
+   "paysandu",
+   "remo",
+   "santa-rosa",
+   "sao-francisco-pa",
+   "sao-raimundo-pa",
+   "tuna-luso",
+   "aguia-de-maraba"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ],
+    "modo": "cruzado",
+    "grupos": 2
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-18",
+     "02-22"
+    ],
+    "entram": [
+     "G1-8"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G8"
+     ],
+     [
+      "G2",
+      "G7"
+     ],
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-01"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-pb",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "PB",
+  "name": "Campeonato Paraibano",
+  "nomeCompleto": "Campeonato Paraibano 2026",
+  "teams": 10,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "atletico-cajazeirense",
+   "botafogo-pb",
+   "campinense",
+   "confianca-pb",
+   "patos",
+   "nacional-de-patos",
+   "pombal",
+   "serra-branca",
+   "sousa-pb",
+   "treze"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-pr",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "PR",
+  "name": "Paranaense",
+  "nomeCompleto": "Campeonato Paranaense 2026",
+  "teams": 12,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "andraus",
+   "athletico-pr",
+   "azuriz",
+   "fc-cascavel",
+   "cianorte",
+   "coritiba",
+   "foz-do-iguacu",
+   "galo-maringa",
+   "londrina",
+   "maringa",
+   "operario-pr",
+   "sao-joseense"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ],
+    "modo": "cruzado",
+    "grupos": 2
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "A1",
+     "A4",
+     "A2",
+     "A3",
+     "B1",
+     "B4",
+     "B2",
+     "B3"
+    ],
+    "pares": [
+     [
+      "A1",
+      "A4"
+     ],
+     [
+      "A2",
+      "A3"
+     ],
+     [
+      "B1",
+      "B4"
+     ],
+     [
+      "B2",
+      "B3"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "pares": [
+     [
+      "V1",
+      "V2"
+     ],
+     [
+      "V3",
+      "V4"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-sp",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "SP",
+  "name": "Paulistão",
+  "nomeCompleto": "Campeonato Paulista 2026",
+  "teams": 16,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "botafogo-sp",
+   "capivariano",
+   "corinthians",
+   "guarani-sp",
+   "mirassol",
+   "noroeste",
+   "novorizontino",
+   "palmeiras",
+   "ponte-preta",
+   "portuguesa-sp",
+   "primavera",
+   "red-bull-bragantino",
+   "santos",
+   "sao-bernardo",
+   "sao-paulo",
+   "velo-clube"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ],
+    "modo": "potes",
+    "grupos": 4,
+    "cruzados": 5
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-18",
+     "02-22"
+    ],
+    "entram": [
+     "G1-8"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G8"
+     ],
+     [
+      "G2",
+      "G7"
+     ],
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-01"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-pe",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "PE",
+  "name": "Pernambucano",
+  "nomeCompleto": "Campeonato Pernambucano 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "decisao-goiana",
+   "jaboatao",
+   "maguary-pe",
+   "nautico",
+   "retro",
+   "santa-cruz",
+   "sport",
+   "vitoria-das-tabocas"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ]
+   },
+   {
+    "nome": "Segunda fase",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "G3",
+     "G6",
+     "G4",
+     "G5"
+    ],
+    "pares": [
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1",
+     "G2",
+     "V1",
+     "V2"
+    ],
+    "pares": [
+     [
+      "G1",
+      "V2"
+     ],
+     [
+      "G2",
+      "V1"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-pi",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "PI",
+  "name": "Campeonato Piauiense",
+  "nomeCompleto": "Campeonato Piauiense 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "4-de-julho",
+   "atletico-pi",
+   "altos",
+   "fluminense-pi",
+   "oeirense",
+   "parnahyba",
+   "piaui",
+   "river-pi"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-rn",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "RN",
+  "name": "Campeonato Potiguar",
+  "nomeCompleto": "Campeonato Potiguar 2026",
+  "teams": 8,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "abc",
+   "america-rn",
+   "baraunas",
+   "forca-e-luz",
+   "globo",
+   "laguna",
+   "potiguar-de-mossoro",
+   "santa-cruz-rn"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-ro",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "RO",
+  "name": "Campeonato Rondoniense",
+  "nomeCompleto": "Campeonato Rondoniense 2026",
+  "teams": 7,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "barcelona-ro",
+   "gazin-porto-velho",
+   "genus",
+   "guapore",
+   "ji-parana",
+   "rondoniense",
+   "uniao-cacoalense"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-rr",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "RR",
+  "name": "Campeonato Roraimense",
+  "nomeCompleto": "Campeonato Roraimense 2026",
+  "teams": 9,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "atletico-roraima",
+   "bare",
+   "gas",
+   "monte-roraima",
+   "nautico-rr",
+   "progresso-rr",
+   "rio-negro-rr",
+   "river-rr",
+   "sao-raimundo-rr"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-01"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-08",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-se",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "SE",
+  "name": "Campeonato Sergipano",
+  "nomeCompleto": "Campeonato Sergipano 2026",
+  "teams": 10,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "america-se",
+   "gloriense",
+   "confianca",
+   "aracaju",
+   "dorense",
+   "falcon",
+   "guarany-se",
+   "itabaiana",
+   "lagarto",
+   "sergipe"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-08"
+    ]
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-11",
+     "02-15"
+    ],
+    "entram": [
+     "G2",
+     "G7",
+     "G3",
+     "G6",
+     "G4",
+     "G5"
+    ],
+    "pares": [
+     [
+      "G2",
+      "G7"
+     ],
+     [
+      "G3",
+      "G6"
+     ],
+     [
+      "G4",
+      "G5"
+     ]
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1",
+     "V1",
+     "V2",
+     "V3"
+    ],
+    "pares": [
+     [
+      "G1",
+      "V3"
+     ],
+     [
+      "V1",
+      "V2"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Wikipédia, artigo da edição 2026 (CC BY-SA)"
+ },
+ {
+  "id": "est-ms",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "MS",
+  "name": "Campeonato Sul-Mato-Grossense",
+  "nomeCompleto": "Campeonato Sul-Mato-Grossense 2026",
+  "teams": 11,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "aguia-negra",
+   "aquidauanense",
+   "corumbaense",
+   "costa-rica",
+   "coxim",
+   "dourados",
+   "ivinhema",
+   "naviraiense",
+   "operario-ms",
+   "pantanal",
+   "bataguassu"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-28",
+     "03-04"
+    ],
+    "entram": [
+     "G1-4"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G4"
+     ],
+     [
+      "G2",
+      "G3"
+     ]
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "est-to",
+  "country": "br",
+  "type": "league",
+  "categoria": "estadual",
+  "uf": "TO",
+  "name": "Campeonato Tocantinense",
+  "nomeCompleto": "Campeonato Tocantinense 2026",
+  "teams": 3,
+  "format": "fases",
+  "dias": [
+   "sab",
+   "qua"
+  ],
+  "start": "01-10",
+  "end": "03-08",
+  "participantes": [
+   "araguaina",
+   "tocantinopolis",
+   "capital-to"
+  ],
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "pontos",
+    "datas": [
+     "01-10",
+     "02-28"
+    ],
+    "turnos": 2
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-04",
+     "03-08"
+    ],
+    "entram": [
+     "G1-2"
+    ],
+    "pares": [
+     [
+      "G1",
+      "G2"
+     ]
+    ]
+   }
+  ],
+  "source": "Lista montada com clubes do estado na Copa do Brasil/Série D 2026 e edições recentes (Wikipédia): pode não ser a lista exata de 2026"
+ },
+ {
+  "id": "cdb",
+  "country": "br",
+  "type": "cup",
+  "categoria": "copa",
+  "name": "Copa do Brasil",
+  "format": "fases",
+  "dias": [
+   "qui"
+  ],
+  "start": "02-17",
+  "end": "12-06",
+  "entradas": {
+   "0": [
+    "ji-parana",
+    "independente",
+    "madureira",
+    "gama",
+    "galvez",
+    "velo-clube",
+    "primavera",
+    "sampaio-correa-rj",
+    "betim",
+    "tirol",
+    "santa-catarina",
+    "porto-ba",
+    "maguary-pe",
+    "bragantino-pa",
+    "primavera-ac",
+    "laguna",
+    "serra-branca",
+    "iape",
+    "america-se",
+    "piaui",
+    "desportiva-ferroviaria",
+    "araguaina",
+    "vasco-ac",
+    "guapore",
+    "monte-roraima",
+    "bare",
+    "ivinhema",
+    "pantanal"
+   ],
+   "1": [
+    "fortaleza",
+    "juventude",
+    "atletico-go",
+    "america-mg",
+    "ceara",
+    "cuiaba",
+    "goias",
+    "sport",
+    "crb",
+    "vila-nova-go",
+    "operario-pr",
+    "avai",
+    "novorizontino",
+    "csa",
+    "amazonas",
+    "tombense",
+    "volta-redonda",
+    "guarani-sp",
+    "abc",
+    "londrina",
+    "retro",
+    "ypiranga-de-erechim",
+    "athletic",
+    "botafogo-pb",
+    "maringa",
+    "sao-bernardo",
+    "caxias",
+    "figueirense",
+    "america-rn",
+    "manaus",
+    "altos",
+    "nova-iguacu",
+    "aguia-de-maraba",
+    "anapolis",
+    "sousa-pb",
+    "tocantinopolis",
+    "asa",
+    "gazin-porto-velho",
+    "ceilandia",
+    "portuguesa-rj",
+    "trem",
+    "juazeirense",
+    "itabaiana",
+    "maranhao",
+    "santa-cruz",
+    "tuna-luso",
+    "maracana-ce",
+    "cianorte",
+    "operario-ms",
+    "jacuipense",
+    "capital",
+    "fluminense-pi",
+    "sao-luiz-rs",
+    "operario-ceov",
+    "manauara",
+    "azuriz",
+    "rio-branco",
+    "boavista",
+    "gas",
+    "guarany-de-bage",
+    "mixto",
+    "portuguesa-sp",
+    "atletico-ba",
+    "lagarto",
+    "capital-to",
+    "independencia",
+    "joinville",
+    "uberlandia",
+    "imperatriz",
+    "penedense",
+    "porto-vitoria",
+    "castanhal",
+    "nacional-am",
+    "oratorio"
+   ],
+   "2": [
+    "ponte-preta",
+    "barra-sc",
+    "paysandu",
+    "confianca"
+   ],
+   "4": [
+    "athletico-pr",
+    "atletico-mg",
+    "bahia",
+    "botafogo",
+    "chapecoense",
+    "corinthians",
+    "coritiba",
+    "cruzeiro",
+    "flamengo",
+    "fluminense",
+    "gremio",
+    "internacional-rs",
+    "mirassol",
+    "palmeiras",
+    "red-bull-bragantino",
+    "remo",
+    "santos",
+    "sao-paulo",
+    "vasco",
+    "vitoria"
+   ]
   },
-  {
-    "id": "br-d",
-    "country": "br",
-    "type": "league",
-    "tier": 4,
-    "name": "Série D",
-    "teams": 96,
-    "format": "groups+knockout",
-    "groups": 16,
-    "teamsPerGroup": 6,
-    "groupLegs": 2,
-    "advancePerGroup": 4,
-    "knockoutLegs": 2,
-    "promote": 6,
-    "promoteRule": "semifinalistas + 2 vencedores dos playoffs entre eliminados nas quartas",
-    "source": "Regulamento da Série D 2026 (Wikipédia, CC BY-SA)",
-    "start": "04-11",
-    "end": "09-19",
-    "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim"
-  }
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-17",
+     "02-19"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Segunda fase",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "02-25",
+     "03-05"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Terceira fase",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-11",
+     "03-12"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Quarta fase",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-18",
+     "03-19"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Quinta fase",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "04-22",
+     "05-13"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Oitavas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "07-29",
+     "08-06"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "08-26",
+     "09-03"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "10-28",
+     "11-05"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "12-09",
+     "12-09"
+    ],
+    "dias": [
+     "qua"
+    ]
+   }
+  ],
+  "source": "2026 Copa do Brasil (Wikipédia, CC BY-SA): 126 clubes e fase de entrada de cada um"
+ },
+ {
+  "id": "lib",
+  "country": "sa",
+  "type": "cup",
+  "categoria": "continental",
+  "name": "Libertadores",
+  "nomeCompleto": "Copa Libertadores 2026",
+  "format": "fases",
+  "dias": [
+   "ter"
+  ],
+  "start": "02-03",
+  "end": "11-28",
+  "entradas": {
+   "0": [
+    "the-strongest",
+    "u-catolica-equ",
+    "2-de-mayo",
+    "alianza-lima",
+    "juventud",
+    "deportivo-tachira"
+   ],
+   "1": [
+    "argentinos-juniors",
+    "nacional-potosi",
+    "botafogo",
+    "bahia",
+    "o-higgins",
+    "huachipato",
+    "deportes-tolima",
+    "independiente-medellin",
+    "barcelona",
+    "guarani",
+    "sporting-cristal",
+    "liverpool",
+    "carabobo"
+   ],
+   "3": [
+    "lanus",
+    "platense",
+    "estudiantes",
+    "independiente-rivadavia",
+    "rosario-central",
+    "boca-juniors",
+    "always-ready",
+    "bolivar",
+    "flamengo",
+    "corinthians",
+    "palmeiras",
+    "cruzeiro",
+    "mirassol",
+    "fluminense",
+    "coquimbo-unido",
+    "universidad-catolica",
+    "santa-fe",
+    "junior",
+    "independiente-del-valle",
+    "ldu-quito",
+    "cerro-porteno",
+    "libertad",
+    "universitario",
+    "cusco",
+    "nacional",
+    "penarol",
+    "universidad-central",
+    "deportivo-la-guaira"
+   ]
+  },
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-03",
+     "02-10"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Segunda fase",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "02-17",
+     "02-24"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Terceira fase",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "03-03",
+     "03-10"
+    ],
+    "sorteio": true
+   },
+   {
+    "nome": "Fase de grupos",
+    "tipo": "pontos",
+    "datas": [
+     "04-07",
+     "05-26"
+    ],
+    "grupos": 8,
+    "turnos": 2
+   },
+   {
+    "nome": "Oitavas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "08-11",
+     "08-18"
+    ],
+    "entram": [
+     "1*",
+     "2*"
+    ]
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "09-08",
+     "09-15"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "10-20",
+     "10-27"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "11-28",
+     "11-28"
+    ],
+    "dias": [
+     "sab"
+    ]
+   }
+  ],
+  "source": "2026 Copa Libertadores (Wikipédia, CC BY-SA): 47 clubes e fase de entrada"
+ },
+ {
+  "id": "sula",
+  "country": "sa",
+  "type": "cup",
+  "categoria": "continental",
+  "name": "Sul-Americana",
+  "nomeCompleto": "Copa Sul-Americana 2026",
+  "format": "fases",
+  "dias": [
+   "qua"
+  ],
+  "start": "03-03",
+  "end": "11-21",
+  "entradas": {
+   "0": [
+    "san-antonio-bulo-bulo",
+    "blooming",
+    "independiente-petrolero",
+    "guabira",
+    "universidad-de-chile",
+    "audax-italiano",
+    "palestino",
+    "cobresal",
+    "atletico-nacional",
+    "america-de-cali",
+    "atletico-bucaramanga",
+    "millonarios",
+    "orense",
+    "libertad-equ",
+    "macara",
+    "deportivo-cuenca",
+    "sportivo-trinidense",
+    "nacional-par",
+    "recoleta",
+    "olimpia",
+    "alianza-atletico",
+    "melgar",
+    "garcilaso",
+    "cienciano",
+    "defensor-sporting",
+    "boston-river",
+    "racing-uru",
+    "montevideo-city-torque",
+    "academia-puerto-cabello",
+    "monagas",
+    "caracas",
+    "metropolitanos"
+   ],
+   "1": [
+    "river-plate",
+    "racing",
+    "deportivo-riestra",
+    "san-lorenzo",
+    "tigre",
+    "barracas-central",
+    "sao-paulo",
+    "gremio",
+    "red-bull-bragantino",
+    "atletico-mg",
+    "santos",
+    "vasco"
+   ]
+  },
+  "fases": [
+   {
+    "nome": "Primeira fase",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "03-03",
+     "03-05"
+    ],
+    "pares": [
+     [
+      "#independiente-petrolero",
+      "#guabira"
+     ],
+     [
+      "#blooming",
+      "#san-antonio-bulo-bulo"
+     ],
+     [
+      "#universidad-de-chile",
+      "#palestino"
+     ],
+     [
+      "#cobresal",
+      "#audax-italiano"
+     ],
+     [
+      "#atletico-nacional",
+      "#millonarios"
+     ],
+     [
+      "#america-de-cali",
+      "#atletico-bucaramanga"
+     ],
+     [
+      "#deportivo-cuenca",
+      "#libertad-equ"
+     ],
+     [
+      "#orense",
+      "#macara"
+     ],
+     [
+      "#nacional-par",
+      "#recoleta"
+     ],
+     [
+      "#sportivo-trinidense",
+      "#olimpia"
+     ],
+     [
+      "#alianza-atletico",
+      "#garcilaso"
+     ],
+     [
+      "#cienciano",
+      "#melgar"
+     ],
+     [
+      "#montevideo-city-torque",
+      "#defensor-sporting"
+     ],
+     [
+      "#boston-river",
+      "#racing-uru"
+     ],
+     [
+      "#academia-puerto-cabello",
+      "#monagas"
+     ],
+     [
+      "#caracas",
+      "#metropolitanos"
+     ]
+    ]
+   },
+   {
+    "nome": "Fase de grupos",
+    "tipo": "pontos",
+    "datas": [
+     "04-08",
+     "05-27"
+    ],
+    "grupos": 8,
+    "turnos": 2,
+    "entram": [
+     "V*",
+     "N",
+     "X:lib:Terceira fase:P*"
+    ]
+   },
+   {
+    "nome": "Playoffs",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "07-15",
+     "07-22"
+    ],
+    "entram": [
+     "2*",
+     "X:lib:Fase de grupos:3*"
+    ]
+   },
+   {
+    "nome": "Oitavas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "08-12",
+     "08-19"
+    ],
+    "entram": [
+     "1*",
+     "V*"
+    ]
+   },
+   {
+    "nome": "Quartas de final",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "09-09",
+     "09-16"
+    ]
+   },
+   {
+    "nome": "Semifinal",
+    "tipo": "mata",
+    "jogos": 2,
+    "datas": [
+     "10-21",
+     "10-28"
+    ]
+   },
+   {
+    "nome": "Final",
+    "tipo": "mata",
+    "jogos": 1,
+    "datas": [
+     "11-21",
+     "11-21"
+    ],
+    "dias": [
+     "sab"
+    ]
+   }
+  ],
+  "source": "2026 Copa Sudamericana (Wikipédia, CC BY-SA): clubes, fase de entrada e confrontos reais da 1ª fase"
+ }
 ]

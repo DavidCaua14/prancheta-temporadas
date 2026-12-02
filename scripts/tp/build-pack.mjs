@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { POSICOES, estimarNotas, idadeEm } from "../../lib/tp/data/rate.ts";
 
-const VERSAO = 1;
+const VERSAO = 2;
 const TEMPORADA = 2026;
 const RAIZ = new URL("../../", import.meta.url).pathname;
 const SRC = join(RAIZ, "data-src/br");
@@ -46,7 +46,8 @@ const cor = (v, padrao) => (/^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : padrao
 const linhasClubes = clubes.map((o) => {
   if (vistos.has(o.id)) erros.push(`clube repetido: ${o.id}`);
   vistos.add(o.id);
-  if (!idsComp.has(o.divisao)) erros.push(`${o.id}: competição desconhecida "${o.divisao}"`);
+  // divisao vazia = clube sem série nacional (só estadual/copas, ou estrangeiro)
+  if (o.divisao && !idsComp.has(o.divisao)) erros.push(`${o.id}: competição desconhecida "${o.divisao}"`);
   if (!/^[A-Z0-9]{3}$/.test(o.sigla)) erros.push(`${o.id}: sigla inválida "${o.sigla}"`);
   const rep = Number(o.reputacao);
   if (!(rep >= 0 && rep <= 100)) erros.push(`${o.id}: reputação inválida "${o.reputacao}"`);
@@ -56,7 +57,7 @@ const linhasClubes = clubes.map((o) => {
   return [ids[o.id], o.nome, o.sigla, o.divisao, cor(o.cor1, "#e8e2d0"), cor(o.cor2, "#1b1038"), Number(o.capacidade) || 0, rep, o.uf, o.cidade, o.estadio, o.escudo];
 });
 
-for (const c of competicoes) {
+for (const c of competicoes.filter((x) => x.categoria === "nacional" || !x.categoria)) {
   const n = clubes.filter((o) => o.divisao === c.id).length;
   if (c.teams && n !== c.teams) erros.push(`${c.id}: a planilha tem ${n} clubes, o formato pede ${c.teams}`);
 }
@@ -96,7 +97,7 @@ for (const arq of readdirSync(SRC).filter((f) => /^jogadores-.*\.csv$/.test(f)).
       semIdade.push(`${o.nome} (${o.clube})`);
       idade = 26;
     }
-    const est = estimarNotas(id, clube.divisao, idade, Number(clube.reputacao));
+    const est = estimarNotas(id, clube.nivel || clube.divisao, idade, Number(clube.reputacao));
     const ovr = Number(o.ovr) || est.ovr;
     const pot = Math.max(ovr, Number(o.pot) || est.pot);
     porClube.set(o.clube, (porClube.get(o.clube) ?? 0) + 1);
@@ -122,6 +123,26 @@ for (const c of competicoes) {
   const nos = new Set(c.groupsList.flat());
   const daComp = clubes.filter((o) => o.divisao === c.id);
   if (nos.size !== daComp.length || daComp.some((o) => !nos.has(ids[o.id]))) erros.push(`${c.id}: grupos não batem com a planilha de clubes`);
+}
+if (erros.length) {
+  console.error(`Pacote NÃO gerado. ${erros.length} erro(s):\n- ${erros.join("\n- ")}`);
+  process.exit(1);
+}
+
+// campeonatos por fases: troca os ids-texto dos clubes pelos números do pacote
+const num = (slug, onde) => {
+  if (!(slug in ids)) erros.push(`${onde}: clube desconhecido "${slug}"`);
+  return ids[slug];
+};
+for (const c of competicoes) {
+  if (c.participantes) c.participantes = c.participantes.map((x) => num(x, c.id));
+  if (c.entradas) for (const k of Object.keys(c.entradas)) c.entradas[k] = c.entradas[k].map((x) => num(x, `${c.id} entradas ${k}`));
+  for (const f of c.fases ?? []) {
+    const ficha = (t) => (t.startsWith("#") ? `#${num(t.slice(1), `${c.id} ${f.nome}`)}` : t);
+    if (f.pares) f.pares = f.pares.map((p) => p.map(ficha));
+    if (f.entram) f.entram = f.entram.map(ficha);
+    if (f.gruposFixos) f.gruposFixos = f.gruposFixos.map((g) => g.map((x) => num(x, `${c.id} ${f.nome}`)));
+  }
 }
 if (erros.length) {
   console.error(`Pacote NÃO gerado. ${erros.length} erro(s):\n- ${erros.join("\n- ")}`);

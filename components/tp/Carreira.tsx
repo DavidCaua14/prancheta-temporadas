@@ -237,6 +237,15 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const porId = new Map((elenco ?? []).map((j) => [j.id, j]));
   const titulares = escalacao ? escalacao.xi.map((id) => porId.get(id)) : [];
   const forca = escalacao ? forcaDaEscalacao(FORMACOES[escalacao.formacao], titulares).geral : 0;
+  // mata-mata decidido nos pênaltis no seu último jogo
+  const penaltis = (() => {
+    if (!ult?.jogo.chave) return null;
+    const cf = es.flatMap((e) => e.confrontos).find((x) => x.chave === ult.jogo.chave && (x.a === clube?.id || x.b === clube?.id));
+    if (!cf?.vencedor || (cf.volta === undefined && ult.jogo.volta)) return null;
+    const ga = (cf.ida?.[0] ?? 0) + (cf.volta?.[0] ?? 0);
+    const gb = (cf.ida?.[1] ?? 0) + (cf.volta?.[1] ?? 0);
+    return ga === gb ? cf.vencedor : null;
+  })();
   const dataPartida = (d: number) => deDia(d).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short", timeZone: "UTC" }).replace(/\./g, "");
 
   const dica = !clube
@@ -332,6 +341,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </span>
                 <EscudoClube clube={liga.clubes.get(ult.jogo.fora)!} className="h-5 w-5" />
               </span>
+              {penaltis && <span className="text-[var(--sun)]">· {liga.clubes.get(penaltis)?.nome} avançou nos pênaltis</span>}
             </p>
           )}
         </div>

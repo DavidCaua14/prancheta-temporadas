@@ -5,7 +5,7 @@
 
 import type { Posicao } from "./rate";
 
-export const PACOTE_ATUAL = { id: "real", versao: 1 } as const;
+export const PACOTE_ATUAL = { id: "real", versao: 2 } as const;
 
 export type Competicao = {
   id: string;
@@ -26,7 +26,20 @@ export type Competicao = {
   start?: string; // "MM-DD"
   end?: string;
   groupsList?: number[][]; // grupos reais (ids dos clubes)
+  /** nacional (séries), estadual, copa (Copa do Brasil) ou continental. Sem isso: série se tiver tier. */
+  categoria?: "nacional" | "estadual" | "copa" | "continental";
+  uf?: string;
+  nomeCompleto?: string;
+  /** Estaduais: clubes inscritos. */
+  participantes?: number[];
+  /** Copas: quem entra em cada fase (índice da fase → clubes). */
+  entradas?: Record<string, number[]>;
 };
+
+/** Séries nacionais (as que têm acesso e queda). */
+export const ehNacional = (c: Competicao) => (c.categoria ? c.categoria === "nacional" : c.type === "league" && !!c.tier);
+/** Clube brasileiro? (estrangeiros têm o código do país, de 3 letras, no lugar da UF) */
+export const ehBrasileiro = (c: { uf: string }) => c.uf.length === 2;
 
 export type IndicePacote = {
   id: string;

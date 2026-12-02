@@ -47,3 +47,40 @@ Jogador real sem nascimento fica com 26 anos até alguém preencher.
 
 Elenco marcado na Wikipédia como de temporada antiga (ex.: "2024 season team") é ignorado e o clube fica com
 genéricos (hoje: Águia de Marabá).
+
+## Estaduais e copas (pacote real@2)
+
+Planilhas novas, no mesmo formato das de séries:
+
+- `clubes-estaduais.csv`: clubes brasileiros que **não** estão nas Séries A–D (só estadual e/ou Copa do Brasil).
+  `divisao` vazia. Coluna `nivel` = `br-e` (força estimada abaixo da Série D).
+- `clubes-sul-americanos.csv`: estrangeiros da Libertadores e da Sul-Americana. Em `uf` vai o código do país
+  (`ARG`, `URU`, `COL`, `PAR`, `CHI`, `EQU`, `PER`, `BOL`, `VEN`); `nivel` = `sa`; a reputação define a força.
+- `jogadores-estaduais.csv` e `jogadores-sul-americanos.csv`: elencos da Wikipédia em inglês
+  (`node scripts/tp/wiki-elencos.mjs --so=estaduais,sul-americanos`). Quem não tem elenco recebe genéricos
+  (estrangeiros com nomes em espanhol).
+
+Em `competicoes.json`, cada competição tem `categoria`: `nacional` (séries), `estadual`, `copa` (Copa do Brasil)
+ou `continental`. Estaduais e copas usam `format: "fases"`:
+
+| Campo | O que é |
+|---|---|
+| `participantes` | Estaduais: ids-texto dos clubes |
+| `entradas` | Copas: fase (índice) → clubes que entram nela |
+| `dias` | Dias da semana dos jogos (`dom`, `qua`...). Séries no domingo, estaduais sábado e quarta, Copa do Brasil quinta, Libertadores terça, Sul-Americana quarta |
+| `fases` | Lista de fases: `tipo` `pontos` (com `grupos`, `modo` `todos`/`cruzado`/`potes`, `turnos`) ou `mata` (`jogos` 1 ou 2, `pares`, `sorteio`, `vantagem`), cada uma com a janela `datas` |
+
+Quem joga cada fase sai de **fichas**: `N` (quem entra nesta fase), `G1-8` (1º ao 8º da classificação geral da
+última fase de pontos), `A1` (1º do grupo A), `2*` (todos os 2ºs, do melhor ao pior; `2*:1` = só o melhor),
+`V*`/`V3` (vencedores do mata-mata anterior), `P*` (perdedores), `#clube` (um clube direto) e
+`X:lib:Terceira fase:P*` (resultado de outra competição — os eliminados da Libertadores entram na Sul-Americana).
+
+Fontes: artigo da edição 2026 de cada estadual na Wikipédia (16 em português, AL e ES em inglês),
+"2026 Copa do Brasil", "2026 Copa Libertadores" e "2026 Copa Sudamericana" (Wikipédia em inglês).
+**Listas aproximadas** (sem artigo de 2026 na Wikipédia): AC, AP, DF, MT, TO (clubes do estado na Copa do Brasil e na
+Série D 2026 + campeão de 2026), MS, RN e PI (edição de 2025) e RO (tabela da edição atual no artigo geral).
+Disputas paralelas (Taça Rio, 3º lugar, torneio da morte/rebaixamento estadual) não entram: só a disputa do título.
+
+Da 2ª temporada em diante: estaduais com os mesmos clubes; na Copa do Brasil a Série A atual entra na 5ª fase e
+quem caiu herda a vaga de quem subiu; nas copas sul-americanas os estrangeiros continuam os de 2026 e os brasileiros
+vêm da temporada anterior (campeões da Libertadores, Copa do Brasil e Sul-Americana, depois a tabela da Série A).

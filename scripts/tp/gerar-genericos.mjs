@@ -9,7 +9,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { APELIDOS, MOLDE, NOMES, SOBRENOMES } from "../../lib/tp/data/nomes.ts";
+import { APELIDOS, MOLDE, NOMES, SOBRENOMES, NOMES_ES, SOBRENOMES_ES } from "../../lib/tp/data/nomes.ts";
 
 const RAIZ = new URL("../../", import.meta.url).pathname;
 const SRC = join(RAIZ, "data-src/br");
@@ -85,14 +85,16 @@ for (const c of clubes) {
   else resumo.completados.push(`${c.nome} (+${posicoes.length})`);
   for (const pos of posicoes) {
     let nome;
-    do nome = r() < 0.3 ? pega(APELIDOS) : `${pega(NOMES)} ${pega(SOBRENOMES)}`;
+    const fora = (c.uf ?? "").length === 3; // estrangeiro: nomes hispânicos, nacionalidade do país do clube
+    do nome = fora ? `${pega(NOMES_ES)} ${pega(SOBRENOMES_ES)}` : r() < 0.3 ? pega(APELIDOS) : `${pega(NOMES)} ${pega(SOBRENOMES)}`;
     while (usados.has(nome));
     usados.add(nome);
     const idade = 18 + Math.floor(((r() + r()) / 2) * 15); // 18–32, média ~25
     const mes = String(1 + Math.floor(r() * 12)).padStart(2, "0");
     const dia = String(1 + Math.floor(r() * 28)).padStart(2, "0");
     const pe = pos === "LE" || pos === "PD" ? (r() < 0.75 ? "E" : "D") : r() < 0.2 ? "E" : "D";
-    linhas.push([c.id, nome, pos, `${TEMPORADA - idade}-${mes}-${dia}`, "BR", pe, "", "", "", "gerado"].join(";"));
+    const PAIS = { ARG: "AR", URU: "UY", PAR: "PY", CHI: "CL", COL: "CO", PER: "PE", EQU: "EC", BOL: "BO", VEN: "VE" };
+    linhas.push([c.id, nome, pos, `${TEMPORADA - idade}-${mes}-${dia}`, PAIS[c.uf] ?? "BR", pe, "", "", "", "gerado"].join(";"));
   }
 }
 

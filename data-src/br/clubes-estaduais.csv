@@ -1,0 +1,102 @@
+id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao;wiki;nivel
+barcelona-de-ilheus;Barcelona de Ilhéus;BAR;BA;Ilhéus;;Estádio Mário Pessoa;;17;#1e3a8a;#ffffff;;Estadual/Copa do Brasil 2026;;br-e
+dorense;Dorense;DOR;SE;Nossa Senhora das Dores;;Estádio Municipal Ariston Azevedo;;13;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Dorense Futebol Clube;br-e
+campinense;Campinense;CAM;PB;Campina Grande;;Estádio Governador Ernani Sátyro;35000;13;#ff0000;#ffffff;;Estadual/Copa do Brasil 2026;Campinense Clube;br-e
+rio-branco-es;Rio Branco-ES;RIO;ES;Venda Nova do Imigrante;;Estádio Olímpio Perim;;13;#006f00;#ff0000;;Estadual/Copa do Brasil 2026;Rio Branco Futebol Clube;br-e
+santa-cruz-rn;Santa Cruz-RN;SCR;RN;Natal;;Arena das Dunas;45000;13;#ffffff;#000000;;Estadual/Copa do Brasil 2026;Santa Cruz Futebol Clube (Natal);br-e
+forte;Forte;FOR;ES;;;;;13;#fff000;#fff000;;Estadual/Copa do Brasil 2026;Forte Futebol Clube;br-e
+capixaba;Capixaba;CAP;ES;Nova Venécia;;Estádio Zenor Pedrosa Rocha;2000;13;#60b2ff;#60b2ff;;Estadual/Copa do Brasil 2026;Capixaba Sport Club;br-e
+sao-francisco-pa;São Francisco-PA;SFR;PA;Santarém;;Estádio Colosso do Tapajós;19524;17;#101b4f;#101b4f;;Estadual/Copa do Brasil 2026;São Francisco Futebol Clube (Santarém);br-e
+itacoatiara;Itacoatiara;ITA;AM;;;;;13;#005533;#005533;;Estadual/Copa do Brasil 2026;Itacoatiara Futebol Clube;br-e
+dourados;Dourados;DOU;MS;Dourados;;;;13;#ffff00;#ffff00;;Estadual/Copa do Brasil 2026;Dourados Atlético Clube;br-e
+cruzeiro-al;Cruzeiro-AL;CRU;AL;;;;;13;#002277;#002277;;Estadual/Copa do Brasil 2026;Esporte Clube Cruzeiro Arapiraca;br-e
+porto-vitoria;Porto Vitória;POR;ES;;;;;13;#006633;#006633;;Estadual/Copa do Brasil 2026;Porto Vitória Futebol Clube;br-e
+capitao-poco;Capitão Poço;CAP;PA;;;;;17;#ff6000;#ff6000;;Estadual/Copa do Brasil 2026;Capitão Poço Esporte Clube;br-e
+amazonia-independente;Amazônia Independente;AMA;PA;;;;;17;#000000;#000000;;Estadual/Copa do Brasil 2026;Amazônia Independente Futebol Clube;br-e
+tuntum;Tuntum;TUN;MA;;;;;13;#ffffff;#0000ee;;Estadual/Copa do Brasil 2026;Tuntum Esporte Clube;br-e
+galo-maringa;Galo Maringá;GAL;PR;Maringá;;Estádio Willie Davids;21600;20;;#ffffff;;Estadual/Copa do Brasil 2026;Galo Maringá;br-e
+falcon;Falcon;FAL;SE;;;;;13;#673192;#673192;;Estadual/Copa do Brasil 2026;Falcon Futebol Clube;br-e
+parintins;Parintins;PAR;AM;;;;;13;#ff0000;#0000ff;;Estadual/Copa do Brasil 2026;Parintins Futebol Clube;br-e
+monsoon;Monsoon;MON;RS;;;;;20;#000000;#000000;;Estadual/Copa do Brasil 2026;Monsoon Futebol Clube;br-e
+centro-oeste;Centro Oeste;CEN;GO;;;;;17;#002255;#002255;;Estadual/Copa do Brasil 2026;Centro Oeste Futebol Clube;br-e
+jaboatao;Jaboatão;JAB;PE;;;;;17;#ffffff;#000050;;Estadual/Copa do Brasil 2026;Associação Desportiva Jaboatão dos Guararapes;br-e
+itabirito;Itabirito;ITA;MG;;;;;20;#000089;#000089;;Estadual/Copa do Brasil 2026;Minas do Sul Esporte Clube;br-e
+north;North;NOR;MG;;;;;20;#000000;#000000;;Estadual/Copa do Brasil 2026;North Esporte Clube;br-e
+pantanal;Pantanal;PAN;MS;Campo Grande;;;;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Futebol Clube Pantanal;br-e
+atletico-pi;Atlético-PI;ATL;PI;;;;;13;#005040;#005040;;Estadual/Copa do Brasil 2026;Clube Atlético Piauiense;br-e
+aracaju;Aracaju;ARA;SE;;;;;13;#61f21b;#61f21b;;Estadual/Copa do Brasil 2026;Associação Desportiva Aracaju;br-e
+santa-cruz-ac;Santa Cruz-AC;SCR;AC;;;;;13;#ffffff;#ff0000;;Estadual/Copa do Brasil 2026;Santa Cruz Acre Esporte Clube;br-e
+murici;Murici;MUR;AL;;;;;13;#008800;#008800;;Estadual/Copa do Brasil 2026;Murici Sport Clube;br-e
+bataguassu;Bataguassu;BAT;MS;;;;;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Associação Atlética Bataguassu;br-e
+luminense;Luminense;LUM;MA;;;;;13;#ffe000;#ffe000;;Estadual/Copa do Brasil 2026;Luminense Atlético Clube;br-e
+gloriense;Gloriense;GLO;SE;Nossa Senhora da Glória;;;;13;#006022;#006022;;Estadual/Copa do Brasil 2026;Associação Desportiva Atlético Gloriense;br-e
+jequie;Jequié;JEQ;BA;;;;;17;#000080;#000080;;Estadual/Copa do Brasil 2026;Associação Desportiva Jequié;br-e
+andraus;Andraus;AND;PR;Campo Largo;;;;20;#9cdbff;#9cdbff;;Estadual/Copa do Brasil 2026;Clube Andraus Brasil;br-e
+pombal;Pombal;POM;PB;Pombal;;;;13;#000060;#000060;;Estadual/Copa do Brasil 2026;Pombal Esporte Clube;br-e
+globo;Globo;GLO;RN;Ceará-Mirim;;Estádio Manoel Dantas Barretto;;13;#ff0000;#000000;;Estadual/Copa do Brasil 2026;Globo Futebol Clube;br-e
+forca-e-luz;Força e Luz;FOR;RN;Natal;;Arena das Dunas;45000;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Centro Esportivo Força e Luz;br-e
+genus;Genus;GEN;RO;Porto Velho;;Estádio Aluízio Ferreira;7000;13;#990000;#990000;;Estadual/Copa do Brasil 2026;Sport Club Genus de Porto Velho;br-e
+bare;Baré;BAR;RR;Boa Vista;;Estádio Flamarion Vasconcelos;10000;13;#e00000;#ffffff;;Estadual/Copa do Brasil 2026;Baré Esporte Clube;br-e
+baraunas;Baraúnas;BAR;RN;Mossoró;;Estádio Leonardo Nogueira;25000;13;#008000;#008000;;Estadual/Copa do Brasil 2026;Associação Cultural Esporte Clube Baraúnas;br-e
+naviraiense;Naviraiense;NAV;MS;Naviraí;;Estádio José Cândido dos Santos Virote;;13;#f86401;#f86401;;Estadual/Copa do Brasil 2026;Clube Esportivo Naviraiense;br-e
+atletico-roraima;Atlético Roraima;ROR;RR;Boa Vista;;Estádio Flamarion Vasconcelos;10000;13;#005500;#770000;;Estadual/Copa do Brasil 2026;Atlético Roraima Clube;br-e
+capital-to;Capital-TO;CAP;TO;Palmas;;;;13;#d9b350;#d9b350;;Estadual/Copa do Brasil 2026;Capital Futebol Clube;br-e
+rondoniense;Rondoniense;RON;RO;Porto Velho;;Estádio Aluízio Ferreira;7000;13;#0000dd;#0000dd;;Estadual/Copa do Brasil 2026;Rondoniense Social Clube;br-e
+potiguar-de-mossoro;Potiguar de Mossoró;POT;RN;Mossoró;;Estádio Leonardo Nogueira;25000;13;#ff0000;#ffffff;;Estadual/Copa do Brasil 2026;Associação Cultural e Desportiva Potiguar;br-e
+jataiense;Jataiense;JAT;GO;Jataí;;;;17;#004422;#004422;;Estadual/Copa do Brasil 2026;Associação Esportiva Jataiense;br-e
+sao-raimundo-pa;São Raimundo-PA;SRA;PA;Santarém;;Estádio Colosso do Tapajós;19524;17;#000000;#000000;;Estadual/Copa do Brasil 2026;São Raimundo Esporte Clube (Pará);br-e
+boavista;Boavista;BOA;RJ;Saquarema;;Estádio Elcyr Resende de Mendonça;;20;#004433;;;Estadual/Copa do Brasil 2026;Boavista Sport Club;br-e
+anapolina;Anapolina;ANA;GO;Anápolis;;Estádio Jonas Duarte;20000;17;#ff0000;#ffffff;;Estadual/Copa do Brasil 2026;Associação Atlética Anapolina;br-e
+desportiva-ferroviaria;Desportiva Ferroviária;DES;ES;Cariacica;;Estádio Engenheiro Alencar Araripe;15000;13;#880000;#880000;;Estadual/Copa do Brasil 2026;Associação Desportiva Ferroviária Vale do Rio Doce;br-e
+4-de-julho;4 de Julho;4JU;PI;Piripiri;;Estádio Municipal Helvídio Nunes de Barros (Piripiri);;13;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;4 de Julho Esporte Clube;br-e
+coruripe;Coruripe;COR;AL;Coruripe;;;;13;#007500;#007500;;Estadual/Copa do Brasil 2026;Associação Atlética Coruripe;br-e
+vasco-ac;Vasco-AC;VAS;AC;Rio Branco;;Estádio José de Melo;8000;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Associação Desportiva Vasco da Gama;br-e
+carlos-renaux;Carlos Renaux;CAR;SC;Brusque;;Estádio Augusto Bauer;5000;20;#0000ff;#0000ff;;Estadual/Copa do Brasil 2026;Clube Atlético Carlos Renaux;br-e
+concordia;Concórdia;CON;SC;Concórdia;;Estádio Domingos Machado de Lima;;20;#077527;#ffffff;;Estadual/Copa do Brasil 2026;Concórdia Atlético Clube;br-e
+corumbaense;Corumbaense;COR;MS;Corumbá;;Estádio Arthur Marinho;15000;13;#ffffff;#000000;;Estadual/Copa do Brasil 2026;Corumbaense Futebol Clube;br-e
+costa-rica;Costa Rica;COS;MS;Costa Rica;;Estádio Municipal Laerte Paes Coelho;;13;#ffffff;#ffffff;;Estadual/Copa do Brasil 2026;Costa Rica Esporte Clube;br-e
+coxim;Coxim;COX;MS;Coxim;;Estádio André Borges;3500;13;#ffffff;#ff0000;;Estadual/Copa do Brasil 2026;Coxim Atlético Clube;br-e
+galicia;Galícia;GAL;BA;Salvador;;Arena Parque Santiago;8000;17;#ffffff;#0000ff;;Estadual/Copa do Brasil 2026;Galícia Esporte Clube;br-e
+aquidauanense;Aquidauanense;AQU;MS;;;Estádio Municipal de Aquidauana;;13;#0000ee;#0000ee;;Estadual/Copa do Brasil 2026;Aquidauanense Futebol Clube;br-e
+aguia-negra;Águia Negra;AGU;MS;Rio Brilhante;;Estádio Iliê Vidal;;13;#ff0000;#000000;;Estadual/Copa do Brasil 2026;Esporte Clube Águia Negra;br-e
+barcelona-ro;Barcelona-RO;BAR;RO;Vilhena;;Estádio Arnaldo Lopes Martins;;13;#0000ee;#000050;;Estadual/Copa do Brasil 2026;Barcelona Futebol Clube (Rondônia);br-e
+independente;Independente;IND;AP;Santana;;;;13;#00781e;#00781e;;Estadual/Copa do Brasil 2026;Independente Esporte Clube;br-e
+bahia-de-feira;Bahia de Feira;BAH;BA;Feira de Santana;;Estádio Professor Jodilton Souza;7000;17;#002288;#002288;;Estadual/Copa do Brasil 2026;Associação Desportiva Bahia de Feira;br-e
+maranguape;Maranguape;MAR;CE;Maranguape;;Estádio Francisco Cardoso de Moraes;5000;17;#00581c;#00581c;;Estadual/Copa do Brasil 2026;Maranguape Futebol Clube;br-e
+princesa-do-solimoes;Princesa do Solimões;PRI;AM;Manacapuru;;Estádio Olímpico Municipal Gilberto Mestrinho;15000;13;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Princesa do Solimões Esporte Clube;br-e
+river-pi;River-PI;RIV;PI;Teresina;;Estádio Governador Alberto Tavares Silva;44200;13;;;;Estadual/Copa do Brasil 2026;River Atlético Clube;br-e
+santos-ap;Santos-AP;SAN;AP;Macapá;;Estádio Milton Corrêa;13680;13;#000000;#ffffff;;Estadual/Copa do Brasil 2026;Santos Futebol Clube (Macapá);br-e
+serra;Serra;SER;ES;Serra;;Estádio Municipal Roberto Siqueira Costa;3000;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Serra Futebol Clube;br-e
+penedense;Penedense;PEN;AL;Penedo;;Estádio Alfredo Leahy;5500;13;#ffffff;#ffffff;;Estadual/Copa do Brasil 2026;Sport Club Penedense;br-e
+sao-raimundo-am;São Raimundo-AM;SRA;AM;Manaus;;Estádio Ismael Benigno;16000;13;#ffffff;#0000dd;;Estadual/Copa do Brasil 2026;São Raimundo Esporte Clube (Amazonas);br-e
+vilavelhense;Vilavelhense;VIL;ES;Vila Velha;;Estádio Gil Bernardes da Silveira;;13;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Vilavelhense Futebol Clube;br-e
+cameta;Cametá;CAM;PA;Cametá;;;;17;#ff0000;#00781e;;Estadual/Copa do Brasil 2026;Cametá Sport Club;br-e
+ji-parana;Ji-Paraná;JIP;RO;Ji-Paraná;;Estádio Municipal José de Abreu Bianco;5000;13;#ffffff;#37a4f2;;Estadual/Copa do Brasil 2026;Ji-Paraná Futebol Clube;br-e
+inter-sm;Inter-SM;INT;RS;Santa Maria;;Estádio Presidente Vargas (Santa Maria);12000;20;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Inter de Santa Maria;br-e
+america-se;América-SE;AME;SE;Propriá;;Estádio Durval Feitosa;4000;13;#007700;#007700;;Estadual/Copa do Brasil 2026;América Futebol Clube (Sergipe);br-e
+vitoria-das-tabocas;Vitória das Tabocas;VIT;PE;Vitória de Santo Antão;;Estádio Municipal Severino Cândido Carneiro;8000;17;#0000ee;#0000ee;;Estadual/Copa do Brasil 2026;Associação Acadêmica e Desportiva Vitória das Tabocas;br-e
+guarany-se;Guarany-SE;GUA;SE;Porto da Folha;;Estádio Caio Feitosa;4000;13;#006938;#005000;;Estadual/Copa do Brasil 2026;Associação Atlética Guarany;br-e
+atletico-cajazeirense;Atlético Cajazeirense;CAJ;PB;Cajazeiras;;Estádio Perpétuo Corrêa Lima;12000;13;#ffffff;#0000dd;;Estadual/Copa do Brasil 2026;Atlético Cajazeirense de Desportos;br-e
+progresso-rr;Progresso-RR;PRO;RR;Mucajaí;;Estádio Flamarion Vasconcelos;10000;13;#009000;#009000;;Estadual/Copa do Brasil 2026;Atlético Progresso Clube;br-e
+rio-negro-rr;Rio Negro-RR;RIO;RR;Boa Vista;;Estádio Flamarion Vasconcelos;10000;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Atlético Rio Negro Clube (Roraima);br-e
+bragantino-pa;Bragantino-PA;BRA;PA;Bragança;;Estádio São Benedito;10000;17;#ff0000;#0000ff;;Estadual/Copa do Brasil 2026;Bragantino Clube do Pará;br-e
+camboriu;Camboriú;CAM;SC;Camboriú;;Estádio Roberto Santos Garcia;;20;#ffffff;#ffffff;;Estadual/Copa do Brasil 2026;Camboriú Futebol Clube;br-e
+capivariano;Capivariano;CAP;SP;Capivari;;Estádio Municipal Carlos Conalghi;;24;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Capivariano Futebol Clube;br-e
+castanhal;Castanhal;CAS;PA;Castanhal;;Estádio Maximino Porpino Filho;5000;17;#ffe900;#ffe900;;Estadual/Copa do Brasil 2026;Castanhal Esporte Clube;br-e
+confianca-pb;Confiança-PB;CON;PB;Sapé;;;;13;#000000;#000000;;Estadual/Copa do Brasil 2026;Confiança Esporte Clube;br-e
+avenida;Avenida;AVE;RS;Santa Cruz do Sul;;Estádio dos Eucaliptos (Santa Cruz do Sul);;20;#007b2b;#007b2b;;Estadual/Copa do Brasil 2026;Esporte Clube Avenida;br-e
+primavera;Primavera;PRI;SP;Indaiatuba;;Estádio Ítalo Mário Limongi;;24;#ffffff;#ffffff;;Estadual/Copa do Brasil 2026;Esporte Clube Primavera;br-e
+patos;Patos;PAT;PB;Patos;;Estádio José Cavalcanti;8000;13;#ff0000;#ff0000;;Estadual/Copa do Brasil 2026;Esporte Clube de Patos;br-e
+horizonte;Horizonte;HOR;CE;Horizonte;;Estádio Olímpico Horácio Domingos de Sousa;;17;#ffee00;#0000aa;;Estadual/Copa do Brasil 2026;Horizonte Futebol Clube;br-e
+itz;ITZ;ITZ;MA;;;Estádio Frei Epifânio D'Abadia;10000;13;#67b700;#67b700;;Estadual/Copa do Brasil 2026;ITZ Sport;br-e
+nacional-de-patos;Nacional de Patos;NAC;PB;Patos;;Estádio José Cavalcanti;8000;13;#00803f;#00803f;;Estadual/Copa do Brasil 2026;Nacional Atlético Clube (Patos);br-e
+nautico-rr;Náutico-RR;NAU;RR;Caracaraí;;Estádio Flamarion Vasconcelos;10000;13;#ffffff;#ff0000;;Estadual/Copa do Brasil 2026;Náutico Futebol Clube;br-e
+foz-do-iguacu;Foz do Iguaçu;FOZ;PR;;;Estádio do ABC;15000;20;#0055cc;#0055cc;;Estadual/Copa do Brasil 2026;Foz do Iguaçu Futebol Clube;br-e
+river-rr;River-RR;RIV;RR;Boa Vista;;Estádio Flamarion Vasconcelos;10000;13;#ffffff;#008000;;Estadual/Copa do Brasil 2026;River Esporte Clube;br-e
+santa-rosa;Santa Rosa;SRO;PA;Belém;;;;17;#ffffff;#000000;;Estadual/Copa do Brasil 2026;Santa Rosa Esporte Clube;br-e
+uniao-cacoalense;União Cacoalense;UNI;RO;Cacoal;;Estádio Municipal Aglair Tonelli Nogueira;8000;13;#007000;#007000;;Estadual/Copa do Brasil 2026;Sociedade Esportiva União Cacoalense;br-e
+novo-hamburgo;Novo Hamburgo;NOV;RS;Novo Hamburgo;;Estádio do Vale;15000;20;#0079ff;#0079ff;;Estadual/Copa do Brasil 2026;Esporte Clube Novo Hamburgo;br-e
+quixada;Quixadá;QUI;CE;Quixadá;;Estádio José Antônio Abilio de Lima;5000;17;#fff200;#0000ee;;Estadual/Copa do Brasil 2026;Quixadá Futebol Clube;br-e
+bangu;Bangu;BAN;RJ;Rio de Janeiro;;Estádio Proletário Guilherme da Silveira;9564;20;#ff0000;#ffffff;;Estadual/Copa do Brasil 2026;Bangu Atlético Clube;br-e
+urt;URT;URT;MG;Patos de Minas;;Estádio Zama Maciel;;20;#0000bb;#0000bb;;Estadual/Copa do Brasil 2026;União Recreativa dos Trabalhadores;br-e
+oeirense;Oeirense;OEI;PI;;;Estádio Gérson Campos;4000;13;#0000e0;#0000e0;;Estadual/Copa do Brasil 2026;Associação Atlética Oeirense;br-e

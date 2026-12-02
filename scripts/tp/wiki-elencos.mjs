@@ -13,6 +13,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 
 const LOCAL = process.argv.includes("--local");
+// --so=estaduais,sul-americanos: só essas planilhas (as outras ficam como estão)
+const SO = process.argv.find((a) => a.startsWith("--so="))?.slice(5).split(",") ?? null;
+const PREF = SO ? `${SO.join("+")}-` : "";
 const RAIZ = new URL("../../", import.meta.url).pathname;
 const SRC = join(RAIZ, "data-src/br");
 const CACHE = join(RAIZ, "data-src/.cache");
@@ -58,12 +61,13 @@ for (const arq of readdirSync(SRC).filter((f) => /^clubes-.*\.csv$/.test(f)).sor
   const cols = cab.split(";");
   for (const l of linhas) {
     const o = Object.fromEntries(cols.map((c, i) => [c, (l.split(";")[i] ?? "").trim()]));
-    if (o.id && o.wiki) clubes.push({ ...o, serie: arq.match(/clubes-(.*)\.csv/)[1] });
+    const serie = arq.match(/clubes-(.*)\.csv/)[1];
+    if (o.id && o.wiki && (!SO || SO.includes(serie))) clubes.push({ ...o, serie });
   }
 }
 
 // ─── 1) artigo em inglês de cada clube (pela ligação do Wikidata) ───
-const titulosEn = await comCache("en-titulos.json", async () => {
+const titulosEn = await comCache(`${PREF}en-titulos.json`, async () => {
   const out = {};
   for (let i = 0; i < clubes.length; i += 80) {
     const vals = clubes
@@ -83,7 +87,7 @@ const titulosEn = await comCache("en-titulos.json", async () => {
 });
 
 // ─── 2) texto dos artigos em inglês ───
-const artigos = await comCache("en-artigos.json", async () => {
+const artigos = await comCache(`${PREF}en-artigos.json`, async () => {
   const out = {};
   const titulos = [...new Set(Object.values(titulosEn))];
   for (let i = 0; i < titulos.length; i += 50) {
@@ -172,7 +176,7 @@ for (const c of clubes) {
 
 // ─── 4) Wikidata: nascimento e posição detalhada de quem tem artigo ───
 const artigosJog = [...new Set(Object.values(elencos).flatMap((e) => e.jogadores.map((j) => j.artigo).filter(Boolean)))];
-const dados = await comCache("en-jogadores.json", async () => {
+const dados = await comCache(`${PREF}en-jogadores.json`, async () => {
   const out = {};
   for (let i = 0; i < artigosJog.length; i += 100) {
     const vals = artigosJog
@@ -197,7 +201,7 @@ const dados = await comCache("en-jogadores.json", async () => {
 const semArtigo = Object.entries(elencos).flatMap(([clube, e]) =>
   e.jogadores.filter((j) => !dados[j.artigo]?.nasc && titulosEn[`qid:${clube}`]).map((j) => [titulosEn[`qid:${clube}`], j.nome]),
 );
-const porNomeClube = await comCache("wd-nome-clube.json", async () => {
+const porNomeClube = await comCache(`${PREF}wd-nome-clube.json`, async () => {
   const out = {};
   for (let i = 0; i < semArtigo.length; i += 80) {
     const vals = semArtigo

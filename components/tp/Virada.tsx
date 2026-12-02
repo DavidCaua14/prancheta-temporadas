@@ -46,6 +46,15 @@ export function Virada({
           <span>Objetivo: {b.objetivo.texto}</span>
           <span className={`rounded-md border-2 border-[var(--ink)] px-2 text-xs font-extrabold ${b.cumpriu ? "bg-[var(--grass)]" : "bg-white"}`}>{b.cumpriu ? "Cumprido" : "Não cumprido"}</span>
         </p>
+        {b.conquistas.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-1.5">
+            {b.conquistas.map((n) => (
+              <span key={n} className="rounded-md border-2 border-[var(--ink)] bg-white px-2 py-0.5 text-xs font-extrabold">
+                🏆 Campeão: {n}
+              </span>
+            ))}
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:min-w-0">

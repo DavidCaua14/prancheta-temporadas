@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 8; // 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
+export const FORMATO = 9; // 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -55,6 +55,8 @@ export type Save = {
   resultados: Record<string, Uint8Array>;
   /** Clubes de cada série nesta temporada (ausente = os do pacote, na 1ª temporada). */
   divisoes?: Record<string, number[]>;
+  /** Vagas brasileiras nas copas desta temporada, vindas da anterior ("lib:3" = fase de grupos da Libertadores...). */
+  vagas?: Record<string, number[]>;
   historico: Passagem[];
   /** Confiança da diretoria no técnico, 0–100. */
   confianca: number;

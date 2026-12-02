@@ -3,7 +3,7 @@
  * confiança/demissão, propostas e a nova temporada (acessos e quedas aplicados).
  * Tudo determinístico pela semente da carreira.
  */
-import type { Clube, Competicao } from "@/lib/tp/data/pacote";
+import { ehBrasileiro, ehNacional, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
 import { MARCO, cargoAtual, paraDia, type Passagem, type Save } from "@/lib/tp/save/formato";
 import type { EstadoCompeticao } from "./motor";
@@ -16,7 +16,7 @@ export type Objetivo = { nivel: 0 | 1 | 2; texto: string };
 const ORDEM_MATA = ["2ª fase", "3ª fase", "4ª fase", "Quartas de final", "Semifinal", "Final"];
 
 function ordemDasSeries(comps: Map<string, Competicao>): Competicao[] {
-  return [...comps.values()].sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
+  return [...comps.values()].filter(ehNacional).sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
 }
 
 /** Objetivo pelo tamanho do clube dentro da série em que ele está. */
@@ -58,6 +58,8 @@ export type Balanco = {
   demitido: boolean;
   aviso: boolean;
   propostas: number[]; // ids de clubes interessados
+  /** Outros títulos da temporada (estadual, Copa do Brasil, continentais). */
+  conquistas: string[];
 };
 
 const lim = (v: number, a: number, b: number) => Math.max(a, Math.min(b, Math.round(v)));
@@ -99,14 +101,19 @@ export function balanco(save: Save, liga: Liga, es: EstadoCompeticao[]): Balanco
   else if (comp.tier === 1) cumpriu = obj.nivel === 2 ? pos <= 4 : obj.nivel === 1 ? pos <= 10 : !queda;
   else cumpriu = obj.nivel === 1 ? pos <= 8 : !queda;
 
+  // títulos fora da série: estadual, Copa do Brasil, Libertadores, Sul-Americana
+  const outras = es.filter((x) => !ehNacional(x.comp) && x.campeao === clube.id).map((x) => x.comp);
+  const bonus = outras.reduce((t, c) => t + (c.categoria === "estadual" ? 3 : c.id === "lib" ? 14 : c.categoria === "continental" ? 9 : 8), 0);
+
   const w = PESO_SERIE[comp.tier ?? 4] ?? 1;
   const repAntes = save.tecnico.reputacao;
   const confiancaAntes = save.confianca;
   let delta = cumpriu ? 4 + 2 * w : -4;
   if (titulo) delta += 5 * w;
+  delta += bonus;
   if (acesso) delta += 7;
   if (queda) delta -= 6;
-  const confiancaDepois = lim(confiancaAntes + (cumpriu ? 15 + (titulo ? 10 : 0) : -25), 0, 100);
+  const confiancaDepois = lim(confiancaAntes + (cumpriu ? 15 + (titulo ? 10 : 0) : -25) + 5 * outras.length, 0, 100);
   const demitido = !cumpriu && confiancaDepois < 30;
   if (demitido) delta -= 4;
   const repDepois = lim(repAntes + delta, 0, 100);
@@ -128,6 +135,7 @@ export function balanco(save: Save, liga: Liga, es: EstadoCompeticao[]): Balanco
     demitido,
     aviso: !cumpriu && !demitido,
     propostas: propostas(save, liga, clube, repDepois, cumpriu, demitido),
+    conquistas: outras.map((c) => c.nomeCompleto?.replace(/ \d{4}$/, "") ?? c.name),
   };
 }
 
@@ -180,7 +188,7 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
   const muda = escolha !== null && escolha !== cargoAntigo?.clube;
   if (b.demitido && !muda) throw new Error("demitido precisa aceitar uma proposta");
 
-  const cargos = save.cargos.map((c) => (c === cargoAntigo ? { ...c, titulos: c.titulos + (b.titulo ? 1 : 0), fim: muda ? save.dia : 0 } : c));
+  const cargos = save.cargos.map((c) => (c === cargoAntigo ? { ...c, titulos: c.titulos + (b.titulo ? 1 : 0) + (b.conquistas?.length ?? 0), fim: muda ? save.dia : 0 } : c));
   if (muda) cargos.push({ clube: escolha!, inicio, fim: 0, titulos: 0 });
 
   const passagem: Passagem = {
@@ -207,9 +215,31 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
     dia: inicio,
     resultados: {},
     divisoes: proximasDivisoes(liga, es),
+    vagas: proximasVagas(liga, es),
     cargos,
     historico: [...save.historico, passagem],
     confianca: muda ? 60 : b.confiancaDepois,
     tecnico: { ...save.tecnico, idade: save.tecnico.idade + 1, reputacao: b.repDepois, atributos },
   };
+}
+
+/**
+ * Vagas brasileiras nas copas sul-americanas do ano seguinte (as estrangeiras continuam as do pacote):
+ * campeões da Libertadores, Copa do Brasil e Sul-Americana, depois a tabela da Série A.
+ * 6 na fase de grupos e 2 na 2ª fase da Libertadores; os 6 seguintes na Sul-Americana.
+ */
+export function proximasVagas(liga: Liga, es: EstadoCompeticao[]): Record<string, number[]> | undefined {
+  const por = (id: string) => es.find((e) => e.comp.id === id);
+  const topo = ordemDasSeries(liga.comps)[0];
+  const a = topo ? por(topo.id) : undefined;
+  if (!por("lib") || !a) return undefined;
+  const fila: number[] = [];
+  const add = (id?: number) => {
+    if (id && ehBrasileiro(liga.clubes.get(id) ?? { uf: "" }) && !fila.includes(id)) fila.push(id);
+  };
+  add(por("lib")?.campeao);
+  add(por("cdb")?.campeao);
+  add(por("sula")?.campeao);
+  for (const l of a.classificacao) add(l.clube);
+  return { "lib:3": fila.slice(0, 6), "lib:1": fila.slice(6, 8), "sula:1": fila.slice(8, 14) };
 }

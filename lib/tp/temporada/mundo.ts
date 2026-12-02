@@ -1,4 +1,4 @@
-import { carregarClubes, carregarIndice, carregarJogadores, type Clube, type Competicao, type IndicePacote, type Jogador } from "@/lib/tp/data/pacote";
+import { carregarClubes, carregarIndice, carregarJogadores, ehBrasileiro, ehNacional, type Clube, type Competicao, type IndicePacote, type Jogador } from "@/lib/tp/data/pacote";
 import type { Save } from "@/lib/tp/save/formato";
 import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
@@ -96,13 +96,14 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
   }
 
   const primeira = save.temporada === indice.season;
+  const nacionais = indice.competitions.filter(ehNacional);
   const divisoes: Record<string, number[]> =
-    save.divisoes ?? Object.fromEntries(indice.competitions.map((c) => [c.id, lista.filter((x) => x.competicao === c.id).map((x) => x.id)]));
+    save.divisoes ?? Object.fromEntries(nacionais.map((c) => [c.id, lista.filter((x) => x.competicao === c.id).map((x) => x.id)]));
   const divisaoDe = new Map<number, string>();
   for (const [comp, ids] of Object.entries(divisoes)) for (const id of ids) divisaoDe.set(id, comp);
 
   // a partir da 2ª temporada, cada série rebaixa o mesmo número que sobe da série de baixo (tamanhos estáveis)
-  const ordem = [...indice.competitions].sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
+  const ordem = [...nacionais].sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0));
   const sobeDe = (comp: Competicao) => {
     const abaixo = ordem[ordem.indexOf(comp) + 1];
     if (!abaixo) return undefined;
@@ -111,6 +112,10 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
 
   const ctx = new Map<string, Contexto>();
   for (const c of indice.competitions) {
+    if (c.format === "fases") {
+      ctx.set(c.id, { temporada: save.temporada, semente: save.semente, clubes: c.participantes ?? [], forca, mods, entradas: entradasDaTemporada(c, primeira, divisoes, ordem[0]?.id, clubes, save.vagas) });
+      continue;
+    }
     const ids = divisoes[c.id] ?? [];
     const grupos = c.format === "groups+knockout" ? (primeira && c.groupsList ? c.groupsList : gruposRegionais(ids, clubes, c.groups ?? 16)) : undefined;
     const sobem = sobeDe(c);
@@ -146,4 +151,48 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     financas: financas(folhaInicial, folhaAtual, gasto),
     escalacao,
   };
+}
+
+/**
+ * Quem entra em cada fase de uma copa nesta temporada.
+ * 1ª temporada: a lista real do pacote. Depois:
+ *  - Copa do Brasil: a Série A atual entra na fase da Série A; quem caiu herda as vagas de quem subiu.
+ *  - Copas sul-americanas: estrangeiros continuam os do pacote; os brasileiros vêm das vagas da temporada anterior.
+ */
+export function entradasDaTemporada(c: Competicao, primeira: boolean, divisoes: Record<string, number[]>, serieA: string | undefined, clubes: Map<number, Clube>, vagas?: Record<string, number[]>): Record<number, number[]> | undefined {
+  const base = c.entradas;
+  if (!base) return undefined;
+  const chaves = Object.keys(base).sort((a, b) => +a - +b);
+  if (primeira) return Object.fromEntries(chaves.map((k) => [+k, base[k]]));
+  if (c.categoria === "copa" && serieA) {
+    const A = new Set(divisoes[serieA] ?? []);
+    // fase em que a Série A entra: a lista com mais clubes da Série A original
+    const daA = (k: string) => base[k].filter((id) => clubes.get(id)?.competicao === serieA).length / base[k].length;
+    const kA = chaves.reduce((m, k) => (daA(k) > daA(m) ? k : m), chaves[0]);
+    const caiu = base[kA].filter((id) => !A.has(id));
+    const out: Record<number, number[]> = {};
+    for (const k of chaves) {
+      if (k === kA) continue;
+      const l = base[k].filter((id) => !A.has(id));
+      // quem caiu vai para o começo (os últimos da lista são os que podem dar lugar a mais rebaixados)
+      out[+k] = [...caiu.splice(0, base[k].length - l.length), ...l];
+    }
+    // sobrou quem caiu (subiu clube que não estava na copa): entra no lugar dos últimos da maior fase
+    if (caiu.length) {
+      const k = chaves.filter((x) => x !== kA).reduce((m, x) => (base[x].length > base[m].length ? x : m));
+      out[+k] = [...out[+k].slice(0, out[+k].length - caiu.length), ...caiu];
+    }
+    out[+kA] = [...A];
+    return out;
+  }
+  if (c.categoria === "continental") {
+    const out: Record<number, number[]> = {};
+    for (const k of chaves) {
+      const brasileiros = base[k].filter((id) => ehBrasileiro(clubes.get(id) ?? { uf: "" }));
+      const nova = vagas?.[`${c.id}:${k}`];
+      out[+k] = nova && brasileiros.length ? [...base[k].filter((id) => !brasileiros.includes(id)), ...nova] : base[k];
+    }
+    return out;
+  }
+  return Object.fromEntries(chaves.map((k) => [+k, base[k]]));
 }

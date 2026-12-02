@@ -21,3 +21,7 @@ export function gerarNome(r: () => number, usados: Set<string> = new Set()): str
   usados.add(nome);
   return nome;
 }
+
+/** Nomes hispânicos para genéricos de clubes estrangeiros (copas sul-americanas). */
+export const NOMES_ES = ["Juan", "Santiago", "Matías", "Sebastián", "Nicolás", "Diego", "Martín", "Lucas", "Joaquín", "Facundo", "Agustín", "Franco", "Tomás", "Gonzalo", "Ignacio", "Emiliano", "Rodrigo", "Andrés", "Felipe", "Cristian", "Luis", "Carlos", "José", "Miguel", "Alejandro", "Daniel", "Esteban", "Kevin", "Brayan", "Jhon", "Wilmer", "Óscar", "Héctor", "Ramiro", "Bruno", "Maximiliano"];
+export const SOBRENOMES_ES = ["González", "Rodríguez", "Gómez", "Fernández", "López", "Díaz", "Martínez", "Pérez", "García", "Sánchez", "Romero", "Sosa", "Álvarez", "Torres", "Ruiz", "Ramírez", "Flores", "Acosta", "Benítez", "Medina", "Herrera", "Suárez", "Aguirre", "Giménez", "Gutiérrez", "Pereyra", "Rojas", "Molina", "Castro", "Ortiz", "Silva", "Núñez", "Vargas", "Cabrera", "Ríos", "Morales", "Correa", "Paredes", "Villalba", "Quintero"];

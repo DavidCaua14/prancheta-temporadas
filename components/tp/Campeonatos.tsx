@@ -26,15 +26,22 @@ const Z = {
   rebaixa: { cor: "var(--red)", nome: "Rebaixamento" },
 } satisfies Record<string, Zona>;
 
-const EM_BREVE = ["Campeonatos estaduais", "Copa do Brasil", "Copa Libertadores", "Copa Sul-Americana"];
-
 const dataCurta = (d: Dia) => deDia(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" }).replace(".", "");
-const semGrupo = (fase: string) => fase.replace(/^(Grupo [A-Z]\d*|Primeira fase) · /, "");
-const grupoDe = (fase: string) => fase.match(/^(Grupo [A-Z]\d*) · /)?.[1] ?? null;
+const semGrupo = (fase: string) => fase.replace(/Grupo [A-Z]\d* · /g, "").replace(/^Primeira fase · (?=Rodada)/, "");
+const ORDEM_CAT: Record<string, number> = { nacional: 0, estadual: 1, copa: 2, continental: 3 };
+const categoria = (e: EstadoCompeticao) => e.comp.categoria ?? (e.comp.tier ? "nacional" : "copa");
+type FaseInfo = { nome: string; tipo: string };
+const fasesDe = (e: EstadoCompeticao) => ((e.comp as unknown as { fases?: FaseInfo[] }).fases ?? []) as FaseInfo[];
+
+/** Nome para mostrar, com o ano da temporada. */
+export function nomeDaCompeticao(e: EstadoCompeticao, temporada: number) {
+  if (categoria(e) === "nacional") return `Brasileirão ${e.comp.name} ${temporada}`;
+  return `${(e.comp.nomeCompleto ?? e.comp.name).replace(/ \d{4}$/, "")} ${temporada}`;
+}
 
 /** Tabelas que dá para ver: na Série C, a primeira fase continua visível depois que os grupos começam. */
 function tabelasDe(e: EstadoCompeticao) {
-  if (e.classificacao.length && e.tabelas[0]?.nome !== "Primeira fase" && e.tabelas[0]?.linhas !== e.classificacao) return [{ nome: "Primeira fase", linhas: e.classificacao }, ...e.tabelas];
+  if (e.comp.format === "round-robin+groups" && e.classificacao.length && e.tabelas[0]?.nome !== "Primeira fase") return [{ nome: "Primeira fase", linhas: e.classificacao }, ...e.tabelas];
   return e.tabelas;
 }
 
@@ -42,7 +49,10 @@ function tabelasDe(e: EstadoCompeticao) {
 function zonas(e: EstadoCompeticao, nomeTabela: string, total: number): { zona: (pos: number) => Zona | null; legenda: Zona[] } {
   const r = e.comp as unknown as Regras;
   const faixas: [number, number, Zona][] = [];
-  if (r.format === "round-robin") {
+  if (r.format === "fases") {
+    const n = e.classificam?.[nomeTabela];
+    if (n) faixas.push([1, n, Z.avanca]);
+  } else if (r.format === "round-robin") {
     if (r.tier === 1) faixas.push([1, 1, Z.titulo]);
     if (r.promote) faixas.push([1, r.promote, Z.acesso]);
     if (r.playoff?.positions) faixas.push([r.playoff.positions[0], r.playoff.positions[1], Z.playoff]);
@@ -61,6 +71,12 @@ function zonas(e: EstadoCompeticao, nomeTabela: string, total: number): { zona: 
 /** Como o mata-mata começa (antes de existir chaveamento). */
 function explicaMata(e: EstadoCompeticao): string | null {
   const r = e.comp as unknown as Regras;
+  if (r.format === "fases") {
+    const f = fasesDe(e);
+    const k = f.findIndex((x) => x.tipo === "mata");
+    if (k < 0) return null;
+    return k === 0 ? "O chaveamento aparece aqui assim que a competição começar." : `O mata-mata começa depois da ${f[k - 1].nome.toLowerCase()}: ${f.slice(k).map((x) => x.nome.toLowerCase()).join(", ")}.`;
+  }
   if (r.format === "groups+knockout") return `Os ${r.advancePerGroup ?? 4} primeiros de cada grupo avançam para o mata-mata, em jogos de ida e volta.`;
   if (r.format === "round-robin+groups") return `Os ${r.advance ?? 8} primeiros vão para dois quadrangulares. Os ${r.secondStage?.promotePerGroup ?? 2} melhores de cada um sobem, e os líderes fazem a final.`;
   if (r.playoff?.positions) return `Do ${r.playoff.positions[0]}º ao ${r.playoff.positions[1]}º lugar disputam o playoff de acesso no fim da temporada.`;
@@ -68,7 +84,7 @@ function explicaMata(e: EstadoCompeticao): string | null {
 }
 
 function participa(e: EstadoCompeticao, clube: number) {
-  return e.jogos.some((g) => g.casa === clube || g.fora === clube) || e.tabelas.some((t) => t.linhas.some((l) => l.clube === clube));
+  return e.participantes?.includes(clube) || e.jogos.some((g) => g.casa === clube || g.fora === clube) || e.tabelas.some((t) => t.linhas.some((l) => l.clube === clube));
 }
 
 /** Onde a competição está: rodada/fase atual, ou campeão. */
@@ -80,20 +96,40 @@ function situacao(e: EstadoCompeticao, clubes: Map<number, Clube>): string {
   return `${jogou ? "Em andamento" : `Começa ${dataCurta(prox.data)}`} · ${semGrupo(prox.fase)}`;
 }
 
+/** Situação do seu clube: posição, fase em que está, eliminado ou campeão. */
 function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
+  if (e.campeao === clube) return "Campeão!";
+  const meus = e.confrontos.filter((x) => x.a === clube || x.b === clube);
+  const ult = meus[meus.length - 1];
+  if (ult?.vencedor && ult.vencedor !== clube) return `Eliminado na ${ult.fase.toLowerCase()}`;
+  if (ult) return `Na ${ult.fase.toLowerCase()}`;
   for (const t of tabelasDe(e).slice().reverse()) {
     const k = t.linhas.findIndex((l) => l.clube === clube);
-    if (k >= 0) return `${k + 1}º ${t.nome.startsWith("Grupo") ? `no ${t.nome}` : t.nome === e.comp.name ? "lugar" : `na ${t.nome.toLowerCase()}`}`;
+    if (k >= 0) return `${k + 1}º ${/Grupo/.test(t.nome) ? `no ${t.nome.replace(/^.* · (Grupo)/, "$1")}` : t.nome === e.comp.name ? "lugar" : `na ${t.nome.toLowerCase()}`}`;
+  }
+  const ent = e.comp.entradas;
+  if (ent) {
+    const k = Object.keys(ent).find((x) => (e.participantes ?? []).includes(clube) && ent[x].includes(clube));
+    const f = k !== undefined ? fasesDe(e)[+k] : undefined;
+    if (f) return `Estreia na ${f.nome.toLowerCase()}`;
   }
   return null;
 }
 
 /** Lista de campeonatos + detalhes do escolhido (classificação, jogos, mata-mata). */
 export function Campeonatos({ es, clube, clubes, temporada }: { es: EstadoCompeticao[]; clube: number; clubes: Map<number, Clube>; temporada: number }) {
-  const meus = es.filter((e) => participa(e, clube));
-  const outros = es.filter((e) => !participa(e, clube)).sort((a, b) => ((a.comp.tier ?? 9) - (b.comp.tier ?? 9)));
+  const ordenar = (a: EstadoCompeticao, b: EstadoCompeticao) => ORDEM_CAT[categoria(a)] - ORDEM_CAT[categoria(b)] || (a.comp.tier ?? 9) - (b.comp.tier ?? 9) || a.comp.name.localeCompare(b.comp.name);
+  const meus = es.filter((e) => participa(e, clube)).sort(ordenar);
+  const outros = es.filter((e) => !participa(e, clube)).sort(ordenar);
+  const outrosNac = outros.filter((e) => categoria(e) === "nacional");
+  const outrasCopas = outros.filter((e) => categoria(e) === "copa" || categoria(e) === "continental");
+  const outrosEst = outros.filter((e) => categoria(e) === "estadual").sort((a, b) => (a.comp.uf ?? "").localeCompare(b.comp.uf ?? ""));
   const [sel, setSel] = useState<string | null>(null);
   const ativo = es.find((e) => e.comp.id === sel) ?? meus[0] ?? es[0];
+  const abrir = (id: string) => {
+    setSel(id);
+    window.scrollTo({ top: 0 });
+  };
 
   const cartao = (e: EstadoCompeticao) => {
     const pos = participa(e, clube) ? suaPosicao(e, clube) : null;
@@ -102,18 +138,23 @@ export function Campeonatos({ es, clube, clubes, temporada }: { es: EstadoCompet
       <button
         key={e.comp.id}
         type="button"
-        onClick={() => {
-          setSel(e.comp.id);
-          window.scrollTo({ top: 0 });
-        }}
+        onClick={() => abrir(e.comp.id)}
         aria-current={on ? "true" : undefined}
         className={`flex w-full items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] p-3 text-left text-[var(--ink)] shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-0.5 ${on ? "bg-[var(--sun)] lg:bg-[var(--sun)]" : "bg-[var(--paper)]"}`}
       >
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-[var(--night-2)] text-[var(--sun)]">
-          {e.comp.tier ? <span className="t-display text-xl leading-none">{"ABCD"[e.comp.tier - 1] ?? e.comp.tier}</span> : <Icon name="trophy" className="h-6 w-6" />}
+          {e.comp.tier && categoria(e) === "nacional" ? (
+            <span className="t-display text-xl leading-none">{"ABCD"[e.comp.tier - 1] ?? e.comp.tier}</span>
+          ) : categoria(e) === "estadual" ? (
+            <span className="t-display text-base leading-none">{e.comp.uf}</span>
+          ) : (
+            <Icon name="trophy" className="h-6 w-6" />
+          )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[0.6rem] font-extrabold uppercase tracking-[0.14em] opacity-60">Brasileirão {temporada}</span>
+          <span className="block truncate text-[0.6rem] font-extrabold uppercase tracking-[0.14em] opacity-60">
+            {{ nacional: "Brasileirão", estadual: "Estadual", copa: "Copa nacional", continental: "Conmebol" }[categoria(e)]} {temporada}
+          </span>
           <span className="t-heading block truncate text-lg leading-tight">{e.comp.name}</span>
           <span className="block truncate text-xs font-bold opacity-70">{situacao(e, clubes)}</span>
           {pos && <span className="mt-0.5 block truncate text-xs font-extrabold text-[var(--grass-2)]">Você: {pos}</span>}
@@ -129,15 +170,23 @@ export function Campeonatos({ es, clube, clubes, temporada }: { es: EstadoCompet
       <aside className={`flex min-w-0 flex-col gap-3 ${sel ? "hidden lg:flex" : ""}`}>
         <h2 className="t-heading text-sm uppercase tracking-[0.14em] text-white/70">Participando</h2>
         {meus.map(cartao)}
-        {outros.length > 0 && <h2 className="t-heading mt-2 text-sm uppercase tracking-[0.14em] text-white/70">Outros campeonatos</h2>}
-        {outros.map(cartao)}
-        <h2 className="t-heading mt-2 text-sm uppercase tracking-[0.14em] text-white/70">Em breve</h2>
-        <div className="grid grid-cols-2 gap-2">
-          {EM_BREVE.map((n) => (
-            <div key={n} className="flex items-center gap-2 rounded-xl border-[3px] border-dashed border-white/25 px-2.5 py-2 text-xs font-extrabold text-white/60">
-              <Icon name="lock" className="h-4 w-4 shrink-0" />
-              <span className="min-w-0">{n}</span>
-            </div>
+        {outrasCopas.length > 0 && <h2 className="t-heading mt-2 text-sm uppercase tracking-[0.14em] text-white/70">Copas</h2>}
+        {outrasCopas.map(cartao)}
+        {outrosNac.length > 0 && <h2 className="t-heading mt-2 text-sm uppercase tracking-[0.14em] text-white/70">Brasileirão</h2>}
+        {outrosNac.map(cartao)}
+        {outrosEst.length > 0 && <h2 className="t-heading mt-2 text-sm uppercase tracking-[0.14em] text-white/70">Estaduais</h2>}
+        <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-2">
+          {outrosEst.map((e) => (
+            <button
+              key={e.comp.id}
+              type="button"
+              onClick={() => abrir(e.comp.id)}
+              aria-current={e.comp.id === ativo?.comp.id ? "true" : undefined}
+              className={`flex min-w-0 items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] px-2 py-1.5 text-left text-[var(--ink)] shadow-[0_3px_0_var(--ink)] ${e.comp.id === ativo?.comp.id ? "bg-[var(--sun)]" : "bg-[var(--paper)]"}`}
+            >
+              <span className="t-heading grid h-7 w-8 shrink-0 place-items-center rounded-md bg-[var(--night-2)] text-xs text-[var(--sun)]">{e.comp.uf}</span>
+              <span className="min-w-0 truncate text-xs font-extrabold">{e.comp.name}</span>
+            </button>
           ))}
         </div>
       </aside>
@@ -162,7 +211,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
   const meuGrupo = tabs.slice().reverse().find((t) => t.linhas.some((l) => l.clube === clube))?.nome;
   const [grupo, setGrupo] = useState<string>(meuGrupo ?? tabs[0]?.nome ?? "");
   const temMata = e.confrontos.length > 0 || explicaMata(e) !== null;
-  const [aba, setAba] = useState<Aba>("tabela");
+  const [aba, setAba] = useState<Aba>(tabs.length ? "tabela" : temMata ? "mata" : "jogos");
   const tab = tabs.find((t) => t.nome === grupo) ?? tabs[0];
 
   // últimos 5 resultados de cada clube na competição
@@ -188,9 +237,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
       <div className="flex items-center gap-3 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)] px-4 py-3 text-white sm:px-5">
         <Icon name="trophy" className="h-7 w-7 shrink-0 text-[var(--sun)]" />
         <div className="min-w-0 flex-1">
-          <h2 className="t-heading truncate text-lg sm:text-xl">
-            Brasileirão {e.comp.name} {temporada}
-          </h2>
+          <h2 className="t-heading truncate text-lg sm:text-xl">{nomeDaCompeticao(e, temporada)}</h2>
           <p className="truncate text-xs font-bold text-white/65">{situacao(e, clubes)}</p>
         </div>
       </div>
@@ -199,7 +246,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
       <div role="tablist" className="flex gap-1.5 border-b-[3px] border-[var(--ink)] p-2.5 sm:px-4">
         {(
           [
-            ["tabela", "Classificação"],
+            ...(tabs.length ? [["tabela", "Classificação"]] : []),
             ["jogos", "Jogos"],
             ...(temMata ? [["mata", "Mata-mata"]] : []),
           ] as [Aba, string][]
@@ -221,7 +268,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
               aria-pressed={grupo === t.nome}
               className={`relative shrink-0 rounded-lg border-2 border-[var(--ink)] px-2.5 py-0.5 text-xs font-extrabold ${grupo === t.nome ? "bg-[var(--ink)] text-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
             >
-              {t.nome.replace("Grupo ", "")}
+              {rotuloTabela(t.nome, tabs.length)}
               {t.nome === meuGrupo && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--ink)] bg-[var(--grass)]" title="Seu grupo" />}
             </button>
           ))}
@@ -229,7 +276,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
       )}
 
       {aba === "tabela" && tab && <Classificacao e={e} nome={tab.nome} linhas={tab.linhas} clube={clube} clubes={clubes} forma={forma} />}
-      {aba === "jogos" && <Jogos e={e} grupo={tabs.length > 1 ? grupo : null} clube={clube} clubes={clubes} />}
+      {aba === "jogos" && <Jogos e={e} grupo={tabs.length > 1 ? (tab ?? null) : null} clube={clube} clubes={clubes} />}
       {aba === "mata" && <MataMata e={e} clube={clube} clubes={clubes} />}
     </section>
   );
@@ -313,7 +360,13 @@ function Classificacao({ e, nome, linhas, clube, clubes, forma }: { e: EstadoCom
   );
 }
 
-function Jogos({ e, grupo, clube, clubes }: { e: EstadoCompeticao; grupo: string | null; clube: number; clubes: Map<number, Clube> }) {
+/** Rótulo curto do botão de grupo ("A", "Geral", "Segunda fase · A"). */
+function rotuloTabela(nome: string, total: number) {
+  const curto = nome.replace(/Grupo /g, "");
+  return total > 20 ? curto.replace(/^.* · /, "") : curto;
+}
+
+function Jogos({ e, grupo, clube, clubes }: { e: EstadoCompeticao; grupo: { nome: string; linhas: Linha[] } | null; clube: number; clubes: Map<number, Clube> }) {
   const rodadas = useMemo(() => [...new Set(e.jogos.map((g) => g.rodada))].sort((a, b) => a - b), [e]);
   const inicial = useMemo(() => {
     const meu = e.jogos.filter((g) => !e.placares[g.i] && (g.casa === clube || g.fora === clube)).sort((a, b) => a.data - b.data)[0];
@@ -323,8 +376,10 @@ function Jogos({ e, grupo, clube, clubes }: { e: EstadoCompeticao; grupo: string
   const [k, setK] = useState(Math.max(0, inicial));
   const r = rodadas[k];
   const daRodada = e.jogos.filter((g) => g.rodada === r);
-  const deGrupo = daRodada.some((g) => grupoDe(g.fase));
-  const lista = (grupo && deGrupo ? daRodada.filter((g) => grupoDe(g.fase) === grupo) : daRodada).sort((a, b) => Number(b.casa === clube || b.fora === clube) - Number(a.casa === clube || a.fora === clube));
+  // rodada de pontos: mostra só os jogos dos clubes do grupo escolhido
+  const times = grupo ? new Set(grupo.linhas.map((l) => l.clube)) : null;
+  const deGrupo = !!times && daRodada.every((g) => !g.chave) && daRodada.some((g) => times.has(g.casa));
+  const lista = (deGrupo ? daRodada.filter((g) => times!.has(g.casa) || times!.has(g.fora)) : daRodada).sort((a, b) => Number(b.casa === clube || b.fora === clube) - Number(a.casa === clube || a.fora === clube));
   const titulo = daRodada[0] ? semGrupo(daRodada[0].fase) : "";
 
   if (!rodadas.length) return <p className="p-6 text-center text-sm font-bold opacity-70">Ainda não há jogos marcados.</p>;
@@ -338,7 +393,7 @@ function Jogos({ e, grupo, clube, clubes }: { e: EstadoCompeticao; grupo: string
           <p className="t-heading truncate">{titulo}</p>
           <p className="text-xs font-bold opacity-60">
             {daRodada[0] && dataCurta(daRodada[0].data)}
-            {grupo && deGrupo ? ` · ${grupo}` : ""}
+            {grupo && deGrupo && !/Geral|fase$/.test(grupo.nome) ? ` · ${grupo.nome.replace(/^.* · /, "")}` : ""}
           </p>
         </div>
         <button type="button" aria-label="Próxima rodada" disabled={k === rodadas.length - 1} onClick={() => setK(k + 1)} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-white disabled:opacity-30">

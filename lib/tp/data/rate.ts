@@ -25,8 +25,9 @@ export const NOME_POSICAO: Record<Posicao, string> = {
 };
 
 /** Nota média de um titular por divisão, e a reputação média dos clubes dela. */
-const NIVEL: Record<string, number> = { "br-a": 72, "br-b": 64, "br-c": 58, "br-d": 52 };
-const REP_MEDIA: Record<string, number> = { "br-a": 75, "br-b": 49, "br-c": 36, "br-d": 22 };
+// br-e: clubes só de estadual; sa: estrangeiros das copas sul-americanas (a reputação faz o resto)
+const NIVEL: Record<string, number> = { "br-a": 72, "br-b": 64, "br-c": 58, "br-d": 52, "br-e": 47, sa: 62 };
+const REP_MEDIA: Record<string, number> = { "br-a": 75, "br-b": 49, "br-c": 36, "br-d": 22, "br-e": 14, sa: 55 };
 
 function hash32(texto: string): number {
   let h = 0x811c9dc5;
