@@ -1,0 +1,2476 @@
+{
+ "res": {
+  "pt": {
+   "Bataguassu Futebol Clube": {
+    "qid": null,
+    "titulo": "Bataguassu Futebol Clube",
+    "falta": true
+   },
+   "Associação Atlética Ponte Preta": {
+    "qid": "Q219120",
+    "titulo": "Associação Atlética Ponte Preta",
+    "falta": false
+   },
+   "Associação Portuguesa de Desportos": {
+    "qid": "Q204675",
+    "titulo": "Associação Portuguesa de Desportos",
+    "falta": false
+   },
+   "Bangu Atlético Clube": {
+    "qid": "Q788363",
+    "titulo": "Bangu Atlético Clube",
+    "falta": false
+   },
+   "Avaí Futebol Clube": {
+    "qid": "Q374069",
+    "titulo": "Avaí Futebol Clube",
+    "falta": false
+   },
+   "Associação Atlética Anapolina": {
+    "qid": "Q2662962",
+    "titulo": "Associação Atlética Anapolina",
+    "falta": false
+   },
+   "Anápolis Futebol Clube": {
+    "qid": "Q2857911",
+    "titulo": "Anápolis Futebol Clube",
+    "falta": false
+   },
+   "América Futebol Clube (Belo Horizonte)": {
+    "qid": "Q338285",
+    "titulo": "América Futebol Clube (Belo Horizonte)",
+    "falta": false
+   },
+   "América Futebol Clube (Rio Grande do Norte)": {
+    "qid": "Q482262",
+    "titulo": "América Futebol Clube (Rio Grande do Norte)",
+    "falta": false
+   },
+   "Baré Esporte Clube": {
+    "qid": "Q2077051",
+    "titulo": "Baré Esporte Clube",
+    "falta": false
+   },
+   "Associação Atlética Portuguesa (Rio de Janeiro)": {
+    "qid": "Q2341011",
+    "titulo": "Associação Atlética Portuguesa (Rio de Janeiro)",
+    "falta": false
+   },
+   "Boavista Sport Club": {
+    "qid": "Q2656570",
+    "titulo": "Boavista Sport Club",
+    "falta": false
+   },
+   "Atlético Clube Goianiense": {
+    "qid": "Q198034",
+    "titulo": "Atlético Clube Goianiense",
+    "falta": false
+   },
+   "Associação Esportiva Velo Clube Rioclarense": {
+    "qid": "Q4810256",
+    "titulo": "Associação Esportiva Velo Clube Rioclarense",
+    "falta": false
+   },
+   "Associação Chapecoense de Futebol": {
+    "qid": "Q2536715",
+    "titulo": "Associação Chapecoense de Futebol",
+    "falta": false
+   },
+   "Associação Olímpica de Itabaiana": {
+    "qid": "Q2868258",
+    "titulo": "Associação Olímpica de Itabaiana",
+    "falta": false
+   },
+   "Associação Desportiva Confiança": {
+    "qid": "Q739701",
+    "titulo": "Associação Desportiva Confiança",
+    "falta": false
+   },
+   "Alagoinhas Atlético Clube": {
+    "qid": "Q2067179",
+    "titulo": "Alagoinhas Atlético Clube",
+    "falta": false
+   },
+   "Associação Esportiva Jataiense": {
+    "qid": "Q259595",
+    "titulo": "Associação Esportiva Jataiense",
+    "falta": false
+   },
+   "Associação Desportiva Jequié": {
+    "qid": "Q16494898",
+    "titulo": "Associação Desportiva Jequié",
+    "falta": false
+   },
+   "Associação Desportiva Bahia de Feira": {
+    "qid": "Q3277738",
+    "titulo": "Associação Desportiva Bahia de Feira",
+    "falta": false
+   },
+   "Atlético Roraima Clube": {
+    "qid": "Q2425710",
+    "titulo": "Atlético Roraima Clube",
+    "falta": false
+   },
+   "Associação Atlética Guarany": {
+    "qid": "Q4810205",
+    "titulo": "Associação Atlética Guarany",
+    "falta": false
+   },
+   "Atlético Rio Negro Clube (Roraima)": {
+    "qid": "Q4817003",
+    "titulo": "Atlético Rio Negro Clube (Roraima)",
+    "falta": false
+   },
+   "Associação Cultural e Desportiva Potiguar": {
+    "qid": "Q2565717",
+    "titulo": "Associação Cultural e Desportiva Potiguar",
+    "falta": false
+   },
+   "Associação Cultural Esporte Clube Baraúnas": {
+    "qid": "Q2338150",
+    "titulo": "Associação Cultural Esporte Clube Baraúnas",
+    "falta": false
+   },
+   "4 de Julho Esporte Clube": {
+    "qid": "Q2816968",
+    "titulo": "4 de Julho Esporte Clube",
+    "falta": false
+   },
+   "Atlético Cajazeirense de Desportos": {
+    "qid": "Q4816960",
+    "titulo": "Atlético Cajazeirense de Desportos",
+    "falta": false
+   },
+   "Atlético Progresso Clube": {
+    "qid": "Q4817000",
+    "titulo": "Atlético Progresso Clube",
+    "falta": false
+   },
+   "Associação Atlética Aparecidense": {
+    "qid": "Q2337706",
+    "titulo": "Associação Atlética Aparecidense",
+    "falta": false
+   },
+   "Associação Atlética Maguary": {
+    "qid": "Q16494805",
+    "titulo": "Associação Atlética Maguary",
+    "falta": false
+   },
+   "América Futebol Clube (Sergipe)": {
+    "qid": "Q4749633",
+    "titulo": "América Futebol Clube (Sergipe)",
+    "falta": false
+   },
+   "América Futebol Clube (Propriá)": {
+    "qid": "Q4749633",
+    "titulo": "América Futebol Clube (Sergipe)",
+    "falta": false
+   },
+   "Aquidauanense Futebol Clube": {
+    "qid": "Q3057952",
+    "titulo": "Aquidauanense Futebol Clube",
+    "falta": false
+   },
+   "Associação Acadêmica e Desportiva Vitória das Tabocas": {
+    "qid": "Q4810192",
+    "titulo": "Associação Acadêmica e Desportiva Vitória das Tabocas",
+    "falta": false
+   },
+   "Associação Desportiva Atlético Gloriense": {
+    "qid": "Q16494884",
+    "titulo": "Associação Desportiva Atlético Gloriense",
+    "falta": false
+   },
+   "Athletic Club (Minas Gerais)": {
+    "qid": "Q9636189",
+    "titulo": "Athletic Club (Minas Gerais)",
+    "falta": false
+   },
+   "Associação Desportiva Iguatu": {
+    "qid": "Q9634103",
+    "titulo": "Associação Desportiva Iguatu",
+    "falta": false
+   },
+   "Barra Futebol Clube (Santa Catarina)": {
+    "qid": "Q16496883",
+    "titulo": "Barra Futebol Clube (Santa Catarina)",
+    "falta": false
+   },
+   "ABC Futebol Clube": {
+    "qid": "Q287129",
+    "titulo": "ABC Futebol Clube",
+    "falta": false
+   },
+   "Associação Atlética de Altos": {
+    "qid": "Q23465149",
+    "titulo": "Associação Atlética de Altos",
+    "falta": false
+   },
+   "Barcelona Futebol Clube (Rondônia)": {
+    "qid": "Q30939011",
+    "titulo": "Barcelona Futebol Clube (Rondônia)",
+    "falta": false
+   },
+   "Agro Esporte Clube": {
+    "qid": "Q48867267",
+    "titulo": "Agro Esporte Clube",
+    "falta": false
+   },
+   "Associação Beneficente e Esportiva Catalana e Ouvidorense": {
+    "qid": "Q48867267",
+    "titulo": "Agro Esporte Clube",
+    "falta": false
+   },
+   "Betim Futebol": {
+    "qid": "Q65165267",
+    "titulo": "Betim Futebol",
+    "falta": false
+   },
+   "Azuriz Futebol Clube": {
+    "qid": "Q65162331",
+    "titulo": "Azuriz Futebol Clube",
+    "falta": false
+   },
+   "Associação Atlética Oeirense": {
+    "qid": "Q86726433",
+    "titulo": "Associação Atlética Oeirense",
+    "falta": false
+   },
+   "Amazonas Futebol Clube": {
+    "qid": "Q86729529",
+    "titulo": "Amazonas Futebol Clube",
+    "falta": false
+   },
+   "Feira Forte Club SAF": {
+    "qid": null,
+    "titulo": "Feira Forte Club SAF",
+    "falta": false
+   },
+   "Barcelona Futebol Clube": {
+    "qid": null,
+    "titulo": "Feira Forte Club SAF",
+    "falta": false
+   },
+   "Amazônia Independente Futebol Clube": {
+    "qid": "Q108750427",
+    "titulo": "Amazônia Independente Futebol Clube",
+    "falta": false
+   },
+   "Associação Desportiva Jaboatão dos Guararapes": {
+    "qid": "Q114367469",
+    "titulo": "Associação Desportiva Jaboatão dos Guararapes",
+    "falta": false
+   },
+   "Associação Desportiva Aracaju": {
+    "qid": "Q132680349",
+    "titulo": "Associação Desportiva Aracaju",
+    "falta": false
+   },
+   "Clube de Regatas do Flamengo": {
+    "qid": "Q17479",
+    "titulo": "Clube de Regatas do Flamengo",
+    "falta": false
+   },
+   "Cruzeiro Esporte Clube": {
+    "qid": "Q188277",
+    "titulo": "Cruzeiro Esporte Clube",
+    "falta": false
+   },
+   "Club de Regatas Vasco da Gama": {
+    "qid": "Q5014111",
+    "titulo": "Club de Regatas Vasco da Gama",
+    "falta": false
+   },
+   "Clube Atlético Mineiro": {
+    "qid": "Q270995",
+    "titulo": "Clube Atlético Mineiro",
+    "falta": false
+   },
+   "Club Athletico Paranaense": {
+    "qid": "Q506832",
+    "titulo": "Club Athletico Paranaense",
+    "falta": false
+   },
+   "Coritiba Foot Ball Club": {
+    "qid": "Q478317",
+    "titulo": "Coritiba Foot Ball Club",
+    "falta": false
+   },
+   "Esporte Clube Bahia": {
+    "qid": "Q198032",
+    "titulo": "Esporte Clube Bahia",
+    "falta": false
+   },
+   "Botafogo de Futebol e Regatas": {
+    "qid": "Q80958",
+    "titulo": "Botafogo de Futebol e Regatas",
+    "falta": false
+   },
+   "Clube Náutico Capibaribe": {
+    "qid": "Q73971",
+    "titulo": "Clube Náutico Capibaribe",
+    "falta": false
+   },
+   "Ceará Sporting Club": {
+    "qid": "Q1052219",
+    "titulo": "Ceará Sporting Club",
+    "falta": false
+   },
+   "Brasiliense Futebol Clube": {
+    "qid": "Q522566",
+    "titulo": "Brasiliense Futebol Clube",
+    "falta": false
+   },
+   "Esporte Clube Juventude": {
+    "qid": "Q910453",
+    "titulo": "Esporte Clube Juventude",
+    "falta": false
+   },
+   "Criciúma Esporte Clube": {
+    "qid": "Q598834",
+    "titulo": "Criciúma Esporte Clube",
+    "falta": false
+   },
+   "Club Sportivo Sergipe": {
+    "qid": "Q2280399",
+    "titulo": "Club Sportivo Sergipe",
+    "falta": false
+   },
+   "Clube do Remo": {
+    "qid": "Q2552872",
+    "titulo": "Clube do Remo",
+    "falta": false
+   },
+   "Botafogo Futebol Clube (Ribeirão Preto)": {
+    "qid": "Q2332493",
+    "titulo": "Botafogo Futebol Clube (Ribeirão Preto)",
+    "falta": false
+   },
+   "Esporte Clube Novo Hamburgo": {
+    "qid": "Q762353",
+    "titulo": "Esporte Clube Novo Hamburgo",
+    "falta": false
+   },
+   "Esporte Clube Avenida": {
+    "qid": "Q5399077",
+    "titulo": "Esporte Clube Avenida",
+    "falta": false
+   },
+   "Inter de Santa Maria": {
+    "qid": "Q4381286",
+    "titulo": "Inter de Santa Maria",
+    "falta": false
+   },
+   "Esporte Clube Internacional": {
+    "qid": "Q4381286",
+    "titulo": "Inter de Santa Maria",
+    "falta": false
+   },
+   "Esporte Clube Noroeste": {
+    "qid": "Q2627402",
+    "titulo": "Esporte Clube Noroeste",
+    "falta": false
+   },
+   "Capivariano Futebol Clube": {
+    "qid": "Q5036028",
+    "titulo": "Capivariano Futebol Clube",
+    "falta": false
+   },
+   "Clube Náutico Marcílio Dias": {
+    "qid": "Q2980357",
+    "titulo": "Clube Náutico Marcílio Dias",
+    "falta": false
+   },
+   "Clube Atlético Carlos Renaux": {
+    "qid": "Q2980317",
+    "titulo": "Clube Atlético Carlos Renaux",
+    "falta": false
+   },
+   "Clube Recreativo e Atlético Catalano": {
+    "qid": "Q2663386",
+    "titulo": "Clube Recreativo e Atlético Catalano",
+    "falta": false
+   },
+   "Esporte Clube Democrata": {
+    "qid": "Q2667613",
+    "titulo": "Esporte Clube Democrata",
+    "falta": false
+   },
+   "Brusque Futebol Clube": {
+    "qid": "Q2663005",
+    "titulo": "Brusque Futebol Clube",
+    "falta": false
+   },
+   "Camboriú Futebol Clube": {
+    "qid": "Q5025221",
+    "titulo": "Camboriú Futebol Clube",
+    "falta": false
+   },
+   "Concórdia Atlético Clube": {
+    "qid": "Q2992229",
+    "titulo": "Concórdia Atlético Clube",
+    "falta": false
+   },
+   "Esporte Clube Jacuipense": {
+    "qid": "Q5399102",
+    "titulo": "Esporte Clube Jacuipense",
+    "falta": false
+   },
+   "Cianorte Futebol Clube": {
+    "qid": "Q617367",
+    "titulo": "Cianorte Futebol Clube",
+    "falta": false
+   },
+   "Botafogo Futebol Clube (João Pessoa)": {
+    "qid": "Q2911646",
+    "titulo": "Botafogo Futebol Clube (João Pessoa)",
+    "falta": false
+   },
+   "Coxim Atlético Clube": {
+    "qid": "Q3001882",
+    "titulo": "Coxim Atlético Clube",
+    "falta": false
+   },
+   "Corumbaense Futebol Clube": {
+    "qid": "Q2998149",
+    "titulo": "Corumbaense Futebol Clube",
+    "falta": false
+   },
+   "Campinense Clube": {
+    "qid": "Q1031192",
+    "titulo": "Campinense Clube",
+    "falta": false
+   },
+   "Confiança Esporte Clube": {
+    "qid": "Q5160062",
+    "titulo": "Confiança Esporte Clube",
+    "falta": false
+   },
+   "Castanhal Esporte Clube": {
+    "qid": "Q5049599",
+    "titulo": "Castanhal Esporte Clube",
+    "falta": false
+   },
+   "Bragantino Clube do Pará": {
+    "qid": "Q4955379",
+    "titulo": "Bragantino Clube do Pará",
+    "falta": false
+   },
+   "Costa Rica Esporte Clube": {
+    "qid": "Q2998372",
+    "titulo": "Costa Rica Esporte Clube",
+    "falta": false
+   },
+   "Dorense Futebol Clube": {
+    "qid": "Q10268392",
+    "titulo": "Dorense Futebol Clube",
+    "falta": false
+   },
+   "Clube Esportivo Naviraiense": {
+    "qid": "Q2421932",
+    "titulo": "Clube Esportivo Naviraiense",
+    "falta": false
+   },
+   "Cametá Sport Club": {
+    "qid": "Q4211529",
+    "titulo": "Cametá Sport Club",
+    "falta": false
+   },
+   "Clube Andraus Brasil": {
+    "qid": "Q18470781",
+    "titulo": "Clube Andraus Brasil",
+    "falta": false
+   },
+   "Centro Esportivo Força e Luz": {
+    "qid": "Q18483826",
+    "titulo": "Centro Esportivo Força e Luz",
+    "falta": false
+   },
+   "Dourados Atlético Clube": {
+    "qid": "Q106325801",
+    "titulo": "Dourados Atlético Clube",
+    "falta": false
+   },
+   "Capitão Poço Esporte Clube": {
+    "qid": "Q108305484",
+    "titulo": "Capitão Poço Esporte Clube",
+    "falta": false
+   },
+   "Centro de Formação de Atletas do Tirol": {
+    "qid": "Q109876427",
+    "titulo": "Centro de Formação de Atletas do Tirol",
+    "falta": false
+   },
+   "Centro de Formação de Atletas Tirol": {
+    "qid": "Q109876427",
+    "titulo": "Centro de Formação de Atletas do Tirol",
+    "falta": false
+   },
+   "Centro Oeste Futebol Clube": {
+    "qid": "Q114045942",
+    "titulo": "Centro Oeste Futebol Clube",
+    "falta": false
+   },
+   "Clube Laguna SAF": {
+    "qid": "Q115841261",
+    "titulo": "Clube Laguna SAF",
+    "falta": false
+   },
+   "Clube Atlético Piauiense": {
+    "qid": "Q131743681",
+    "titulo": "Clube Atlético Piauiense",
+    "falta": false
+   },
+   "Decisão Goiana Futebol Clube": {
+    "qid": "Q10372660",
+    "titulo": "Decisão Goiana Futebol Clube",
+    "falta": false
+   },
+   "Humaitá Futebol Clube": {
+    "qid": null,
+    "titulo": "Humaitá Futebol Clube",
+    "falta": true
+   },
+   "Galícia Esporte Clube": {
+    "qid": "Q3050412",
+    "titulo": "Galícia Esporte Clube",
+    "falta": false
+   },
+   "Fortaleza Esporte Clube": {
+    "qid": "Q188841",
+    "titulo": "Fortaleza Esporte Clube",
+    "falta": false
+   },
+   "Guarani Futebol Clube": {
+    "qid": "Q1133475",
+    "titulo": "Guarani Futebol Clube",
+    "falta": false
+   },
+   "Grêmio Foot-Ball Porto Alegrense": {
+    "qid": "Q221695",
+    "titulo": "Grêmio Foot-Ball Porto Alegrense",
+    "falta": false
+   },
+   "Esporte Clube Vitória": {
+    "qid": "Q274465",
+    "titulo": "Esporte Clube Vitória",
+    "falta": false
+   },
+   "Goiás Esporte Clube": {
+    "qid": "Q816779",
+    "titulo": "Goiás Esporte Clube",
+    "falta": false
+   },
+   "Figueirense Futebol Clube": {
+    "qid": "Q218334",
+    "titulo": "Figueirense Futebol Clube",
+    "falta": false
+   },
+   "Madureira Esporte Clube": {
+    "qid": "Q1581586",
+    "titulo": "Madureira Esporte Clube",
+    "falta": false
+   },
+   "Ji-Paraná Futebol Clube": {
+    "qid": "Q4381268",
+    "titulo": "Ji-Paraná Futebol Clube",
+    "falta": false
+   },
+   "Londrina Esporte Clube": {
+    "qid": "Q1633430",
+    "titulo": "Londrina Esporte Clube",
+    "falta": false
+   },
+   "Esporte Clube São José": {
+    "qid": "Q2508225",
+    "titulo": "Esporte Clube São José",
+    "falta": false
+   },
+   "Guarany Futebol Clube": {
+    "qid": "Q1976519",
+    "titulo": "Guarany Futebol Clube",
+    "falta": false
+   },
+   "Esporte Clube São Luiz": {
+    "qid": "Q5399137",
+    "titulo": "Esporte Clube São Luiz",
+    "falta": false
+   },
+   "Esporte Clube Primavera": {
+    "qid": "Q5399130",
+    "titulo": "Esporte Clube Primavera",
+    "falta": false
+   },
+   "Joinville Esporte Clube": {
+    "qid": "Q2035444",
+    "titulo": "Joinville Esporte Clube",
+    "falta": false
+   },
+   "Fluminense Football Club": {
+    "qid": "Q80987",
+    "titulo": "Fluminense Football Club",
+    "falta": false
+   },
+   "Ferroviário Atlético Clube (Ceará)": {
+    "qid": "Q2667793",
+    "titulo": "Ferroviário Atlético Clube (Ceará)",
+    "falta": false
+   },
+   "Ferroviário Atlético Clube (Fortaleza)": {
+    "qid": "Q2667793",
+    "titulo": "Ferroviário Atlético Clube (Ceará)",
+    "falta": false
+   },
+   "Maranguape Futebol Clube": {
+    "qid": "Q3287445",
+    "titulo": "Maranguape Futebol Clube",
+    "falta": false
+   },
+   "Esporte Clube Águia Negra": {
+    "qid": "Q3058519",
+    "titulo": "Esporte Clube Águia Negra",
+    "falta": false
+   },
+   "Maranhão Atlético Clube": {
+    "qid": "Q3287448",
+    "titulo": "Maranhão Atlético Clube",
+    "falta": false
+   },
+   "Goiatuba Esporte Clube": {
+    "qid": "Q3109914",
+    "titulo": "Goiatuba Esporte Clube",
+    "falta": false
+   },
+   "Luverdense Esporte Clube": {
+    "qid": "Q1029032",
+    "titulo": "Luverdense Esporte Clube",
+    "falta": false
+   },
+   "Maracanã Esporte Clube": {
+    "qid": "Q6754558",
+    "titulo": "Maracanã Esporte Clube",
+    "falta": false
+   },
+   "Esporte Clube de Patos": {
+    "qid": "Q5399153",
+    "titulo": "Esporte Clube de Patos",
+    "falta": false
+   },
+   "Grêmio Atlético Sampaio": {
+    "qid": "Q5612793",
+    "titulo": "Grêmio Atlético Sampaio",
+    "falta": false
+   },
+   "Foz do Iguaçu Futebol Clube": {
+    "qid": "Q7208003",
+    "titulo": "Foz do Iguaçu Futebol Clube",
+    "falta": false
+   },
+   "Horizonte Futebol Clube": {
+    "qid": "Q5903612",
+    "titulo": "Horizonte Futebol Clube",
+    "falta": false
+   },
+   "Inhumas Esporte Clube": {
+    "qid": "Q10302224",
+    "titulo": "Inhumas Esporte Clube",
+    "falta": false
+   },
+   "Fluminense Esporte Clube": {
+    "qid": "Q10282979",
+    "titulo": "Fluminense Esporte Clube",
+    "falta": false
+   },
+   "Ivinhema Futebol Clube": {
+    "qid": "Q6099009",
+    "titulo": "Ivinhema Futebol Clube",
+    "falta": false
+   },
+   "Futebol Clube Cascavel": {
+    "qid": "Q5510503",
+    "titulo": "Futebol Clube Cascavel",
+    "falta": false
+   },
+   "Instituto de Administração de Projetos Educacionais Futebol Clube": {
+    "qid": "Q6041616",
+    "titulo": "Instituto de Administração de Projetos Educacionais Futebol Clube",
+    "falta": false
+   },
+   "Lagarto Futebol Clube": {
+    "qid": "Q6471925",
+    "titulo": "Lagarto Futebol Clube",
+    "falta": false
+   },
+   "Grêmio Novorizontino": {
+    "qid": "Q10292312",
+    "titulo": "Grêmio Novorizontino",
+    "falta": false
+   },
+   "Maringá Futebol Clube (2010)": {
+    "qid": "Q10372656",
+    "titulo": "Maringá Futebol Clube (2010)",
+    "falta": false
+   },
+   "Floresta Esporte Clube": {
+    "qid": "Q10282853",
+    "titulo": "Floresta Esporte Clube",
+    "falta": false
+   },
+   "Manaus Futebol Clube": {
+    "qid": "Q20059057",
+    "titulo": "Manaus Futebol Clube",
+    "falta": false
+   },
+   "Globo Futebol Clube": {
+    "qid": "Q18480811",
+    "titulo": "Globo Futebol Clube",
+    "falta": false
+   },
+   "Independente Futebol São Joseense": {
+    "qid": "Q28680247",
+    "titulo": "Independente Futebol São Joseense",
+    "falta": false
+   },
+   "Maricá Futebol Clube": {
+    "qid": "Q30932303",
+    "titulo": "Maricá Futebol Clube",
+    "falta": false
+   },
+   "Guaporé Futebol Clube": {
+    "qid": "Q65175102",
+    "titulo": "Guaporé Futebol Clube",
+    "falta": false
+   },
+   "ITZ Sport": {
+    "qid": "Q65160371",
+    "titulo": "ITZ Sport",
+    "falta": false
+   },
+   "Itacoatiara Futebol Clube": {
+    "qid": "Q106325481",
+    "titulo": "Itacoatiara Futebol Clube",
+    "falta": false
+   },
+   "Manauara Esporte Clube": {
+    "qid": "Q108686294",
+    "titulo": "Manauara Esporte Clube",
+    "falta": false
+   },
+   "Galo Maringá": {
+    "qid": "Q109003140",
+    "titulo": "Galo Maringá",
+    "falta": false
+   },
+   "Falcon Futebol Clube": {
+    "qid": "Q109376820",
+    "titulo": "Falcon Futebol Clube",
+    "falta": false
+   },
+   "Minas do Sul Esporte Clube": {
+    "qid": "Q114555490",
+    "titulo": "Minas do Sul Esporte Clube",
+    "falta": false
+   },
+   "Itabirito Futebol Clube": {
+    "qid": "Q114555490",
+    "titulo": "Minas do Sul Esporte Clube",
+    "falta": false
+   },
+   "Futebol Clube Pantanal": {
+    "qid": "Q123846733",
+    "titulo": "Futebol Clube Pantanal",
+    "falta": false
+   },
+   "Luminense Atlético Clube": {
+    "qid": "Q137371663",
+    "titulo": "Luminense Atlético Clube",
+    "falta": false
+   },
+   "Santos Futebol Clube (Amapá)": {
+    "qid": null,
+    "titulo": "Santos Futebol Clube (Amapá)",
+    "falta": true
+   },
+   "Santa Cruz Futebol Clube (Acre)": {
+    "qid": null,
+    "titulo": "Santa Cruz Futebol Clube (Acre)",
+    "falta": true
+   },
+   "Sport Club Corinthians Paulista": {
+    "qid": "Q35933",
+    "titulo": "Sport Club Corinthians Paulista",
+    "falta": false
+   },
+   "São Paulo Futebol Clube": {
+    "qid": "Q38568",
+    "titulo": "São Paulo Futebol Clube",
+    "falta": false
+   },
+   "Paysandu Sport Club": {
+    "qid": "Q1508285",
+    "titulo": "Paysandu Sport Club",
+    "falta": false
+   },
+   "Sociedade Esportiva Palmeiras": {
+    "qid": "Q80964",
+    "titulo": "Sociedade Esportiva Palmeiras",
+    "falta": false
+   },
+   "Sport Club Internacional": {
+    "qid": "Q80845",
+    "titulo": "Sport Club Internacional",
+    "falta": false
+   },
+   "Santos Futebol Clube": {
+    "qid": "Q80955",
+    "titulo": "Santos Futebol Clube",
+    "falta": false
+   },
+   "Santa Cruz Futebol Clube": {
+    "qid": "Q508440",
+    "titulo": "Santa Cruz Futebol Clube",
+    "falta": false
+   },
+   "Sociedade Esportiva e Recreativa Caxias do Sul": {
+    "qid": "Q1703589",
+    "titulo": "Sociedade Esportiva e Recreativa Caxias do Sul",
+    "falta": false
+   },
+   "Red Bull Bragantino": {
+    "qid": "Q541744",
+    "titulo": "Red Bull Bragantino",
+    "falta": false
+   },
+   "Sampaio Corrêa Futebol Clube": {
+    "qid": "Q2453706",
+    "titulo": "Sampaio Corrêa Futebol Clube",
+    "falta": false
+   },
+   "River Atlético Clube": {
+    "qid": "Q3458836",
+    "titulo": "River Atlético Clube",
+    "falta": false
+   },
+   "Operário Futebol Clube": {
+    "qid": "Q671621",
+    "titulo": "Operário Futebol Clube",
+    "falta": false
+   },
+   "Nova Iguaçu Futebol Clube": {
+    "qid": "Q3345324",
+    "titulo": "Nova Iguaçu Futebol Clube",
+    "falta": false
+   },
+   "Mirassol Futebol Clube": {
+    "qid": "Q2622870",
+    "titulo": "Mirassol Futebol Clube",
+    "falta": false
+   },
+   "São Bernardo Futebol Clube": {
+    "qid": "Q557103",
+    "titulo": "São Bernardo Futebol Clube",
+    "falta": false
+   },
+   "Sport Club do Recife": {
+    "qid": "Q219098",
+    "titulo": "Sport Club do Recife",
+    "falta": false
+   },
+   "Parnahyba Sport Club": {
+    "qid": "Q7139241",
+    "titulo": "Parnahyba Sport Club",
+    "falta": false
+   },
+   "Operário Ferroviário Esporte Clube": {
+    "qid": "Q2580083",
+    "titulo": "Operário Ferroviário Esporte Clube",
+    "falta": false
+   },
+   "Pouso Alegre Futebol Clube": {
+    "qid": "Q10352225",
+    "titulo": "Pouso Alegre Futebol Clube",
+    "falta": false
+   },
+   "Princesa do Solimões Esporte Clube": {
+    "qid": "Q3403436",
+    "titulo": "Princesa do Solimões Esporte Clube",
+    "falta": false
+   },
+   "Nacional Futebol Clube (Amazonas)": {
+    "qid": "Q513549",
+    "titulo": "Nacional Futebol Clube (Amazonas)",
+    "falta": false
+   },
+   "São Raimundo Esporte Clube (Amazonas)": {
+    "qid": "Q3509867",
+    "titulo": "São Raimundo Esporte Clube (Amazonas)",
+    "falta": false
+   },
+   "Quixadá Futebol Clube": {
+    "qid": "Q785141",
+    "titulo": "Quixadá Futebol Clube",
+    "falta": false
+   },
+   "Sociedade Esportiva União Cacoalense": {
+    "qid": "Q7551946",
+    "titulo": "Sociedade Esportiva União Cacoalense",
+    "falta": false
+   },
+   "Moto Club": {
+    "qid": "Q2663087",
+    "titulo": "Moto Club",
+    "falta": false
+   },
+   "Piauí Esporte Clube": {
+    "qid": "Q7190396",
+    "titulo": "Piauí Esporte Clube",
+    "falta": false
+   },
+   "River Esporte Clube": {
+    "qid": "Q7337402",
+    "titulo": "River Esporte Clube",
+    "falta": false
+   },
+   "Sociedade Imperatriz de Desportos": {
+    "qid": "Q3487445",
+    "titulo": "Sociedade Imperatriz de Desportos",
+    "falta": false
+   },
+   "Sport Club Genus de Porto Velho": {
+    "qid": "Q2067028",
+    "titulo": "Sport Club Genus de Porto Velho",
+    "falta": false
+   },
+   "Sousa Esporte Clube": {
+    "qid": "Q7565234",
+    "titulo": "Sousa Esporte Clube",
+    "falta": false
+   },
+   "Náutico Futebol Clube": {
+    "qid": "Q7071377",
+    "titulo": "Náutico Futebol Clube",
+    "falta": false
+   },
+   "Nacional Atlético Clube (Patos)": {
+    "qid": "Q6957259",
+    "titulo": "Nacional Atlético Clube (Patos)",
+    "falta": false
+   },
+   "Santa Rosa Esporte Clube": {
+    "qid": "Q7419885",
+    "titulo": "Santa Rosa Esporte Clube",
+    "falta": false
+   },
+   "Santa Cruz Futebol Clube (Natal)": {
+    "qid": "Q10367800",
+    "titulo": "Santa Cruz Futebol Clube (Natal)",
+    "falta": false
+   },
+   "São Francisco Futebol Clube (Santarém)": {
+    "qid": "Q10375664",
+    "titulo": "São Francisco Futebol Clube (Santarém)",
+    "falta": false
+   },
+   "Santa Catarina Clube": {
+    "qid": "Q10367756",
+    "titulo": "Santa Catarina Clube",
+    "falta": false
+   },
+   "Sampaio Corrêa Futebol e Esporte": {
+    "qid": "Q7410079",
+    "titulo": "Sampaio Corrêa Futebol e Esporte",
+    "falta": false
+   },
+   "Sociedade Desportiva Juazeirense": {
+    "qid": "Q9210971",
+    "titulo": "Sociedade Desportiva Juazeirense",
+    "falta": false
+   },
+   "Pombal Esporte Clube": {
+    "qid": "Q18477226",
+    "titulo": "Pombal Esporte Clube",
+    "falta": false
+   },
+   "Rondoniense Social Clube": {
+    "qid": "Q25430908",
+    "titulo": "Rondoniense Social Clube",
+    "falta": false
+   },
+   "Porto Velho Esporte Clube": {
+    "qid": "Q61002496",
+    "titulo": "Porto Velho Esporte Clube",
+    "falta": false
+   },
+   "Retrô Futebol Clube Brasil": {
+    "qid": "Q65164985",
+    "titulo": "Retrô Futebol Clube Brasil",
+    "falta": false
+   },
+   "Parintins Futebol Clube": {
+    "qid": "Q112873573",
+    "titulo": "Parintins Futebol Clube",
+    "falta": false
+   },
+   "Monsoon Futebol Clube": {
+    "qid": "Q113374573",
+    "titulo": "Monsoon Futebol Clube",
+    "falta": false
+   },
+   "Serra Branca Esporte Clube": {
+    "qid": "Q7477427",
+    "titulo": "Serra Branca Esporte Clube",
+    "falta": false
+   },
+   "North Esporte Clube": {
+    "qid": "Q114555493",
+    "titulo": "North Esporte Clube",
+    "falta": false
+   },
+   "Porto Sport Club": {
+    "qid": "Q128554051",
+    "titulo": "Porto Sport Club",
+    "falta": false
+   },
+   "Monte Roraima Futebol Clube": {
+    "qid": "Q130543705",
+    "titulo": "Monte Roraima Futebol Clube",
+    "falta": false
+   },
+   "Clube de Regatas Brasil": {
+    "qid": "Q1024264",
+    "titulo": "Clube de Regatas Brasil",
+    "falta": false
+   },
+   "Centro Sportivo Alagoano": {
+    "qid": "Q928885",
+    "titulo": "Centro Sportivo Alagoano",
+    "falta": false
+   },
+   "Sociedade Esportiva do Gama": {
+    "qid": "Q375697",
+    "titulo": "Sociedade Esportiva do Gama",
+    "falta": false
+   },
+   "America Football Club (Rio de Janeiro)": {
+    "qid": "Q463147",
+    "titulo": "America Football Club (Rio de Janeiro)",
+    "falta": false
+   },
+   "Associação Atlética Internacional (Limeira)": {
+    "qid": "Q286409",
+    "titulo": "Associação Atlética Internacional (Limeira)",
+    "falta": false
+   },
+   "Ituano Futebol Clube": {
+    "qid": "Q1675351",
+    "titulo": "Ituano Futebol Clube",
+    "falta": false
+   },
+   "Vila Nova Futebol Clube": {
+    "qid": "Q1513287",
+    "titulo": "Vila Nova Futebol Clube",
+    "falta": false
+   },
+   "Volta Redonda Futebol Clube": {
+    "qid": "Q2553450",
+    "titulo": "Volta Redonda Futebol Clube",
+    "falta": false
+   },
+   "Treze Futebol Clube": {
+    "qid": "Q1387757",
+    "titulo": "Treze Futebol Clube",
+    "falta": false
+   },
+   "Central Sport Club": {
+    "qid": "Q2506734",
+    "titulo": "Central Sport Club",
+    "falta": false
+   },
+   "Grêmio Esportivo Brasil": {
+    "qid": "Q1474977",
+    "titulo": "Grêmio Esportivo Brasil",
+    "falta": false
+   },
+   "Esporte Clube XV de Novembro (Piracicaba)": {
+    "qid": "Q2631312",
+    "titulo": "Esporte Clube XV de Novembro (Piracicaba)",
+    "falta": false
+   },
+   "Uberlândia Esporte Clube": {
+    "qid": "Q1857213",
+    "titulo": "Uberlândia Esporte Clube",
+    "falta": false
+   },
+   "Tuna Luso Brasileira": {
+    "qid": "Q3174125",
+    "titulo": "Tuna Luso Brasileira",
+    "falta": false
+   },
+   "Agremiação Sportiva Arapiraquense": {
+    "qid": "Q2306468",
+    "titulo": "Agremiação Sportiva Arapiraquense",
+    "falta": false
+   },
+   "Rio Branco Atlético Clube": {
+    "qid": "Q2508289",
+    "titulo": "Rio Branco Atlético Clube",
+    "falta": false
+   },
+   "União Recreativa dos Trabalhadores": {
+    "qid": "Q7896875",
+    "titulo": "União Recreativa dos Trabalhadores",
+    "falta": false
+   },
+   "Clube Sociedade Esportiva": {
+    "qid": "Q949546",
+    "titulo": "Clube Sociedade Esportiva",
+    "falta": false
+   },
+   "Independência Futebol Clube": {
+    "qid": "Q3150038",
+    "titulo": "Independência Futebol Clube",
+    "falta": false
+   },
+   "Tombense Futebol Clube": {
+    "qid": "Q1138634",
+    "titulo": "Tombense Futebol Clube",
+    "falta": false
+   },
+   "Trem Desportivo Clube": {
+    "qid": "Q2588630",
+    "titulo": "Trem Desportivo Clube",
+    "falta": false
+   },
+   "Oratório Recreativo Clube": {
+    "qid": "Q7099944",
+    "titulo": "Oratório Recreativo Clube",
+    "falta": false
+   },
+   "Vitória Futebol Clube (Brasil)": {
+    "qid": "Q1581559",
+    "titulo": "Vitória Futebol Clube (Brasil)",
+    "falta": false
+   },
+   "Araguaína Futebol e Regatas": {
+    "qid": "Q2621796",
+    "titulo": "Araguaína Futebol e Regatas",
+    "falta": false
+   },
+   "Tocantinópolis Esporte Clube": {
+    "qid": "Q7811956",
+    "titulo": "Tocantinópolis Esporte Clube",
+    "falta": false
+   },
+   "Futebol Clube Atlético Cearense": {
+    "qid": "Q2946174",
+    "titulo": "Futebol Clube Atlético Cearense",
+    "falta": false
+   },
+   "Ceilândia Esporte Clube": {
+    "qid": "Q612015",
+    "titulo": "Ceilândia Esporte Clube",
+    "falta": false
+   },
+   "Mixto Esporte Clube": {
+    "qid": "Q2552673",
+    "titulo": "Mixto Esporte Clube",
+    "falta": false
+   },
+   "Ypiranga Futebol Clube (Erechim)": {
+    "qid": "Q674632",
+    "titulo": "Ypiranga Futebol Clube (Erechim)",
+    "falta": false
+   },
+   "São Raimundo Esporte Clube (Roraima)": {
+    "qid": "Q3509866",
+    "titulo": "São Raimundo Esporte Clube (Roraima)",
+    "falta": false
+   },
+   "Cuiabá Esporte Clube": {
+    "qid": "Q2945011",
+    "titulo": "Cuiabá Esporte Clube",
+    "falta": false
+   },
+   "União Esporte Clube": {
+    "qid": "Q3551886",
+    "titulo": "União Esporte Clube",
+    "falta": false
+   },
+   "São Raimundo Esporte Clube (Pará)": {
+    "qid": "Q2622502",
+    "titulo": "São Raimundo Esporte Clube (Pará)",
+    "falta": false
+   },
+   "Associação Ferroviária de Esportes": {
+    "qid": "Q4810263",
+    "titulo": "Associação Ferroviária de Esportes",
+    "falta": false
+   },
+   "Águia de Marabá Futebol Clube": {
+    "qid": "Q2493830",
+    "titulo": "Águia de Marabá Futebol Clube",
+    "falta": false
+   },
+   "Capital Clube de Futebol": {
+    "qid": "Q2937395",
+    "titulo": "Capital Clube de Futebol",
+    "falta": false
+   },
+   "Clube Esportivo Operário Várzea-Grandense": {
+    "qid": "Q48855349",
+    "titulo": "Clube Esportivo Operário Várzea-Grandense",
+    "falta": false
+   },
+   "Real Noroeste Capixaba Futebol Clube": {
+    "qid": "Q7301009",
+    "titulo": "Real Noroeste Capixaba Futebol Clube",
+    "falta": false
+   },
+   "Galvez Esporte Clube": {
+    "qid": "Q10288157",
+    "titulo": "Galvez Esporte Clube",
+    "falta": false
+   },
+   "Esporte Clube Água Santa": {
+    "qid": "Q7011361",
+    "titulo": "Esporte Clube Água Santa",
+    "falta": false
+   },
+   "Sport Clube Humaitá": {
+    "qid": "Q25426917",
+    "titulo": "Sport Clube Humaitá",
+    "falta": false
+   },
+   "Blumenau Esporte Clube": {
+    "qid": "Q2907374",
+    "titulo": "Blumenau Esporte Clube",
+    "falta": false
+   },
+   "Tuntum Esporte Clube": {
+    "qid": "Q108865129",
+    "titulo": "Tuntum Esporte Clube",
+    "falta": false
+   },
+   "Primavera Atlético Clube": {
+    "qid": "Q113519315",
+    "titulo": "Primavera Atlético Clube",
+    "falta": false
+   }
+  },
+  "en": {
+   "Botafogo FR": {
+    "qid": "Q80958",
+    "titulo": "Botafogo FR",
+    "falta": false
+   },
+   "CR Flamengo": {
+    "qid": "Q17479",
+    "titulo": "CR Flamengo",
+    "falta": false
+   },
+   "Boca Juniors": {
+    "qid": "Q170703",
+    "titulo": "Boca Juniors",
+    "falta": false
+   },
+   "Atlético Nacional": {
+    "qid": "Q332605",
+    "titulo": "Atlético Nacional",
+    "falta": false
+   },
+   "Argentinos Juniors": {
+    "qid": "Q220621",
+    "titulo": "Argentinos Juniors",
+    "falta": false
+   },
+   "Barcelona S.C.": {
+    "qid": "Q248782",
+    "titulo": "Barcelona S.C.",
+    "falta": false
+   },
+   "Associação Atlética Ponte Preta": {
+    "qid": "Q219120",
+    "titulo": "Associação Atlética Ponte Preta",
+    "falta": false
+   },
+   "América de Cali": {
+    "qid": "Q391987",
+    "titulo": "América de Cali",
+    "falta": false
+   },
+   "Associação Portuguesa de Desportos": {
+    "qid": "Q204675",
+    "titulo": "Associação Portuguesa de Desportos",
+    "falta": false
+   },
+   "Avaí FC": {
+    "qid": "Q374069",
+    "titulo": "Avaí FC",
+    "falta": false
+   },
+   "Associação Atlética Portuguesa (RJ)": {
+    "qid": "Q2341011",
+    "titulo": "Associação Atlética Portuguesa (RJ)",
+    "falta": false
+   },
+   "América Futebol Clube (MG)": {
+    "qid": "Q338285",
+    "titulo": "América Futebol Clube (MG)",
+    "falta": false
+   },
+   "América Futebol Clube (RN)": {
+    "qid": "Q482262",
+    "titulo": "América Futebol Clube (RN)",
+    "falta": false
+   },
+   "ABC Futebol Clube": {
+    "qid": "Q287129",
+    "titulo": "ABC Futebol Clube",
+    "falta": false
+   },
+   "Club Deportivo Macará": {
+    "qid": "Q249636",
+    "titulo": "Club Deportivo Macará",
+    "falta": false
+   },
+   "C.S.D. Macará": {
+    "qid": "Q249636",
+    "titulo": "Club Deportivo Macará",
+    "falta": false
+   },
+   "Atlético Junior": {
+    "qid": "Q332524",
+    "titulo": "Atlético Junior",
+    "falta": false
+   },
+   "Associação Desportiva Confiança": {
+    "qid": "Q739701",
+    "titulo": "Associação Desportiva Confiança",
+    "falta": false
+   },
+   "Atlético Clube Goianiense": {
+    "qid": "Q198034",
+    "titulo": "Atlético Clube Goianiense",
+    "falta": false
+   },
+   "Alianza Atlético": {
+    "qid": "Q509510",
+    "titulo": "Alianza Atlético",
+    "falta": false
+   },
+   "Atlético Bucaramanga": {
+    "qid": "Q757418",
+    "titulo": "Atlético Bucaramanga",
+    "falta": false
+   },
+   "Cobresal": {
+    "qid": "Q642669",
+    "titulo": "Cobresal",
+    "falta": false
+   },
+   "C.D. Cobresal": {
+    "qid": "Q642669",
+    "titulo": "Cobresal",
+    "falta": false
+   },
+   "Audax Italiano": {
+    "qid": "Q758689",
+    "titulo": "Audax Italiano",
+    "falta": false
+   },
+   "Associação Atlética Coruripe": {
+    "qid": "Q2868223",
+    "titulo": "Associação Atlética Coruripe",
+    "falta": false
+   },
+   "Boavista Sport Club": {
+    "qid": "Q2656570",
+    "titulo": "Boavista Sport Club",
+    "falta": false
+   },
+   "Agremiação Sportiva Arapiraquense": {
+    "qid": "Q2306468",
+    "titulo": "Agremiação Sportiva Arapiraquense",
+    "falta": false
+   },
+   "Botafogo Futebol Clube (PB)": {
+    "qid": "Q2911646",
+    "titulo": "Botafogo Futebol Clube (PB)",
+    "falta": false
+   },
+   "Barracas Central": {
+    "qid": "Q2469894",
+    "titulo": "Barracas Central",
+    "falta": false
+   },
+   "Associação Desportiva Ferroviária Vale do Rio Doce": {
+    "qid": "Q2735045",
+    "titulo": "Associação Desportiva Ferroviária Vale do Rio Doce",
+    "falta": false
+   },
+   "Associação Desportiva Vasco da Gama": {
+    "qid": "Q2868248",
+    "titulo": "Associação Desportiva Vasco da Gama",
+    "falta": false
+   },
+   "C.A. Nacional Potosí": {
+    "qid": "Q676897",
+    "titulo": "C.A. Nacional Potosí",
+    "falta": false
+   },
+   "América Futebol Clube (Propriá)": {
+    "qid": "Q4749633",
+    "titulo": "América Futebol Clube (Propriá)",
+    "falta": false
+   },
+   "Baré Esporte Clube": {
+    "qid": "Q2077051",
+    "titulo": "Baré Esporte Clube",
+    "falta": false
+   },
+   "C.D. Universidad Católica (Ecuador)": {
+    "qid": "Q2308911",
+    "titulo": "C.D. Universidad Católica (Ecuador)",
+    "falta": false
+   },
+   "Araguaína Futebol e Regatas": {
+    "qid": "Q2621796",
+    "titulo": "Araguaína Futebol e Regatas",
+    "falta": false
+   },
+   "Boston River": {
+    "qid": "Q1022910",
+    "titulo": "Boston River",
+    "falta": false
+   },
+   "Associação Olímpica de Itabaiana": {
+    "qid": "Q2868258",
+    "titulo": "Associação Olímpica de Itabaiana",
+    "falta": false
+   },
+   "Anápolis Futebol Clube": {
+    "qid": "Q2857911",
+    "titulo": "Anápolis Futebol Clube",
+    "falta": false
+   },
+   "Alagoinhas Atlético Clube": {
+    "qid": "Q2067179",
+    "titulo": "Alagoinhas Atlético Clube",
+    "falta": false
+   },
+   "CE Operário Várzea-Grandense": {
+    "qid": "Q48855349",
+    "titulo": "CE Operário Várzea-Grandense",
+    "falta": false
+   },
+   "Bragantino Clube do Pará": {
+    "qid": "Q4955379",
+    "titulo": "Bragantino Clube do Pará",
+    "falta": false
+   },
+   "Associação Esportiva Velo Clube Rioclarense": {
+    "qid": "Q4810256",
+    "titulo": "Associação Esportiva Velo Clube Rioclarense",
+    "falta": false
+   },
+   "Associação Atlética de Altos": {
+    "qid": "Q23465149",
+    "titulo": "Associação Atlética de Altos",
+    "falta": false
+   },
+   "Academia Puerto Cabello": {
+    "qid": "Q17619991",
+    "titulo": "Academia Puerto Cabello",
+    "falta": false
+   },
+   "Barra Futebol Clube (SC)": {
+    "qid": "Q16496883",
+    "titulo": "Barra Futebol Clube (SC)",
+    "falta": false
+   },
+   "Athletic Club (MG)": {
+    "qid": "Q9636189",
+    "titulo": "Athletic Club (MG)",
+    "falta": false
+   },
+   "Azuriz Futebol Clube": {
+    "qid": "Q65162331",
+    "titulo": "Azuriz Futebol Clube",
+    "falta": false
+   },
+   "Amazonas Futebol Clube": {
+    "qid": "Q86729529",
+    "titulo": "Amazonas Futebol Clube",
+    "falta": false
+   },
+   "Betim Futebol": {
+    "qid": "Q65165267",
+    "titulo": "Betim Futebol",
+    "falta": false
+   },
+   "C.D. San Antonio Bulo Bulo": {
+    "qid": "Q123925120",
+    "titulo": "C.D. San Antonio Bulo Bulo",
+    "falta": false
+   },
+   "Associação Atlética Maguary": {
+    "qid": "Q16494805",
+    "titulo": "Associação Atlética Maguary",
+    "falta": false
+   },
+   "Cruzeiro EC": {
+    "qid": "Q188277",
+    "titulo": "Cruzeiro EC",
+    "falta": false
+   },
+   "Clube Atlético Mineiro": {
+    "qid": "Q270995",
+    "titulo": "Clube Atlético Mineiro",
+    "falta": false
+   },
+   "CR Vasco da Gama": {
+    "qid": "Q5014111",
+    "titulo": "CR Vasco da Gama",
+    "falta": false
+   },
+   "Esporte Clube Bahia": {
+    "qid": "Q198032",
+    "titulo": "Esporte Clube Bahia",
+    "falta": false
+   },
+   "Club Atlético River Plate": {
+    "qid": "Q15799",
+    "titulo": "Club Atlético River Plate",
+    "falta": false
+   },
+   "Club Atlético Lanús": {
+    "qid": "Q324589",
+    "titulo": "Club Atlético Lanús",
+    "falta": false
+   },
+   "Club Nacional de Football": {
+    "qid": "Q499616",
+    "titulo": "Club Nacional de Football",
+    "falta": false
+   },
+   "Alianza Lima": {
+    "qid": "Q572957",
+    "titulo": "Alianza Lima",
+    "falta": false
+   },
+   "Club Alianza Lima": {
+    "qid": "Q572957",
+    "titulo": "Alianza Lima",
+    "falta": false
+   },
+   "Club Universitario de Deportes": {
+    "qid": "Q19066",
+    "titulo": "Club Universitario de Deportes",
+    "falta": false
+   },
+   "Club Universidad de Chile": {
+    "qid": "Q737753",
+    "titulo": "Club Universidad de Chile",
+    "falta": false
+   },
+   "Club Deportivo Universidad Católica": {
+    "qid": "Q427446",
+    "titulo": "Club Deportivo Universidad Católica",
+    "falta": false
+   },
+   "Club Olimpia": {
+    "qid": "Q604589",
+    "titulo": "Club Olimpia",
+    "falta": false
+   },
+   "Cienciano": {
+    "qid": "Q602482",
+    "titulo": "Cienciano",
+    "falta": false
+   },
+   "Defensor Sporting": {
+    "qid": "Q844238",
+    "titulo": "Defensor Sporting",
+    "falta": false
+   },
+   "Clube de Regatas Brasil": {
+    "qid": "Q1024264",
+    "titulo": "Clube de Regatas Brasil",
+    "falta": false
+   },
+   "Ceará Sporting Club": {
+    "qid": "Q1052219",
+    "titulo": "Ceará Sporting Club",
+    "falta": false
+   },
+   "Cerro Porteño": {
+    "qid": "Q914086",
+    "titulo": "Cerro Porteño",
+    "falta": false
+   },
+   "Deportivo Cuenca": {
+    "qid": "Q248765",
+    "titulo": "Deportivo Cuenca",
+    "falta": false
+   },
+   "Club Atlético Tigre": {
+    "qid": "Q80886",
+    "titulo": "Club Atlético Tigre",
+    "falta": false
+   },
+   "Club Libertad": {
+    "qid": "Q848642",
+    "titulo": "Club Libertad",
+    "falta": false
+   },
+   "Club Guaraní": {
+    "qid": "Q605044",
+    "titulo": "Club Guaraní",
+    "falta": false
+   },
+   "Club Nacional": {
+    "qid": "Q603101",
+    "titulo": "Club Nacional",
+    "falta": false
+   },
+   "Club Bolívar": {
+    "qid": "Q128024",
+    "titulo": "Club Bolívar",
+    "falta": false
+   },
+   "Club Blooming": {
+    "qid": "Q94571",
+    "titulo": "Club Blooming",
+    "falta": false
+   },
+   "Centro Sportivo Alagoano": {
+    "qid": "Q928885",
+    "titulo": "Centro Sportivo Alagoano",
+    "falta": false
+   },
+   "Deportivo Táchira F.C.": {
+    "qid": "Q178378",
+    "titulo": "Deportivo Táchira F.C.",
+    "falta": false
+   },
+   "Caracas F.C.": {
+    "qid": "Q1130244",
+    "titulo": "Caracas F.C.",
+    "falta": false
+   },
+   "Club 2 de Mayo": {
+    "qid": "Q1926287",
+    "titulo": "Club 2 de Mayo",
+    "falta": false
+   },
+   "Club Atlético Platense": {
+    "qid": "Q151907",
+    "titulo": "Club Atlético Platense",
+    "falta": false
+   },
+   "Deportes Tolima": {
+    "qid": "Q332532",
+    "titulo": "Deportes Tolima",
+    "falta": false
+   },
+   "Coquimbo Unido": {
+    "qid": "Q2407595",
+    "titulo": "Coquimbo Unido",
+    "falta": false
+   },
+   "Club Deportivo Palestino": {
+    "qid": "Q719719",
+    "titulo": "Club Deportivo Palestino",
+    "falta": false
+   },
+   "Carabobo F.C.": {
+    "qid": "Q1035297",
+    "titulo": "Carabobo F.C.",
+    "falta": false
+   },
+   "Cianorte Futebol Clube": {
+    "qid": "Q617367",
+    "titulo": "Cianorte Futebol Clube",
+    "falta": false
+   },
+   "Deportivo Riestra": {
+    "qid": "Q4382304",
+    "titulo": "Deportivo Riestra",
+    "falta": false
+   },
+   "Ceilândia Esporte Clube": {
+    "qid": "Q612015",
+    "titulo": "Ceilândia Esporte Clube",
+    "falta": false
+   },
+   "Club Deportivo Guabirá": {
+    "qid": "Q128049",
+    "titulo": "Club Deportivo Guabirá",
+    "falta": false
+   },
+   "Club Independiente Petrolero": {
+    "qid": "Q2018250",
+    "titulo": "Club Independiente Petrolero",
+    "falta": false
+   },
+   "Deportivo La Guaira F.C.": {
+    "qid": "Q628860",
+    "titulo": "Deportivo La Guaira F.C.",
+    "falta": false
+   },
+   "Deportivo Garcilaso": {
+    "qid": "Q5136204",
+    "titulo": "Deportivo Garcilaso",
+    "falta": false
+   },
+   "Cusco FC": {
+    "qid": "Q602397",
+    "titulo": "Cusco FC",
+    "falta": false
+   },
+   "Club Always Ready": {
+    "qid": "Q1102942",
+    "titulo": "Club Always Ready",
+    "falta": false
+   },
+   "Cuiabá Esporte Clube": {
+    "qid": "Q2945011",
+    "titulo": "Cuiabá Esporte Clube",
+    "falta": false
+   },
+   "Castanhal Esporte Clube": {
+    "qid": "Q5049599",
+    "titulo": "Castanhal Esporte Clube",
+    "falta": false
+   },
+   "Clube Sociedade Esportiva": {
+    "qid": "Q949546",
+    "titulo": "Clube Sociedade Esportiva",
+    "falta": false
+   },
+   "Capital CF": {
+    "qid": "Q2937395",
+    "titulo": "Capital CF",
+    "falta": false
+   },
+   "Capital Futebol Clube": {
+    "qid": "Q25430861",
+    "titulo": "Capital Futebol Clube",
+    "falta": false
+   },
+   "Clube Laguna": {
+    "qid": "Q115841261",
+    "titulo": "Clube Laguna",
+    "falta": false
+   },
+   "Capixaba Sport Club": {
+    "qid": "Q10373823",
+    "titulo": "Capixaba Sport Club",
+    "falta": false
+   },
+   "Centro de Formação de Atletas Tirol": {
+    "qid": "Q109876427",
+    "titulo": "Centro de Formação de Atletas Tirol",
+    "falta": false
+   },
+   "Fluminense FC": {
+    "qid": "Q80987",
+    "titulo": "Fluminense FC",
+    "falta": false
+   },
+   "Fortaleza Esporte Clube": {
+    "qid": "Q188841",
+    "titulo": "Fortaleza Esporte Clube",
+    "falta": false
+   },
+   "Estudiantes de La Plata": {
+    "qid": "Q214940",
+    "titulo": "Estudiantes de La Plata",
+    "falta": false
+   },
+   "Guarani FC": {
+    "qid": "Q1133475",
+    "titulo": "Guarani FC",
+    "falta": false
+   },
+   "Figueirense FC": {
+    "qid": "Q218334",
+    "titulo": "Figueirense FC",
+    "falta": false
+   },
+   "Goiás Esporte Clube": {
+    "qid": "Q816779",
+    "titulo": "Goiás Esporte Clube",
+    "falta": false
+   },
+   "Esporte Clube Juventude": {
+    "qid": "Q910453",
+    "titulo": "Esporte Clube Juventude",
+    "falta": false
+   },
+   "FBC Melgar": {
+    "qid": "Q602542",
+    "titulo": "FBC Melgar",
+    "falta": false
+   },
+   "Independiente Medellín": {
+    "qid": "Q332527",
+    "titulo": "Independiente Medellín",
+    "falta": false
+   },
+   "Millonarios F.C.": {
+    "qid": "Q391984",
+    "titulo": "Millonarios F.C.",
+    "falta": false
+   },
+   "Madureira Esporte Clube": {
+    "qid": "Q1581586",
+    "titulo": "Madureira Esporte Clube",
+    "falta": false
+   },
+   "Joinville Esporte Clube": {
+    "qid": "Q2035444",
+    "titulo": "Joinville Esporte Clube",
+    "falta": false
+   },
+   "Londrina Esporte Clube": {
+    "qid": "Q1633430",
+    "titulo": "Londrina Esporte Clube",
+    "falta": false
+   },
+   "Independiente Santa Fe": {
+    "qid": "Q1424072",
+    "titulo": "Independiente Santa Fe",
+    "falta": false
+   },
+   "LDU Quito": {
+    "qid": "Q249643",
+    "titulo": "LDU Quito",
+    "falta": false
+   },
+   "Liverpool F.C. (Montevideo)": {
+    "qid": "Q1131189",
+    "titulo": "Liverpool F.C. (Montevideo)",
+    "falta": false
+   },
+   "Huachipato FC": {
+    "qid": "Q1023191",
+    "titulo": "Huachipato FC",
+    "falta": false
+   },
+   "Maranhão Atlético Clube": {
+    "qid": "Q3287448",
+    "titulo": "Maranhão Atlético Clube",
+    "falta": false
+   },
+   "Ji-Paraná Futebol Clube": {
+    "qid": "Q4381268",
+    "titulo": "Ji-Paraná Futebol Clube",
+    "falta": false
+   },
+   "Monagas S.C.": {
+    "qid": "Q1636856",
+    "titulo": "Monagas S.C.",
+    "falta": false
+   },
+   "Independiente Rivadavia": {
+    "qid": "Q2454482",
+    "titulo": "Independiente Rivadavia",
+    "falta": false
+   },
+   "Juventud de Las Piedras": {
+    "qid": "Q217644",
+    "titulo": "Juventud de Las Piedras",
+    "falta": false
+   },
+   "Independência Futebol Clube": {
+    "qid": "Q3150038",
+    "titulo": "Independência Futebol Clube",
+    "falta": false
+   },
+   "Guarany Futebol Clube": {
+    "qid": "Q1976519",
+    "titulo": "Guarany Futebol Clube",
+    "falta": false
+   },
+   "Mirassol Futebol Clube": {
+    "qid": "Q2622870",
+    "titulo": "Mirassol Futebol Clube",
+    "falta": false
+   },
+   "Esporte Clube São Luiz": {
+    "qid": "Q5399137",
+    "titulo": "Esporte Clube São Luiz",
+    "falta": false
+   },
+   "Mixto Esporte Clube": {
+    "qid": "Q2552673",
+    "titulo": "Mixto Esporte Clube",
+    "falta": false
+   },
+   "Grêmio FBPA": {
+    "qid": "Q221695",
+    "titulo": "Grêmio FBPA",
+    "falta": false
+   },
+   "Independiente del Valle": {
+    "qid": "Q249648",
+    "titulo": "Independiente del Valle",
+    "falta": false
+   },
+   "Independente Esporte Clube": {
+    "qid": "Q3150036",
+    "titulo": "Independente Esporte Clube",
+    "falta": false
+   },
+   "Ivinhema Futebol Clube": {
+    "qid": "Q6099009",
+    "titulo": "Ivinhema Futebol Clube",
+    "falta": false
+   },
+   "Instituto de Administração de Projetos Educacionais Futebol Clube": {
+    "qid": "Q6041616",
+    "titulo": "Instituto de Administração de Projetos Educacionais Futebol Clube",
+    "falta": false
+   },
+   "Esporte Clube Jacuipense": {
+    "qid": "Q5399102",
+    "titulo": "Esporte Clube Jacuipense",
+    "falta": false
+   },
+   "Grêmio Atlético Sampaio": {
+    "qid": "Q5612793",
+    "titulo": "Grêmio Atlético Sampaio",
+    "falta": false
+   },
+   "Esporte Clube Primavera": {
+    "qid": "Q5399130",
+    "titulo": "Esporte Clube Primavera",
+    "falta": false
+   },
+   "Lagarto Futebol Clube": {
+    "qid": "Q6471925",
+    "titulo": "Lagarto Futebol Clube",
+    "falta": false
+   },
+   "Maracanã Esporte Clube": {
+    "qid": "Q6754558",
+    "titulo": "Maracanã Esporte Clube",
+    "falta": false
+   },
+   "Galvez Esporte Clube": {
+    "qid": "Q10288157",
+    "titulo": "Galvez Esporte Clube",
+    "falta": false
+   },
+   "Maringá Futebol Clube": {
+    "qid": "Q10372656",
+    "titulo": "Maringá Futebol Clube",
+    "falta": false
+   },
+   "Metropolitanos F.C.": {
+    "qid": "Q6012105",
+    "titulo": "Metropolitanos F.C.",
+    "falta": false
+   },
+   "Grêmio Novorizontino": {
+    "qid": "Q10292312",
+    "titulo": "Grêmio Novorizontino",
+    "falta": false
+   },
+   "Manaus Futebol Clube": {
+    "qid": "Q20059057",
+    "titulo": "Manaus Futebol Clube",
+    "falta": false
+   },
+   "Fluminense Esporte Clube": {
+    "qid": "Q10282979",
+    "titulo": "Fluminense Esporte Clube",
+    "falta": false
+   },
+   "Esporte Clube Cruzeiro (Arapiraca)": {
+    "qid": "Q107565474",
+    "titulo": "Esporte Clube Cruzeiro (Arapiraca)",
+    "falta": false
+   },
+   "Libertad F.C. (Ecuador)": {
+    "qid": "Q105484053",
+    "titulo": "Libertad F.C. (Ecuador)",
+    "falta": false
+   },
+   "Manauara Esporte Clube": {
+    "qid": "Q108686294",
+    "titulo": "Manauara Esporte Clube",
+    "falta": false
+   },
+   "Guaporé Futebol Clube": {
+    "qid": "Q65175102",
+    "titulo": "Guaporé Futebol Clube",
+    "falta": false
+   },
+   "Monte Roraima Futebol Clube": {
+    "qid": "Q130543705",
+    "titulo": "Monte Roraima Futebol Clube",
+    "falta": false
+   },
+   "Futebol Clube Pantanal": {
+    "qid": "Q123846733",
+    "titulo": "Futebol Clube Pantanal",
+    "falta": false
+   },
+   "Forte Futebol Clube": {
+    "qid": "Q10372701",
+    "titulo": "Forte Futebol Clube",
+    "falta": false
+   },
+   "SC Corinthians Paulista": {
+    "qid": "Q35933",
+    "titulo": "SC Corinthians Paulista",
+    "falta": false
+   },
+   "SE Palmeiras": {
+    "qid": "Q80964",
+    "titulo": "SE Palmeiras",
+    "falta": false
+   },
+   "Santos FC": {
+    "qid": "Q80955",
+    "titulo": "Santos FC",
+    "falta": false
+   },
+   "São Paulo FC": {
+    "qid": "Q38568",
+    "titulo": "São Paulo FC",
+    "falta": false
+   },
+   "Peñarol": {
+    "qid": "Q16320",
+    "titulo": "Peñarol",
+    "falta": false
+   },
+   "Santa Cruz Futebol Clube": {
+    "qid": "Q508440",
+    "titulo": "Santa Cruz Futebol Clube",
+    "falta": false
+   },
+   "Sport Club do Recife": {
+    "qid": "Q219098",
+    "titulo": "Sport Club do Recife",
+    "falta": false
+   },
+   "San Lorenzo de Almagro": {
+    "qid": "Q218282",
+    "titulo": "San Lorenzo de Almagro",
+    "falta": false
+   },
+   "Rosario Central": {
+    "qid": "Q318307",
+    "titulo": "Rosario Central",
+    "falta": false
+   },
+   "Sporting Cristal": {
+    "qid": "Q604581",
+    "titulo": "Sporting Cristal",
+    "falta": false
+   },
+   "Paysandu Sport Club": {
+    "qid": "Q1508285",
+    "titulo": "Paysandu Sport Club",
+    "falta": false
+   },
+   "Racing Club de Avellaneda": {
+    "qid": "Q276533",
+    "titulo": "Racing Club de Avellaneda",
+    "falta": false
+   },
+   "Sociedade Esportiva do Gama": {
+    "qid": "Q375697",
+    "titulo": "Sociedade Esportiva do Gama",
+    "falta": false
+   },
+   "Sociedade Esportiva e Recreativa Caxias do Sul": {
+    "qid": "Q1703589",
+    "titulo": "Sociedade Esportiva e Recreativa Caxias do Sul",
+    "falta": false
+   },
+   "Nova Iguaçu FC": {
+    "qid": "Q3345324",
+    "titulo": "Nova Iguaçu FC",
+    "falta": false
+   },
+   "Operário Futebol Clube (MS)": {
+    "qid": "Q671621",
+    "titulo": "Operário Futebol Clube (MS)",
+    "falta": false
+   },
+   "Tuna Luso Brasileira": {
+    "qid": "Q3174125",
+    "titulo": "Tuna Luso Brasileira",
+    "falta": false
+   },
+   "The Strongest": {
+    "qid": "Q128020",
+    "titulo": "The Strongest",
+    "falta": false
+   },
+   "Rio Branco Atlético Clube": {
+    "qid": "Q2508289",
+    "titulo": "Rio Branco Atlético Clube",
+    "falta": false
+   },
+   "O'Higgins F.C.": {
+    "qid": "Q719722",
+    "titulo": "O'Higgins F.C.",
+    "falta": false
+   },
+   "Sportivo Trinidense": {
+    "qid": "Q2980011",
+    "titulo": "Sportivo Trinidense",
+    "falta": false
+   },
+   "Nacional Futebol Clube": {
+    "qid": "Q513549",
+    "titulo": "Nacional Futebol Clube",
+    "falta": false
+   },
+   "Racing Club de Montevideo": {
+    "qid": "Q1417183",
+    "titulo": "Racing Club de Montevideo",
+    "falta": false
+   },
+   "Trem Desportivo Clube": {
+    "qid": "Q2588630",
+    "titulo": "Trem Desportivo Clube",
+    "falta": false
+   },
+   "Recoleta FC": {
+    "qid": "Q1637661",
+    "titulo": "Recoleta FC",
+    "falta": false
+   },
+   "Tombense Futebol Clube": {
+    "qid": "Q1138634",
+    "titulo": "Tombense Futebol Clube",
+    "falta": false
+   },
+   "Piauí Esporte Clube": {
+    "qid": "Q7190396",
+    "titulo": "Piauí Esporte Clube",
+    "falta": false
+   },
+   "Operário Ferroviário Esporte Clube": {
+    "qid": "Q2580083",
+    "titulo": "Operário Ferroviário Esporte Clube",
+    "falta": false
+   },
+   "Serra Futebol Clube": {
+    "qid": "Q3487431",
+    "titulo": "Serra Futebol Clube",
+    "falta": false
+   },
+   "São Bernardo FC": {
+    "qid": "Q557103",
+    "titulo": "São Bernardo FC",
+    "falta": false
+   },
+   "Sociedade Imperatriz de Desportos": {
+    "qid": "Q3487445",
+    "titulo": "Sociedade Imperatriz de Desportos",
+    "falta": false
+   },
+   "Sousa Esporte Clube": {
+    "qid": "Q7565234",
+    "titulo": "Sousa Esporte Clube",
+    "falta": false
+   },
+   "Sampaio Corrêa Futebol e Esporte": {
+    "qid": "Q7410079",
+    "titulo": "Sampaio Corrêa Futebol e Esporte",
+    "falta": false
+   },
+   "Tocantinópolis Esporte Clube": {
+    "qid": "Q7811956",
+    "titulo": "Tocantinópolis Esporte Clube",
+    "falta": false
+   },
+   "Oratório Recreativo Clube": {
+    "qid": "Q7099944",
+    "titulo": "Oratório Recreativo Clube",
+    "falta": false
+   },
+   "Real Noroeste Capixaba Futebol Clube": {
+    "qid": "Q7301009",
+    "titulo": "Real Noroeste Capixaba Futebol Clube",
+    "falta": false
+   },
+   "Sociedade Desportiva Juazeirense": {
+    "qid": "Q9210971",
+    "titulo": "Sociedade Desportiva Juazeirense",
+    "falta": false
+   },
+   "Sport Club Penedense": {
+    "qid": "Q3493830",
+    "titulo": "Sport Club Penedense",
+    "falta": false
+   },
+   "Serra Branca Esporte Clube": {
+    "qid": "Q7477427",
+    "titulo": "Serra Branca Esporte Clube",
+    "falta": false
+   },
+   "Montevideo City Torque": {
+    "qid": "Q48646",
+    "titulo": "Montevideo City Torque",
+    "falta": false
+   },
+   "Red Bull Bragantino": {
+    "qid": "Q541744",
+    "titulo": "Red Bull Bragantino",
+    "falta": false
+   },
+   "Orense S.C.": {
+    "qid": "Q6052286",
+    "titulo": "Orense S.C.",
+    "falta": false
+   },
+   "Retrô Futebol Clube Brasil": {
+    "qid": "Q65164985",
+    "titulo": "Retrô Futebol Clube Brasil",
+    "falta": false
+   },
+   "Porto Velho Esporte Clube": {
+    "qid": "Q61002496",
+    "titulo": "Porto Velho Esporte Clube",
+    "falta": false
+   },
+   "Rio Branco Futebol Clube": {
+    "qid": "Q10361605",
+    "titulo": "Rio Branco Futebol Clube",
+    "falta": false
+   },
+   "Porto Vitória Futebol Clube": {
+    "qid": "Q107970809",
+    "titulo": "Porto Vitória Futebol Clube",
+    "falta": false
+   },
+   "Santa Catarina Clube": {
+    "qid": "Q10367756",
+    "titulo": "Santa Catarina Clube",
+    "falta": false
+   },
+   "Primavera Atlético Clube": {
+    "qid": "Q113519315",
+    "titulo": "Primavera Atlético Clube",
+    "falta": false
+   },
+   "Porto Sport Club": {
+    "qid": "Q128554051",
+    "titulo": "Porto Sport Club",
+    "falta": false
+   },
+   "Murici Sport Clube": {
+    "qid": "Q135643989",
+    "titulo": "Murici Sport Clube",
+    "falta": false
+   },
+   "Vila Nova Futebol Clube": {
+    "qid": "Q1513287",
+    "titulo": "Vila Nova Futebol Clube",
+    "falta": false
+   },
+   "Volta Redonda FC": {
+    "qid": "Q2553450",
+    "titulo": "Volta Redonda FC",
+    "falta": false
+   },
+   "Vitória Futebol Clube (ES)": {
+    "qid": "Q1581559",
+    "titulo": "Vitória Futebol Clube (ES)",
+    "falta": false
+   },
+   "Uberlândia Esporte Clube": {
+    "qid": "Q1857213",
+    "titulo": "Uberlândia Esporte Clube",
+    "falta": false
+   },
+   "Ypiranga Futebol Clube": {
+    "qid": "Q674632",
+    "titulo": "Ypiranga Futebol Clube",
+    "falta": false
+   },
+   "Águia de Marabá Futebol Clube": {
+    "qid": "Q2493830",
+    "titulo": "Águia de Marabá Futebol Clube",
+    "falta": false
+   },
+   "Vilavelhense Futebol Clube": {
+    "qid": "Q3558380",
+    "titulo": "Vilavelhense Futebol Clube",
+    "falta": false
+   },
+   "Universidad Central de Venezuela F.C.": {
+    "qid": "Q3076549",
+    "titulo": "Universidad Central de Venezuela F.C.",
+    "falta": false
+   }
+  }
+ },
+ "existentes": {
+  "Q506832": "athletico-pr",
+  "Q270995": "atletico-mg",
+  "Q198032": "bahia",
+  "Q80958": "botafogo",
+  "Q2536715": "chapecoense",
+  "Q35933": "corinthians",
+  "Q478317": "coritiba",
+  "Q188277": "cruzeiro",
+  "Q17479": "flamengo",
+  "Q80987": "fluminense",
+  "Q221695": "gremio",
+  "Q80845": "internacional-rs",
+  "Q2622870": "mirassol",
+  "Q80964": "palmeiras",
+  "Q541744": "red-bull-bragantino",
+  "Q2552872": "remo",
+  "Q80955": "santos",
+  "Q38568": "sao-paulo",
+  "Q5014111": "vasco",
+  "Q274465": "vitoria",
+  "Q338285": "america-mg",
+  "Q9636189": "athletic",
+  "Q198034": "atletico-go",
+  "Q374069": "avai",
+  "Q2332493": "botafogo-sp",
+  "Q1052219": "ceara",
+  "Q1024264": "crb",
+  "Q598834": "criciuma",
+  "Q2945011": "cuiaba",
+  "Q188841": "fortaleza",
+  "Q816779": "goias",
+  "Q910453": "juventude",
+  "Q1633430": "londrina",
+  "Q73971": "nautico",
+  "Q10292312": "novorizontino",
+  "Q2580083": "operario-pr",
+  "Q219120": "ponte-preta",
+  "Q557103": "sao-bernardo",
+  "Q219098": "sport",
+  "Q1513287": "vila-nova-go",
+  "Q86729529": "amazonas",
+  "Q2857911": "anapolis",
+  "Q16496883": "barra-sc",
+  "Q2911646": "botafogo-pb",
+  "Q2663005": "brusque",
+  "Q1703589": "caxias",
+  "Q739701": "confianca",
+  "Q4810263": "ferroviaria",
+  "Q218334": "figueirense",
+  "Q10282853": "floresta-ce",
+  "Q1133475": "guarani-sp",
+  "Q286409": "inter-de-limeira",
+  "Q2868258": "itabaiana",
+  "Q1675351": "ituano",
+  "Q3287448": "maranhao",
+  "Q10372656": "maringa",
+  "Q1508285": "paysandu",
+  "Q508440": "santa-cruz",
+  "Q2553450": "volta-redonda",
+  "Q674632": "ypiranga-de-erechim",
+  "Q287129": "abc",
+  "Q48867267": "abecat",
+  "Q7011361": "agua-santa",
+  "Q2493830": "aguia-de-maraba",
+  "Q23465149": "altos",
+  "Q463147": "america",
+  "Q482262": "america-rn",
+  "Q2337706": "aparecidense",
+  "Q2621796": "araguaina",
+  "Q2306468": "asa",
+  "Q2946174": "atletico-cearense",
+  "Q2067179": "atletico-ba",
+  "Q65162331": "azuriz",
+  "Q65165267": "betim",
+  "Q2907374": "blumenau",
+  "Q1474977": "brasil-de-pelotas",
+  "Q522566": "brasiliense",
+  "Q2937395": "capital",
+  "Q612015": "ceilandia",
+  "Q2506734": "central",
+  "Q617367": "cianorte",
+  "Q2663386": "crac",
+  "Q928885": "csa",
+  "Q949546": "cse",
+  "Q10372660": "decisao-goiana",
+  "Q2667613": "democrata-gv",
+  "Q5510503": "fc-cascavel",
+  "Q2667793": "ferroviario-ce",
+  "Q10282979": "fluminense-pi",
+  "Q10288157": "galvez",
+  "Q375697": "gama",
+  "Q5612793": "gas",
+  "Q61002496": "gazin-porto-velho",
+  "Q3109914": "goiatuba",
+  "Q65175102": "guapore",
+  "Q1976519": "guarany-de-bage",
+  "Q25426917": "humaita",
+  "Q6041616": "iape",
+  "Q9634103": "iguatu",
+  "Q3487445": "imperatriz",
+  "Q3150038": "independencia",
+  "Q10302224": "inhumas",
+  "Q6099009": "ivinhema",
+  "Q5399102": "jacuipense",
+  "Q2035444": "joinville",
+  "Q9210971": "juazeirense",
+  "Q6471925": "lagarto",
+  "Q115841261": "laguna",
+  "Q1029032": "luverdense",
+  "Q1581586": "madureira",
+  "Q16494805": "maguary-pe",
+  "Q108686294": "manauara",
+  "Q20059057": "manaus",
+  "Q6754558": "maracana-ce",
+  "Q2980357": "marcilio-dias",
+  "Q30932303": "marica",
+  "Q2552673": "mixto",
+  "Q130543705": "monte-roraima",
+  "Q2663087": "moto-club",
+  "Q513549": "nacional-am",
+  "Q2627402": "noroeste",
+  "Q3345324": "nova-iguacu",
+  "Q48855349": "operario-ceov",
+  "Q671621": "operario-ms",
+  "Q7099944": "oratorio",
+  "Q7139241": "parnahyba",
+  "Q7190396": "piaui",
+  "Q128554051": "porto-ba",
+  "Q2341011": "portuguesa-rj",
+  "Q204675": "portuguesa-sp",
+  "Q10352225": "pouso-alegre",
+  "Q113519315": "primavera-ac",
+  "Q7301009": "real-noroeste",
+  "Q65164985": "retro",
+  "Q2508289": "rio-branco",
+  "Q2453706": "sampaio-correa",
+  "Q7410079": "sampaio-correa-rj",
+  "Q10367756": "santa-catarina",
+  "Q2508225": "sao-jose-poa",
+  "Q28680247": "sao-joseense",
+  "Q5399137": "sao-luiz-rs",
+  "Q3509866": "sao-raimundo-rr",
+  "Q2280399": "sergipe",
+  "Q7477427": "serra-branca",
+  "Q7565234": "sousa-pb",
+  "Q109876427": "tirol",
+  "Q7811956": "tocantinopolis",
+  "Q1138634": "tombense",
+  "Q2588630": "trem",
+  "Q1387757": "treze",
+  "Q3174125": "tuna-luso",
+  "Q1857213": "uberlandia",
+  "Q3551886": "uniao-rondonopolis",
+  "Q4810256": "velo-clube",
+  "Q1581559": "vitoria-es",
+  "Q2631312": "xv-de-piracicaba"
+ }
+}

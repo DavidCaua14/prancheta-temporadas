@@ -105,7 +105,7 @@ function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
   if (ult) return `Na ${ult.fase.toLowerCase()}`;
   for (const t of tabelasDe(e).slice().reverse()) {
     const k = t.linhas.findIndex((l) => l.clube === clube);
-    if (k >= 0) return `${k + 1}º ${/Grupo/.test(t.nome) ? `no ${t.nome.replace(/^.* · (Grupo)/, "$1")}` : t.nome === e.comp.name ? "lugar" : `na ${t.nome.toLowerCase()}`}`;
+    if (k >= 0) return `${k + 1}º ${/Grupo|Pote/.test(t.nome) ? `no ${t.nome.replace(/^.* · (Grupo|Pote)/, "$1")}` : t.nome === e.comp.name ? "lugar" : `na ${t.nome.toLowerCase()}`}`;
   }
   const ent = e.comp.entradas;
   if (ent) {
@@ -362,7 +362,7 @@ function Classificacao({ e, nome, linhas, clube, clubes, forma }: { e: EstadoCom
 
 /** Rótulo curto do botão de grupo ("A", "Geral", "Segunda fase · A"). */
 function rotuloTabela(nome: string, total: number) {
-  const curto = nome.replace(/Grupo /g, "");
+  const curto = nome.replace(/(Grupo|Pote) /g, "");
   return total > 20 ? curto.replace(/^.* · /, "") : curto;
 }
 
@@ -450,6 +450,7 @@ function MataMata({ e, clube, clubes }: { e: EstadoCompeticao; clube: number; cl
               .sort((a, b) => Number(b.a === clube || b.b === clube) - Number(a.a === clube || a.b === clube))
               .map((cf) => {
                 const eu = cf.a === clube || cf.b === clube;
+                const unico = (fasesDe(e).find((x) => x.nome === cf.fase) as { jogos?: number } | undefined)?.jogos === 1;
                 const gols = (lado: 0 | 1) => (cf.ida?.[lado] ?? 0) + (cf.volta?.[lado] ?? 0);
                 return (
                   <li key={cf.chave} className={`rounded-xl border-2 p-2 ${eu ? "border-[var(--ink)] bg-[var(--sun)]/50" : "border-[var(--cream)] bg-white"}`}>
@@ -461,8 +462,8 @@ function MataMata({ e, clube, clubes }: { e: EstadoCompeticao; clube: number; cl
                           {c && <EscudoClube clube={c} className="h-6 w-6 shrink-0" />}
                           <span className={`min-w-0 flex-1 truncate text-sm ${passou ? "font-extrabold" : "font-bold"}`}>{c?.nome ?? "?"}</span>
                           {passou && <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--grass-2)]" />}
-                          <span className="t-num w-6 shrink-0 text-center text-xs opacity-60">{cf.ida ? cf.ida[lado] : "–"}</span>
-                          <span className="t-num w-6 shrink-0 text-center text-xs opacity-60">{cf.volta ? cf.volta[lado] : "–"}</span>
+                          {!unico && <span className="t-num w-6 shrink-0 text-center text-xs opacity-60">{cf.ida ? cf.ida[lado] : "–"}</span>}
+                          {!unico && <span className="t-num w-6 shrink-0 text-center text-xs opacity-60">{cf.volta ? cf.volta[lado] : "–"}</span>}
                           <span className="t-num w-7 shrink-0 rounded bg-[var(--ink)] text-center text-xs text-white">{cf.ida ? gols(lado as 0 | 1) : "–"}</span>
                         </div>
                       );
@@ -473,7 +474,7 @@ function MataMata({ e, clube, clubes }: { e: EstadoCompeticao; clube: number; cl
           </ul>
         </div>
       ))}
-      <p className="text-xs font-semibold opacity-60">Colunas: ida, volta e total. Empate no total vai para os pênaltis.</p>
+      <p className="text-xs font-semibold opacity-60">Ida e volta: placar da ida, da volta e o total. Empate no total (ou no jogo único) vai para os pênaltis.</p>
     </div>
   );
 }

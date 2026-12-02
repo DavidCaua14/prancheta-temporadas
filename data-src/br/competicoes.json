@@ -18,8 +18,8 @@
    "dom"
   ],
   "pausa": [
-   "06-04",
-   "07-22"
+   "06-08",
+   "07-19"
   ],
   "pausaAno": 2026
  },
@@ -58,6 +58,7 @@
   "datesNote": "Datas aproximadas: rodadas espalhadas igualmente entre início e fim",
   "categoria": "nacional",
   "dias": [
+   "sab",
    "dom"
   ]
  },
@@ -130,7 +131,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "AC",
-  "name": "Campeonato Acreano",
+  "name": "Acreano",
   "nomeCompleto": "Campeonato Acreano 2026",
   "teams": 5,
   "format": "fases",
@@ -184,7 +185,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "AL",
-  "name": "Campeonato Alagoano",
+  "name": "Alagoano",
   "nomeCompleto": "Campeonato Alagoano 2026",
   "teams": 8,
   "format": "fases",
@@ -218,8 +219,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -253,7 +254,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "AP",
-  "name": "Campeonato Amapaense",
+  "name": "Amapaense",
   "nomeCompleto": "Campeonato Amapaense 2026",
   "teams": 4,
   "format": "fases",
@@ -433,7 +434,7 @@
     "tipo": "mata",
     "jogos": 1,
     "datas": [
-     "03-08",
+     "03-07",
      "03-08"
     ]
    }
@@ -446,7 +447,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "DF",
-  "name": "Campeonato Brasiliense",
+  "name": "Candangão",
   "nomeCompleto": "Campeonato Brasiliense 2026",
   "teams": 4,
   "format": "fases",
@@ -499,7 +500,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "ES",
-  "name": "Campeonato Capixaba",
+  "name": "Capixaba",
   "nomeCompleto": "Campeonato Capixaba 2026",
   "teams": 10,
   "format": "fases",
@@ -566,8 +567,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ]
    },
    {
@@ -665,8 +666,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "sorteio": true
    },
@@ -675,7 +676,7 @@
     "tipo": "mata",
     "jogos": 1,
     "datas": [
-     "03-08",
+     "03-07",
      "03-08"
     ]
    }
@@ -765,8 +766,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "pares": [
      [
@@ -855,8 +856,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "A1",
@@ -970,8 +971,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ]
    },
    {
@@ -1062,8 +1063,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ]
    },
    {
@@ -1084,7 +1085,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "MA",
-  "name": "Campeonato Maranhense",
+  "name": "Maranhense",
   "nomeCompleto": "Campeonato Maranhense 2026",
   "teams": 8,
   "format": "fases",
@@ -1118,8 +1119,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1153,7 +1154,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "MT",
-  "name": "Campeonato Mato-Grossense",
+  "name": "Mato-Grossense",
   "nomeCompleto": "Campeonato Mato-Grossense 2026",
   "teams": 6,
   "format": "fases",
@@ -1186,8 +1187,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1261,8 +1262,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "1*",
@@ -1274,7 +1275,7 @@
     "tipo": "mata",
     "jogos": 1,
     "datas": [
-     "03-08",
+     "03-07",
      "03-08"
     ]
    }
@@ -1379,7 +1380,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "PB",
-  "name": "Campeonato Paraibano",
+  "name": "Paraibano",
   "nomeCompleto": "Campeonato Paraibano 2026",
   "teams": 10,
   "format": "fases",
@@ -1415,8 +1416,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1527,8 +1528,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "pares": [
      [
@@ -1715,8 +1716,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1",
@@ -1753,7 +1754,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "PI",
-  "name": "Campeonato Piauiense",
+  "name": "Piauiense",
   "nomeCompleto": "Campeonato Piauiense 2026",
   "teams": 8,
   "format": "fases",
@@ -1787,8 +1788,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1822,7 +1823,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "RN",
-  "name": "Campeonato Potiguar",
+  "name": "Potiguar",
   "nomeCompleto": "Campeonato Potiguar 2026",
   "teams": 8,
   "format": "fases",
@@ -1856,8 +1857,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1891,7 +1892,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "RO",
-  "name": "Campeonato Rondoniense",
+  "name": "Rondoniense",
   "nomeCompleto": "Campeonato Rondoniense 2026",
   "teams": 7,
   "format": "fases",
@@ -1924,8 +1925,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -1959,7 +1960,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "RR",
-  "name": "Campeonato Roraimense",
+  "name": "Roraimense",
   "nomeCompleto": "Campeonato Roraimense 2026",
   "teams": 9,
   "format": "fases",
@@ -2016,7 +2017,7 @@
     "tipo": "mata",
     "jogos": 1,
     "datas": [
-     "03-08",
+     "03-07",
      "03-08"
     ]
    }
@@ -2029,7 +2030,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "SE",
-  "name": "Campeonato Sergipano",
+  "name": "Sergipano",
   "nomeCompleto": "Campeonato Sergipano 2026",
   "teams": 10,
   "format": "fases",
@@ -2096,8 +2097,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1",
@@ -2134,7 +2135,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "MS",
-  "name": "Campeonato Sul-Mato-Grossense",
+  "name": "Sul-Mato-Grossense",
   "nomeCompleto": "Campeonato Sul-Mato-Grossense 2026",
   "teams": 11,
   "format": "fases",
@@ -2171,8 +2172,8 @@
     "tipo": "mata",
     "jogos": 2,
     "datas": [
-     "02-28",
-     "03-04"
+     "02-25",
+     "03-01"
     ],
     "entram": [
      "G1-4"
@@ -2206,7 +2207,7 @@
   "type": "league",
   "categoria": "estadual",
   "uf": "TO",
-  "name": "Campeonato Tocantinense",
+  "name": "Tocantinense",
   "nomeCompleto": "Campeonato Tocantinense 2026",
   "teams": 3,
   "format": "fases",

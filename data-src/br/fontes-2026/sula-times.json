@@ -1,0 +1,310 @@
+[
+ {
+  "pais": "ARG",
+  "wiki": "Club Atlético River Plate",
+  "nome": "River Plate",
+  "vaga": "Argentina 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Racing Club de Avellaneda",
+  "nome": "Racing",
+  "vaga": "Argentina 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Deportivo Riestra",
+  "nome": "Deportivo Riestra",
+  "vaga": "Argentina 3",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "San Lorenzo de Almagro",
+  "nome": "San Lorenzo",
+  "vaga": "Argentina 4",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Club Atlético Tigre",
+  "nome": "Tigre",
+  "vaga": "Argentina 5",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Barracas Central",
+  "nome": "Barracas Central",
+  "vaga": "Argentina 6",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "C.D. San Antonio Bulo Bulo",
+  "nome": "San Antonio Bulo Bulo",
+  "vaga": "Bolivia 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "Club Blooming",
+  "nome": "Blooming",
+  "vaga": "Bolivia 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "Club Independiente Petrolero",
+  "nome": "Independiente Petrolero",
+  "vaga": "Bolivia 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "Club Deportivo Guabirá",
+  "nome": "Guabirá",
+  "vaga": "Bolivia 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "São Paulo FC",
+  "nome": "São Paulo",
+  "vaga": "Brazil 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Grêmio FBPA",
+  "nome": "Grêmio",
+  "vaga": "Brazil 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Red Bull Bragantino",
+  "nome": "Red Bull Bragantino",
+  "vaga": "Brazil 3",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Clube Atlético Mineiro",
+  "nome": "Atlético Mineiro",
+  "vaga": "Brazil 4",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Santos FC",
+  "nome": "Santos",
+  "vaga": "Brazil 5",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "CR Vasco da Gama",
+  "nome": "Vasco da Gama",
+  "vaga": "Brazil 6",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Club Universidad de Chile",
+  "nome": "Universidad de Chile",
+  "vaga": "Chile 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Audax Italiano",
+  "nome": "Audax Italiano",
+  "vaga": "Chile 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Club Deportivo Palestino",
+  "nome": "Palestino",
+  "vaga": "Chile 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "C.D. Cobresal",
+  "nome": "Cobresal",
+  "vaga": "Chile 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Atlético Nacional",
+  "nome": "Atlético Nacional",
+  "vaga": "Colombia 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "América de Cali",
+  "nome": "América de Cali",
+  "vaga": "Colombia 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Atlético Bucaramanga",
+  "nome": "Atlético Bucaramanga",
+  "vaga": "Colombia 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Millonarios F.C.",
+  "nome": "Millonarios",
+  "vaga": "Colombia 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "Orense S.C.",
+  "nome": "Orense",
+  "vaga": "Ecuador 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "Libertad F.C. (Ecuador)",
+  "nome": "Libertad",
+  "vaga": "Ecuador 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "C.S.D. Macará",
+  "nome": "Macará",
+  "vaga": "Ecuador 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "Deportivo Cuenca",
+  "nome": "Deportivo Cuenca",
+  "vaga": "Ecuador 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Sportivo Trinidense",
+  "nome": "Sportivo Trinidense",
+  "vaga": "Paraguay 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Club Nacional",
+  "nome": "Nacional",
+  "vaga": "Paraguay 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Recoleta FC",
+  "nome": "Recoleta",
+  "vaga": "Paraguay 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Club Olimpia",
+  "nome": "Olimpia",
+  "vaga": "Paraguay 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Alianza Atlético",
+  "nome": "Alianza Atlético",
+  "vaga": "Peru 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "FBC Melgar",
+  "nome": "Melgar",
+  "vaga": "Peru 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Deportivo Garcilaso",
+  "nome": "Deportivo Garcilaso",
+  "vaga": "Peru 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Cienciano",
+  "nome": "Cienciano",
+  "vaga": "Peru 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Defensor Sporting",
+  "nome": "Defensor Sporting",
+  "vaga": "Uruguay 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Boston River",
+  "nome": "Boston River",
+  "vaga": "Uruguay 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Racing Club de Montevideo",
+  "nome": "Racing",
+  "vaga": "Uruguay 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Montevideo City Torque",
+  "nome": "Montevideo City Torque",
+  "vaga": "Uruguay 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Academia Puerto Cabello",
+  "nome": "Academia Puerto Cabello",
+  "vaga": "Venezuela 1",
+  "fase": "First stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Monagas S.C.",
+  "nome": "Monagas",
+  "vaga": "Venezuela 2",
+  "fase": "First stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Caracas F.C.",
+  "nome": "Caracas",
+  "vaga": "Venezuela 3",
+  "fase": "First stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Metropolitanos F.C.",
+  "nome": "Metropolitanos",
+  "vaga": "Venezuela 4",
+  "fase": "First stage"
+ }
+]

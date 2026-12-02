@@ -1,0 +1,331 @@
+[
+ {
+  "pais": "ARG",
+  "wiki": "Club Atlético Lanús",
+  "nome": "Lanús",
+  "vaga": "Copa Sudamericana",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Club Atlético Platense",
+  "nome": "Platense",
+  "vaga": "Argentina 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Estudiantes de La Plata",
+  "nome": "Estudiantes",
+  "vaga": "Argentina 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Independiente Rivadavia",
+  "nome": "Independiente Rivadavia",
+  "vaga": "Argentina 3",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Rosario Central",
+  "nome": "Rosario Central",
+  "vaga": "Argentina 4",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Boca Juniors",
+  "nome": "Boca Juniors",
+  "vaga": "Argentina 5",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ARG",
+  "wiki": "Argentinos Juniors",
+  "nome": "Argentinos Juniors",
+  "vaga": "Argentina 6",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "Club Always Ready",
+  "nome": "Always Ready",
+  "vaga": "Bolivia 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "Club Bolívar",
+  "nome": "Bolívar",
+  "vaga": "Bolivia 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "C.A. Nacional Potosí",
+  "nome": "Nacional Potosí",
+  "vaga": "Bolivia 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "BOL",
+  "wiki": "The Strongest",
+  "nome": "The Strongest",
+  "vaga": "Bolivia 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "CR Flamengo",
+  "nome": "Flamengo",
+  "vaga": "Title holders",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "SC Corinthians Paulista",
+  "nome": "Corinthians",
+  "vaga": "Brazil 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "SE Palmeiras",
+  "nome": "Palmeiras",
+  "vaga": "Brazil 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Cruzeiro EC",
+  "nome": "Cruzeiro",
+  "vaga": "Brazil 3",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Mirassol Futebol Clube",
+  "nome": "Mirassol",
+  "vaga": "Brazil 4",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Fluminense FC",
+  "nome": "Fluminense",
+  "vaga": "Brazil 5",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Botafogo FR",
+  "nome": "Botafogo",
+  "vaga": "Brazil 6",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "BRA",
+  "wiki": "Esporte Clube Bahia",
+  "nome": "Bahia",
+  "vaga": "Brazil 7",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Coquimbo Unido",
+  "nome": "Coquimbo Unido",
+  "vaga": "Chile 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Club Deportivo Universidad Católica",
+  "nome": "Universidad Católica",
+  "vaga": "Chile 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "O'Higgins F.C.",
+  "nome": "O'Higgins",
+  "vaga": "Chile 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "CHI",
+  "wiki": "Huachipato FC",
+  "nome": "Huachipato",
+  "vaga": "Chile 4",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Independiente Santa Fe",
+  "nome": "Santa Fe",
+  "vaga": "Colombia 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Atlético Junior",
+  "nome": "Junior",
+  "vaga": "Colombia 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Deportes Tolima",
+  "nome": "Deportes Tolima",
+  "vaga": "Colombia 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "COL",
+  "wiki": "Independiente Medellín",
+  "nome": "Independiente Medellín",
+  "vaga": "Colombia 4",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "Independiente del Valle",
+  "nome": "Independiente del Valle",
+  "vaga": "Ecuador 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "LDU Quito",
+  "nome": "LDU Quito",
+  "vaga": "Ecuador 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "Barcelona S.C.",
+  "nome": "Barcelona",
+  "vaga": "Ecuador 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "ECU",
+  "wiki": "C.D. Universidad Católica (Ecuador)",
+  "nome": "Universidad Católica",
+  "vaga": "Ecuador 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Cerro Porteño",
+  "nome": "Cerro Porteño",
+  "vaga": "Paraguay 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Club Libertad",
+  "nome": "Libertad",
+  "vaga": "Paraguay 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Club Guaraní",
+  "nome": "Guaraní",
+  "vaga": "Paraguay 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "PAR",
+  "wiki": "Club 2 de Mayo",
+  "nome": "2 de Mayo",
+  "vaga": "Paraguay 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Club Universitario de Deportes",
+  "nome": "Universitario",
+  "vaga": "Peru 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Cusco FC",
+  "nome": "Cusco",
+  "vaga": "Peru 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Sporting Cristal",
+  "nome": "Sporting Cristal",
+  "vaga": "Peru 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "PER",
+  "wiki": "Club Alianza Lima",
+  "nome": "Alianza Lima",
+  "vaga": "Peru 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Club Nacional de Football",
+  "nome": "Nacional",
+  "vaga": "Uruguay 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Peñarol",
+  "nome": "Peñarol",
+  "vaga": "Uruguay 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Liverpool F.C. (Montevideo)",
+  "nome": "Liverpool",
+  "vaga": "Uruguay 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "URU",
+  "wiki": "Juventud de Las Piedras",
+  "nome": "Juventud",
+  "vaga": "Uruguay 4",
+  "fase": "First stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Universidad Central de Venezuela F.C.",
+  "nome": "Universidad Central",
+  "vaga": "Venezuela 1",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Deportivo La Guaira F.C.",
+  "nome": "Deportivo La Guaira",
+  "vaga": "Venezuela 2",
+  "fase": "Group stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Carabobo F.C.",
+  "nome": "Carabobo",
+  "vaga": "Venezuela 3",
+  "fase": "Second stage"
+ },
+ {
+  "pais": "VEN",
+  "wiki": "Deportivo Táchira F.C.",
+  "nome": "Deportivo Táchira",
+  "vaga": "Venezuela 4",
+  "fase": "First stage"
+ }
+]

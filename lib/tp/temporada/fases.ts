@@ -86,22 +86,17 @@ export function datasDaJanela(ano: number, janela: [string, string], n: number, 
   const ini = d(janela[0]);
   const fim = d(janela[1]);
   const p = pausa ? [d(pausa[0]), d(pausa[1])] : null;
-  const out: Dia[] = [];
-  let ant = depoisDe;
-  for (let r = 0; r < n; r++) {
-    let x = n === 1 ? ini : ini + Math.round((r * (fim - ini)) / (n - 1));
-    if (x <= ant) x = ant + 1;
-    for (let k = 0; k < 14; k++) {
-      const naPausa = p && x >= p[0] && x <= p[1];
-      if (naPausa) {
-        x = p[1] + 1;
-        continue;
-      }
-      if (!dias || dias.includes(semana(x))) break;
-      x++;
-    }
-    out.push(x);
-    ant = x;
+  const pode = (x: Dia) => !(p && x >= p[0] && x <= p[1]) && (!dias || dias.includes(semana(x)));
+  // dias permitidos dentro da janela: as rodadas ficam espalhadas por igual entre eles
+  const vagas: Dia[] = [];
+  for (let x = Math.max(ini, depoisDe + 1); x <= fim; x++) if (pode(x)) vagas.push(x);
+  if (vagas.length >= n) return Array.from({ length: n }, (_, r) => vagas[n === 1 ? 0 : Math.round((r * (vagas.length - 1)) / (n - 1))]);
+  // não cabe: usa todos e continua depois do fim da janela
+  const out = [...vagas];
+  let x = (out[out.length - 1] ?? Math.max(ini, depoisDe + 1) - 1) + 1;
+  while (out.length < n) {
+    if (pode(x)) out.push(x);
+    x++;
   }
   return out;
 }
@@ -374,7 +369,7 @@ export function montarFases(fases: FaseDef[], api: Api): SaidaFases {
       const datas = datasDaJanela(api.temporada, F.datas, rods.length, diasDe(F, api), api.pausa, ultimaData);
       const variasPontos = fases.filter((x) => x.tipo === "pontos").length > 1;
       const pre = variasPontos || fases.length > 1 ? `${F.nome} · ` : "";
-      const nomeG = (gi: number) => `${variasPontos ? `${F.nome} · ` : ""}Grupo ${LETRAS[gi]}`;
+      const nomeG = (gi: number) => `${variasPontos ? `${F.nome} · ` : ""}${modo === "potes" ? "Pote" : "Grupo"} ${LETRAS[gi]}`;
       rods.forEach((r, i) => {
         for (const [a, b] of r) {
           const gi = grupos.findIndex((x) => x.includes(a));

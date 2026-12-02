@@ -1,0 +1,3871 @@
+{
+ "est": {
+  "AM": [
+   [
+    "pt",
+    "Amazonas Futebol Clube"
+   ],
+   [
+    "pt",
+    "Manaus Futebol Clube"
+   ],
+   [
+    "pt",
+    "Manauara Esporte Clube"
+   ],
+   [
+    "pt",
+    "Nacional Futebol Clube (Amazonas)"
+   ],
+   [
+    "pt",
+    "São Raimundo Esporte Clube (Amazonas)"
+   ],
+   [
+    "pt",
+    "Princesa do Solimões Esporte Clube"
+   ],
+   [
+    "pt",
+    "Parintins Futebol Clube"
+   ],
+   [
+    "pt",
+    "Itacoatiara Futebol Clube"
+   ]
+  ],
+  "BA": [
+   [
+    "pt",
+    "Alagoinhas Atlético Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube Bahia"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Bahia de Feira"
+   ],
+   [
+    "pt",
+    "Barcelona Futebol Clube"
+   ],
+   [
+    "pt",
+    "Galícia Esporte Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube Jacuipense"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Jequié"
+   ],
+   [
+    "pt",
+    "Sociedade Desportiva Juazeirense"
+   ],
+   [
+    "pt",
+    "Porto Sport Club"
+   ],
+   [
+    "pt",
+    "Esporte Clube Vitória"
+   ]
+  ],
+  "CE": [
+   [
+    "pt",
+    "Ceará Sporting Club"
+   ],
+   [
+    "pt",
+    "Ferroviário Atlético Clube (Fortaleza)"
+   ],
+   [
+    "pt",
+    "Floresta Esporte Clube"
+   ],
+   [
+    "pt",
+    "Fortaleza Esporte Clube"
+   ],
+   [
+    "pt",
+    "Horizonte Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Iguatu"
+   ],
+   [
+    "pt",
+    "Maracanã Esporte Clube"
+   ],
+   [
+    "pt",
+    "Maranguape Futebol Clube"
+   ],
+   [
+    "pt",
+    "Quixadá Futebol Clube"
+   ],
+   [
+    "pt",
+    "Centro de Formação de Atletas Tirol"
+   ]
+  ],
+  "GO": [
+   [
+    "pt",
+    "Associação Beneficente e Esportiva Catalana e Ouvidorense"
+   ],
+   [
+    "pt",
+    "Associação Atlética Anapolina"
+   ],
+   [
+    "pt",
+    "Anápolis Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Atlética Aparecidense"
+   ],
+   [
+    "pt",
+    "Atlético Clube Goianiense"
+   ],
+   [
+    "pt",
+    "Goiás Esporte Clube"
+   ],
+   [
+    "pt",
+    "Vila Nova Futebol Clube"
+   ],
+   [
+    "pt",
+    "Centro Oeste Futebol Clube"
+   ],
+   [
+    "pt",
+    "Clube Recreativo e Atlético Catalano"
+   ],
+   [
+    "pt",
+    "Goiatuba Esporte Clube"
+   ],
+   [
+    "pt",
+    "Inhumas Esporte Clube"
+   ],
+   [
+    "pt",
+    "Associação Esportiva Jataiense"
+   ]
+  ],
+  "MA": [
+   [
+    "pt",
+    "Instituto de Administração de Projetos Educacionais Futebol Clube"
+   ],
+   [
+    "pt",
+    "ITZ Sport"
+   ],
+   [
+    "pt",
+    "Luminense Atlético Clube"
+   ],
+   [
+    "pt",
+    "Maranhão Atlético Clube"
+   ],
+   [
+    "pt",
+    "Moto Club"
+   ],
+   [
+    "pt",
+    "Sampaio Corrêa Futebol Clube"
+   ],
+   [
+    "pt",
+    "Sociedade Imperatriz de Desportos"
+   ],
+   [
+    "pt",
+    "Tuntum Esporte Clube"
+   ]
+  ],
+  "MG": [
+   [
+    "pt",
+    "América Futebol Clube (Belo Horizonte)"
+   ],
+   [
+    "pt",
+    "Athletic Club (Minas Gerais)"
+   ],
+   [
+    "pt",
+    "Clube Atlético Mineiro"
+   ],
+   [
+    "pt",
+    "Betim Futebol"
+   ],
+   [
+    "pt",
+    "Cruzeiro Esporte Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube Democrata"
+   ],
+   [
+    "pt",
+    "Itabirito Futebol Clube"
+   ],
+   [
+    "pt",
+    "North Esporte Clube"
+   ],
+   [
+    "pt",
+    "Pouso Alegre Futebol Clube"
+   ],
+   [
+    "pt",
+    "Tombense Futebol Clube"
+   ],
+   [
+    "pt",
+    "Uberlândia Esporte Clube"
+   ],
+   [
+    "pt",
+    "União Recreativa dos Trabalhadores"
+   ]
+  ],
+  "PA": [
+   [
+    "pt",
+    "Amazônia Independente Futebol Clube"
+   ],
+   [
+    "pt",
+    "Bragantino Clube do Pará"
+   ],
+   [
+    "pt",
+    "Cametá Sport Club"
+   ],
+   [
+    "pt",
+    "Capitão Poço Esporte Clube"
+   ],
+   [
+    "pt",
+    "Castanhal Esporte Clube"
+   ],
+   [
+    "pt",
+    "Paysandu Sport Club"
+   ],
+   [
+    "pt",
+    "Clube do Remo"
+   ],
+   [
+    "pt",
+    "Santa Rosa Esporte Clube"
+   ],
+   [
+    "pt",
+    "São Francisco Futebol Clube (Santarém)"
+   ],
+   [
+    "pt",
+    "São Raimundo Esporte Clube (Pará)"
+   ],
+   [
+    "pt",
+    "Tuna Luso Brasileira"
+   ],
+   [
+    "pt",
+    "Águia de Marabá Futebol Clube"
+   ]
+  ],
+  "PB": [
+   [
+    "pt",
+    "Atlético Cajazeirense de Desportos"
+   ],
+   [
+    "pt",
+    "Botafogo Futebol Clube (João Pessoa)"
+   ],
+   [
+    "pt",
+    "Campinense Clube"
+   ],
+   [
+    "pt",
+    "Confiança Esporte Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube de Patos"
+   ],
+   [
+    "pt",
+    "Nacional Atlético Clube (Patos)"
+   ],
+   [
+    "pt",
+    "Pombal Esporte Clube"
+   ],
+   [
+    "pt",
+    "Serra Branca Esporte Clube"
+   ],
+   [
+    "pt",
+    "Sousa Esporte Clube"
+   ],
+   [
+    "pt",
+    "Treze Futebol Clube"
+   ]
+  ],
+  "PR": [
+   [
+    "pt",
+    "Clube Andraus Brasil"
+   ],
+   [
+    "pt",
+    "Club Athletico Paranaense"
+   ],
+   [
+    "pt",
+    "Azuriz Futebol Clube"
+   ],
+   [
+    "pt",
+    "Futebol Clube Cascavel"
+   ],
+   [
+    "pt",
+    "Cianorte Futebol Clube"
+   ],
+   [
+    "pt",
+    "Coritiba Foot Ball Club"
+   ],
+   [
+    "pt",
+    "Foz do Iguaçu Futebol Clube"
+   ],
+   [
+    "pt",
+    "Galo Maringá"
+   ],
+   [
+    "pt",
+    "Londrina Esporte Clube"
+   ],
+   [
+    "pt",
+    "Maringá Futebol Clube (2010)"
+   ],
+   [
+    "pt",
+    "Operário Ferroviário Esporte Clube"
+   ],
+   [
+    "pt",
+    "Independente Futebol São Joseense"
+   ]
+  ],
+  "PE": [
+   [
+    "pt",
+    "Decisão Goiana Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Jaboatão dos Guararapes"
+   ],
+   [
+    "pt",
+    "Associação Atlética Maguary"
+   ],
+   [
+    "pt",
+    "Clube Náutico Capibaribe"
+   ],
+   [
+    "pt",
+    "Retrô Futebol Clube Brasil"
+   ],
+   [
+    "pt",
+    "Santa Cruz Futebol Clube"
+   ],
+   [
+    "pt",
+    "Sport Club do Recife"
+   ],
+   [
+    "pt",
+    "Associação Acadêmica e Desportiva Vitória das Tabocas"
+   ]
+  ],
+  "RJ": [
+   [
+    "pt",
+    "Bangu Atlético Clube"
+   ],
+   [
+    "pt",
+    "Boavista Sport Club"
+   ],
+   [
+    "pt",
+    "Botafogo de Futebol e Regatas"
+   ],
+   [
+    "pt",
+    "Clube de Regatas do Flamengo"
+   ],
+   [
+    "pt",
+    "Fluminense Football Club"
+   ],
+   [
+    "pt",
+    "Madureira Esporte Clube"
+   ],
+   [
+    "pt",
+    "Maricá Futebol Clube"
+   ],
+   [
+    "pt",
+    "Nova Iguaçu Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Atlética Portuguesa (Rio de Janeiro)"
+   ],
+   [
+    "pt",
+    "Sampaio Corrêa Futebol e Esporte"
+   ],
+   [
+    "pt",
+    "Club de Regatas Vasco da Gama"
+   ],
+   [
+    "pt",
+    "Volta Redonda Futebol Clube"
+   ]
+  ],
+  "RS": [
+   [
+    "pt",
+    "Esporte Clube Avenida"
+   ],
+   [
+    "pt",
+    "Sociedade Esportiva e Recreativa Caxias do Sul"
+   ],
+   [
+    "pt",
+    "Guarany Futebol Clube"
+   ],
+   [
+    "pt",
+    "Grêmio Foot-Ball Porto Alegrense"
+   ],
+   [
+    "pt",
+    "Sport Club Internacional"
+   ],
+   [
+    "pt",
+    "Esporte Clube Internacional"
+   ],
+   [
+    "pt",
+    "Esporte Clube Juventude"
+   ],
+   [
+    "pt",
+    "Monsoon Futebol Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube São José"
+   ],
+   [
+    "pt",
+    "Esporte Clube Novo Hamburgo"
+   ],
+   [
+    "pt",
+    "Esporte Clube São Luiz"
+   ],
+   [
+    "pt",
+    "Ypiranga Futebol Clube (Erechim)"
+   ]
+  ],
+  "RR": [
+   [
+    "pt",
+    "Atlético Roraima Clube"
+   ],
+   [
+    "pt",
+    "Baré Esporte Clube"
+   ],
+   [
+    "pt",
+    "Grêmio Atlético Sampaio"
+   ],
+   [
+    "pt",
+    "Monte Roraima Futebol Clube"
+   ],
+   [
+    "pt",
+    "Náutico Futebol Clube"
+   ],
+   [
+    "pt",
+    "Atlético Progresso Clube"
+   ],
+   [
+    "pt",
+    "Atlético Rio Negro Clube (Roraima)"
+   ],
+   [
+    "pt",
+    "River Esporte Clube"
+   ],
+   [
+    "pt",
+    "São Raimundo Esporte Clube (Roraima)"
+   ]
+  ],
+  "SC": [
+   [
+    "pt",
+    "Avaí Futebol Clube"
+   ],
+   [
+    "pt",
+    "Barra Futebol Clube (Santa Catarina)"
+   ],
+   [
+    "pt",
+    "Brusque Futebol Clube"
+   ],
+   [
+    "pt",
+    "Camboriú Futebol Clube"
+   ],
+   [
+    "pt",
+    "Clube Atlético Carlos Renaux"
+   ],
+   [
+    "pt",
+    "Associação Chapecoense de Futebol"
+   ],
+   [
+    "pt",
+    "Concórdia Atlético Clube"
+   ],
+   [
+    "pt",
+    "Criciúma Esporte Clube"
+   ],
+   [
+    "pt",
+    "Figueirense Futebol Clube"
+   ],
+   [
+    "pt",
+    "Joinville Esporte Clube"
+   ],
+   [
+    "pt",
+    "Clube Náutico Marcílio Dias"
+   ],
+   [
+    "pt",
+    "Santa Catarina Clube"
+   ]
+  ],
+  "SE": [
+   [
+    "pt",
+    "América Futebol Clube (Propriá)"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Atlético Gloriense"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Confiança"
+   ],
+   [
+    "pt",
+    "Associação Desportiva Aracaju"
+   ],
+   [
+    "pt",
+    "Dorense Futebol Clube"
+   ],
+   [
+    "pt",
+    "Falcon Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Atlética Guarany"
+   ],
+   [
+    "pt",
+    "Associação Olímpica de Itabaiana"
+   ],
+   [
+    "pt",
+    "Lagarto Futebol Clube"
+   ],
+   [
+    "pt",
+    "Club Sportivo Sergipe"
+   ]
+  ],
+  "SP": [
+   [
+    "pt",
+    "Botafogo Futebol Clube (Ribeirão Preto)"
+   ],
+   [
+    "pt",
+    "Capivariano Futebol Clube"
+   ],
+   [
+    "pt",
+    "Sport Club Corinthians Paulista"
+   ],
+   [
+    "pt",
+    "Guarani Futebol Clube"
+   ],
+   [
+    "pt",
+    "Mirassol Futebol Clube"
+   ],
+   [
+    "pt",
+    "Esporte Clube Noroeste"
+   ],
+   [
+    "pt",
+    "Grêmio Novorizontino"
+   ],
+   [
+    "pt",
+    "Sociedade Esportiva Palmeiras"
+   ],
+   [
+    "pt",
+    "Associação Atlética Ponte Preta"
+   ],
+   [
+    "pt",
+    "Associação Portuguesa de Desportos"
+   ],
+   [
+    "pt",
+    "Esporte Clube Primavera"
+   ],
+   [
+    "pt",
+    "Red Bull Bragantino"
+   ],
+   [
+    "pt",
+    "Santos Futebol Clube"
+   ],
+   [
+    "pt",
+    "São Bernardo Futebol Clube"
+   ],
+   [
+    "pt",
+    "São Paulo Futebol Clube"
+   ],
+   [
+    "pt",
+    "Associação Esportiva Velo Clube Rioclarense"
+   ]
+  ],
+  "AL": [
+   [
+    "en",
+    "Agremiação Sportiva Arapiraquense"
+   ],
+   [
+    "en",
+    "Associação Atlética Coruripe"
+   ],
+   [
+    "en",
+    "Clube de Regatas Brasil"
+   ],
+   [
+    "en",
+    "Esporte Clube Cruzeiro (Arapiraca)"
+   ],
+   [
+    "en",
+    "Centro Sportivo Alagoano"
+   ],
+   [
+    "en",
+    "Clube Sociedade Esportiva"
+   ],
+   [
+    "en",
+    "Murici Sport Clube"
+   ],
+   [
+    "en",
+    "Sport Club Penedense"
+   ]
+  ],
+  "ES": [
+   [
+    "en",
+    "Capixaba Sport Club"
+   ],
+   [
+    "en",
+    "Associação Desportiva Ferroviária Vale do Rio Doce"
+   ],
+   [
+    "en",
+    "Forte Futebol Clube"
+   ],
+   [
+    "en",
+    "Porto Vitória Futebol Clube"
+   ],
+   [
+    "en",
+    "Real Noroeste Capixaba Futebol Clube"
+   ],
+   [
+    "en",
+    "Rio Branco Atlético Clube"
+   ],
+   [
+    "en",
+    "Rio Branco Futebol Clube"
+   ],
+   [
+    "en",
+    "Serra Futebol Clube"
+   ],
+   [
+    "en",
+    "Vilavelhense Futebol Clube"
+   ],
+   [
+    "en",
+    "Vitória Futebol Clube (ES)"
+   ]
+  ],
+  "RO": [
+   [
+    "pt",
+    "Barcelona Futebol Clube (Rondônia)"
+   ],
+   [
+    "pt",
+    "Porto Velho Esporte Clube"
+   ],
+   [
+    "pt",
+    "Sport Club Genus de Porto Velho"
+   ],
+   [
+    "pt",
+    "Guaporé Futebol Clube"
+   ],
+   [
+    "pt",
+    "Ji-Paraná Futebol Clube"
+   ],
+   [
+    "pt",
+    "Rondoniense Social Clube"
+   ],
+   [
+    "pt",
+    "Sociedade Esportiva União Cacoalense"
+   ]
+  ],
+  "PI": [
+   [
+    "pt",
+    "4 de Julho Esporte Clube"
+   ],
+   [
+    "pt",
+    "Clube Atlético Piauiense"
+   ],
+   [
+    "pt",
+    "Associação Atlética de Altos"
+   ],
+   [
+    "pt",
+    "Fluminense Esporte Clube"
+   ],
+   [
+    "pt",
+    "Associação Atlética Oeirense"
+   ],
+   [
+    "pt",
+    "Parnahyba Sport Club"
+   ],
+   [
+    "pt",
+    "Piauí Esporte Clube"
+   ],
+   [
+    "pt",
+    "River Atlético Clube"
+   ]
+  ],
+  "MS": [
+   [
+    "pt",
+    "Esporte Clube Águia Negra"
+   ],
+   [
+    "pt",
+    "Aquidauanense Futebol Clube"
+   ],
+   [
+    "pt",
+    "Corumbaense Futebol Clube"
+   ],
+   [
+    "pt",
+    "Costa Rica Esporte Clube"
+   ],
+   [
+    "pt",
+    "Coxim Atlético Clube"
+   ],
+   [
+    "pt",
+    "Dourados Atlético Clube"
+   ],
+   [
+    "pt",
+    "Ivinhema Futebol Clube"
+   ],
+   [
+    "pt",
+    "Clube Esportivo Naviraiense"
+   ],
+   [
+    "pt",
+    "Operário Futebol Clube"
+   ],
+   [
+    "pt",
+    "Futebol Clube Pantanal"
+   ],
+   [
+    "pt",
+    "Bataguassu Futebol Clube"
+   ]
+  ],
+  "RN": [
+   [
+    "pt",
+    "ABC Futebol Clube"
+   ],
+   [
+    "pt",
+    "América Futebol Clube (Rio Grande do Norte)"
+   ],
+   [
+    "pt",
+    "Associação Cultural Esporte Clube Baraúnas"
+   ],
+   [
+    "pt",
+    "Centro Esportivo Força e Luz"
+   ],
+   [
+    "pt",
+    "Globo Futebol Clube"
+   ],
+   [
+    "pt",
+    "Clube Laguna SAF"
+   ],
+   [
+    "pt",
+    "Associação Cultural e Desportiva Potiguar"
+   ],
+   [
+    "pt",
+    "Santa Cruz Futebol Clube (Natal)"
+   ]
+  ],
+  "AC": [
+   [
+    "en",
+    "Galvez Esporte Clube"
+   ],
+   [
+    "en",
+    "Independência Futebol Clube"
+   ],
+   [
+    "en",
+    "Associação Desportiva Vasco da Gama"
+   ],
+   [
+    "pt",
+    "Humaitá Futebol Clube"
+   ],
+   [
+    "pt",
+    "Santa Cruz Futebol Clube (Acre)"
+   ]
+  ],
+  "AP": [
+   [
+    "en",
+    "Trem Desportivo Clube"
+   ],
+   [
+    "en",
+    "Oratório Recreativo Clube"
+   ],
+   [
+    "en",
+    "Independente Esporte Clube"
+   ],
+   [
+    "pt",
+    "Santos Futebol Clube (Amapá)"
+   ]
+  ],
+  "DF": [
+   [
+    "en",
+    "Sociedade Esportiva do Gama"
+   ],
+   [
+    "en",
+    "Capital CF"
+   ],
+   [
+    "en",
+    "Ceilândia Esporte Clube"
+   ],
+   [
+    "pt",
+    "Brasiliense Futebol Clube"
+   ]
+  ],
+  "MT": [
+   [
+    "en",
+    "Primavera Atlético Clube"
+   ],
+   [
+    "en",
+    "Cuiabá Esporte Clube"
+   ],
+   [
+    "en",
+    "Mixto Esporte Clube"
+   ],
+   [
+    "en",
+    "CE Operário Várzea-Grandense"
+   ],
+   [
+    "pt",
+    "Luverdense Esporte Clube"
+   ],
+   [
+    "pt",
+    "União Esporte Clube"
+   ]
+  ],
+  "TO": [
+   [
+    "en",
+    "Araguaína Futebol e Regatas"
+   ],
+   [
+    "en",
+    "Tocantinópolis Esporte Clube"
+   ],
+   [
+    "en",
+    "Capital Futebol Clube"
+   ]
+  ]
+ },
+ "cdb": {
+  "r1": [
+   [
+    "en",
+    "Ji-Paraná Futebol Clube"
+   ],
+   [
+    "en",
+    "Independente Esporte Clube"
+   ],
+   [
+    "en",
+    "Madureira Esporte Clube"
+   ],
+   [
+    "en",
+    "Sociedade Esportiva do Gama"
+   ],
+   [
+    "en",
+    "Galvez Esporte Clube"
+   ],
+   [
+    "en",
+    "Associação Esportiva Velo Clube Rioclarense"
+   ],
+   [
+    "en",
+    "Esporte Clube Primavera"
+   ],
+   [
+    "en",
+    "Sampaio Corrêa Futebol e Esporte"
+   ],
+   [
+    "en",
+    "Betim Futebol"
+   ],
+   [
+    "en",
+    "Centro de Formação de Atletas Tirol"
+   ],
+   [
+    "en",
+    "Santa Catarina Clube"
+   ],
+   [
+    "en",
+    "Porto Sport Club"
+   ],
+   [
+    "en",
+    "Associação Atlética Maguary"
+   ],
+   [
+    "en",
+    "Bragantino Clube do Pará"
+   ],
+   [
+    "en",
+    "Primavera Atlético Clube"
+   ],
+   [
+    "en",
+    "Clube Laguna"
+   ],
+   [
+    "en",
+    "Serra Branca Esporte Clube"
+   ],
+   [
+    "en",
+    "Instituto de Administração de Projetos Educacionais Futebol Clube"
+   ],
+   [
+    "en",
+    "América Futebol Clube (Propriá)"
+   ],
+   [
+    "en",
+    "Piauí Esporte Clube"
+   ],
+   [
+    "en",
+    "Associação Desportiva Ferroviária Vale do Rio Doce"
+   ],
+   [
+    "en",
+    "Araguaína Futebol e Regatas"
+   ],
+   [
+    "en",
+    "Associação Desportiva Vasco da Gama"
+   ],
+   [
+    "en",
+    "Guaporé Futebol Clube"
+   ],
+   [
+    "en",
+    "Monte Roraima Futebol Clube"
+   ],
+   [
+    "en",
+    "Baré Esporte Clube"
+   ],
+   [
+    "en",
+    "Ivinhema Futebol Clube"
+   ],
+   [
+    "en",
+    "Futebol Clube Pantanal"
+   ]
+  ],
+  "r2": [
+   [
+    "en",
+    "Fortaleza Esporte Clube"
+   ],
+   [
+    "en",
+    "Esporte Clube Juventude"
+   ],
+   [
+    "en",
+    "Atlético Clube Goianiense"
+   ],
+   [
+    "en",
+    "América Futebol Clube (MG)"
+   ],
+   [
+    "en",
+    "Ceará Sporting Club"
+   ],
+   [
+    "en",
+    "Cuiabá Esporte Clube"
+   ],
+   [
+    "en",
+    "Goiás Esporte Clube"
+   ],
+   [
+    "en",
+    "Sport Club do Recife"
+   ],
+   [
+    "en",
+    "Clube de Regatas Brasil"
+   ],
+   [
+    "en",
+    "Vila Nova Futebol Clube"
+   ],
+   [
+    "en",
+    "Operário Ferroviário Esporte Clube"
+   ],
+   [
+    "en",
+    "Avaí FC"
+   ],
+   [
+    "en",
+    "Grêmio Novorizontino"
+   ],
+   [
+    "en",
+    "Centro Sportivo Alagoano"
+   ],
+   [
+    "en",
+    "Amazonas Futebol Clube"
+   ],
+   [
+    "en",
+    "Tombense Futebol Clube"
+   ],
+   [
+    "en",
+    "Volta Redonda FC"
+   ],
+   [
+    "en",
+    "Guarani FC"
+   ],
+   [
+    "en",
+    "ABC Futebol Clube"
+   ],
+   [
+    "en",
+    "Londrina Esporte Clube"
+   ],
+   [
+    "en",
+    "Retrô Futebol Clube Brasil"
+   ],
+   [
+    "en",
+    "Ypiranga Futebol Clube"
+   ],
+   [
+    "en",
+    "Athletic Club (MG)"
+   ],
+   [
+    "en",
+    "Botafogo Futebol Clube (PB)"
+   ],
+   [
+    "en",
+    "Maringá Futebol Clube"
+   ],
+   [
+    "en",
+    "São Bernardo FC"
+   ],
+   [
+    "en",
+    "Sociedade Esportiva e Recreativa Caxias do Sul"
+   ],
+   [
+    "en",
+    "Figueirense FC"
+   ],
+   [
+    "en",
+    "América Futebol Clube (RN)"
+   ],
+   [
+    "en",
+    "Manaus Futebol Clube"
+   ],
+   [
+    "en",
+    "Associação Atlética de Altos"
+   ],
+   [
+    "en",
+    "Nova Iguaçu FC"
+   ],
+   [
+    "en",
+    "Águia de Marabá Futebol Clube"
+   ],
+   [
+    "en",
+    "Anápolis Futebol Clube"
+   ],
+   [
+    "en",
+    "Sousa Esporte Clube"
+   ],
+   [
+    "en",
+    "Tocantinópolis Esporte Clube"
+   ],
+   [
+    "en",
+    "Agremiação Sportiva Arapiraquense"
+   ],
+   [
+    "en",
+    "Porto Velho Esporte Clube"
+   ],
+   [
+    "en",
+    "Ceilândia Esporte Clube"
+   ],
+   [
+    "en",
+    "Associação Atlética Portuguesa (RJ)"
+   ],
+   [
+    "en",
+    "Trem Desportivo Clube"
+   ],
+   [
+    "en",
+    "Sociedade Desportiva Juazeirense"
+   ],
+   [
+    "en",
+    "Associação Olímpica de Itabaiana"
+   ],
+   [
+    "en",
+    "Maranhão Atlético Clube"
+   ],
+   [
+    "en",
+    "Santa Cruz Futebol Clube"
+   ],
+   [
+    "en",
+    "Tuna Luso Brasileira"
+   ],
+   [
+    "en",
+    "Maracanã Esporte Clube"
+   ],
+   [
+    "en",
+    "Cianorte Futebol Clube"
+   ],
+   [
+    "en",
+    "Operário Futebol Clube (MS)"
+   ],
+   [
+    "en",
+    "Esporte Clube Jacuipense"
+   ],
+   [
+    "en",
+    "Capital CF"
+   ],
+   [
+    "en",
+    "Fluminense Esporte Clube"
+   ],
+   [
+    "en",
+    "Esporte Clube São Luiz"
+   ],
+   [
+    "en",
+    "CE Operário Várzea-Grandense"
+   ],
+   [
+    "en",
+    "Manauara Esporte Clube"
+   ],
+   [
+    "en",
+    "Azuriz Futebol Clube"
+   ],
+   [
+    "en",
+    "Rio Branco Atlético Clube"
+   ],
+   [
+    "en",
+    "Boavista Sport Club"
+   ],
+   [
+    "en",
+    "Grêmio Atlético Sampaio"
+   ],
+   [
+    "en",
+    "Guarany Futebol Clube"
+   ],
+   [
+    "en",
+    "Mixto Esporte Clube"
+   ],
+   [
+    "en",
+    "Associação Portuguesa de Desportos"
+   ],
+   [
+    "en",
+    "Alagoinhas Atlético Clube"
+   ],
+   [
+    "en",
+    "Lagarto Futebol Clube"
+   ],
+   [
+    "en",
+    "Capital Futebol Clube"
+   ],
+   [
+    "en",
+    "Independência Futebol Clube"
+   ],
+   [
+    "en",
+    "Joinville Esporte Clube"
+   ],
+   [
+    "en",
+    "Uberlândia Esporte Clube"
+   ],
+   [
+    "en",
+    "Sociedade Imperatriz de Desportos"
+   ],
+   [
+    "en",
+    "Sport Club Penedense"
+   ],
+   [
+    "en",
+    "Porto Vitória Futebol Clube"
+   ],
+   [
+    "en",
+    "Castanhal Esporte Clube"
+   ],
+   [
+    "en",
+    "Nacional Futebol Clube"
+   ],
+   [
+    "en",
+    "Oratório Recreativo Clube"
+   ]
+  ],
+  "r3": [
+   [
+    "en",
+    "Associação Atlética Ponte Preta"
+   ],
+   [
+    "en",
+    "Barra Futebol Clube (SC)"
+   ],
+   [
+    "en",
+    "Paysandu Sport Club"
+   ],
+   [
+    "en",
+    "Associação Desportiva Confiança"
+   ]
+  ]
+ },
+ "lib": [
+  {
+   "pais": "ARG",
+   "wiki": "Club Atlético Lanús",
+   "nome": "Lanús",
+   "vaga": "Copa Sudamericana",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Club Atlético Platense",
+   "nome": "Platense",
+   "vaga": "Argentina 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Estudiantes de La Plata",
+   "nome": "Estudiantes",
+   "vaga": "Argentina 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Independiente Rivadavia",
+   "nome": "Independiente Rivadavia",
+   "vaga": "Argentina 3",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Rosario Central",
+   "nome": "Rosario Central",
+   "vaga": "Argentina 4",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Boca Juniors",
+   "nome": "Boca Juniors",
+   "vaga": "Argentina 5",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Argentinos Juniors",
+   "nome": "Argentinos Juniors",
+   "vaga": "Argentina 6",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "Club Always Ready",
+   "nome": "Always Ready",
+   "vaga": "Bolivia 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "Club Bolívar",
+   "nome": "Bolívar",
+   "vaga": "Bolivia 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "C.A. Nacional Potosí",
+   "nome": "Nacional Potosí",
+   "vaga": "Bolivia 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "The Strongest",
+   "nome": "The Strongest",
+   "vaga": "Bolivia 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "CR Flamengo",
+   "nome": "Flamengo",
+   "vaga": "Title holders",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "SC Corinthians Paulista",
+   "nome": "Corinthians",
+   "vaga": "Brazil 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "SE Palmeiras",
+   "nome": "Palmeiras",
+   "vaga": "Brazil 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Cruzeiro EC",
+   "nome": "Cruzeiro",
+   "vaga": "Brazil 3",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Mirassol Futebol Clube",
+   "nome": "Mirassol",
+   "vaga": "Brazil 4",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Fluminense FC",
+   "nome": "Fluminense",
+   "vaga": "Brazil 5",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Botafogo FR",
+   "nome": "Botafogo",
+   "vaga": "Brazil 6",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Esporte Clube Bahia",
+   "nome": "Bahia",
+   "vaga": "Brazil 7",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Coquimbo Unido",
+   "nome": "Coquimbo Unido",
+   "vaga": "Chile 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Club Deportivo Universidad Católica",
+   "nome": "Universidad Católica",
+   "vaga": "Chile 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "O'Higgins F.C.",
+   "nome": "O'Higgins",
+   "vaga": "Chile 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Huachipato FC",
+   "nome": "Huachipato",
+   "vaga": "Chile 4",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Independiente Santa Fe",
+   "nome": "Santa Fe",
+   "vaga": "Colombia 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Atlético Junior",
+   "nome": "Junior",
+   "vaga": "Colombia 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Deportes Tolima",
+   "nome": "Deportes Tolima",
+   "vaga": "Colombia 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Independiente Medellín",
+   "nome": "Independiente Medellín",
+   "vaga": "Colombia 4",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "Independiente del Valle",
+   "nome": "Independiente del Valle",
+   "vaga": "Ecuador 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "LDU Quito",
+   "nome": "LDU Quito",
+   "vaga": "Ecuador 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "Barcelona S.C.",
+   "nome": "Barcelona",
+   "vaga": "Ecuador 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "C.D. Universidad Católica (Ecuador)",
+   "nome": "Universidad Católica",
+   "vaga": "Ecuador 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Cerro Porteño",
+   "nome": "Cerro Porteño",
+   "vaga": "Paraguay 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Club Libertad",
+   "nome": "Libertad",
+   "vaga": "Paraguay 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Club Guaraní",
+   "nome": "Guaraní",
+   "vaga": "Paraguay 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Club 2 de Mayo",
+   "nome": "2 de Mayo",
+   "vaga": "Paraguay 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Club Universitario de Deportes",
+   "nome": "Universitario",
+   "vaga": "Peru 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Cusco FC",
+   "nome": "Cusco",
+   "vaga": "Peru 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Sporting Cristal",
+   "nome": "Sporting Cristal",
+   "vaga": "Peru 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Club Alianza Lima",
+   "nome": "Alianza Lima",
+   "vaga": "Peru 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Club Nacional de Football",
+   "nome": "Nacional",
+   "vaga": "Uruguay 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Peñarol",
+   "nome": "Peñarol",
+   "vaga": "Uruguay 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Liverpool F.C. (Montevideo)",
+   "nome": "Liverpool",
+   "vaga": "Uruguay 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Juventud de Las Piedras",
+   "nome": "Juventud",
+   "vaga": "Uruguay 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Universidad Central de Venezuela F.C.",
+   "nome": "Universidad Central",
+   "vaga": "Venezuela 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Deportivo La Guaira F.C.",
+   "nome": "Deportivo La Guaira",
+   "vaga": "Venezuela 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Carabobo F.C.",
+   "nome": "Carabobo",
+   "vaga": "Venezuela 3",
+   "fase": "Second stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Deportivo Táchira F.C.",
+   "nome": "Deportivo Táchira",
+   "vaga": "Venezuela 4",
+   "fase": "First stage"
+  }
+ ],
+ "sula": [
+  {
+   "pais": "ARG",
+   "wiki": "Club Atlético River Plate",
+   "nome": "River Plate",
+   "vaga": "Argentina 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Racing Club de Avellaneda",
+   "nome": "Racing",
+   "vaga": "Argentina 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Deportivo Riestra",
+   "nome": "Deportivo Riestra",
+   "vaga": "Argentina 3",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "San Lorenzo de Almagro",
+   "nome": "San Lorenzo",
+   "vaga": "Argentina 4",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Club Atlético Tigre",
+   "nome": "Tigre",
+   "vaga": "Argentina 5",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "ARG",
+   "wiki": "Barracas Central",
+   "nome": "Barracas Central",
+   "vaga": "Argentina 6",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "C.D. San Antonio Bulo Bulo",
+   "nome": "San Antonio Bulo Bulo",
+   "vaga": "Bolivia 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "Club Blooming",
+   "nome": "Blooming",
+   "vaga": "Bolivia 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "Club Independiente Petrolero",
+   "nome": "Independiente Petrolero",
+   "vaga": "Bolivia 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "BOL",
+   "wiki": "Club Deportivo Guabirá",
+   "nome": "Guabirá",
+   "vaga": "Bolivia 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "São Paulo FC",
+   "nome": "São Paulo",
+   "vaga": "Brazil 1",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Grêmio FBPA",
+   "nome": "Grêmio",
+   "vaga": "Brazil 2",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Red Bull Bragantino",
+   "nome": "Red Bull Bragantino",
+   "vaga": "Brazil 3",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Clube Atlético Mineiro",
+   "nome": "Atlético Mineiro",
+   "vaga": "Brazil 4",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "Santos FC",
+   "nome": "Santos",
+   "vaga": "Brazil 5",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "BRA",
+   "wiki": "CR Vasco da Gama",
+   "nome": "Vasco da Gama",
+   "vaga": "Brazil 6",
+   "fase": "Group stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Club Universidad de Chile",
+   "nome": "Universidad de Chile",
+   "vaga": "Chile 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Audax Italiano",
+   "nome": "Audax Italiano",
+   "vaga": "Chile 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "Club Deportivo Palestino",
+   "nome": "Palestino",
+   "vaga": "Chile 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "CHI",
+   "wiki": "C.D. Cobresal",
+   "nome": "Cobresal",
+   "vaga": "Chile 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Atlético Nacional",
+   "nome": "Atlético Nacional",
+   "vaga": "Colombia 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "América de Cali",
+   "nome": "América de Cali",
+   "vaga": "Colombia 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Atlético Bucaramanga",
+   "nome": "Atlético Bucaramanga",
+   "vaga": "Colombia 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "COL",
+   "wiki": "Millonarios F.C.",
+   "nome": "Millonarios",
+   "vaga": "Colombia 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "Orense S.C.",
+   "nome": "Orense",
+   "vaga": "Ecuador 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "Libertad F.C. (Ecuador)",
+   "nome": "Libertad",
+   "vaga": "Ecuador 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "C.S.D. Macará",
+   "nome": "Macará",
+   "vaga": "Ecuador 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "ECU",
+   "wiki": "Deportivo Cuenca",
+   "nome": "Deportivo Cuenca",
+   "vaga": "Ecuador 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Sportivo Trinidense",
+   "nome": "Sportivo Trinidense",
+   "vaga": "Paraguay 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Club Nacional",
+   "nome": "Nacional",
+   "vaga": "Paraguay 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Recoleta FC",
+   "nome": "Recoleta",
+   "vaga": "Paraguay 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PAR",
+   "wiki": "Club Olimpia",
+   "nome": "Olimpia",
+   "vaga": "Paraguay 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Alianza Atlético",
+   "nome": "Alianza Atlético",
+   "vaga": "Peru 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "FBC Melgar",
+   "nome": "Melgar",
+   "vaga": "Peru 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Deportivo Garcilaso",
+   "nome": "Deportivo Garcilaso",
+   "vaga": "Peru 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "PER",
+   "wiki": "Cienciano",
+   "nome": "Cienciano",
+   "vaga": "Peru 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Defensor Sporting",
+   "nome": "Defensor Sporting",
+   "vaga": "Uruguay 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Boston River",
+   "nome": "Boston River",
+   "vaga": "Uruguay 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Racing Club de Montevideo",
+   "nome": "Racing",
+   "vaga": "Uruguay 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "URU",
+   "wiki": "Montevideo City Torque",
+   "nome": "Montevideo City Torque",
+   "vaga": "Uruguay 4",
+   "fase": "First stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Academia Puerto Cabello",
+   "nome": "Academia Puerto Cabello",
+   "vaga": "Venezuela 1",
+   "fase": "First stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Monagas S.C.",
+   "nome": "Monagas",
+   "vaga": "Venezuela 2",
+   "fase": "First stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Caracas F.C.",
+   "nome": "Caracas",
+   "vaga": "Venezuela 3",
+   "fase": "First stage"
+  },
+  {
+   "pais": "VEN",
+   "wiki": "Metropolitanos F.C.",
+   "nome": "Metropolitanos",
+   "vaga": "Venezuela 4",
+   "fase": "First stage"
+  }
+ ],
+ "sulaPares": [
+  [
+   "Club Independiente Petrolero",
+   "Club Deportivo Guabirá"
+  ],
+  [
+   "Club Blooming",
+   "C.D. San Antonio Bulo Bulo"
+  ],
+  [
+   "Club Universidad de Chile",
+   "Club Deportivo Palestino"
+  ],
+  [
+   "C.D. Cobresal",
+   "Audax Italiano"
+  ],
+  [
+   "Atlético Nacional",
+   "Millonarios F.C."
+  ],
+  [
+   "América de Cali",
+   "Atlético Bucaramanga"
+  ],
+  [
+   "Deportivo Cuenca",
+   "Libertad F.C. (Ecuador)"
+  ],
+  [
+   "Orense S.C.",
+   "C.S.D. Macará"
+  ],
+  [
+   "Club Nacional",
+   "Recoleta FC"
+  ],
+  [
+   "Sportivo Trinidense",
+   "Club Olimpia"
+  ],
+  [
+   "Alianza Atlético",
+   "Deportivo Garcilaso"
+  ],
+  [
+   "Cienciano",
+   "FBC Melgar"
+  ],
+  [
+   "Montevideo City Torque",
+   "Defensor Sporting"
+  ],
+  [
+   "Boston River",
+   "Racing Club de Montevideo"
+  ],
+  [
+   "Academia Puerto Cabello",
+   "Monagas S.C."
+  ],
+  [
+   "Caracas F.C.",
+   "Metropolitanos F.C."
+  ]
+ ],
+ "titulos": [
+  [
+   "en",
+   "ABC Futebol Clube"
+  ],
+  [
+   "en",
+   "Academia Puerto Cabello"
+  ],
+  [
+   "en",
+   "Agremiação Sportiva Arapiraquense"
+  ],
+  [
+   "en",
+   "Alagoinhas Atlético Clube"
+  ],
+  [
+   "en",
+   "Alianza Atlético"
+  ],
+  [
+   "en",
+   "Amazonas Futebol Clube"
+  ],
+  [
+   "en",
+   "América Futebol Clube (MG)"
+  ],
+  [
+   "en",
+   "América Futebol Clube (Propriá)"
+  ],
+  [
+   "en",
+   "América Futebol Clube (RN)"
+  ],
+  [
+   "en",
+   "América de Cali"
+  ],
+  [
+   "en",
+   "Anápolis Futebol Clube"
+  ],
+  [
+   "en",
+   "Araguaína Futebol e Regatas"
+  ],
+  [
+   "en",
+   "Argentinos Juniors"
+  ],
+  [
+   "en",
+   "Associação Atlética Coruripe"
+  ],
+  [
+   "en",
+   "Associação Atlética Maguary"
+  ],
+  [
+   "en",
+   "Associação Atlética Ponte Preta"
+  ],
+  [
+   "en",
+   "Associação Atlética Portuguesa (RJ)"
+  ],
+  [
+   "en",
+   "Associação Atlética de Altos"
+  ],
+  [
+   "en",
+   "Associação Desportiva Confiança"
+  ],
+  [
+   "en",
+   "Associação Desportiva Ferroviária Vale do Rio Doce"
+  ],
+  [
+   "en",
+   "Associação Desportiva Vasco da Gama"
+  ],
+  [
+   "en",
+   "Associação Esportiva Velo Clube Rioclarense"
+  ],
+  [
+   "en",
+   "Associação Olímpica de Itabaiana"
+  ],
+  [
+   "en",
+   "Associação Portuguesa de Desportos"
+  ],
+  [
+   "en",
+   "Athletic Club (MG)"
+  ],
+  [
+   "en",
+   "Atlético Bucaramanga"
+  ],
+  [
+   "en",
+   "Atlético Clube Goianiense"
+  ],
+  [
+   "en",
+   "Atlético Junior"
+  ],
+  [
+   "en",
+   "Atlético Nacional"
+  ],
+  [
+   "en",
+   "Audax Italiano"
+  ],
+  [
+   "en",
+   "Avaí FC"
+  ],
+  [
+   "en",
+   "Azuriz Futebol Clube"
+  ],
+  [
+   "en",
+   "Barcelona S.C."
+  ],
+  [
+   "en",
+   "Barra Futebol Clube (SC)"
+  ],
+  [
+   "en",
+   "Barracas Central"
+  ],
+  [
+   "en",
+   "Baré Esporte Clube"
+  ],
+  [
+   "en",
+   "Betim Futebol"
+  ],
+  [
+   "en",
+   "Boavista Sport Club"
+  ],
+  [
+   "en",
+   "Boca Juniors"
+  ],
+  [
+   "en",
+   "Boston River"
+  ],
+  [
+   "en",
+   "Botafogo FR"
+  ],
+  [
+   "en",
+   "Botafogo Futebol Clube (PB)"
+  ],
+  [
+   "en",
+   "Bragantino Clube do Pará"
+  ],
+  [
+   "en",
+   "C.A. Nacional Potosí"
+  ],
+  [
+   "en",
+   "C.D. Cobresal"
+  ],
+  [
+   "en",
+   "C.D. San Antonio Bulo Bulo"
+  ],
+  [
+   "en",
+   "C.D. Universidad Católica (Ecuador)"
+  ],
+  [
+   "en",
+   "C.S.D. Macará"
+  ],
+  [
+   "en",
+   "CE Operário Várzea-Grandense"
+  ],
+  [
+   "en",
+   "CR Flamengo"
+  ],
+  [
+   "en",
+   "CR Vasco da Gama"
+  ],
+  [
+   "en",
+   "Capital CF"
+  ],
+  [
+   "en",
+   "Capital Futebol Clube"
+  ],
+  [
+   "en",
+   "Capixaba Sport Club"
+  ],
+  [
+   "en",
+   "Carabobo F.C."
+  ],
+  [
+   "en",
+   "Caracas F.C."
+  ],
+  [
+   "en",
+   "Castanhal Esporte Clube"
+  ],
+  [
+   "en",
+   "Ceará Sporting Club"
+  ],
+  [
+   "en",
+   "Ceilândia Esporte Clube"
+  ],
+  [
+   "en",
+   "Centro Sportivo Alagoano"
+  ],
+  [
+   "en",
+   "Centro de Formação de Atletas Tirol"
+  ],
+  [
+   "en",
+   "Cerro Porteño"
+  ],
+  [
+   "en",
+   "Cianorte Futebol Clube"
+  ],
+  [
+   "en",
+   "Cienciano"
+  ],
+  [
+   "en",
+   "Club 2 de Mayo"
+  ],
+  [
+   "en",
+   "Club Alianza Lima"
+  ],
+  [
+   "en",
+   "Club Always Ready"
+  ],
+  [
+   "en",
+   "Club Atlético Lanús"
+  ],
+  [
+   "en",
+   "Club Atlético Platense"
+  ],
+  [
+   "en",
+   "Club Atlético River Plate"
+  ],
+  [
+   "en",
+   "Club Atlético Tigre"
+  ],
+  [
+   "en",
+   "Club Blooming"
+  ],
+  [
+   "en",
+   "Club Bolívar"
+  ],
+  [
+   "en",
+   "Club Deportivo Guabirá"
+  ],
+  [
+   "en",
+   "Club Deportivo Palestino"
+  ],
+  [
+   "en",
+   "Club Deportivo Universidad Católica"
+  ],
+  [
+   "en",
+   "Club Guaraní"
+  ],
+  [
+   "en",
+   "Club Independiente Petrolero"
+  ],
+  [
+   "en",
+   "Club Libertad"
+  ],
+  [
+   "en",
+   "Club Nacional"
+  ],
+  [
+   "en",
+   "Club Nacional de Football"
+  ],
+  [
+   "en",
+   "Club Olimpia"
+  ],
+  [
+   "en",
+   "Club Universidad de Chile"
+  ],
+  [
+   "en",
+   "Club Universitario de Deportes"
+  ],
+  [
+   "en",
+   "Clube Atlético Mineiro"
+  ],
+  [
+   "en",
+   "Clube Laguna"
+  ],
+  [
+   "en",
+   "Clube Sociedade Esportiva"
+  ],
+  [
+   "en",
+   "Clube de Regatas Brasil"
+  ],
+  [
+   "en",
+   "Coquimbo Unido"
+  ],
+  [
+   "en",
+   "Cruzeiro EC"
+  ],
+  [
+   "en",
+   "Cuiabá Esporte Clube"
+  ],
+  [
+   "en",
+   "Cusco FC"
+  ],
+  [
+   "en",
+   "Defensor Sporting"
+  ],
+  [
+   "en",
+   "Deportes Tolima"
+  ],
+  [
+   "en",
+   "Deportivo Cuenca"
+  ],
+  [
+   "en",
+   "Deportivo Garcilaso"
+  ],
+  [
+   "en",
+   "Deportivo La Guaira F.C."
+  ],
+  [
+   "en",
+   "Deportivo Riestra"
+  ],
+  [
+   "en",
+   "Deportivo Táchira F.C."
+  ],
+  [
+   "en",
+   "Esporte Clube Bahia"
+  ],
+  [
+   "en",
+   "Esporte Clube Cruzeiro (Arapiraca)"
+  ],
+  [
+   "en",
+   "Esporte Clube Jacuipense"
+  ],
+  [
+   "en",
+   "Esporte Clube Juventude"
+  ],
+  [
+   "en",
+   "Esporte Clube Primavera"
+  ],
+  [
+   "en",
+   "Esporte Clube São Luiz"
+  ],
+  [
+   "en",
+   "Estudiantes de La Plata"
+  ],
+  [
+   "en",
+   "FBC Melgar"
+  ],
+  [
+   "en",
+   "Figueirense FC"
+  ],
+  [
+   "en",
+   "Fluminense Esporte Clube"
+  ],
+  [
+   "en",
+   "Fluminense FC"
+  ],
+  [
+   "en",
+   "Fortaleza Esporte Clube"
+  ],
+  [
+   "en",
+   "Forte Futebol Clube"
+  ],
+  [
+   "en",
+   "Futebol Clube Pantanal"
+  ],
+  [
+   "en",
+   "Galvez Esporte Clube"
+  ],
+  [
+   "en",
+   "Goiás Esporte Clube"
+  ],
+  [
+   "en",
+   "Grêmio Atlético Sampaio"
+  ],
+  [
+   "en",
+   "Grêmio FBPA"
+  ],
+  [
+   "en",
+   "Grêmio Novorizontino"
+  ],
+  [
+   "en",
+   "Guaporé Futebol Clube"
+  ],
+  [
+   "en",
+   "Guarani FC"
+  ],
+  [
+   "en",
+   "Guarany Futebol Clube"
+  ],
+  [
+   "en",
+   "Huachipato FC"
+  ],
+  [
+   "en",
+   "Independente Esporte Clube"
+  ],
+  [
+   "en",
+   "Independiente Medellín"
+  ],
+  [
+   "en",
+   "Independiente Rivadavia"
+  ],
+  [
+   "en",
+   "Independiente Santa Fe"
+  ],
+  [
+   "en",
+   "Independiente del Valle"
+  ],
+  [
+   "en",
+   "Independência Futebol Clube"
+  ],
+  [
+   "en",
+   "Instituto de Administração de Projetos Educacionais Futebol Clube"
+  ],
+  [
+   "en",
+   "Ivinhema Futebol Clube"
+  ],
+  [
+   "en",
+   "Ji-Paraná Futebol Clube"
+  ],
+  [
+   "en",
+   "Joinville Esporte Clube"
+  ],
+  [
+   "en",
+   "Juventud de Las Piedras"
+  ],
+  [
+   "en",
+   "LDU Quito"
+  ],
+  [
+   "en",
+   "Lagarto Futebol Clube"
+  ],
+  [
+   "en",
+   "Libertad F.C. (Ecuador)"
+  ],
+  [
+   "en",
+   "Liverpool F.C. (Montevideo)"
+  ],
+  [
+   "en",
+   "Londrina Esporte Clube"
+  ],
+  [
+   "en",
+   "Madureira Esporte Clube"
+  ],
+  [
+   "en",
+   "Manauara Esporte Clube"
+  ],
+  [
+   "en",
+   "Manaus Futebol Clube"
+  ],
+  [
+   "en",
+   "Maracanã Esporte Clube"
+  ],
+  [
+   "en",
+   "Maranhão Atlético Clube"
+  ],
+  [
+   "en",
+   "Maringá Futebol Clube"
+  ],
+  [
+   "en",
+   "Metropolitanos F.C."
+  ],
+  [
+   "en",
+   "Millonarios F.C."
+  ],
+  [
+   "en",
+   "Mirassol Futebol Clube"
+  ],
+  [
+   "en",
+   "Mixto Esporte Clube"
+  ],
+  [
+   "en",
+   "Monagas S.C."
+  ],
+  [
+   "en",
+   "Monte Roraima Futebol Clube"
+  ],
+  [
+   "en",
+   "Montevideo City Torque"
+  ],
+  [
+   "en",
+   "Murici Sport Clube"
+  ],
+  [
+   "en",
+   "Nacional Futebol Clube"
+  ],
+  [
+   "en",
+   "Nova Iguaçu FC"
+  ],
+  [
+   "en",
+   "O'Higgins F.C."
+  ],
+  [
+   "en",
+   "Operário Ferroviário Esporte Clube"
+  ],
+  [
+   "en",
+   "Operário Futebol Clube (MS)"
+  ],
+  [
+   "en",
+   "Oratório Recreativo Clube"
+  ],
+  [
+   "en",
+   "Orense S.C."
+  ],
+  [
+   "en",
+   "Paysandu Sport Club"
+  ],
+  [
+   "en",
+   "Peñarol"
+  ],
+  [
+   "en",
+   "Piauí Esporte Clube"
+  ],
+  [
+   "en",
+   "Porto Sport Club"
+  ],
+  [
+   "en",
+   "Porto Velho Esporte Clube"
+  ],
+  [
+   "en",
+   "Porto Vitória Futebol Clube"
+  ],
+  [
+   "en",
+   "Primavera Atlético Clube"
+  ],
+  [
+   "en",
+   "Racing Club de Avellaneda"
+  ],
+  [
+   "en",
+   "Racing Club de Montevideo"
+  ],
+  [
+   "en",
+   "Real Noroeste Capixaba Futebol Clube"
+  ],
+  [
+   "en",
+   "Recoleta FC"
+  ],
+  [
+   "en",
+   "Red Bull Bragantino"
+  ],
+  [
+   "en",
+   "Retrô Futebol Clube Brasil"
+  ],
+  [
+   "en",
+   "Rio Branco Atlético Clube"
+  ],
+  [
+   "en",
+   "Rio Branco Futebol Clube"
+  ],
+  [
+   "en",
+   "Rosario Central"
+  ],
+  [
+   "en",
+   "SC Corinthians Paulista"
+  ],
+  [
+   "en",
+   "SE Palmeiras"
+  ],
+  [
+   "en",
+   "Sampaio Corrêa Futebol e Esporte"
+  ],
+  [
+   "en",
+   "San Lorenzo de Almagro"
+  ],
+  [
+   "en",
+   "Santa Catarina Clube"
+  ],
+  [
+   "en",
+   "Santa Cruz Futebol Clube"
+  ],
+  [
+   "en",
+   "Santos FC"
+  ],
+  [
+   "en",
+   "Serra Branca Esporte Clube"
+  ],
+  [
+   "en",
+   "Serra Futebol Clube"
+  ],
+  [
+   "en",
+   "Sociedade Desportiva Juazeirense"
+  ],
+  [
+   "en",
+   "Sociedade Esportiva do Gama"
+  ],
+  [
+   "en",
+   "Sociedade Esportiva e Recreativa Caxias do Sul"
+  ],
+  [
+   "en",
+   "Sociedade Imperatriz de Desportos"
+  ],
+  [
+   "en",
+   "Sousa Esporte Clube"
+  ],
+  [
+   "en",
+   "Sport Club Penedense"
+  ],
+  [
+   "en",
+   "Sport Club do Recife"
+  ],
+  [
+   "en",
+   "Sporting Cristal"
+  ],
+  [
+   "en",
+   "Sportivo Trinidense"
+  ],
+  [
+   "en",
+   "São Bernardo FC"
+  ],
+  [
+   "en",
+   "São Paulo FC"
+  ],
+  [
+   "en",
+   "The Strongest"
+  ],
+  [
+   "en",
+   "Tocantinópolis Esporte Clube"
+  ],
+  [
+   "en",
+   "Tombense Futebol Clube"
+  ],
+  [
+   "en",
+   "Trem Desportivo Clube"
+  ],
+  [
+   "en",
+   "Tuna Luso Brasileira"
+  ],
+  [
+   "en",
+   "Uberlândia Esporte Clube"
+  ],
+  [
+   "en",
+   "Universidad Central de Venezuela F.C."
+  ],
+  [
+   "en",
+   "Vila Nova Futebol Clube"
+  ],
+  [
+   "en",
+   "Vilavelhense Futebol Clube"
+  ],
+  [
+   "en",
+   "Vitória Futebol Clube (ES)"
+  ],
+  [
+   "en",
+   "Volta Redonda FC"
+  ],
+  [
+   "en",
+   "Ypiranga Futebol Clube"
+  ],
+  [
+   "en",
+   "Águia de Marabá Futebol Clube"
+  ],
+  [
+   "pt",
+   "4 de Julho Esporte Clube"
+  ],
+  [
+   "pt",
+   "ABC Futebol Clube"
+  ],
+  [
+   "pt",
+   "Alagoinhas Atlético Clube"
+  ],
+  [
+   "pt",
+   "Amazonas Futebol Clube"
+  ],
+  [
+   "pt",
+   "Amazônia Independente Futebol Clube"
+  ],
+  [
+   "pt",
+   "América Futebol Clube (Belo Horizonte)"
+  ],
+  [
+   "pt",
+   "América Futebol Clube (Propriá)"
+  ],
+  [
+   "pt",
+   "América Futebol Clube (Rio Grande do Norte)"
+  ],
+  [
+   "pt",
+   "Anápolis Futebol Clube"
+  ],
+  [
+   "pt",
+   "Aquidauanense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Associação Acadêmica e Desportiva Vitória das Tabocas"
+  ],
+  [
+   "pt",
+   "Associação Atlética Anapolina"
+  ],
+  [
+   "pt",
+   "Associação Atlética Aparecidense"
+  ],
+  [
+   "pt",
+   "Associação Atlética Guarany"
+  ],
+  [
+   "pt",
+   "Associação Atlética Maguary"
+  ],
+  [
+   "pt",
+   "Associação Atlética Oeirense"
+  ],
+  [
+   "pt",
+   "Associação Atlética Ponte Preta"
+  ],
+  [
+   "pt",
+   "Associação Atlética Portuguesa (Rio de Janeiro)"
+  ],
+  [
+   "pt",
+   "Associação Atlética de Altos"
+  ],
+  [
+   "pt",
+   "Associação Beneficente e Esportiva Catalana e Ouvidorense"
+  ],
+  [
+   "pt",
+   "Associação Chapecoense de Futebol"
+  ],
+  [
+   "pt",
+   "Associação Cultural Esporte Clube Baraúnas"
+  ],
+  [
+   "pt",
+   "Associação Cultural e Desportiva Potiguar"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Aracaju"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Atlético Gloriense"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Bahia de Feira"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Confiança"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Iguatu"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Jaboatão dos Guararapes"
+  ],
+  [
+   "pt",
+   "Associação Desportiva Jequié"
+  ],
+  [
+   "pt",
+   "Associação Esportiva Jataiense"
+  ],
+  [
+   "pt",
+   "Associação Esportiva Velo Clube Rioclarense"
+  ],
+  [
+   "pt",
+   "Associação Olímpica de Itabaiana"
+  ],
+  [
+   "pt",
+   "Associação Portuguesa de Desportos"
+  ],
+  [
+   "pt",
+   "Athletic Club (Minas Gerais)"
+  ],
+  [
+   "pt",
+   "Atlético Cajazeirense de Desportos"
+  ],
+  [
+   "pt",
+   "Atlético Clube Goianiense"
+  ],
+  [
+   "pt",
+   "Atlético Progresso Clube"
+  ],
+  [
+   "pt",
+   "Atlético Rio Negro Clube (Roraima)"
+  ],
+  [
+   "pt",
+   "Atlético Roraima Clube"
+  ],
+  [
+   "pt",
+   "Avaí Futebol Clube"
+  ],
+  [
+   "pt",
+   "Azuriz Futebol Clube"
+  ],
+  [
+   "pt",
+   "Bangu Atlético Clube"
+  ],
+  [
+   "pt",
+   "Barcelona Futebol Clube"
+  ],
+  [
+   "pt",
+   "Barcelona Futebol Clube (Rondônia)"
+  ],
+  [
+   "pt",
+   "Barra Futebol Clube (Santa Catarina)"
+  ],
+  [
+   "pt",
+   "Baré Esporte Clube"
+  ],
+  [
+   "pt",
+   "Bataguassu Futebol Clube"
+  ],
+  [
+   "pt",
+   "Betim Futebol"
+  ],
+  [
+   "pt",
+   "Boavista Sport Club"
+  ],
+  [
+   "pt",
+   "Botafogo Futebol Clube (João Pessoa)"
+  ],
+  [
+   "pt",
+   "Botafogo Futebol Clube (Ribeirão Preto)"
+  ],
+  [
+   "pt",
+   "Botafogo de Futebol e Regatas"
+  ],
+  [
+   "pt",
+   "Bragantino Clube do Pará"
+  ],
+  [
+   "pt",
+   "Brasiliense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Brusque Futebol Clube"
+  ],
+  [
+   "pt",
+   "Camboriú Futebol Clube"
+  ],
+  [
+   "pt",
+   "Cametá Sport Club"
+  ],
+  [
+   "pt",
+   "Campinense Clube"
+  ],
+  [
+   "pt",
+   "Capitão Poço Esporte Clube"
+  ],
+  [
+   "pt",
+   "Capivariano Futebol Clube"
+  ],
+  [
+   "pt",
+   "Castanhal Esporte Clube"
+  ],
+  [
+   "pt",
+   "Ceará Sporting Club"
+  ],
+  [
+   "pt",
+   "Centro Esportivo Força e Luz"
+  ],
+  [
+   "pt",
+   "Centro Oeste Futebol Clube"
+  ],
+  [
+   "pt",
+   "Centro de Formação de Atletas Tirol"
+  ],
+  [
+   "pt",
+   "Cianorte Futebol Clube"
+  ],
+  [
+   "pt",
+   "Club Athletico Paranaense"
+  ],
+  [
+   "pt",
+   "Club Sportivo Sergipe"
+  ],
+  [
+   "pt",
+   "Club de Regatas Vasco da Gama"
+  ],
+  [
+   "pt",
+   "Clube Andraus Brasil"
+  ],
+  [
+   "pt",
+   "Clube Atlético Carlos Renaux"
+  ],
+  [
+   "pt",
+   "Clube Atlético Mineiro"
+  ],
+  [
+   "pt",
+   "Clube Atlético Piauiense"
+  ],
+  [
+   "pt",
+   "Clube Esportivo Naviraiense"
+  ],
+  [
+   "pt",
+   "Clube Laguna SAF"
+  ],
+  [
+   "pt",
+   "Clube Náutico Capibaribe"
+  ],
+  [
+   "pt",
+   "Clube Náutico Marcílio Dias"
+  ],
+  [
+   "pt",
+   "Clube Recreativo e Atlético Catalano"
+  ],
+  [
+   "pt",
+   "Clube de Regatas do Flamengo"
+  ],
+  [
+   "pt",
+   "Clube do Remo"
+  ],
+  [
+   "pt",
+   "Concórdia Atlético Clube"
+  ],
+  [
+   "pt",
+   "Confiança Esporte Clube"
+  ],
+  [
+   "pt",
+   "Coritiba Foot Ball Club"
+  ],
+  [
+   "pt",
+   "Corumbaense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Costa Rica Esporte Clube"
+  ],
+  [
+   "pt",
+   "Coxim Atlético Clube"
+  ],
+  [
+   "pt",
+   "Criciúma Esporte Clube"
+  ],
+  [
+   "pt",
+   "Cruzeiro Esporte Clube"
+  ],
+  [
+   "pt",
+   "Decisão Goiana Futebol Clube"
+  ],
+  [
+   "pt",
+   "Dorense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Dourados Atlético Clube"
+  ],
+  [
+   "pt",
+   "Esporte Clube Avenida"
+  ],
+  [
+   "pt",
+   "Esporte Clube Bahia"
+  ],
+  [
+   "pt",
+   "Esporte Clube Democrata"
+  ],
+  [
+   "pt",
+   "Esporte Clube Internacional"
+  ],
+  [
+   "pt",
+   "Esporte Clube Jacuipense"
+  ],
+  [
+   "pt",
+   "Esporte Clube Juventude"
+  ],
+  [
+   "pt",
+   "Esporte Clube Noroeste"
+  ],
+  [
+   "pt",
+   "Esporte Clube Novo Hamburgo"
+  ],
+  [
+   "pt",
+   "Esporte Clube Primavera"
+  ],
+  [
+   "pt",
+   "Esporte Clube São José"
+  ],
+  [
+   "pt",
+   "Esporte Clube São Luiz"
+  ],
+  [
+   "pt",
+   "Esporte Clube Vitória"
+  ],
+  [
+   "pt",
+   "Esporte Clube de Patos"
+  ],
+  [
+   "pt",
+   "Esporte Clube Águia Negra"
+  ],
+  [
+   "pt",
+   "Falcon Futebol Clube"
+  ],
+  [
+   "pt",
+   "Ferroviário Atlético Clube (Fortaleza)"
+  ],
+  [
+   "pt",
+   "Figueirense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Floresta Esporte Clube"
+  ],
+  [
+   "pt",
+   "Fluminense Esporte Clube"
+  ],
+  [
+   "pt",
+   "Fluminense Football Club"
+  ],
+  [
+   "pt",
+   "Fortaleza Esporte Clube"
+  ],
+  [
+   "pt",
+   "Foz do Iguaçu Futebol Clube"
+  ],
+  [
+   "pt",
+   "Futebol Clube Cascavel"
+  ],
+  [
+   "pt",
+   "Futebol Clube Pantanal"
+  ],
+  [
+   "pt",
+   "Galo Maringá"
+  ],
+  [
+   "pt",
+   "Galícia Esporte Clube"
+  ],
+  [
+   "pt",
+   "Globo Futebol Clube"
+  ],
+  [
+   "pt",
+   "Goiatuba Esporte Clube"
+  ],
+  [
+   "pt",
+   "Goiás Esporte Clube"
+  ],
+  [
+   "pt",
+   "Grêmio Atlético Sampaio"
+  ],
+  [
+   "pt",
+   "Grêmio Foot-Ball Porto Alegrense"
+  ],
+  [
+   "pt",
+   "Grêmio Novorizontino"
+  ],
+  [
+   "pt",
+   "Guaporé Futebol Clube"
+  ],
+  [
+   "pt",
+   "Guarani Futebol Clube"
+  ],
+  [
+   "pt",
+   "Guarany Futebol Clube"
+  ],
+  [
+   "pt",
+   "Horizonte Futebol Clube"
+  ],
+  [
+   "pt",
+   "Humaitá Futebol Clube"
+  ],
+  [
+   "pt",
+   "ITZ Sport"
+  ],
+  [
+   "pt",
+   "Independente Futebol São Joseense"
+  ],
+  [
+   "pt",
+   "Inhumas Esporte Clube"
+  ],
+  [
+   "pt",
+   "Instituto de Administração de Projetos Educacionais Futebol Clube"
+  ],
+  [
+   "pt",
+   "Itabirito Futebol Clube"
+  ],
+  [
+   "pt",
+   "Itacoatiara Futebol Clube"
+  ],
+  [
+   "pt",
+   "Ivinhema Futebol Clube"
+  ],
+  [
+   "pt",
+   "Ji-Paraná Futebol Clube"
+  ],
+  [
+   "pt",
+   "Joinville Esporte Clube"
+  ],
+  [
+   "pt",
+   "Lagarto Futebol Clube"
+  ],
+  [
+   "pt",
+   "Londrina Esporte Clube"
+  ],
+  [
+   "pt",
+   "Luminense Atlético Clube"
+  ],
+  [
+   "pt",
+   "Luverdense Esporte Clube"
+  ],
+  [
+   "pt",
+   "Madureira Esporte Clube"
+  ],
+  [
+   "pt",
+   "Manauara Esporte Clube"
+  ],
+  [
+   "pt",
+   "Manaus Futebol Clube"
+  ],
+  [
+   "pt",
+   "Maracanã Esporte Clube"
+  ],
+  [
+   "pt",
+   "Maranguape Futebol Clube"
+  ],
+  [
+   "pt",
+   "Maranhão Atlético Clube"
+  ],
+  [
+   "pt",
+   "Maricá Futebol Clube"
+  ],
+  [
+   "pt",
+   "Maringá Futebol Clube (2010)"
+  ],
+  [
+   "pt",
+   "Mirassol Futebol Clube"
+  ],
+  [
+   "pt",
+   "Monsoon Futebol Clube"
+  ],
+  [
+   "pt",
+   "Monte Roraima Futebol Clube"
+  ],
+  [
+   "pt",
+   "Moto Club"
+  ],
+  [
+   "pt",
+   "Nacional Atlético Clube (Patos)"
+  ],
+  [
+   "pt",
+   "Nacional Futebol Clube (Amazonas)"
+  ],
+  [
+   "pt",
+   "North Esporte Clube"
+  ],
+  [
+   "pt",
+   "Nova Iguaçu Futebol Clube"
+  ],
+  [
+   "pt",
+   "Náutico Futebol Clube"
+  ],
+  [
+   "pt",
+   "Operário Ferroviário Esporte Clube"
+  ],
+  [
+   "pt",
+   "Operário Futebol Clube"
+  ],
+  [
+   "pt",
+   "Parintins Futebol Clube"
+  ],
+  [
+   "pt",
+   "Parnahyba Sport Club"
+  ],
+  [
+   "pt",
+   "Paysandu Sport Club"
+  ],
+  [
+   "pt",
+   "Piauí Esporte Clube"
+  ],
+  [
+   "pt",
+   "Pombal Esporte Clube"
+  ],
+  [
+   "pt",
+   "Porto Sport Club"
+  ],
+  [
+   "pt",
+   "Porto Velho Esporte Clube"
+  ],
+  [
+   "pt",
+   "Pouso Alegre Futebol Clube"
+  ],
+  [
+   "pt",
+   "Princesa do Solimões Esporte Clube"
+  ],
+  [
+   "pt",
+   "Quixadá Futebol Clube"
+  ],
+  [
+   "pt",
+   "Red Bull Bragantino"
+  ],
+  [
+   "pt",
+   "Retrô Futebol Clube Brasil"
+  ],
+  [
+   "pt",
+   "River Atlético Clube"
+  ],
+  [
+   "pt",
+   "River Esporte Clube"
+  ],
+  [
+   "pt",
+   "Rondoniense Social Clube"
+  ],
+  [
+   "pt",
+   "Sampaio Corrêa Futebol Clube"
+  ],
+  [
+   "pt",
+   "Sampaio Corrêa Futebol e Esporte"
+  ],
+  [
+   "pt",
+   "Santa Catarina Clube"
+  ],
+  [
+   "pt",
+   "Santa Cruz Futebol Clube"
+  ],
+  [
+   "pt",
+   "Santa Cruz Futebol Clube (Acre)"
+  ],
+  [
+   "pt",
+   "Santa Cruz Futebol Clube (Natal)"
+  ],
+  [
+   "pt",
+   "Santa Rosa Esporte Clube"
+  ],
+  [
+   "pt",
+   "Santos Futebol Clube"
+  ],
+  [
+   "pt",
+   "Santos Futebol Clube (Amapá)"
+  ],
+  [
+   "pt",
+   "Serra Branca Esporte Clube"
+  ],
+  [
+   "pt",
+   "Sociedade Desportiva Juazeirense"
+  ],
+  [
+   "pt",
+   "Sociedade Esportiva Palmeiras"
+  ],
+  [
+   "pt",
+   "Sociedade Esportiva União Cacoalense"
+  ],
+  [
+   "pt",
+   "Sociedade Esportiva e Recreativa Caxias do Sul"
+  ],
+  [
+   "pt",
+   "Sociedade Imperatriz de Desportos"
+  ],
+  [
+   "pt",
+   "Sousa Esporte Clube"
+  ],
+  [
+   "pt",
+   "Sport Club Corinthians Paulista"
+  ],
+  [
+   "pt",
+   "Sport Club Genus de Porto Velho"
+  ],
+  [
+   "pt",
+   "Sport Club Internacional"
+  ],
+  [
+   "pt",
+   "Sport Club do Recife"
+  ],
+  [
+   "pt",
+   "São Bernardo Futebol Clube"
+  ],
+  [
+   "pt",
+   "São Francisco Futebol Clube (Santarém)"
+  ],
+  [
+   "pt",
+   "São Paulo Futebol Clube"
+  ],
+  [
+   "pt",
+   "São Raimundo Esporte Clube (Amazonas)"
+  ],
+  [
+   "pt",
+   "São Raimundo Esporte Clube (Pará)"
+  ],
+  [
+   "pt",
+   "São Raimundo Esporte Clube (Roraima)"
+  ],
+  [
+   "pt",
+   "Tombense Futebol Clube"
+  ],
+  [
+   "pt",
+   "Treze Futebol Clube"
+  ],
+  [
+   "pt",
+   "Tuna Luso Brasileira"
+  ],
+  [
+   "pt",
+   "Tuntum Esporte Clube"
+  ],
+  [
+   "pt",
+   "Uberlândia Esporte Clube"
+  ],
+  [
+   "pt",
+   "União Esporte Clube"
+  ],
+  [
+   "pt",
+   "União Recreativa dos Trabalhadores"
+  ],
+  [
+   "pt",
+   "Vila Nova Futebol Clube"
+  ],
+  [
+   "pt",
+   "Volta Redonda Futebol Clube"
+  ],
+  [
+   "pt",
+   "Ypiranga Futebol Clube (Erechim)"
+  ],
+  [
+   "pt",
+   "Águia de Marabá Futebol Clube"
+  ]
+ ]
+}
