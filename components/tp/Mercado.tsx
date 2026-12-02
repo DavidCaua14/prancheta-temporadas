@@ -1,11 +1,9 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- arte já otimizada em WebP */
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
-import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, observar, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
@@ -18,6 +16,7 @@ import { ACAO, LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporad
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
+import { PromoSlot } from "./promo/PromoSlot";
 
 const POR_PAGINA = 40;
 
@@ -279,14 +278,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
         </section>
 
         {/* divulgação: espaço "market" (spec, seção 4.2) */}
-        <a
-          href={ONLINE_URL("market")}
-          className="mt-4 flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--hot)] px-3 py-2 text-sm font-bold text-white shadow-[0_4px_0_var(--ink)]"
-        >
-          <img src="/art/icon-pvp.webp" alt="" className="h-8 w-8 shrink-0 object-contain" />
-          <span className="min-w-0 flex-1">No Prancheta Online, cartas raras saem no leilão a cada 2 horas.</span>
-          <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
-        </a>
+        <PromoSlot espaco="market" className="mt-4" />
 
       </div>
 

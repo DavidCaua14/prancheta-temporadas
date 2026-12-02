@@ -83,10 +83,12 @@ function podeEnviar(uid: string): boolean {
 export async function sincronizar(uid: string, local: SaveLocal, agora = false): Promise<EstadoNuvem> {
   if (local.nuvem?.checksum === local.checksum) return "sincronizado";
   if (!agora && !podeEnviar(uid)) return "pendente"; // salvo no aparelho; sobe no próximo checkpoint
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return "sem-conexao"; // sobe quando a internet voltar
   try {
     localStorage.setItem(chaveEnvio(uid), String(Date.now()));
   } catch {}
-  const r = await enviar(uid, local);
+  // rede travada não pode prender o jogo: depois de 10 s, fica para o próximo envio
+  const r = await Promise.race([enviar(uid, local), new Promise<{ erro: string }>((ok) => setTimeout(() => ok({ erro: "tempo esgotado" }), 10000))]);
   if ("ok" in r) {
     await gravarLocal({ ...local, nuvem: { versao: r.versao, checksum: local.checksum } });
     return "sincronizado";
@@ -106,7 +108,9 @@ export async function carregar(uid: string): Promise<Carregada> {
   let linha = null;
   let online = true;
   try {
-    linha = await lerLinha();
+    // sem internet (ou rede travada), segue com o save do aparelho: o jogo abre offline
+    if (typeof navigator !== "undefined" && navigator.onLine === false) throw new Error("offline");
+    linha = await Promise.race([lerLinha(), new Promise<never>((_, nao) => setTimeout(() => nao(new Error("tempo esgotado")), 6000))]);
   } catch {
     online = false;
   }

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
 import { aposPartida } from "@/lib/tp/fisico";
+import { PromoSlot } from "@/components/tp/promo/PromoSlot";
 import { carregar, enviarAgora, prepararPartida, registrarPartida, salvarPartida, type Carregada } from "@/lib/tp/carreira";
 import { deDia } from "@/lib/tp/save/formato";
 import type { Change, MatchEvent } from "@/lib/tp/sim/engine";
@@ -345,6 +346,8 @@ export function Partida() {
                   Ajustar escalação
                 </Link>
               </div>
+              {/* divulgação: espaço "match-pre" (1 a cada 3 jogos) */}
+              <PromoSlot espaco="match-pre" ocasiao={`${p.comp.id}:${p.jogo.i}`} className="mt-4 text-left" />
             </div>
           )}
 
@@ -381,6 +384,8 @@ export function Partida() {
                   Começar o 2º tempo
                 </button>
               </div>
+              {/* divulgação: espaço "match-half" (1 a cada 3 jogos) */}
+              <PromoSlot espaco="match-half" ocasiao={`${p.comp.id}:${p.jogo.i}`} className="mt-3" />
             </div>
           )}
 
@@ -412,6 +417,8 @@ export function Partida() {
                   ))}
                 </ul>
               )}
+              {/* divulgação: espaço "match-end" (1 a cada 2 jogos; peça conforme o resultado) */}
+              <PromoSlot espaco="match-end" ocasiao={`${p.comp.id}:${p.jogo.i}`} resultado={meus > deles ? "vitoria" : meus < deles ? "derrota" : undefined} className="mt-4 text-left" />
               {erro && <p className="mt-2 text-sm font-bold text-[var(--red)]">{erro}</p>}
               <button type="button" disabled={gravando} onClick={encerrar} className="btn btn-green btn-lg mt-4 w-full sm:w-auto">
                 <Icon name="check" className="h-5 w-5" />

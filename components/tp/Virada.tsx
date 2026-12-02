@@ -8,6 +8,7 @@ import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo, type Balanco } from "@/lib/tp/temporada/virada";
 import { seloReputacao } from "@/lib/tp/tecnico";
 import { EscudoClube } from "./EscudoClube";
+import { PromoSlot } from "./promo/PromoSlot";
 
 /** Fim de temporada: como foi, o que a diretoria decidiu, propostas e o botão da próxima temporada. */
 export function Virada({
@@ -56,6 +57,9 @@ export function Virada({
           </p>
         )}
       </div>
+
+      {/* divulgação: espaço "milestone" (título, acesso, demissão; no máximo 1 por dia) */}
+      {(b.titulo || b.acesso || b.demitido || b.conquistas.length > 0) && <PromoSlot espaco="milestone" ocasiao={`temporada:${ano}`} />}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:min-w-0">
         <div className="rounded-2xl border-[3px] border-[var(--ink)] bg-white p-3">
@@ -126,6 +130,8 @@ export function Virada({
         <Icon name="play" className="h-5 w-5" />
         {ocupado ? "Preparando..." : `Começar a temporada ${ano + 1}`}
       </button>
+      {/* divulgação: espaço "season-end" (sempre; fecha na hora) */}
+      <PromoSlot espaco="season-end" ocasiao={`temporada:${ano}`} />
     </div>
   );
 }

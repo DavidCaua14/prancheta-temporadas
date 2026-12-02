@@ -13,6 +13,7 @@ import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
 import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
+import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
 import { StatusJogador } from "./StatusJogador";
 import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
@@ -262,7 +263,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         {erro ? (
           <p className="panel max-w-sm p-5 text-center font-bold">{erro}</p>
         ) : (
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--ink)] border-t-[var(--sun)]" aria-label="Carregando" />
+          <span className="flex flex-col items-center gap-4">
+            <span className="h-10 w-10 animate-spin rounded-full border-4 border-[var(--ink)] border-t-[var(--sun)]" aria-label="Carregando" />
+            <PromoSlot espaco="loading" className="max-w-xs" />
+          </span>
         )}
       </div>
     );
@@ -505,16 +509,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </div>
 
                 {/* divulgação: espaço "home-hero" (spec, seção 4.2) */}
-                <a href={ONLINE_URL("home-hero")} className="relative block overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--hot)] text-white shadow-[0_5px_0_var(--ink)]">
-                  <img src="/art/promo-online-hero.webp" alt="" className="h-28 w-full object-cover sm:h-36" />
-                  <span className="flex items-center gap-3 p-3">
-                    <span className="min-w-0 flex-1">
-                      <span className="t-heading block">Seu time contra técnicos de verdade</span>
-                      <span className="block text-xs font-bold text-white/85">Jogue o Prancheta Online: ranking, leilão e copas todo dia.</span>
-                    </span>
-                    <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
-                  </span>
-                </a>
+                <PromoSlot espaco="home-hero" />
               </div>
 
               {/* coluna do clube: time titular, técnico e save */}
@@ -600,6 +595,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                     </ul>
                   </Panel>
                 )}
+
+                {/* divulgação: espaço "home-side" (coluna lateral; no celular, fim da página) */}
+                <PromoSlot espaco="home-side" />
 
                 {/* save: discreto; só pede ação em caso de conflito (que aparece lá em cima) */}
                 {c.nuvem !== "conflito" && (
@@ -872,14 +870,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             </Papel>
 
             {/* divulgação: espaço "career" (spec, seção 4.2) */}
-            <a href={ONLINE_URL("career")} className="flex items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--hot)] p-3 text-white shadow-[0_4px_0_var(--ink)]">
-              <img src="/art/icon-pvp.webp" alt="" className="h-11 w-11 shrink-0 object-contain" />
-              <span className="min-w-0 flex-1">
-                <span className="t-heading block text-sm">Leve seu nome para o ranking</span>
-                <span className="block text-xs font-bold text-white/85">No Prancheta Online você enfrenta técnicos de verdade.</span>
-              </span>
-              <Icon name="chevron-right" className="h-5 w-5 shrink-0" />
-            </a>
+            <PromoSlot espaco="career" />
 
             <p className="text-center">
               <button
@@ -892,6 +883,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               >
                 Sair da conta
               </button>
+              <span className="mx-3 text-white/30">·</span>
+              <Link href="/creditos" className="text-sm font-bold text-white/70 underline-offset-4 hover:text-white hover:underline">
+                Créditos e fontes dos dados
+              </Link>
             </p>
           </div>
         )}

@@ -43,3 +43,6 @@ next-env.d.ts
 
 # cache dos scripts de dados
 data-src/.cache/
+
+# lista do service worker (gerada no build)
+public/tp/precache.json

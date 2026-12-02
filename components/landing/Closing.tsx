@@ -76,6 +76,7 @@ export function SiteFooter() {
         <nav aria-label="Rodapé" className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-bold">
           <a href="#faq" className="hover:text-white">Dúvidas</a>
           <a href={ONLINE_URL("footer")} className="hover:text-white">Prancheta Online</a>
+          <a href="/creditos" className="hover:text-white">Créditos</a>
           <a href="#" className="hover:text-white">Termos de uso</a>
           <a href="#" className="hover:text-white">Privacidade</a>
         </nav>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Bungee } from "next/font/google";
+import { ServiceWorker } from "@/components/system/ServiceWorker";
 import { UpdateWatcher } from "@/components/system/UpdateWatcher";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col overflow-x-hidden">
         {children}
         <UpdateWatcher />
+        <ServiceWorker />
       </body>
     </html>
   );

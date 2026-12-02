@@ -227,3 +227,17 @@ Só o seu clube (os outros jogam inteiros). Fica em `save.fisico` (bloco 12 do a
   jogos seguintes, a promessa quebra: moral do time −10 e mensagem na caixa.
 - Save formato 11: contratação com `anos`/`promessa`, `renovar` (salário, anos), `observar` (dia); no físico,
   partidas do time, titularidades e promessas.
+
+## Lançamento (Fase 7, parte do Temporadas)
+
+- **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker
+  guarda o código (`public/tp/precache.json`, gerado por `scripts/sw-precache.mjs` depois do `next build`), as telas
+  e o pacote de dados. Telas: rede primeiro, cópia sem internet; estáticos: cache primeiro. Cache por versão do build.
+  `carregar`/`sincronizar` não esperam a nuvem sem internet (e desistem depois de 6 s/10 s com a rede travada).
+- **Divulgação:** `components/tp/promo/PromoSlot.tsx` + `public/tp/promo.json` (peças, espaços, peso, validade).
+  Frequências contadas no aparelho: `match-pre` e `match-half` 1/3 jogos, `match-end` 1/2 (peça conforme o resultado),
+  `loading` 1/3, `milestone` no máximo 1 por dia; o resto sempre. Espaços: home-hero, home-side, match-pre/half/end,
+  season-end, milestone, loading, market, career (inbox e news ficam na caixa de entrada; nav-online no menu).
+- **Créditos:** `/creditos` (fontes dos dados e licenças), linkado no rodapé da landing e na aba Carreira.
+- **Pendente no Prancheta Online** (outro repositório, aguardando o dono): coluna `clubs.ref` para medir de qual
+  espaço veio cada clube novo e o resumo do Temporadas no `/admin`. Os links já levam `?ref=tp&slot=<espaço>`.

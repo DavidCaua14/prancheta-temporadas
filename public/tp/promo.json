@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "pecas": [
+    { "id": "hero", "espacos": ["home-hero", "season-end", "milestone", "landing"], "arte": "promo-online-hero", "titulo": "Seu time contra técnicos de verdade", "texto": "Jogue o Prancheta Online: ranking, leilão e copas todo dia.", "botao": "Jogar o online", "peso": 3 },
+    { "id": "copa", "espacos": ["home-side", "match-half", "season-end"], "arte": "promo-online-copa", "titulo": "Copa do dia no online", "texto": "Mata-mata com 32 técnicos de verdade, todo dia.", "botao": "Jogar a copa", "peso": 2 },
+    { "id": "leilao", "espacos": ["home-side", "market", "match-end"], "arte": "promo-online-leilao", "titulo": "No online você monta o elenco no leilão", "texto": "Cartas raras saem no leilão a cada 2 horas.", "botao": "Ver o leilão", "peso": 2, "resultado": "derrota" },
+    { "id": "ranking", "espacos": ["home-side", "career", "milestone"], "arte": "promo-online-ranking", "titulo": "Leve seu nome para o ranking", "texto": "No online, os melhores técnicos de verdade ficam no topo.", "botao": "Entrar no ranking", "peso": 2 },
+    { "id": "amistoso", "espacos": ["home-side", "match-end", "match-half"], "arte": "promo-online-amistoso", "titulo": "Ganhou da CPU? Prove contra gente de verdade", "texto": "No online o adversário mexe no time ao vivo, como você.", "botao": "Desafiar alguém", "peso": 2, "resultado": "vitoria" },
+    { "id": "pre-1", "espacos": ["match-pre"], "titulo": "No online, o adversário é uma pessoa mexendo no time ao vivo.", "botao": "Conhecer", "peso": 1 },
+    { "id": "pre-2", "espacos": ["match-pre"], "titulo": "Copa do dia no online: 32 técnicos de verdade no mata-mata.", "botao": "Ver", "peso": 1 },
+    { "id": "dica-1", "espacos": ["loading"], "titulo": "Sabia que no online dá para desafiar um amigo para um clássico?", "peso": 1 },
+    { "id": "dica-2", "espacos": ["loading"], "titulo": "Sabia que no online cartas raras saem no leilão a cada 2 horas?", "peso": 1 },
+    { "id": "dica-3", "espacos": ["loading"], "titulo": "Sabia que o online tem ranking dos técnicos atualizado toda semana?", "peso": 1 }
+  ]
+}
