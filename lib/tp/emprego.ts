@@ -11,6 +11,7 @@ import { MARCO, cargoAtual, paraDia, type Dia, type Passagem, type Save } from "
 import type { EstadoCompeticao } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo } from "@/lib/tp/temporada/virada";
+import { saldoInicial } from "@/lib/tp/financas";
 
 // ─── licenças ────────────────────────────────────────────────────────────
 
@@ -259,5 +260,6 @@ export function trocarDeClube(save: Save, liga: Liga, es: EstadoCompeticao[], no
     fisico: { dia: hoje, moral: 60, treino: save.fisico?.treino ?? 1, jogadores: {} },
     tecnico: { ...save.tecnico, reputacao: rep },
     carreira: { ...cs, ofertas, desde: decisoes.length, ate: save.temporada + termos.anos, salario: termos.salario },
+    caixa: saldoInicial(liga.clubes.get(novo)!, save.semente, save.temporada),
   };
 }

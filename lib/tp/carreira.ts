@@ -12,6 +12,7 @@ import { aplicarVirada, balanco } from "@/lib/tp/temporada/virada";
 
 import { LICENCAS, analisar, carreiraDe, negociar, proximoCurso, salarioTecnico, trocarDeClube, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
+import { saldoInicial } from "@/lib/tp/financas";
 
 /** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
 function atributosIniciais(seed: number, t: NovoTecnico): number[] {
@@ -44,6 +45,7 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     decisoes: [],
     // primeiro contrato: duas temporadas, licença básica
     carreira: { licenca: 0, ate: temporada + 1, salario: salarioTecnico(clube, REPUTACAO_INICIAL), ofertas: [], desde: 0 },
+    caixa: saldoInicial(clube, seed, temporada),
   };
 }
 
@@ -210,7 +212,7 @@ export async function decidir(
   extra: { valor?: number; clube?: number } = {},
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
-  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra }] };
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra, dia: save.dia }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
@@ -234,7 +236,7 @@ export async function contratar(
     const e = f.jogadores[id] ?? { cond: 100 };
     fisico = { ...f, jogadores: { ...f.jogadores, [id]: { ...e, prom: [f.partidas ?? 0, e.tit ?? 0, 0] } } };
   }
-  const novo: Save = { ...save, ...(fisico ? { fisico } : {}), decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario, anos, ...(promessa ? { promessa: 1 } : {}) }] };
+  const novo: Save = { ...save, ...(fisico ? { fisico } : {}), decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario, anos, ...(promessa ? { promessa: 1 } : {}), dia: save.dia }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
@@ -315,7 +317,7 @@ function exigirSemPartida(save: Save) {
 /** Renova o contrato de um jogador do seu clube (novo salário, mais `anos` a partir desta temporada). */
 export async function renovar(uid: string, save: Save, liga: Liga, id: number, salario: number, anos: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
-  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 7, salario, anos }] };
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 7, salario, anos, dia: save.dia }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

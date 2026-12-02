@@ -253,6 +253,28 @@ Tudo em `lib/tp/emprego.ts` (puro, derivado do save + semente); telas em `compon
 - Save formato 12: bloco `carreira` (licença, curso, contrato, respostas às propostas, `desde`) e `clube` nas
   contratações. Save antigo sem o bloco: licença = a exigida pelo clube atual, contrato vence no fim da temporada.
 
+## Finanças do clube
+
+Tudo em `lib/tp/financas.ts` (livro-caixa puro, derivado do jogo); tela em `components/tp/Financas.tsx` (aba Finanças:
+botão da moeda no topo ou "Caixa do clube" na sede).
+
+- **Save:** só o saldo no começo do livro (`caixa`, bloco 14, com sinal) e o dia de cada decisão (formato 13).
+  O livro começa em 1º/jan ou no dia em que o técnico assumiu. Save antigo: saldo pela semente; decisão sem dia conta
+  do começo do livro.
+- **Receitas:** bilheteria em cada jogo em casa (estádio × ocupação pela reputação, pelas vitórias recentes e por ser
+  mata-mata × ingresso da competição); TV pela série; patrocínio e sócios pelo tamanho do clube (`potencial(rep)`,
+  a folha que um clube daquela reputação costuma bancar); premiações (cada fase vencida no mata-mata, títulos,
+  colocação na série, acesso); vendas.
+- **Despesas:** salários do elenco (folha do dia: começo da temporada + contratações, vendas, dispensas, renovações e
+  promoções até ali), salário do técnico, CT e funcionários, compras.
+- Mensalidades e salários caem no último dia de cada mês. Calibragem: um clube típico de cada série fecha o ano perto
+  do zero; quem vai bem lucra; clube pequeno com folha alta fica no vermelho.
+- **Saldo inicial:** 0,5 a 3,5 meses de `potencial`; 12% dos clubes começam devendo (até −1 mês).
+- **Verba da temporada:** metade do saldo inicial + 6% das receitas fixas do ano. A verba livre nunca passa do saldo.
+  **No vermelho:** verba zero e a folha não passa da do começo da temporada (dá para repor quem saiu). Caixa avisa ao
+  entrar no vermelho e ao sair dele.
+- **Virada:** quem fica leva o saldo de 31/dez; clube novo (virada ou troca no meio da temporada) começa com o caixa dele.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker

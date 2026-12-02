@@ -11,6 +11,7 @@ import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo } from "@/lib/tp/temporada/virada";
 import { propostasRecebidas } from "@/lib/tp/vendas";
 import { LICENCAS, analisar, carreiraDe, desempenho, pontosDeControle } from "@/lib/tp/emprego";
+import { dinheiro, livroCaixa } from "@/lib/tp/financas";
 import { reais } from "@/lib/tp/mercado";
 import { DIAS_RELATORIO, estrelas, observados } from "@/lib/tp/contratos";
 import { NOME_POSICAO, idadeEm } from "@/lib/tp/data/rate";
@@ -55,6 +56,24 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
     const d = desempenho(save, liga, es, p);
     if (d && d.jogos >= 5 && d.confianca < 35)
       out.push({ id: `conf:${ano}:${p}`, dia: p, tipo: "diretoria", titulo: "A diretoria está preocupada", texto: `Os resultados não estão agradando (confiança ${d.confianca}/100). Se não melhorar, seu cargo corre risco.`, clubes: [meu] });
+  }
+
+  // finanças: o caixa entrou no vermelho / saiu dele
+  const livro = livroCaixa(save, liga, es);
+  if (livro) {
+    let saldo = livro.saldoInicial;
+    let vermelho = saldo < 0;
+    if (vermelho) out.push({ id: `cx-ini:${livro.inicio}`, dia: livro.inicio, tipo: "diretoria", titulo: "O clube começa com dívida", texto: `O caixa está em ${dinheiro(saldo)}. Sem dinheiro, contratação com custo fica travada e a folha não pode crescer.`, clubes: [meu] });
+    for (const l of livro.lancamentos) {
+      saldo += l.valor;
+      if (!vermelho && saldo < 0) {
+        vermelho = true;
+        out.push({ id: `cx-neg:${l.dia}`, dia: l.dia, tipo: "diretoria", titulo: "Caixa no vermelho", texto: `O saldo do clube ficou em ${dinheiro(saldo)}. A diretoria travou as contratações com custo até o dinheiro voltar.`, clubes: [meu] });
+      } else if (vermelho && saldo >= 0) {
+        vermelho = false;
+        out.push({ id: `cx-pos:${l.dia}`, dia: l.dia, tipo: "diretoria", titulo: "As contas voltaram para o azul", texto: `O saldo do clube está em ${dinheiro(saldo)}. O mercado está liberado de novo.`, clubes: [meu] });
+      }
+    }
   }
 
   // emprego: sondagens, propostas, demissão, licença

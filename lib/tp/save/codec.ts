@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -184,6 +184,10 @@ export function codificar(s: Save): Uint8Array {
       }
     });
   }
+  if (s.caixa !== undefined) {
+    const v = s.caixa;
+    e.bloco(ETQ.caixa, (b) => b.sv(v));
+  }
   if (s.carreira) {
     const k = s.carreira;
     e.bloco(ETQ.carreira, (b) => {
@@ -253,6 +257,7 @@ export function codificar(s: Save): Uint8Array {
       } else if (d.acao === 5) {
         b.uv(d.clube ?? 0); // proposta recusada: de qual clube
       }
+      if (d.acao !== 8) b.uv(d.dia ?? 0); // dia da decisão (finanças: quando o dinheiro entrou ou saiu)
     }
   });
   if (s.escalacao) {
@@ -372,6 +377,8 @@ export function decodificar(bin: Uint8Array): Save {
         jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(prom ? { prom } : {}) };
       }
       s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}) };
+    } else if (etq === ETQ.caixa) {
+      s.caixa = b.sv();
     } else if (etq === ETQ.carreira) {
       const licenca = b.uv();
       const nivel = b.uv();
@@ -410,6 +417,10 @@ export function decodificar(bin: Uint8Array): Save {
           d.valor = b.uv();
           d.clube = b.uv();
         } else if (d.acao === 5) d.clube = b.uv();
+        if (formato >= 13 && d.acao !== 8) {
+          const dia = b.uv();
+          if (dia) d.dia = dia;
+        }
         return d;
       });
     }

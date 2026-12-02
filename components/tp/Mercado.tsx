@@ -14,6 +14,8 @@ import { cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
 import { ACAO, LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
+import { estados } from "@/lib/tp/temporada/motor";
+import { dinheiro, limites, livroCaixa } from "@/lib/tp/financas";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { PromoSlot } from "./promo/PromoSlot";
@@ -70,9 +72,9 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
 
   const meu = c ? cargoAtual(c.save)?.clube : undefined;
   const meuClube = meu && liga ? liga.clubes.get(meu) : undefined;
-  const fin = liga?.financas;
-  const verbaLivre = fin ? fin.verba - fin.gasto : 0;
-  const folhaLivre = fin ? fin.tetoFolha - fin.folhaAtual : 0;
+  // verba e folha: o que a diretoria libera, limitado pelo dinheiro em caixa (no vermelho, a folha não cresce)
+  const livro = useMemo(() => (c && liga ? livroCaixa(c.save, liga, estados({ ...liga.mundo, resultados: c.save.resultados })) : null), [c, liga]);
+  const { verbaLivre, folhaLivre, vermelho } = liga ? limites(liga, livro) : { verbaLivre: 0, folhaLivre: 0, vermelho: false };
   const elencoTam = meu && liga ? (liga.elencos.get(meu)?.length ?? 0) : 0;
   const aberta = c ? janelaAberta(c.save.dia) : false;
   const propostas = useMemo(() => (c && liga ? propostasRecebidas(c.save, liga) : []), [c, liga]);
@@ -127,7 +129,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
       .sort((a, b) => b.geral - a.geral || a.id - b.id);
   }, [liga, c, busca, pos, soLivres, cabe, meu, meuClube, verbaLivre, folhaLivre]);
 
-  if (!c || !liga || !meuClube || !fin) {
+  if (!c || !liga || !meuClube) {
     return (
       <div className="flex flex-1 items-center justify-center">
         {erro ? (
@@ -167,6 +169,12 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
               </div>
             ))}
           </dl>
+
+          {vermelho && (
+            <p className="border-b-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
+              O caixa do clube está no vermelho ({dinheiro(livro?.saldo ?? 0)}). Contratação com custo está travada, e a folha não pode passar da do começo da temporada (dá para repor quem saiu com um livre). Vender ajuda a sair do buraco.
+            </p>
+          )}
 
           {/* propostas pelos seus jogadores */}
           {propostas.length > 0 && (

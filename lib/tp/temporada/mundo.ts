@@ -2,6 +2,7 @@ import { carregarClubes, carregarIndice, carregarJogadores, ehBrasileiro, ehNaci
 import type { Save } from "@/lib/tp/save/formato";
 import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
+import { verbaDaTemporada } from "@/lib/tp/financas";
 import { FORMACOES, efeitoTatico, escalacaoValida, forcaDaEscalacao, type Escalacao } from "@/lib/tp/tatica";
 import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno, type Transferencia } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
@@ -154,7 +155,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     livres,
     todos,
     salarioDe,
-    financas: financas(folhaInicial, folhaAtual, gasto),
+    financas: financas(folhaInicial, folhaAtual, gasto, verbaDaTemporada(save, clubes, divisaoDe, indice.competitions)),
     transferencias,
     escalacao,
   };

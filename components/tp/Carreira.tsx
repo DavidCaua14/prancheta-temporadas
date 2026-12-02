@@ -14,6 +14,8 @@ import { sair } from "@/lib/supabase/conta";
 import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
+import { Financas } from "./Financas";
+import { dinheiro, limites, livroCaixa, projecao } from "@/lib/tp/financas";
 import { analisar, carreiraDe, desempenho, ofertaAberta, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
@@ -36,7 +38,7 @@ import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { Virada } from "./Virada";
 
-type Aba = "inicio" | "elenco" | "campeonatos" | "carreira" | "caixa";
+type Aba = "inicio" | "elenco" | "campeonatos" | "carreira" | "caixa" | "financas";
 
 const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
   { id: "inicio", label: "Início", icon: "icon-inicio", fallback: "home" },
@@ -182,6 +184,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const oferta = emprego && !c?.save.partida ? ofertaAberta(emprego) : null;
   const demissao = emprego && !c?.save.partida && !temporadaAcabou(es) ? emprego.demissao : null;
   const [avisoOferta, setAvisoOferta] = useState<string | null>(null);
+  // finanças do clube (livro-caixa derivado do jogo)
+  const livro = useMemo(() => (liga && c && clube && clube.id === cargoAtual(c.save)?.clube ? livroCaixa(c.save, liga, es) : null), [liga, c, es, clube]);
+  const confAoVivo = useMemo(() => (liga && c && clube && clube.id === cargoAtual(c.save)?.clube ? (desempenho(c.save, liga, es)?.confianca ?? c.save.confianca) : (c?.save.confianca ?? 60)), [liga, c, es, clube]);
   const [nota, setNota] = useState<string | null>(null);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
   const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
@@ -339,7 +344,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
   const nac = pais(t.nacionalidade);
   const fin = liga?.financas;
-  const verbaLivre = fin ? fin.verba - fin.gasto : 0;
+  const lim = liga ? limites(liga, livro) : null;
   const jogou = Object.values(c.save.resultados).some((r) => r.length > 0);
   const base = clube && liga ? (liga.base.get(clube.id) ?? []) : [];
   const escalacao = liga?.escalacao;
@@ -476,11 +481,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               {posicao ? ` · ${posicao}º ${minhaTabela?.nome.startsWith("Grupo") ? `no ${minhaTabela.nome}` : "lugar"}` : ""}
             </p>
           </div>
-          {fin && (
-            <Link href="/mercado" className="hidden h-10 shrink-0 items-center gap-1.5 rounded-xl border-[3px] border-[var(--ink)] bg-white/10 px-2 text-white sm:flex" title="Verba de transferências">
+          {livro && (
+            <button type="button" onClick={() => { setAba("financas"); window.scrollTo({ top: 0 }); }} className="hidden h-10 shrink-0 items-center gap-1.5 rounded-xl border-[3px] border-[var(--ink)] bg-white/10 px-2 text-white hover:bg-white/20 sm:flex" title="Caixa do clube">
               <img src="/art/icon-moeda.webp" alt="" className="h-5 w-5 object-contain" />
-              <span className="t-num text-sm leading-none text-[var(--sun)]">{reais(verbaLivre).replace("R$ ", "")}</span>
-            </Link>
+              <span className={`t-num text-sm leading-none ${livro.saldo < 0 ? "text-[#ff8a8a]" : "text-[var(--sun)]"}`}>{dinheiro(livro.saldo).replace("R$ ", "")}</span>
+            </button>
           )}
           <button type="button" onClick={abrirCaixa} aria-label={`Caixa de entrada${novas ? `: ${novas} nova${novas > 1 ? "s" : ""}` : ""}`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-white/10 text-white hover:bg-white/20">
             <Icon name="mail" className="h-5 w-5" />
@@ -639,11 +644,23 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                     <div className="mt-1.5 flex items-center gap-2" title="Confiança da diretoria">
                       <span className="text-[0.6rem] font-extrabold uppercase text-white/55">Diretoria</span>
                       <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/15">
-                        <span className={`block h-full ${c.save.confianca >= 50 ? "bg-[var(--grass)]" : c.save.confianca >= 30 ? "bg-[var(--sun)]" : "bg-[var(--red)]"}`} style={{ width: `${c.save.confianca}%` }} />
+                        <span className={`block h-full ${confAoVivo >= 50 ? "bg-[var(--grass)]" : confAoVivo >= 30 ? "bg-[var(--sun)]" : "bg-[var(--red)]"}`} style={{ width: `${confAoVivo}%` }} />
                       </span>
                     </div>
                   </div>
                 </Panel>
+
+                {livro && (
+                  <button type="button" onClick={() => { setAba("financas"); window.scrollTo({ top: 0 }); }} className="flex items-center gap-3 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-left text-white shadow-[0_5px_0_var(--ink)] hover:bg-[#2a2170]">
+                    <img src="/art/icon-moeda.webp" alt="" className="h-10 w-10 shrink-0 object-contain" />
+                    <span className="min-w-0 flex-1">
+                      <span className="t-heading block">Caixa do clube</span>
+                      <span className={`block text-sm font-extrabold ${livro.saldo < 0 ? "text-[#ff8a8a]" : "text-[var(--sun)]"}`}>{dinheiro(livro.saldo)}</span>
+                      <span className="block truncate text-xs font-bold text-white/60">Verba para contratar: {reais(lim?.verbaLivre ?? 0)}</span>
+                    </span>
+                    <Icon name="chevron-right" className="h-5 w-5 shrink-0 opacity-60" />
+                  </button>
+                )}
 
                 {caixa && caixa.n.filter((n) => !n.online).length > 0 && (
                   <Panel>
@@ -823,6 +840,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
 
+        {aba === "financas" && liga && livro && lim && fin && <Financas livro={livro} previsao={projecao(c.save, liga, livro)} verbaLivre={lim.verbaLivre} folhaLivre={lim.folhaLivre} teto={fin.tetoFolha} temporada={c.save.temporada} />}
+
         {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
 
         {aba === "caixa" && caixa && (
@@ -975,7 +994,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           temporada={c.save.temporada}
           semente={c.save.semente}
           salarioAtual={liga.salarioDe(renovar)}
-          folhaLivre={fin.tetoFolha - fin.folhaAtual}
+          folhaLivre={lim?.folhaLivre ?? 0}
           onFechar={() => setRenovar(null)}
           onRenovar={async (sal, anos) => {
             setC(await renovarContrato(uid, c.save, liga, renovar.id, sal, anos));

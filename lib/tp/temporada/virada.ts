@@ -6,6 +6,7 @@
 import { ehBrasileiro, ehNacional, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
 import { carreiraDe, licencaEm, licencaExigida, salarioTecnico } from "@/lib/tp/emprego";
+import { livroCaixa, saldoInicial } from "@/lib/tp/financas";
 import { MARCO, cargoAtual, paraDia, type Passagem, type Save } from "@/lib/tp/save/formato";
 import type { EstadoCompeticao } from "./motor";
 import type { Liga } from "./mundo";
@@ -246,6 +247,8 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
     historico: [...save.historico, passagem],
     confianca: muda ? 60 : b.confiancaDepois,
     tecnico: { ...save.tecnico, idade: save.tecnico.idade + 1, reputacao: Math.max(0, b.repDepois - multa), atributos },
+    // caixa: quem fica leva o saldo de 31/dez; clube novo começa com o caixa dele
+    caixa: muda ? saldoInicial(liga.clubes.get(escolha!)!, save.semente, ano) : (livroCaixa(save, liga, es, paraDia(save.temporada, 12, 31))?.saldo ?? save.caixa),
     carreira: {
       licenca: licencaEm(cs, inicio),
       ...(cs.curso && cs.curso.fim > inicio ? { curso: cs.curso } : {}),

@@ -97,6 +97,7 @@ export type Financas = {
   gasto: number; // já gasto nesta temporada
 };
 
-export function financas(folhaInicial: number, folhaAtual: number, gasto: number): Financas {
-  return { folhaInicial, tetoFolha: arred(folhaInicial * 1.15, 1000), folhaAtual, verba: arred(folhaInicial * 3, 10_000), gasto };
+/** `verba`: definida pela diretoria a partir do caixa (financas.ts); sem ela, 3 folhas (testes antigos). */
+export function financas(folhaInicial: number, folhaAtual: number, gasto: number, verba?: number): Financas {
+  return { folhaInicial, tetoFolha: arred(folhaInicial * 1.15, 1000), folhaAtual, verba: verba ?? arred(folhaInicial * 3, 10_000), gasto };
 }
