@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function EntrarPage() {
   return (
     <Shell
+      voltar={{ href: "/", titulo: "Entrar", rotulo: "Início" }}
       topRight={
         <a href={ONLINE_URL("login")} className="btn btn-sm shrink-0 !bg-[var(--hot)] !text-white max-[379px]:hidden">
           Jogar online

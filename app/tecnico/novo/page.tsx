@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Novo técnico — Prancheta Temporad
 
 export default function NovoTecnicoPage() {
   return (
-    <Shell>
+    <Shell voltar={{ href: "/", titulo: "Seu técnico", rotulo: "Início" }}>
       <NovoTecnico mascot={<Mascot className="h-full w-full" />} />
     </Shell>
   );

@@ -473,6 +473,21 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
 
+        {/* fora da tela inicial: voltar sempre no mesmo lugar, no topo */}
+        {aba !== "inicio" && (
+          <button
+            type="button"
+            onClick={() => {
+              setAba("inicio");
+              window.scrollTo({ top: 0 });
+            }}
+            className="mb-4 flex w-fit items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-3 py-1.5 text-sm font-extrabold text-[var(--ink)] shadow-[0_3px_0_var(--ink)]"
+          >
+            <Icon name="back" className="h-4 w-4" />
+            Voltar para a sede
+          </button>
+        )}
+
         {aba === "inicio" && (
           <>
             <MascotTipInline mascot={mascot} always>
@@ -758,10 +773,6 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
         {aba === "caixa" && caixa && (
           <div className="flex flex-col gap-3">
-            <button type="button" onClick={() => setAba("inicio")} className="flex w-fit items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-3 py-1.5 text-sm font-extrabold text-[var(--ink)] shadow-[0_3px_0_var(--ink)]">
-              <Icon name="back" className="h-4 w-4" />
-              Voltar para a sede
-            </button>
           <Papel>
             <div className="flex items-center gap-2 border-b-[3px] border-[var(--ink)] p-2.5 sm:px-4" role="tablist">
               {(

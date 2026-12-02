@@ -16,7 +16,7 @@ const FONTES: { titulo: string; texto: string; licenca: string; link?: string }[
 
 export default function Creditos() {
   return (
-    <Shell voltar={{ href: "/", titulo: "Créditos" }}>
+    <Shell voltar={{ href: "/", titulo: "Créditos", rotulo: "Início" }}>
       <div className="mx-auto w-full max-w-3xl">
         <section className="rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-[var(--ink)] shadow-[0_6px_0_var(--ink)] sm:p-6">
           <h1 className="t-display text-2xl">Créditos e fontes</h1>

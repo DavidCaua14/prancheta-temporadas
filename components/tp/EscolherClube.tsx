@@ -163,12 +163,7 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
           </div>
         </section>
 
-        <p className="mt-5 text-center">
-          <button type="button" onClick={() => router.push("/tecnico/novo")} className="text-sm font-bold text-white/70 underline-offset-4 hover:text-white hover:underline">
-            <Icon name="back" className="mr-1 inline h-4 w-4 align-[-3px]" />
-            Voltar ao técnico
-          </button>
-        </p>
+
       </div>
 
       <MascotTipSide mascot={mascot} step="Primeiro clube">

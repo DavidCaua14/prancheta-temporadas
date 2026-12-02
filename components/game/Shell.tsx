@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 
 /** Moldura das telas do jogo (login, carreira): estádio ao fundo e logo no topo, igual ao online. */
-export function Shell({ children, topRight, bare, voltar }: { children: ReactNode; topRight?: ReactNode; bare?: boolean; voltar?: { href: string; titulo: string } }) {
+export function Shell({ children, topRight, bare, voltar }: { children: ReactNode; topRight?: ReactNode; bare?: boolean; voltar?: { href: string; titulo: string; rotulo?: string } }) {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-x-hidden">
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
@@ -18,12 +18,13 @@ export function Shell({ children, topRight, bare, voltar }: { children: ReactNod
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-6">
             <Link href={voltar.href} className="flex h-10 shrink-0 items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-3 text-sm font-extrabold text-[var(--ink)] shadow-[0_3px_0_var(--ink)] active:translate-y-0.5 active:shadow-none">
               <Icon name="back" className="h-5 w-5" />
-              Sede
+              {voltar.rotulo ?? "Sede"}
             </Link>
             <p className="t-heading min-w-0 flex-1 truncate text-lg text-white">{voltar.titulo}</p>
             <span className="hidden lg:block">
               <Logo />
             </span>
+            {topRight}
           </div>
         </header>
       )}
