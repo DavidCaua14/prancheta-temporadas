@@ -11,7 +11,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { INTERVALO_NUVEM_MS, PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
@@ -74,11 +74,6 @@ function ultimoJogo(es: EstadoCompeticao[], clube: number): { jogo: Jogo; placar
   return m;
 }
 
-const NUVEM_TEXTO: Record<Exclude<EstadoNuvem, "conflito">, string> = {
-  sincronizado: "Cópia na nuvem em dia: dá para continuar em outro aparelho.",
-  pendente: "A cópia na nuvem se atualiza sozinha a cada poucos minutos e quando você sai. Não precisa fazer nada.",
-  "sem-conexao": "Sem internet agora. A cópia na nuvem sobe sozinha quando a conexão voltar.",
-};
 
 /** Sede da carreira: organizada como a tela inicial do Prancheta Online. */
 export function Carreira({ mascot }: { mascot: ReactNode }) {
@@ -90,7 +85,6 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [elenco, setElenco] = useState<Jogador[] | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [resolvendo, setResolvendo] = useState(false);
-  const [enviando, setEnviando] = useState(false);
   const [liga, setLiga] = useState<Liga | null>(null);
   const [avancando, setAvancando] = useState(false);
   const [gerenciar, setGerenciar] = useState(false);
@@ -152,11 +146,27 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   // checkpoint: ao sair ou esconder a aba, o save do aparelho sobe para a nuvem (se mudou)
   useEffect(() => {
     if (!uid) return;
+    // cópia na nuvem sem o jogador perceber: ao sair/esconder a aba, quando a internet volta e a cada
+    // 3 minutos com o jogo aberto (só envia se o save mudou). Só um conflito aparece na tela.
+    const enviar = () =>
+      void enviarAgora(uid).then((n) => {
+        if (n) setC((atual) => (atual && atual.nuvem !== n ? { ...atual, nuvem: n } : atual));
+      });
     const fora = () => {
-      if (document.visibilityState === "hidden") void enviarAgora(uid);
+      if (document.visibilityState === "hidden") enviar();
     };
+    const relogio = window.setInterval(() => {
+      if (document.visibilityState === "visible") enviar();
+    }, INTERVALO_NUVEM_MS);
     document.addEventListener("visibilitychange", fora);
-    return () => document.removeEventListener("visibilitychange", fora);
+    window.addEventListener("pagehide", enviar);
+    window.addEventListener("online", enviar);
+    return () => {
+      window.clearInterval(relogio);
+      document.removeEventListener("visibilitychange", fora);
+      window.removeEventListener("pagehide", enviar);
+      window.removeEventListener("online", enviar);
+    };
   }, [uid]);
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
@@ -249,13 +259,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     }
   }
 
-  async function enviarJa() {
-    if (!uid || !c) return;
-    setEnviando(true);
-    const n = await enviarAgora(uid).catch(() => null);
-    if (n) setC({ ...c, nuvem: n });
-    setEnviando(false);
-  }
+
 
   if (!c) {
     return (
@@ -614,21 +618,6 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 {/* divulgação: espaço "home-side" (coluna lateral; no celular, fim da página) */}
                 <PromoSlot espaco="home-side" />
 
-                {/* save: discreto; só pede ação em caso de conflito (que aparece lá em cima) */}
-                {c.nuvem !== "conflito" && (
-                  <div className="rounded-2xl border-[3px] border-white/10 bg-black/20 px-4 py-3 text-white">
-                    <p className="flex items-center gap-2 text-sm font-extrabold">
-                      <Icon name="check" className="h-4 w-4 shrink-0 text-[var(--grass)]" />
-                      Salvo neste aparelho
-                    </p>
-                    <p className="mt-1 text-xs leading-snug text-white/60">{NUVEM_TEXTO[c.nuvem]}</p>
-                    {c.nuvem === "pendente" && (
-                      <button type="button" onClick={enviarJa} disabled={enviando} className="mt-2 text-xs font-extrabold text-[var(--sun)] underline-offset-2 hover:underline disabled:opacity-60">
-                        {enviando ? "Enviando..." : "Enviar para a nuvem agora"}
-                      </button>
-                    )}
-                  </div>
-                )}
               </div>
             </div>
           </>

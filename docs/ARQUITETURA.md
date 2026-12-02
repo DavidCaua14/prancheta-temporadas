@@ -108,8 +108,9 @@ clube (`avancar` em `lib/tp/carreira.ts`).
 
 ### Nuvem: no máximo 1 envio a cada 3 minutos (spec, R4)
 
-O save vai para o aparelho na hora; para a nuvem, no máximo a cada 3 minutos. Fim de temporada e sair/esconder a
-aba enviam na hora (se mudou). Entre um e outro, a carreira mostra "nuvem pendente".
+O save vai para o aparelho na hora. A cópia na nuvem é invisível: vai no fim de cada partida, na virada de temporada,
+ao sair/esconder a aba, quando a internet volta e a cada 3 minutos com o jogo aberto (só se mudou). A tela não mostra
+status de save; só um conflito entre aparelhos aparece.
 
 ### Venda (`lib/tp/vendas.ts`)
 
