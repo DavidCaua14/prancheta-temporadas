@@ -439,6 +439,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   {c.save.partida ? "Voltar ao jogo" : "Jogar"}
                 </Link>
               </div>
+              <Link href="/escalacao#adversario" className="mt-2 block text-center text-xs font-extrabold text-[var(--sun)] underline-offset-2 hover:underline">
+                Ver relatório do adversário
+              </Link>
               {janelaAberta(c.save.dia) && !c.save.partida && (
                 <button type="button" onClick={() => avancarDias(7)} disabled={avancando || c.nuvem === "conflito"} className="mt-2 w-full rounded-xl border-[3px] border-white/20 py-2 text-sm font-extrabold text-white/85 hover:bg-white/10 disabled:opacity-60">
                   {avancando ? "Avançando..." : "Avançar 1 semana (janela de transferências)"}

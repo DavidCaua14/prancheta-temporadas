@@ -1,10 +1,12 @@
 /**
  * Escalação e tática do seu clube (spec, seção 10.6), reaproveitando o Prancheta Online:
  * formações, encaixe por posição (verde/amarelo/vermelho), escalação automática e os textos das opções.
- * Hoje a simulação usa postura, marcação e ritmo; linha, amplitude e passe entram com a partida ao vivo.
+ * Tática estendida: postura, marcação, passe, linha, jogo (amplitude) e ritmo; capitão e batedores
+ * (pênalti, falta, escanteio); três táticas salvas (A/B/C) e o relatório do adversário.
  */
 import type { Jogador } from "@/lib/tp/data/pacote";
 import type { Posicao } from "@/lib/tp/data/rate";
+import { cartaDe } from "@/lib/tp/sim/carta";
 
 export type Vaga = { role: Posicao; spot: [number, number] };
 export type Formacao = { id: number; name: string; nick?: string; slots: Vaga[] };
@@ -339,9 +341,76 @@ export const RITMOS = [
   { label: "Acelerado", hint: "Verticaliza tudo: mais ataques, mas chuta pior e cansa mais. Rende com time rápido e forte." },
 ] as const;
 
-export type Escalacao = { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
+export const PASSES = [
+  { label: "Toque curto", hint: "Valoriza passe e drible e fica mais com a bola. Bom para times técnicos." },
+  { label: "Misto", hint: "Mistura toque e bola longa." },
+  { label: "Ligação direta", hint: "Bola longa para os atacantes: chega mais rápido na área. Bom para times rápidos e fortes." },
+] as const;
+
+export const LINHAS = [
+  { label: "Recuada", hint: "Defesa colada na área: quase não sofre contra-ataque, mas o rival fica mais com a bola." },
+  { label: "Normal", hint: "Linha na altura padrão." },
+  { label: "Adiantada", hint: "Marca lá em cima e rouba a bola cedo. Deixa espaço nas costas: só funciona com zagueiros rápidos." },
+] as const;
+
+export const AMPLITUDES = [
+  { label: "Pelo meio", hint: "Tabelas e passes por dentro. Rende com meias e atacantes técnicos." },
+  { label: "Misto", hint: "Alterna meio e pontas." },
+  { label: "Pelas pontas", hint: "Abre o jogo e cruza na área: mais escanteios e cabeçadas. Rende com pontas e laterais rápidos." },
+] as const;
+
+/**
+ * Escalação salva. Instruções ausentes = normal (1); capitão e batedores ausentes ou 0 = escolha automática
+ * (maior geral; melhor finalizador; melhor cobrador). Ids de jogador.
+ */
+export type Escalacao = {
+  formacao: number;
+  xi: number[];
+  postura: number;
+  marcacao: number;
+  ritmo: number;
+  passe?: number;
+  linha?: number;
+  amplitude?: number;
+  capitao?: number;
+  penalti?: number;
+  falta?: number;
+  escanteio?: number;
+};
 
 export const ESCALACAO_PADRAO = { formacao: 0, postura: 2, marcacao: 1, ritmo: 1 } as const;
+
+/** Instruções de equipe prontas: um toque preenche várias opções de uma vez. */
+export const INSTRUCOES = [
+  { nome: "Pressão alta", texto: "Marca em cima e sufoca a saída do rival.", campos: { postura: 3, marcacao: 2, linha: 2, ritmo: 2 } },
+  { nome: "Contra-ataque", texto: "Fecha atrás e sai em velocidade na bola longa.", campos: { postura: 1, marcacao: 1, linha: 0, passe: 2, ritmo: 2 } },
+  { nome: "Jogo pelos lados", texto: "Abre nas pontas e cruza na área.", campos: { amplitude: 2, passe: 1 } },
+  { nome: "Posse de bola", texto: "Toque curto, sem pressa, pelo meio.", campos: { postura: 2, passe: 0, ritmo: 0, amplitude: 0 } },
+  { nome: "Padrão", texto: "Tudo no normal.", campos: { postura: 2, marcacao: 1, passe: 1, linha: 1, amplitude: 1, ritmo: 1 } },
+] as const satisfies readonly { nome: string; texto: string; campos: Partial<Escalacao> }[];
+
+/** Qual instrução pronta bate com a tática atual (null = personalizada). */
+export function instrucaoAtual(e: Escalacao): number | null {
+  const v = (k: keyof Escalacao) => (e[k] as number | undefined) ?? 1;
+  const i = INSTRUCOES.findIndex((x) => Object.entries(x.campos).every(([k, n]) => v(k as keyof Escalacao) === n));
+  return i < 0 ? null : i;
+}
+
+/** Capitão e batedores efetivos para o XI (o salvo se ainda estiver em campo; senão o automático). */
+export function lideres(e: Escalacao, porId: Map<number, Jogador>, temporada: number): { capitao: number; penalti: number; falta: number; escanteio: number } {
+  const xi = e.xi.map((id) => porId.get(id)).filter((j): j is Jogador => !!j);
+  const cartas = new Map(xi.map((j) => [j.id, cartaDe(j, temporada)]));
+  const at = (j: Jogador, k: string) => cartas.get(j.id)!.stats.find((s) => s.label === k)?.value ?? 0;
+  const linha = xi.filter((j) => j.posicao !== "GOL");
+  const melhor = (l: Jogador[], f: (j: Jogador) => number) => l.reduce<Jogador | undefined>((a, b) => (!a || f(b) > f(a) ? b : a), undefined)?.id ?? 0;
+  const ok = (id: number | undefined) => !!id && e.xi.includes(id) && porId.has(id);
+  return {
+    capitao: ok(e.capitao) ? e.capitao! : melhor(xi, (j) => cartas.get(j.id)!.overall),
+    penalti: ok(e.penalti) ? e.penalti! : melhor(linha, (j) => at(j, "FIN")),
+    falta: ok(e.falta) ? e.falta! : melhor(linha, (j) => at(j, "FIN") + at(j, "PAS")),
+    escanteio: ok(e.escanteio) ? e.escanteio! : melhor(linha, (j) => at(j, "PAS")),
+  };
+}
 
 /**
  * Escalação válida para o elenco de agora: completa vagas de quem saiu (vendido, dispensado) com a escalação
@@ -372,11 +441,14 @@ export function escalacaoValida(salva: Escalacao | undefined, elenco: Jogador[])
       }
     });
   }
-  return { formacao: f.id, xi, postura: base.postura, marcacao: base.marcacao, ritmo: base.ritmo };
+  const out: Escalacao = { ...base, formacao: f.id, xi };
+  // capitão e batedores que saíram do XI voltam para a escolha automática
+  for (const k of ["capitao", "penalti", "falta", "escanteio"] as const) if (out[k] && !xi.includes(out[k]!)) delete out[k];
+  return out;
 }
 
-/** Efeito da tática na simulação: quanto o time ataca (gols a favor) e quanto se expõe (gols contra). */
-export function efeitoTatico(e: Pick<Escalacao, "postura" | "marcacao" | "ritmo">): { ataque: number; exposicao: number } {
+/** Efeito da tática na simulação: quanto o time ataca (gols a favor) e quanto se expõe (gols contra). Tudo normal = 1. */
+export function efeitoTatico(e: Pick<Escalacao, "postura" | "marcacao" | "ritmo" | "passe" | "linha" | "amplitude">): { ataque: number; exposicao: number } {
   const postura = [
     [0.75, 0.72],
     [0.88, 0.86],
@@ -390,5 +462,19 @@ export function efeitoTatico(e: Pick<Escalacao, "postura" | "marcacao" | "ritmo"
     [1.04, 0.95],
   ][e.marcacao] ?? [1, 1];
   const ritmo = [0.92, 1, 1.08][e.ritmo] ?? 1;
-  return { ataque: postura[0] * marcacao[0] * ritmo, exposicao: postura[1] * marcacao[1] * ritmo };
+  const passe = [
+    [0.98, 0.97],
+    [1, 1],
+    [1.03, 1.02],
+  ][e.passe ?? 1] ?? [1, 1];
+  const linha = [
+    [0.96, 0.9],
+    [1, 1],
+    [1.05, 1.08],
+  ][e.linha ?? 1] ?? [1, 1];
+  const amplitude = [1, 1, 1.02][e.amplitude ?? 1] ?? 1;
+  return {
+    ataque: postura[0] * marcacao[0] * ritmo * passe[0] * linha[0] * amplitude,
+    exposicao: postura[1] * marcacao[1] * ritmo * passe[1] * linha[1],
+  };
 }

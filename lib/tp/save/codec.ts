@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15, taticas: 16 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -94,6 +94,43 @@ class Leitor {
   txt() {
     return new TextDecoder().decode(this.bytes());
   }
+}
+
+type Esc = NonNullable<Save["escalacao"]>;
+
+/** Escalação: formação, tática, XI e (formato ≥ 15) passe, linha, jogo, capitão e batedores (0 = automático). */
+function escreverEscalacao(b: Escritor, x: Esc) {
+  b.uv(x.formacao);
+  b.uv(x.postura);
+  b.uv(x.marcacao);
+  b.uv(x.ritmo);
+  b.uv(x.xi.length);
+  for (const id of x.xi) b.uv(id);
+  b.uv(x.passe ?? 1);
+  b.uv(x.linha ?? 1);
+  b.uv(x.amplitude ?? 1);
+  for (const k of ["capitao", "penalti", "falta", "escanteio"] as const) b.uv(x[k] ?? 0);
+}
+
+function lerEscalacao(b: Leitor, formato: number): Esc {
+  const formacao = b.uv();
+  const postura = b.uv();
+  const marcacao = b.uv();
+  const ritmo = b.uv();
+  const x: Esc = { formacao, postura, marcacao, ritmo, xi: Array.from({ length: b.uv() }, () => b.uv()) };
+  if (formato >= 15) {
+    const passe = b.uv();
+    const linha = b.uv();
+    const amplitude = b.uv();
+    if (passe !== 1) x.passe = passe;
+    if (linha !== 1) x.linha = linha;
+    if (amplitude !== 1) x.amplitude = amplitude;
+    for (const k of ["capitao", "penalti", "falta", "escanteio"] as const) {
+      const id = b.uv();
+      if (id) x[k] = id;
+    }
+  }
+  return x;
 }
 
 export function codificar(s: Save): Uint8Array {
@@ -284,13 +321,17 @@ export function codificar(s: Save): Uint8Array {
   });
   if (s.escalacao) {
     const x = s.escalacao;
-    e.bloco(ETQ.escalacao, (b) => {
-      b.uv(x.formacao);
-      b.uv(x.postura);
-      b.uv(x.marcacao);
-      b.uv(x.ritmo);
-      b.uv(x.xi.length);
-      for (const id of x.xi) b.uv(id);
+    e.bloco(ETQ.escalacao, (b) => escreverEscalacao(b, x));
+  }
+  if (s.taticas) {
+    const t = s.taticas;
+    e.bloco(ETQ.taticas, (b) => {
+      b.uv(t.ativa);
+      b.uv(t.planos.length);
+      for (const p of t.planos) {
+        b.uv(p ? 1 : 0);
+        if (p) escreverEscalacao(b, p);
+      }
     });
   }
   if (s.partida) {
@@ -463,12 +504,10 @@ export function decodificar(bin: Uint8Array): Save {
         return d;
       });
     }
-    else if (etq === ETQ.escalacao) {
-      const formacao = b.uv();
-      const postura = b.uv();
-      const marcacao = b.uv();
-      const ritmo = b.uv();
-      s.escalacao = { formacao, postura, marcacao, ritmo, xi: Array.from({ length: b.uv() }, () => b.uv()) };
+    else if (etq === ETQ.escalacao) s.escalacao = lerEscalacao(b, formato);
+    else if (etq === ETQ.taticas) {
+      const ativa = b.uv();
+      s.taticas = { ativa, planos: Array.from({ length: b.uv() }, () => (b.uv() ? lerEscalacao(b, formato) : null)) };
     }
     else if (etq === ETQ.partida) {
       const comp = b.txt();

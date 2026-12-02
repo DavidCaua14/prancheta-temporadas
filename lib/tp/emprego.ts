@@ -256,6 +256,7 @@ export function trocarDeClube(save: Save, liga: Liga, es: EstadoCompeticao[], no
     decisoes,
     confianca: motivo === "demissao" ? 50 : 60,
     escalacao: undefined,
+    taticas: undefined,
     partida: undefined,
     fisico: { dia: hoje, moral: 60, treino: save.fisico?.treino ?? 1, jogadores: {} },
     tecnico: { ...save.tecnico, reputacao: rep },

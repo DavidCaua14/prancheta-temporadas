@@ -62,6 +62,10 @@ export type Lineup = {
   width?: number;
   /** ritmo: 0 cadenciado, 1 normal (padrão), 2 acelerado */
   tempo?: number;
+  /** batedor de faltas (índice da carta; ausente = sem cobrança direta de falta, como no online) */
+  freeKick?: number;
+  /** batedor de escanteios (índice da carta; ausente = cruzamento genérico) */
+  corners?: number;
 };
 
 const b36 = (n: number) => n.toString(36);
@@ -108,6 +112,15 @@ export function pickLeaders(xi: number[], cards: BaseCard[]) {
   const fin = (c: BaseCard) => c.stats.find((s) => s.label === "FIN")?.value ?? 0;
   const penalty = shooters.reduce((a, b) => (fin(b.c) > fin(a.c) ? b : a)).i;
   return { captain, penalty };
+}
+
+/** Batedores de bola parada (Temporadas): faltas = finalização + passe; escanteios = passe. */
+export function pickSetPieces(xi: number[], cards: BaseCard[]) {
+  const at = (c: BaseCard, k: string) => c.stats.find((s) => s.label === k)?.value ?? 0;
+  const linha = xi.map((i) => ({ i, c: cards[i] })).filter((s) => s.c.position !== "GOL");
+  const freeKick = linha.reduce((a, b) => (at(b.c, "FIN") + at(b.c, "PAS") > at(a.c, "FIN") + at(a.c, "PAS") ? b : a)).i;
+  const corners = linha.reduce((a, b) => (at(b.c, "PAS") > at(a.c, "PAS") ? b : a)).i;
+  return { freeKick, corners };
 }
 
 /** Escalação inicial: o 4-3-3 da peneira, na ordem em que os jogadores foram escolhidos. */

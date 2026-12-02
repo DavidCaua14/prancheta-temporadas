@@ -11,7 +11,7 @@ import { carregar, enviarAgora, prepararPartida, registrarPartida, salvarPartida
 import { deDia } from "@/lib/tp/save/formato";
 import type { Change, MatchEvent } from "@/lib/tp/sim/engine";
 import { fitLevel } from "@/lib/tp/sim/formacoes";
-import { LINES, MARKINGS, POSTURES, TEMPOS, WIDTHS } from "@/lib/tp/sim/lineup";
+import { LINES, MARKINGS, PASSES, POSTURES, TEMPOS, WIDTHS } from "@/lib/tp/sim/lineup";
 import { TRAINING_SPEEDS } from "@/lib/tp/sim/pace";
 import { FORMACOES, jogar, proximaPartida, type Partida as P } from "@/lib/tp/sim/partida";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
@@ -21,8 +21,8 @@ import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
 
 const SPEEDS = TRAINING_SPEEDS;
-type Tatica = { posture: number; line: number; width: number; tempo: number };
-const CHAVES = ["posture", "line", "width", "tempo"] as const;
+type Tatica = { posture: number; marking: number; passing: number; line: number; width: number; tempo: number };
+const CHAVES = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 function estatisticas(events: MatchEvent[]) {
   const s = [0, 1].map(() => ({ shots: 0, onTarget: 0, corners: 0, yellows: 0, reds: 0 }));
@@ -199,7 +199,9 @@ export function Partida() {
     const ch = [...changes].reverse().find((x) => x.kind === "tactic" && x[k] !== undefined && x.minute <= tick + 1);
     return ch && ch.kind === "tactic" ? (ch[k] ?? 1) : ((eu.lineup as unknown as Record<string, number | undefined>)[k] ?? 1);
   };
-  const agora: Tatica = { posture: atual("posture"), line: atual("line"), width: atual("width"), tempo: atual("tempo") };
+  const agora: Tatica = { posture: atual("posture"), marking: atual("marking"), passing: atual("passing"), line: atual("line"), width: atual("width"), tempo: atual("tempo") };
+  // táticas A/B/C salvas na escalação: um toque traz as instruções delas para o jogo
+  const planos = (c.save.taticas?.planos ?? []).map((e, k) => (e ? { k, t: { posture: e.postura, marking: e.marcacao, passing: e.passe ?? 1, line: e.linha ?? 1, width: e.amplitude ?? 1, tempo: e.ritmo } as Tatica } : null)).filter((x) => x !== null);
   const diff = draft ? CHAVES.filter((k) => draft[k] !== agora[k]) : [];
 
   // quem está em campo agora (substituições e expulsões já mostradas)
@@ -552,6 +554,28 @@ export function Partida() {
           >
             {sheet === "tatica" && draft ? (
               <>
+                {planos.length > 1 && (
+                  <div className="mb-4">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-white/60">Táticas salvas</p>
+                    <div className="mt-1.5 flex gap-1.5">
+                      {planos.map(({ k, t }) => {
+                        const igual = CHAVES.every((x) => draft[x] === t[x]);
+                        return (
+                          <button
+                            key={k}
+                            type="button"
+                            onClick={() => setDraft({ ...t })}
+                            aria-pressed={igual}
+                            className={`flex-1 rounded-xl border-[3px] border-[var(--ink)] px-2 py-1.5 text-sm font-extrabold ${igual ? "bg-[var(--sun)] text-[var(--ink)]" : "bg-white/10 hover:bg-white/20"}`}
+                          >
+                            Tática {"ABC"[k]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-1 text-[0.7rem] text-white/60">Só as instruções mudam: formação e jogadores seguem os de agora.</p>
+                  </div>
+                )}
                 <p className="t-heading text-lg">Postura</p>
                 <div className="mt-3 grid gap-2" role="radiogroup" aria-label="Postura">
                   {POSTURES.map((o, i) => (
@@ -570,6 +594,8 @@ export function Partida() {
                 </div>
                 {(
                   [
+                    ["Marcação", "marking", MARKINGS],
+                    ["Passe", "passing", PASSES],
                     ["Linha defensiva", "line", LINES],
                     ["Jogo", "width", WIDTHS],
                     ["Ritmo", "tempo", TEMPOS],

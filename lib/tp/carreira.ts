@@ -248,10 +248,10 @@ export async function enviarAgora(uid: string): Promise<EstadoNuvem | null> {
   return local ? sincronizar(uid, local, true) : null;
 }
 
-/** Salva escalação e tática do seu clube. */
-export async function salvarEscalacao(uid: string, save: Save, liga: Liga, escalacao: NonNullable<Save["escalacao"]>): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+/** Salva escalação e tática do seu clube (e, se vier, as táticas A/B/C). */
+export async function salvarEscalacao(uid: string, save: Save, liga: Liga, escalacao: NonNullable<Save["escalacao"]>, taticas?: Save["taticas"]): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
-  const novo: Save = { ...save, escalacao };
+  const novo: Save = { ...save, escalacao, ...(taticas ? { taticas } : {}) };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

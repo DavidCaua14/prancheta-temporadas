@@ -10,7 +10,9 @@ import { carregar, enviarAgora, salvarEscalacao, type Carregada } from "@/lib/tp
 import type { Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES } from "@/lib/tp/data/rate";
 import { cargoAtual } from "@/lib/tp/save/formato";
-import { FORMACOES, MARCACOES, POSTURAS, RITMOS, efetivo, escalarAutomatico, forcaDaEscalacao, nivelEncaixe, type Escalacao as Esc } from "@/lib/tp/tatica";
+import { AMPLITUDES, FORMACOES, INSTRUCOES, LINHAS, MARCACOES, PASSES, POSTURAS, RITMOS, efetivo, escalacaoValida, escalarAutomatico, forcaDaEscalacao, instrucaoAtual, lideres, nivelEncaixe, type Escalacao as Esc } from "@/lib/tp/tatica";
+import { relatorioAdversario } from "@/lib/tp/relatorio";
+import { RelatorioAdversario } from "./RelatorioAdversario";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
@@ -22,13 +24,14 @@ const COR = { ok: "bg-[var(--grass)]", adaptado: "bg-[var(--sun)]", ruim: "bg-[v
 const ANEL = { ok: "", adaptado: "outline outline-[3px] outline-[var(--sun)]", ruim: "outline outline-[3px] outline-[var(--red)]" } as const;
 const curto = (nome: string) => (nome.length <= 11 ? nome : (nome.split(" ").find((p) => p.length > 2) ?? nome).slice(0, 11));
 
-/** Escalação e tática: formação, titulares no campinho, reservas e postura/marcação/ritmo. */
+/** Escalação e tática: formação, titulares, reservas, instruções de equipe, capitão e batedores, táticas A/B/C e o relatório do adversário. */
 export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
   const [uid, setUid] = useState<string | null>(null);
   const [c, setC] = useState<Carregada>(null);
   const [liga, setLiga] = useState<Liga | null>(null);
   const [esc, setEsc] = useState<Esc | null>(null);
+  const [planos, setPlanos] = useState<{ ativa: number; planos: (Esc | null)[] }>({ ativa: 0, planos: [null, null, null] });
   const [sel, setSel] = useState<number | null>(null); // vaga selecionada
   const [mudou, setMudou] = useState(false);
   const [salvando, setSalvando] = useState(false);
@@ -52,6 +55,8 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
         setC(r);
         setLiga(l);
         setEsc(l.escalacao ?? null);
+        const t = r.save.taticas;
+        setPlanos(t ? { ativa: t.ativa, planos: [0, 1, 2].map((k) => t.planos[k] ?? null) } : { ativa: 0, planos: [l.escalacao ?? null, null, null] });
       } catch {
         if (vivo) setErro("Não deu para abrir a escalação. Recarregue a página.");
       }
@@ -74,7 +79,17 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const elenco = useMemo(() => (liga && meu ? (liga.elencos.get(meu) ?? []) : []), [liga, meu]);
   const porId = useMemo(() => new Map(elenco.map((j) => [j.id, j])), [elenco]);
   // próximo jogo: quem está lesionado ou suspenso para ele não pode ser escalado
-  const prox = useMemo(() => (liga && c && meu ? proximoJogo(estados({ ...liga.mundo, resultados: c.save.resultados }), meu) : null), [liga, c, meu]);
+  const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : null), [liga, c]);
+  const prox = useMemo(() => (es && meu ? proximoJogo(es, meu) : null), [es, meu]);
+  const relatorio = useMemo(() => (c && liga && es && meu && prox && esc ? relatorioAdversario(c.save, liga, es, meu, prox, esc) : null), [c, liga, es, meu, prox, esc]);
+  // vindo do card do próximo jogo (/escalacao#adversario): rola até o relatório quando ele aparece
+  const temRelatorio = !!relatorio;
+  useEffect(() => {
+    if (!temRelatorio || window.location.hash !== "#adversario") return;
+    // depois do primeiro pintar (o roteador do Next mexe na rolagem ao hidratar)
+    const t = window.setTimeout(() => document.getElementById("adversario")?.scrollIntoView({ block: "start" }), 120);
+    return () => window.clearTimeout(t);
+  }, [temRelatorio]);
 
   if (!c || !liga || !esc || !meu) {
     return (
@@ -96,6 +111,8 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
   const aptos = elenco.filter((j) => !fora(j.id));
   const titularesFora = esc.xi.filter((id) => fora(id)).map((id) => porId.get(id)?.nome).filter(Boolean);
+  const lid = lideres(esc, porId, c.save.temporada);
+  const preset = instrucaoAtual(esc);
 
   const mudar = (novo: Esc) => {
     setEsc(novo);
@@ -131,11 +148,25 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
     setSel(null);
   }
 
+  function trocarPlano(k: number) {
+    if (k === planos.ativa) return;
+    const lista = [...planos.planos];
+    lista[planos.ativa] = esc!;
+    // tática vazia começa como cópia da atual
+    const nova = lista[k] ? escalacaoValida(lista[k]!, elenco) : esc!;
+    lista[k] = nova;
+    setPlanos({ ativa: k, planos: lista });
+    mudar(nova);
+    setSel(null);
+  }
+
   async function salvar() {
     if (!uid || !c || !liga || !esc) return;
     setSalvando(true);
     try {
-      const r = await salvarEscalacao(uid, c.save, liga, esc);
+      const lista = [...planos.planos];
+      lista[planos.ativa] = esc;
+      const r = await salvarEscalacao(uid, c.save, liga, esc, { ativa: planos.ativa, planos: lista });
       setC(r);
       setMudou(false);
       setAviso("Escalação salva! Ela vale a partir do próximo jogo.");
@@ -175,6 +206,28 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                 {salvando ? "Salvando..." : mudou ? "Salvar" : "Salvo"}
               </button>
             )}
+          </div>
+
+          {/* táticas salvas */}
+          <div className="flex items-center gap-1.5 border-b-[3px] border-[var(--ink)] bg-[var(--cream)] p-3" role="radiogroup" aria-label="Táticas salvas">
+            <span className="mr-1 text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-60">Táticas</span>
+            {[0, 1, 2].map((k) => {
+              const p = k === planos.ativa ? esc : planos.planos[k];
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={k === planos.ativa}
+                  disabled={emJogo}
+                  onClick={() => trocarPlano(k)}
+                  className={`min-w-0 flex-1 rounded-lg border-[3px] border-[var(--ink)] px-2 py-1 text-left disabled:opacity-60 ${k === planos.ativa ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--paper)]"}`}
+                >
+                  <span className="t-heading block text-sm">Tática {"ABC"[k]}</span>
+                  <span className="block truncate text-[0.65rem] font-bold opacity-65">{p ? `${FORMACOES[p.formacao]?.name} · ${POSTURAS[p.postura]?.label}` : "vazia: copia a atual"}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* formações */}
@@ -226,6 +279,11 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                         <span className="t-heading grid h-10 w-10 place-items-center rounded-full border-2 border-[var(--ink)] bg-white sm:h-12 sm:w-12">?</span>
                       )}
                       <span className={`t-heading absolute -bottom-1 -right-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] px-0.5 text-[0.62rem] ${COR[nivel]} ${ANEL[nivel]}`}>{j ? efetivo(j, s.role) : "?"}</span>
+                      {j && lid.capitao === j.id && (
+                        <span title="Capitão" className="t-heading absolute -right-2 -top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--sun)] text-[0.6rem]">
+                          C
+                        </span>
+                      )}
                       {j && fora(j.id) && (
                         <span title={fora(j.id)!.motivo === "lesao" ? "Lesionado" : "Suspenso"} className={`absolute -left-2 -top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--ink)] text-[0.6rem] font-extrabold ${fora(j.id)!.motivo === "lesao" ? "bg-[var(--red)] text-white" : "bg-[var(--sun)]"}`}>
                           {fora(j.id)!.motivo === "lesao" ? "✚" : "S"}
@@ -277,8 +335,70 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                 <Icon name="dice" className="h-4 w-4" />
                 Escalar os melhores
               </button>
+              <div className="grid gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-white p-3">
+                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-60">Capitão e batedores</p>
+                {(
+                  [
+                    ["capitao", "Capitão", true],
+                    ["penalti", "Pênalti", false],
+                    ["falta", "Falta", false],
+                    ["escanteio", "Escanteio", false],
+                  ] as const
+                ).map(([k, rotulo, comGoleiro]) => (
+                  <label key={k} className="grid gap-0.5 text-xs font-extrabold">
+                    {rotulo}
+                    <select
+                      value={esc[k] && esc.xi.includes(esc[k]!) ? esc[k] : 0}
+                      onChange={(ev) => {
+                        const v = +ev.target.value;
+                        const novo = { ...esc };
+                        if (v) novo[k] = v;
+                        else delete novo[k];
+                        mudar(novo);
+                      }}
+                      className="w-full min-w-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--cream)] px-2 py-1 text-sm font-bold"
+                    >
+                      <option value={0}>Automático · {curto(porId.get(lid[k])?.nome ?? "—")}</option>
+                      {titulares
+                        .filter((j): j is Jogador => !!j && (comGoleiro || j.posicao !== "GOL"))
+                        .map((j) => (
+                          <option key={j.id} value={j.id}>
+                            {j.posicao} · {j.nome}
+                          </option>
+                        ))}
+                    </select>
+                  </label>
+                ))}
+                <p className="text-[0.7rem] leading-snug opacity-65">Capitão em campo segura os nervos (menos cartão). Bom batedor de falta arrisca o chute direto; bom cobrador de escanteio acha mais cabeçadas.</p>
+              </div>
+            </div>
+          </div>
+
+          {/* instruções de equipe */}
+          <div className="border-t-[3px] border-[var(--ink)] p-3 sm:p-5">
+            <p className="text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Instruções de equipe</p>
+            <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Instruções prontas">
+              {INSTRUCOES.map((x, i) => (
+                <button
+                  key={x.nome}
+                  type="button"
+                  role="radio"
+                  aria-checked={preset === i}
+                  title={x.texto}
+                  onClick={() => mudar({ ...esc, ...x.campos })}
+                  className={`rounded-full border-2 border-[var(--ink)] px-3 py-1 text-xs font-extrabold ${preset === i ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}
+                >
+                  {x.nome}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-xs font-bold opacity-65">{preset !== null ? INSTRUCOES[preset].texto : "Tática personalizada."}</p>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <Opcoes rotulo="Postura" opcoes={POSTURAS} valor={esc.postura} onChange={(v) => mudar({ ...esc, postura: v })} />
               <Opcoes rotulo="Marcação" opcoes={MARCACOES} valor={esc.marcacao} onChange={(v) => mudar({ ...esc, marcacao: v })} />
+              <Opcoes rotulo="Passe" opcoes={PASSES} valor={esc.passe ?? 1} onChange={(v) => mudar({ ...esc, passe: v })} />
+              <Opcoes rotulo="Linha defensiva" opcoes={LINHAS} valor={esc.linha ?? 1} onChange={(v) => mudar({ ...esc, linha: v })} />
+              <Opcoes rotulo="Jogo" opcoes={AMPLITUDES} valor={esc.amplitude ?? 1} onChange={(v) => mudar({ ...esc, amplitude: v })} />
               <Opcoes rotulo="Ritmo" opcoes={RITMOS} valor={esc.ritmo} onChange={(v) => mudar({ ...esc, ritmo: v })} />
             </div>
           </div>
@@ -308,6 +428,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
           </div>
         </section>
 
+        {relatorio && <RelatorioAdversario r={relatorio} />}
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>

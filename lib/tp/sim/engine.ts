@@ -639,7 +639,37 @@ export function simulate(input: MatchInput): MatchResult {
 
   function corner(t: 0 | 1) {
     push("corner", t);
-    if (r() < TUNING.cornerHeader) shot(t, true);
+    // batedor de escanteio (Temporadas): cruzamento bom vira mais cabeçada
+    const A = teams[t];
+    const k = A.input.lineup.corners;
+    const taker = k === undefined ? undefined : A.field.find((p) => p.card === k && !p.out);
+    const mult = taker ? clamp(Math.pow(stat(A.input.squad[taker.card], "PAS") / 72, 1.2), 0.75, 1.3) : 1;
+    if (r() < TUNING.cornerHeader * mult) shot(t, true);
+  }
+
+  /** Falta perto da área para o time t, cobrada direto pelo batedor (só com batedor definido: Temporadas). */
+  function freeKick(t: 0 | 1) {
+    const A = teams[t];
+    const D = teams[1 - t];
+    const taker = A.field.find((p) => p.card === A.input.lineup.freeKick && !p.out);
+    if (!taker) return;
+    const card = A.input.squad[taker.card];
+    const q = (0.55 * stat(card, "FIN") + 0.45 * stat(card, "PAS")) * condition(taker) * A.form[taker.card] * A.boost;
+    A.stats.shots++;
+    if (r() < clamp(0.3 + (q - 60) / 160, 0.15, 0.5)) {
+      A.stats.onTarget++;
+      inc(A.shotsOn, taker.card);
+      const gk = keeper(D);
+      if (r() < clamp(0.16 * Math.pow(q / Math.max(30, gk.value), 1.3), 0.05, 0.32)) {
+        score[t]++;
+        D.conceded++;
+        inc(A.goals, taker.card);
+        push("goal", t, taker.card);
+      } else {
+        D.stats.saves++;
+        push("save", t, taker.card, gk.card >= 0 ? gk.card : undefined);
+      }
+    } else push(r() < 0.35 ? "block" : "miss", t, taker.card);
   }
 
   function penalty(t: 0 | 1) {
@@ -675,7 +705,9 @@ export function simulate(input: MatchInput): MatchResult {
     const culprit = weighted(r, st.field.filter((p) => !p.out && p.role !== "GOL"), (p) => (p.role === "ZAG" || p.role === "VOL" ? 2 : 1));
     if (!culprit) return;
     if (r() < TUNING.redPerFoul * mk.cards) return sendOff(t, culprit);
-    if (r() < TUNING.yellowPerFoul * mk.cards * (culprit.yellow ? 0.45 : 1)) {
+    // capitão em campo acalma o time: um pouco menos de amarelo
+    const calmo = st.field.some((p) => p.card === st.input.lineup.captain && !p.out) ? 0.9 : 1;
+    if (r() < TUNING.yellowPerFoul * mk.cards * calmo * (culprit.yellow ? 0.45 : 1)) {
       st.stats.yellows++;
       if (culprit.yellow) {
         st.stats.yellows--; // o 2º amarelo vira vermelho
@@ -758,7 +790,12 @@ export function simulate(input: MatchInput): MatchResult {
     for (const side of [0, 1] as const) {
       const st = teams[side];
       const pressure = side === t ? 0.55 : 1.45;
-      if (r() < TUNING.foulChance * MARKING[st.marking].fouls * pressure * 0.5) foul(side);
+      if (r() < TUNING.foulChance * MARKING[st.marking].fouls * pressure * 0.5) {
+        foul(side);
+        // falta do time que defende, na entrada da área: cobrança direta (só com batedor de falta definido)
+        const atk = (1 - side) as 0 | 1;
+        if (side !== t && teams[atk].input.lineup.freeKick !== undefined && r() < 0.05) freeKick(atk);
+      }
     }
 
     // lesão

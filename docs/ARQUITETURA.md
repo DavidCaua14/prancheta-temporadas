@@ -291,6 +291,18 @@ botão da moeda no topo ou "Caixa do clube" na sede).
   craque), nunca na base. Sai do mundo; a liga guarda as do ano (`aposentadorias`). Caixa: quem do seu clube parou
   e a peneira do ano (destaque da turma); notícias: aposentadorias de nomes conhecidos.
 
+## Tática estendida
+
+`lib/tp/tatica.ts` + `lib/tp/relatorio.ts` + motor (`lib/tp/sim/engine.ts`, `partida.ts`). Save formato 15: bloco `escalacao` ganha passe, linha, jogo (amplitude), capitão e batedores (0 = automático); bloco novo `taticas` (16) com as táticas A/B/C e qual está ativa. Saves antigos seguem valendo (tudo ausente = normal/automático).
+
+- **Instruções de equipe**: postura, marcação, passe, linha defensiva, jogo (meio/pontas) e ritmo. Atalhos prontos em `INSTRUCOES` (pressão alta, contra-ataque, jogo pelos lados, posse de bola, padrão); `instrucaoAtual` diz qual bate.
+- **Partida ao vivo** usa todas as instruções (`lineupDe`); no jogo dá para trocar postura, marcação, passe, linha, jogo e ritmo, e puxar as instruções da tática A/B/C (formação e jogadores seguem os de agora).
+- **Jogos simulados** do seu clube: `efeitoTatico` multiplica ataque/exposição por passe, linha e jogo também (tudo normal = 1, sem mudar placares antigos).
+- **Capitão e batedores** (pênalti, falta, escanteio): escolhido vale se está no XI; senão automático (`lideres` na tela, `pickLeaders`/`pickSetPieces` no motor, mesmas cartas). `escalacaoValida` descarta escolha de quem saiu do elenco.
+- **Motor**: batedor de falta definido → falta do rival na entrada da área (5%) vira cobrança direta; batedor de escanteio com bom passe aumenta a chance de cabeçada (×0,75–1,3); capitão em campo = 10% menos amarelo. Bola parada soma ~0,05–0,1 gol por jogo (teste em `tatica2.test.ts`). Sem batedor definido o motor segue como o do online.
+- **Relatório do adversário** (`relatorioAdversario`): formação provável (a mesma `melhorFormacao` que a IA usa no jogo), setores lado a lado com a sua escalação, últimos 5 jogos, posição na tabela, 3 mais perigosos (melhor atributo de ataque da carta) e até 3 dicas do auxiliar. Aparece no fim da tela de escalação (`/escalacao#adversario`, atalho no card do próximo jogo da sede).
+- Trocar de clube zera escalação e táticas salvas.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker
