@@ -7,6 +7,7 @@ import type { Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
 import { melhorFormacao } from "@/lib/tp/tatica";
 import { paraDia, type Dia } from "@/lib/tp/save/formato";
+import { datasDaJanela, montarFases, type FaseDef, type ResultadoFase } from "./fases";
 
 // ─── tipos ───────────────────────────────────────────────────────────────
 
@@ -39,6 +40,12 @@ export type EstadoCompeticao = {
   sobem: number[];
   descem: number[];
   rebaixa: number; // quantos caem nesta temporada (muda depois de 2026)
+  /** Todos os clubes inscritos (nas copas, inclusive os que só entram em fases adiante). */
+  participantes: number[];
+  /** Quantos passam de fase em cada tabela (formato por fases), para colorir. */
+  classificam?: Record<string, number>;
+  /** Resultado de cada fase concluída (formato por fases). */
+  fases?: (ResultadoFase | undefined)[];
 };
 
 type Def = Competicao & {
@@ -49,7 +56,17 @@ type Def = Competicao & {
   playoff?: { pairs: [number, number][]; legs: number; promote: number };
   advance?: number;
   secondStage?: { groups: number[][]; legs: number; promotePerGroup: number; finalLegs: number };
+  /** Formato por fases (estaduais e copas). */
+  fases?: FaseDef[];
+  /** Dias da semana dos jogos ("dom", "qua"...). */
+  dias?: string[];
+  /** Intervalo sem jogos (Copa do Mundo), só no ano do pacote. */
+  pausa?: [string, string];
+  pausaAno?: number;
 };
+
+const SEMANA: Record<string, number> = { dom: 0, seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6 };
+export const diasDa = (c: Competicao) => (c as Def).dias?.map((d) => SEMANA[d]).filter((x) => x !== undefined);
 
 // ─── força e placar ──────────────────────────────────────────────────────
 
@@ -197,6 +214,10 @@ export type Contexto = {
   rebaixa?: number; // troca o número de rebaixados do regulamento (mantém o tamanho das séries)
   /** Tática de um clube (só o seu, por enquanto): multiplica os gols que ele faz e os que ele deixa fazer. */
   mods?: Map<number, { ataque: number; exposicao: number }>;
+  /** Copas: quem entra em cada fase (índice da fase → clubes). */
+  entradas?: Record<number, number[]>;
+  /** Resultado de uma fase de outra competição já montada (ex.: eliminados da Libertadores na Sul-Americana). */
+  externo?: (comp: string, fase: string) => ResultadoFase | undefined;
   /** Placares já decididos fora da simulação rápida (a sua partida ao vivo): chave = índice do jogo. */
   fixos?: Map<number, Placar>;
 };
@@ -208,14 +229,18 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
   const jogos: Jogo[] = [];
   const confrontos: Confronto[] = [];
   let tabelas: EstadoCompeticao["tabelas"] = [];
-  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, classificacao: [], confrontos, fim: false, sobem: [], descem: [], rebaixa: 0 };
+  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, classificacao: [], confrontos, fim: false, sobem: [], descem: [], rebaixa: 0, participantes: [...new Set([...ctx.clubes, ...Object.values(ctx.entradas ?? {}).flat()])] };
   const rebaixa = ctx.rebaixa ?? c.relegate ?? 0;
   st.rebaixa = rebaixa;
 
   const R = totalRodadas(c, ctx.clubes.length, ctx.grupos);
   const ini = c.start ? paraDia(ctx.temporada, +c.start.slice(0, 2), +c.start.slice(3, 5)) : paraDia(ctx.temporada, 4, 1);
   const fimD = c.end ? paraDia(ctx.temporada, +c.end.slice(0, 2), +c.end.slice(3, 5)) : paraDia(ctx.temporada, 11, 30);
-  const dataDa = (rodada: number) => ini + Math.round((rodada * (fimD - ini)) / Math.max(1, R - 1));
+  const dias = diasDa(def);
+  const pausa = c.pausa && (c.pausaAno ?? ctx.temporada) === ctx.temporada ? c.pausa : undefined;
+  // com dias da semana definidos: cada rodada vai para o próximo dia permitido (e pula a pausa)
+  const calendario = dias?.length || pausa ? datasDaJanela(ctx.temporada, [c.start ?? "04-01", c.end ?? "11-30"], Math.max(1, R), dias, pausa) : null;
+  const dataDa = (rodada: number) => calendario?.[Math.min(rodada, calendario.length - 1)] ?? ini + Math.round((rodada * (fimD - ini)) / Math.max(1, R - 1));
   let rodada = 0;
 
   const add = (casa: number, fora: number, fase: string, extra: Partial<Jogo> = {}) => {
@@ -280,7 +305,30 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
     st.fim = true;
   };
 
-  if (c.format === "round-robin") {
+  if (c.format === "fases" && c.fases) {
+    const out = montarFases(c.fases, {
+      semente: ctx.semente,
+      temporada: ctx.temporada,
+      compId: def.id,
+      dias,
+      pausa,
+      forca: f,
+      participantes: ctx.clubes,
+      entradas: ctx.entradas,
+      externo: ctx.externo,
+      placares,
+      jogos,
+      confrontos,
+      tabela,
+      penaltis: (a, b, chave) => penaltis(a, b, f(a), f(b), hash32(`${ctx.semente}:${ctx.temporada}:pen:${def.id}:${chave}`)),
+    });
+    tabelas = out.tabelas;
+    st.classificacao = out.tabelas.find((t) => t.linhas.length === st.participantes.length)?.linhas ?? [];
+    st.classificam = out.classificam;
+    st.fases = out.resultados;
+    st.campeao = out.campeao;
+    st.fim = out.fim;
+  } else if (c.format === "round-robin") {
     const t = fasePontos(ctx.clubes, c.legs ?? 2, (k) => `Rodada ${k + 1}`);
     const linhasParciais = tabela(ctx.clubes, jogos, placares);
     tabelas = [{ nome: c.name, linhas: t ?? linhasParciais }];
@@ -394,7 +442,17 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
 export type Mundo = { comps: Competicao[]; ctx: Map<string, Contexto>; resultados: Record<string, Uint8Array> };
 
 export function estados(m: Mundo): EstadoCompeticao[] {
-  return m.comps.map((c) => montar(c, m.ctx.get(c.id)!, m.resultados[c.id] ?? new Uint8Array()));
+  const prontos = new Map<string, EstadoCompeticao>();
+  const externo = (comp: string, fase: string) => {
+    const e = prontos.get(comp);
+    const k = (e?.comp as Def | undefined)?.fases?.findIndex((x) => x.nome === fase) ?? -1;
+    return k >= 0 ? e?.fases?.[k] : undefined;
+  };
+  return m.comps.map((c) => {
+    const e = montar(c, { ...m.ctx.get(c.id)!, externo }, m.resultados[c.id] ?? new Uint8Array());
+    prontos.set(c.id, e);
+    return e;
+  });
 }
 
 /** Próximo jogo (ainda sem placar) de um clube, em qualquer competição. */
@@ -412,8 +470,14 @@ export function proximoJogo(es: EstadoCompeticao[], clube: number): { comp: Comp
  */
 export function simularAte(m: Mundo, ate: Dia): Record<string, Uint8Array> {
   const res: Record<string, Uint8Array> = { ...m.resultados };
+  const prontos = new Map<string, EstadoCompeticao>();
+  const externo = (comp: string, fase: string) => {
+    const e = prontos.get(comp);
+    const k = (e?.comp as Def | undefined)?.fases?.findIndex((x) => x.nome === fase) ?? -1;
+    return k >= 0 ? e?.fases?.[k] : undefined;
+  };
   for (const c of m.comps) {
-    const ctx = m.ctx.get(c.id)!;
+    const ctx = { ...m.ctx.get(c.id)!, externo };
     let bytes = Array.from(res[c.id] ?? []);
     for (;;) {
       const e = montar(c, ctx, Uint8Array.from(bytes));
@@ -430,6 +494,7 @@ export function simularAte(m: Mundo, ate: Dia): Record<string, Uint8Array> {
       bytes = bytes.slice();
     }
     res[c.id] = Uint8Array.from(bytes);
+    prontos.set(c.id, montar(c, ctx, res[c.id]));
   }
   return res;
 }
