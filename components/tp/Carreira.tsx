@@ -23,18 +23,18 @@ import { estados, proximoJogo, temporadaAcabou, type EstadoCompeticao, type Jogo
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
 import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
+import { Campeonatos } from "./Campeonatos";
 import { CampoTitular } from "./CampoTitular";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
-import { Temporada } from "./Temporada";
 import { Virada } from "./Virada";
 
-type Aba = "inicio" | "elenco" | "tabela" | "carreira";
+type Aba = "inicio" | "elenco" | "campeonatos" | "carreira";
 
 const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
   { id: "inicio", label: "Início", icon: "icon-inicio", fallback: "home" },
   { id: "elenco", label: "Elenco", icon: "icon-elenco", fallback: "cards" },
-  { id: "tabela", label: "Tabela", icon: "icon-liga", fallback: "trophy" },
+  { id: "campeonatos", label: "Campeonatos", icon: "icon-liga", fallback: "trophy" },
   { id: "carreira", label: "Carreira", icon: "icon-ranking", fallback: "star" },
 ];
 
@@ -254,7 +254,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const tiles: { label: string; icon: string; fallback: IconName; badge?: number; acao: () => void }[] = [
     { label: "Elenco", icon: "icon-elenco", fallback: "cards", acao: () => setAba("elenco") },
     { label: "Escalação", icon: "icon-tatica", fallback: "clipboard", acao: () => router.push("/escalacao") },
-    { label: "Tabela", icon: "icon-liga", fallback: "trophy", acao: () => setAba("tabela") },
+    { label: "Campeonatos", icon: "icon-liga", fallback: "trophy", acao: () => setAba("campeonatos") },
     { label: "Mercado", icon: "icon-leilao", fallback: "gavel", badge: propostasVenda.length, acao: () => router.push(propostasVenda.length ? "/mercado#propostas" : "/mercado") },
     { label: "Base", icon: "icon-treino", fallback: "whistle", badge: base.length, acao: () => setAba("elenco") },
     { label: "Carreira", icon: "icon-ranking", fallback: "star", acao: () => setAba("carreira") },
@@ -343,10 +343,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       {/* barra de status */}
       <header className="sticky top-0 z-30 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-3 sm:px-6">
-          <span className="hidden lg:block">
+          <span className="hidden 2xl:block">
             <Logo />
           </span>
-          <span className="hidden h-8 w-px bg-white/15 lg:block" />
+          <span className="hidden h-8 w-px bg-white/15 2xl:block" />
           {clube && <EscudoClube clube={clube} className="h-10 w-10 shrink-0" />}
           <div className="min-w-0 flex-1">
             <p className="t-heading truncate text-white">{clube?.nome ?? c.local.resumo.c}</p>
@@ -372,14 +372,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 type="button"
                 onClick={() => setAba(n.id)}
                 aria-current={aba === n.id ? "page" : undefined}
-                className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-extrabold transition-colors ${aba === n.id ? "bg-[var(--sun)] text-[var(--ink)]" : "text-white/80 hover:bg-white/10"}`}
+                className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-extrabold transition-colors ${aba === n.id ? "bg-[var(--sun)] text-[var(--ink)]" : "text-white/80 hover:bg-white/10"}`}
               >
                 <NavIcon icon={n.icon} fallback={n.fallback} className="h-6 w-6" />
                 {n.label}
               </button>
             ))}
             {/* divulgação: espaço "nav-online" (spec, seção 4.2) */}
-            <a href={ONLINE_URL("nav-online")} className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-extrabold text-white/80 hover:bg-white/10">
+            <a href={ONLINE_URL("nav-online")} className="flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-sm font-extrabold text-white/80 hover:bg-white/10">
               <NavIcon icon="icon-pvp" fallback="swap" className="h-6 w-6" />
               Online
             </a>
@@ -618,14 +618,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
 
-        {aba === "tabela" && liga && clube && es.length > 0 && (
-          <Papel className="p-4 sm:p-6">
-            <h2 className="t-heading mb-3 text-xl">
-              {minhaComp?.comp.name} {c.save.temporada}
-            </h2>
-            <Temporada es={es} clube={clube.id} clubes={liga.clubes} />
-          </Papel>
-        )}
+        {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
 
         {aba === "carreira" && (
           <div className="flex flex-col gap-4">

@@ -38,6 +38,7 @@ export type EstadoCompeticao = {
   campeao?: number;
   sobem: number[];
   descem: number[];
+  rebaixa: number; // quantos caem nesta temporada (muda depois de 2026)
 };
 
 type Def = Competicao & {
@@ -207,8 +208,9 @@ export function montar(def: Competicao, ctx: Contexto, resultados: Uint8Array): 
   const jogos: Jogo[] = [];
   const confrontos: Confronto[] = [];
   let tabelas: EstadoCompeticao["tabelas"] = [];
-  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, classificacao: [], confrontos, fim: false, sobem: [], descem: [] };
+  const st: EstadoCompeticao = { comp: def, jogos, placares, tabelas, classificacao: [], confrontos, fim: false, sobem: [], descem: [], rebaixa: 0 };
   const rebaixa = ctx.rebaixa ?? c.relegate ?? 0;
+  st.rebaixa = rebaixa;
 
   const R = totalRodadas(c, ctx.clubes.length, ctx.grupos);
   const ini = c.start ? paraDia(ctx.temporada, +c.start.slice(0, 2), +c.start.slice(3, 5)) : paraDia(ctx.temporada, 4, 1);
