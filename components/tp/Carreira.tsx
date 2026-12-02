@@ -11,7 +11,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, salvarBase, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
+import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, salvarBase, iniciarObra, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
 import { Financas } from "./Financas";
@@ -20,6 +20,8 @@ import { NIVEIS_BASE, baseDe } from "@/lib/tp/base";
 import { analisar, carreiraDe, desempenho, ofertaAberta, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
+import { SETORES, fisicoEm, nivel, obraEmAndamento } from "@/lib/tp/estrutura";
+import { Estrutura } from "./Estrutura";
 import { StatusJogador } from "./StatusJogador";
 import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
@@ -39,7 +41,7 @@ import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { Virada } from "./Virada";
 
-type Aba = "inicio" | "elenco" | "campeonatos" | "carreira" | "caixa" | "financas";
+type Aba = "inicio" | "elenco" | "campeonatos" | "carreira" | "caixa" | "financas" | "estrutura";
 
 const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
   { id: "inicio", label: "Início", icon: "icon-inicio", fallback: "home" },
@@ -319,6 +321,18 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     }
   }
 
+  async function obra(setor: number) {
+    if (!uid || !c || !liga || !livro) return;
+    setAvancando(true);
+    try {
+      setC(await iniciarObra(uid, c.save, liga, setor, livro.saldo));
+      setNota(`Obra iniciada: ${SETORES[setor].nome.toLowerCase()}. O valor já saiu do caixa.`);
+    } catch (e) {
+      setErro(e instanceof Error && e.message !== "sem clube" ? e.message : "Não deu para começar a obra. Tente de novo.");
+    }
+    setAvancando(false);
+  }
+
   async function treinar(treino: number) {
     if (!uid || !c || !liga) return;
     try {
@@ -349,7 +363,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const renovados = new Set(c.save.decisoes.filter((d) => d.ano === c.save.temporada && d.acao === ACAO.renovar).map((d) => d.id));
   // físico do elenco no dia do próximo jogo (lesionados e suspensos para ele ficam de fora)
   const diaRef = prox?.jogo.data ?? c.save.dia;
-  const fis = recuperar(c.save.fisico, diaRef);
+  const fis = liga ? fisicoEm(c.save, liga.clubes, diaRef) : recuperar(c.save.fisico, diaRef);
   const fora = (id: number) => desfalque(fis, id, diaRef, prox?.comp.id);
   const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
   const nac = pais(t.nacionalidade);
@@ -675,6 +689,20 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </button>
                 )}
 
+                {livro && clube && (
+                  <button type="button" onClick={() => { setAba("estrutura"); window.scrollTo({ top: 0 }); }} className="flex items-center gap-3 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-left text-white shadow-[0_5px_0_var(--ink)] hover:bg-[#2a2170]">
+                    <img src="/art/icon-treino.webp" alt="" className="h-10 w-10 shrink-0 object-contain" />
+                    <span className="min-w-0 flex-1">
+                      <span className="t-heading block">Estrutura do clube</span>
+                      <span className="block truncate text-xs font-bold text-white/70">
+                        {SETORES.map((st, k) => `${st.curto} ${nivel(c.save, clube, k, c.save.dia)}`).join(" · ")}
+                        {SETORES.some((_, k) => obraEmAndamento(c.save, clube.id, k, c.save.dia)) ? " · em obras" : ""}
+                      </span>
+                    </span>
+                    <Icon name="chevron-right" className="h-5 w-5 shrink-0 opacity-60" />
+                  </button>
+                )}
+
                 {caixa && caixa.n.filter((n) => !n.online).length > 0 && (
                   <Panel>
                     <div className="mb-2 flex items-center justify-between">
@@ -873,7 +901,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
 
-        {aba === "financas" && liga && livro && lim && fin && <Financas livro={livro} previsao={projecao(c.save, liga, livro)} verbaLivre={lim.verbaLivre} folhaLivre={lim.folhaLivre} teto={fin.tetoFolha} temporada={c.save.temporada} />}
+        {aba === "financas" && liga && livro && lim && fin && <Financas livro={livro} previsao={projecao(c.save, liga, livro)} verbaLivre={lim.verbaLivre} folhaLivre={lim.folhaLivre} teto={fin.tetoFolha} temporada={c.save.temporada} onEstrutura={() => { setAba("estrutura"); window.scrollTo({ top: 0 }); }} />}
+
+        {aba === "estrutura" && clube && livro && <Estrutura save={c.save} clube={clube} saldo={livro.saldo} ocupado={avancando || !!c.save.partida || c.nuvem === "conflito"} onObra={obra} />}
 
         {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
 
@@ -896,7 +926,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               caixa.m.length ? (
                 <ul className="divide-y-2 divide-[var(--cream)]">
                   {caixa.m.map((m) => (
-                    <ItemMensagem key={m.id} m={m} nova={m.dia > destaqueAte} clubes={liga?.clubes} />
+                    <ItemMensagem key={m.id} m={m} nova={m.dia > destaqueAte} clubes={liga?.clubes} abrir={(x) => { setAba(x as Aba); window.scrollTo({ top: 0 }); }} />
                   ))}
                 </ul>
               ) : (
@@ -1065,7 +1095,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 const COR_MSG: Record<Mensagem["tipo"], string> = { diretoria: "bg-[var(--night-2)] text-[var(--sun)]", proposta: "bg-[var(--sun)]", medico: "bg-[var(--red)] text-white", competicao: "bg-[var(--grass)]", mercado: "bg-[var(--sky)]", online: "bg-[var(--hot)] text-white" };
 const ROTULO_MSG: Record<Mensagem["tipo"], string> = { diretoria: "Diretoria", proposta: "Proposta", medico: "Depto. médico", competicao: "Competição", mercado: "Mercado", online: "Prancheta Online" };
 
-function ItemMensagem({ m, nova, clubes }: { m: Mensagem; nova: boolean; clubes?: Map<number, Clube> }) {
+function ItemMensagem({ m, nova, clubes, abrir }: { m: Mensagem; nova: boolean; clubes?: Map<number, Clube>; abrir?: (aba: string) => void }) {
   const escudo = m.clubes?.map((id) => clubes?.get(id)).find(Boolean);
   const corpo = (
     <span className="flex items-start gap-3 px-4 py-3 sm:px-5">
@@ -1083,5 +1113,14 @@ function ItemMensagem({ m, nova, clubes }: { m: Mensagem; nova: boolean; clubes?
     </span>
   );
   if (!m.link) return <li>{corpo}</li>;
+  // "aba:x": abre uma aba da própria sede
+  if (m.link.startsWith("aba:"))
+    return (
+      <li>
+        <button type="button" onClick={() => abrir?.(m.link!.slice(4))} className="block w-full text-left hover:bg-[var(--cream)]">
+          {corpo}
+        </button>
+      </li>
+    );
   return <li>{m.link.startsWith("http") ? <a href={m.link} className="block hover:bg-[var(--cream)]">{corpo}</a> : <Link href={m.link} className="block hover:bg-[var(--cream)]">{corpo}</Link>}</li>;
 }

@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15, taticas: 16 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15, taticas: 16, obras: 17 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -247,6 +247,20 @@ export function codificar(s: Save): Uint8Array {
     const v = s.caixa;
     e.bloco(ETQ.caixa, (b) => b.sv(v));
   }
+  if (s.obras?.length) {
+    const ob = s.obras;
+    e.bloco(ETQ.obras, (b) => {
+      b.uv(ob.length);
+      for (const o of ob) {
+        b.uv(o.clube);
+        b.uv(o.setor);
+        b.uv(o.nivel);
+        b.uv(o.inicio);
+        b.uv(o.fim - o.inicio);
+        b.uv(o.custo);
+      }
+    });
+  }
   if (s.carreira) {
     const k = s.carreira;
     e.bloco(ETQ.carreira, (b) => {
@@ -457,6 +471,15 @@ export function decodificar(bin: Uint8Array): Save {
         return { ano, invest: inv, treino, partidas, jogos };
       });
       s.base = { invest, anos };
+    } else if (etq === ETQ.obras) {
+      s.obras = Array.from({ length: b.uv() }, () => {
+        const clube = b.uv();
+        const setor = b.uv();
+        const nivel = b.uv();
+        const inicio = b.uv();
+        const fim = inicio + b.uv();
+        return { clube, setor, nivel, inicio, fim, custo: b.uv() };
+      });
     } else if (etq === ETQ.caixa) {
       s.caixa = b.sv();
     } else if (etq === ETQ.carreira) {

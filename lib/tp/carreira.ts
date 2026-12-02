@@ -1,6 +1,6 @@
 import type { Clube, Competicao } from "@/lib/tp/data/pacote";
 import { PACOTE_ATUAL } from "@/lib/tp/data/pacote";
-import { recuperar } from "@/lib/tp/fisico";
+import { comecarObra, fisicoEm, motivoSemObra } from "@/lib/tp/estrutura";
 import { novaSemente, rng, semente as sem } from "@/lib/tp/rng";
 import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
 import { ATRIBUTOS_TECNICO, CONFIANCA_INICIAL, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
@@ -233,7 +233,7 @@ export async function contratar(
   // promessa de titular: começa a contar a partir de agora
   let fisico = save.fisico;
   if (promessa) {
-    const f = recuperar(save.fisico, save.dia);
+    const f = fisicoEm(save, liga.clubes, save.dia);
     const e = f.jogadores[id] ?? { cond: 100 };
     fisico = { ...f, jogadores: { ...f.jogadores, [id]: { ...e, prom: [f.partidas ?? 0, e.tit ?? 0, 0] } } };
   }
@@ -291,7 +291,7 @@ export async function registrarPartida(
 
 /** Intensidade do treino do seu clube (0 leve, 1 normal, 2 forte). Vale a partir de hoje. */
 export async function salvarTreino(uid: string, save: Save, liga: Liga, treino: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
-  const fisico = { ...recuperar(save.fisico, save.dia), treino };
+  const fisico = { ...fisicoEm(save, liga.clubes, save.dia), treino };
   const novo: Save = { ...save, fisico };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
@@ -395,4 +395,14 @@ export async function fazerCurso(uid: string, save: Save, liga: Liga): Promise<S
 export async function salvarBase(uid: string, save: Save, liga: Liga, invest: number): Promise<Salvo> {
   const b = baseDe(save);
   return gravar(uid, { ...save, base: { ...b, invest } }, liga);
+}
+
+/** Começa uma obra (CT, departamento médico ou estádio) no seu clube: paga hoje, fica pronta em alguns dias. */
+export async function iniciarObra(uid: string, save: Save, liga: Liga, setor: number, saldo: number): Promise<Salvo> {
+  exigirSemPartida(save);
+  const c = liga.clubes.get(cargoAtual(save)?.clube ?? -1);
+  if (!c) throw new Error("sem clube");
+  const motivo = motivoSemObra(save, c, setor, saldo);
+  if (motivo) throw new Error(motivo);
+  return gravar(uid, comecarObra(save, c, setor), liga, true);
 }

@@ -303,6 +303,16 @@ botão da moeda no topo ou "Caixa do clube" na sede).
 - **Relatório do adversário** (`relatorioAdversario`): formação provável (a mesma `melhorFormacao` que a IA usa no jogo), setores lado a lado com a sua escalação, últimos 5 jogos, posição na tabela, 3 mais perigosos (melhor atributo de ataque da carta) e até 3 dicas do auxiliar. Aparece no fim da tela de escalação (`/escalacao#adversario`, atalho no card do próximo jogo da sede).
 - Trocar de clube zera escalação e táticas salvas.
 
+## CT e melhorias
+
+`lib/tp/estrutura.ts` + aba "Estrutura" da sede (`components/tp/Estrutura.tsx`; card "Estrutura do clube" na coluna da direita e botão "CT e estádio" nas Finanças). Save formato 16: bloco `obras` (17), lista de `{ clube, setor, nivel, inicio, fim, custo }` de todos os clubes que o técnico dirigiu.
+
+- **Setores**: centro de treinamento, departamento médico e estádio, níveis 1 a 5. Nível de partida (`nivelInicial`): CT e médico pela reputação (±1 pela semente), estádio pela capacidade. Nível no dia = inicial + obras prontas até ali.
+- **Obra** (`comecarObra`, `iniciarObra` em carreira.ts): uma por setor de cada vez, paga à vista no dia (lançamento "Obras" no livro-caixa), pronta depois de 75 (CT), 45 (médico) ou 150 dias (estádio). Custo = potencial do clube × fator do setor × nível de destino; não dá para começar sem o dinheiro em caixa. Cada nível construído soma manutenção mensal (dentro de "CT e funcionários").
+- **Efeitos**: CT muda a recuperação física diária (`recuperar(f, dia, extra)`; nível 3 = a de sempre, ±0,5/dia por nível) — use `fisicoEm(save, clubes, dia)` para o seu clube; médico multiplica os dias de lesão (`aposPartida({ medico })`, nível 3 = 1); estádio construído = +15% de lugares e +1,5 ponto de ocupação por nível na bilheteria; CT construído = +0,3 na evolução anual dos jovens (até 23) do seu clube.
+- O que se recalcula do passado (evolução em `jogadoresNoAno`, bilheteria do livro-caixa) só usa **níveis construídos**: saves sem obras dão os mesmos números de antes. Recuperação e lesão usam o nível absoluto, mas só mexem dali para a frente.
+- Caixa de entrada: "Obras começaram" e "Obra pronta" (link abre a aba Estrutura). Obras ficam no clube: trocando de emprego, o novo clube tem a estrutura dele.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker

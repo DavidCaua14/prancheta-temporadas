@@ -15,12 +15,13 @@ import type { Liga } from "@/lib/tp/temporada/mundo";
 import { ACAO } from "@/lib/tp/temporada/elencos";
 import { carreiraDe } from "@/lib/tp/emprego";
 import { NIVEIS_BASE, baseDe } from "@/lib/tp/base";
+import { ESTADIO, LUGARES_POR_NIVEL, PUBLICO_POR_NIVEL, SETORES, ganho, manutencao } from "@/lib/tp/estrutura";
 import { reais, salario } from "@/lib/tp/mercado";
 
 /** Dinheiro com sinal (o saldo pode ser negativo). */
 export const dinheiro = (v: number) => (v < 0 ? `−${reais(-v)}` : reais(v));
 
-export type TipoLancamento = "bilheteria" | "tv" | "patrocinio" | "socios" | "premio" | "venda" | "salarios" | "tecnico" | "estrutura" | "base" | "compra";
+export type TipoLancamento = "bilheteria" | "tv" | "patrocinio" | "socios" | "premio" | "venda" | "salarios" | "tecnico" | "estrutura" | "base" | "compra" | "obras";
 export type Lancamento = { dia: Dia; tipo: TipoLancamento; valor: number; texto: string };
 
 export const NOME_LANCAMENTO: Record<TipoLancamento, string> = {
@@ -35,6 +36,7 @@ export const NOME_LANCAMENTO: Record<TipoLancamento, string> = {
   estrutura: "CT e funcionários",
   base: "Categorias de base",
   compra: "Compra de jogadores",
+  obras: "Obras",
 };
 
 const arred = (v: number, passo = 1000) => Math.round(v / passo) * passo;
@@ -175,9 +177,12 @@ export function livroCaixa(save: Save, liga: Liga, es: EstadoCompeticao[], ate: 
     add(dia, "socios", fixas.socios, "Sócios-torcedores do mês");
     add(dia, "salarios", -Math.max(0, folhaEm(dia)), "Salários do elenco");
     add(dia, "tecnico", -tecnico, "Seu salário");
-    add(dia, "estrutura", -estrutura(clube), "CT e funcionários");
+    add(dia, "estrutura", -(estrutura(clube) + manutencao(save, clube, dia)), "CT e funcionários");
     add(dia, "base", -custoBase(save, clube), "Categorias de base");
   }
+
+  // ─── obras: pagas à vista no dia em que começam ───
+  for (const o of save.obras ?? []) if (o.clube === meu) add(o.inicio, "obras", -o.custo, `Obra: ${SETORES[o.setor]?.nome.toLowerCase()} nível ${o.nivel}`);
 
   // ─── jogos: bilheteria em casa e premiações ───
   const meusJogos = es
@@ -190,8 +195,10 @@ export function livroCaixa(save: Save, liga: Liga, es: EstadoCompeticao[], ate: 
     const vitorias = meusJogos.slice(Math.max(0, k - 3), k).filter((x) => (x.j.casa === meu ? x.p![0] > x.p![1] : x.p![1] > x.p![0])).length;
     const r = rng(hash32(`${save.semente}:publico:${e.comp.id}:${j.i}`))();
     const decisivo = j.chave ? 0.15 : 0;
-    const ocupacao = Math.max(0.1, Math.min(0.97, 0.15 + clube.reputacao / 260 + (vitorias - 1) * 0.06 + decisivo + r * 0.12));
-    const publico = Math.round(Math.max(3000, clube.capacidade) * ocupacao);
+    // estádio ampliado (níveis construídos): mais lugares e um pouco mais de público
+    const amplia = ganho(save, meu, ESTADIO, j.data);
+    const ocupacao = Math.max(0.1, Math.min(0.97, 0.15 + clube.reputacao / 260 + (vitorias - 1) * 0.06 + decisivo + r * 0.12 + amplia * PUBLICO_POR_NIVEL));
+    const publico = Math.round(Math.max(3000, clube.capacidade) * (1 + amplia * LUGARES_POR_NIVEL) * ocupacao);
     add(j.data, "bilheteria", publico * ingresso(e), `${publico.toLocaleString("pt-BR")} torcedores · ${e.comp.name}`);
   });
   for (const e of es) {
@@ -234,7 +241,7 @@ export function projecao(save: Save, liga: Liga, l: Livro): number {
   let meses = 0;
   for (let m = 1; m <= 12; m++) if (fimDoMes(save.temporada, m) > save.dia) meses++;
   const tecnico = carreiraDe(save, liga.clubes).salario;
-  return l.saldo + meses * (l.fixasMes - l.folha - tecnico - estrutura(clube) - custoBase(save, clube));
+  return l.saldo + meses * (l.fixasMes - l.folha - tecnico - estrutura(clube) - manutencao(save, clube, save.dia) - custoBase(save, clube));
 }
 
 /** O que dá para gastar agora: a verba da temporada, mas nunca mais do que há em caixa; no vermelho, a folha não cresce. */

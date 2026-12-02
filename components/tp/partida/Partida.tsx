@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
 import { aposPartida } from "@/lib/tp/fisico";
+import { ctNoClube, lesaoNoClube } from "@/lib/tp/estrutura";
 import { PromoSlot } from "@/components/tp/promo/PromoSlot";
 import { carregar, enviarAgora, prepararPartida, registrarPartida, salvarPartida, type Carregada } from "@/lib/tp/carreira";
 import { deDia } from "@/lib/tp/save/formato";
@@ -265,7 +266,7 @@ export function Partida() {
   }
 
   // condição, lesões e cartões do seu time depois do jogo (vai para o save ao registrar)
-  const depois = ended ? aposPartida(c.save.fisico, { data: p.jogo.data, comp: p.comp.id, meu, result, ids: eu.squad.map((x) => x.id), semente: p.semente }) : null;
+  const depois = ended ? aposPartida(c.save.fisico, { data: p.jogo.data, comp: p.comp.id, meu, result, ids: eu.squad.map((x) => x.id), semente: p.semente, ct: ctNoClube(c.save, liga.clubes, p.jogo.data), medico: lesaoNoClube(c.save, liga.clubes, p.jogo.data) }) : null;
   const nomeId = (id: number) => eu.squad.find((x) => x.id === id)?.name ?? "";
 
   const data = deDia(p.jogo.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", timeZone: "UTC" });

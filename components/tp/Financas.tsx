@@ -37,7 +37,7 @@ function Lista({ titulo, itens, cor }: { titulo: string; itens: [TipoLancamento,
 }
 
 /** Aba Finanças: saldo, previsão, limites do mercado, receitas e despesas da temporada e o extrato. */
-export function Financas({ livro, previsao, verbaLivre, folhaLivre, teto, temporada }: { livro: Livro; previsao: number; verbaLivre: number; folhaLivre: number; teto: number; temporada: number }) {
+export function Financas({ livro, previsao, verbaLivre, folhaLivre, teto, temporada, onEstrutura }: { livro: Livro; previsao: number; verbaLivre: number; folhaLivre: number; teto: number; temporada: number; onEstrutura?: () => void }) {
   const ordenar = (m: Livro["receitas"]) => (Object.entries(m) as [TipoLancamento, number][]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   const vermelho = livro.saldo < 0;
   const cards: [string, string, string, string?][] = [
@@ -63,7 +63,14 @@ export function Financas({ livro, previsao, verbaLivre, folhaLivre, teto, tempor
 
   return (
     <section className="overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-4 text-[var(--ink)] shadow-[0_5px_0_var(--ink)] sm:p-6">
-      <h2 className="t-heading text-xl">Finanças {temporada}</h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="t-heading text-xl">Finanças {temporada}</h2>
+        {onEstrutura && (
+          <button type="button" onClick={onEstrutura} className="btn btn-paper btn-sm shrink-0">
+            CT e estádio
+          </button>
+        )}
+      </div>
       {vermelho && (
         <p className="mt-2 rounded-xl border-2 border-[var(--ink)] bg-[#ffe0e0] px-3 py-2 text-sm font-bold">
           Caixa no vermelho: a diretoria travou as contratações com custo e a folha não pode crescer. Vender jogadores ou cortar salários ajuda.

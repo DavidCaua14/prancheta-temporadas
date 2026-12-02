@@ -6,7 +6,8 @@
 import type { Clube, Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { hash32 } from "@/lib/tp/rng";
 import { PENALIDADE_CURSO, emCurso } from "@/lib/tp/emprego";
-import { condicao, desfalque, formaDoTime, recuperar } from "@/lib/tp/fisico";
+import { condicao, desfalque, formaDoTime } from "@/lib/tp/fisico";
+import { fisicoEm } from "@/lib/tp/estrutura";
 import { cargoAtual, type Dia, type Save } from "@/lib/tp/save/formato";
 import { FORMACOES, escalacaoValida, melhorFormacao, type Escalacao } from "@/lib/tp/tatica";
 import { estados, proximoJogo, type Jogo } from "@/lib/tp/temporada/motor";
@@ -54,10 +55,10 @@ function lineupDe(squad: BaseCard[], e: Escalacao): Lineup {
   };
 }
 
-function lado(clube: Clube, elenco: Jogador[], temporada: number, meu: boolean, save: Save, data: Dia, comp: string): Lado {
+function lado(clube: Clube, elenco: Jogador[], temporada: number, meu: boolean, save: Save, data: Dia, comp: string, clubes: Liga["clubes"]): Lado {
   if (meu) {
     // seu clube: lesionados e suspensos ficam de fora; cada um entra com a condição que tem; moral e treino na forma
-    const f = recuperar(save.fisico, data);
+    const f = fisicoEm(save, clubes, data);
     const aptos = elenco.filter((j) => !desfalque(f, j.id, data, comp));
     const squad = aptos.map((j) => ({ ...cartaDe(j, temporada), condicao: condicao(f, j.id) }));
     const e = escalacaoValida(save.escalacao, aptos);
@@ -76,8 +77,8 @@ export function proximaPartida(save: Save, liga: Liga): Partida | null {
   const p = proximoJogo(es, meuId);
   if (!p) return null;
   const meu: 0 | 1 = p.jogo.casa === meuId ? 0 : 1;
-  const casa = lado(liga.clubes.get(p.jogo.casa)!, liga.elencos.get(p.jogo.casa) ?? [], save.temporada, meu === 0, save, p.jogo.data, p.comp.id);
-  const fora = lado(liga.clubes.get(p.jogo.fora)!, liga.elencos.get(p.jogo.fora) ?? [], save.temporada, meu === 1, save, p.jogo.data, p.comp.id);
+  const casa = lado(liga.clubes.get(p.jogo.casa)!, liga.elencos.get(p.jogo.casa) ?? [], save.temporada, meu === 0, save, p.jogo.data, p.comp.id, liga.clubes);
+  const fora = lado(liga.clubes.get(p.jogo.fora)!, liga.elencos.get(p.jogo.fora) ?? [], save.temporada, meu === 1, save, p.jogo.data, p.comp.id, liga.clubes);
   return { comp: p.comp, jogo: p.jogo, casa, fora, meu, semente: hash32(`${save.semente}:${save.temporada}:aovivo:${p.comp.id}:${p.jogo.i}`) };
 }
 

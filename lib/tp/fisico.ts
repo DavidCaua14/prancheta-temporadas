@@ -29,15 +29,15 @@ const CANSACO_POR_MINUTO = 0.33; // 90 minutos ≈ −30
 
 export const fisicoInicial = (dia: Dia, treino = 1): Fisico => ({ dia, moral: MORAL_INICIAL, treino, jogadores: {} });
 
-/** Recuperação diária até `dia` (lesões e suspensões não mudam com o tempo; lesão acaba na data). */
-export function recuperar(f: Fisico | undefined, dia: Dia): Fisico {
+/** Recuperação diária até `dia` (lesões e suspensões não mudam com o tempo; lesão acaba na data). `extra`: pontos a mais por dia (CT). */
+export function recuperar(f: Fisico | undefined, dia: Dia, extra = 0): Fisico {
   const base = f ?? fisicoInicial(dia);
   const dias = Math.max(0, dia - base.dia);
   if (!dias) return base;
-  const taxa = TREINOS[base.treino]?.recupera ?? 6;
+  const taxa = Math.max(1, (TREINOS[base.treino]?.recupera ?? 6) + extra);
   const jogadores: Record<number, EstadoJogador> = {};
   for (const [id, e] of Object.entries(base.jogadores)) {
-    const cond = Math.min(100, e.cond + dias * taxa);
+    const cond = Math.min(100, Math.round(e.cond + dias * taxa));
     const lesaoAte = e.lesaoAte && e.lesaoAte > dia ? e.lesaoAte : undefined;
     const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}), ...(e.tit ? { tit: e.tit } : {}), ...(e.ent ? { ent: e.ent } : {}), ...(e.prom ? { prom: e.prom } : {}) };
     if (cond < 100 || lesaoAte || e.susp || e.amarelos || e.tit || e.ent || e.prom) jogadores[+id] = limpo;
@@ -77,9 +77,9 @@ export const JOGOS_PROMESSA = 6;
  */
 export function aposPartida(
   f0: Fisico | undefined,
-  { data, comp, meu, result, ids, semente }: { data: Dia; comp: string; meu: 0 | 1; result: MatchResult; ids: number[]; semente: number },
+  { data, comp, meu, result, ids, semente, ct = 0, medico = 1 }: { data: Dia; comp: string; meu: 0 | 1; result: MatchResult; ids: number[]; semente: number; ct?: number; medico?: number },
 ): { fisico: Fisico; resumo: ResumoPartida } {
-  const f = recuperar(f0, data);
+  const f = recuperar(f0, data, ct);
   const jog: Record<number, EstadoJogador> = Object.fromEntries(Object.entries(f.jogadores).map(([k, v]) => [k, { ...v, susp: v.susp && { ...v.susp }, amarelos: v.amarelos && { ...v.amarelos } }]));
   const st = (id: number) => (jog[id] ??= { cond: 100 });
 
@@ -141,7 +141,8 @@ export function aposPartida(
   for (const e of meus.filter((x) => x.type === "injury" && x.player !== undefined)) {
     const id = ids[e.player!];
     if (id === undefined) continue;
-    const dias = 4 + Math.floor(rng(hash32(`${semente}:lesao:${id}`))() * 28);
+    // departamento médico: nível 3 = 1 (lesão no tempo de sempre)
+    const dias = Math.max(2, Math.round((4 + Math.floor(rng(hash32(`${semente}:lesao:${id}`))() * 28)) * medico));
     st(id).lesaoAte = data + dias;
     resumo.lesoes.push({ id, dias });
   }

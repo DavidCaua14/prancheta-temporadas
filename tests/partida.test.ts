@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Clube, IndicePacote, Jogador } from "@/lib/tp/data/pacote";
 import { CONFIANCA_INICIAL, paraDia, type Save } from "@/lib/tp/save/formato";
+import { ctNoClube } from "@/lib/tp/estrutura";
 import { jogar, proximaPartida } from "@/lib/tp/sim/partida";
 import { estados, simularAte } from "@/lib/tp/temporada/motor";
 import { montarLigaDe } from "@/lib/tp/temporada/mundo";
@@ -96,6 +97,7 @@ test("físico: lesionado e suspenso ficam fora do time; cansaço entra no motor"
   const lado = p.meu === 0 ? p.casa : p.fora;
   assert.ok(!lado.squad.some((c) => c.id === a || c.id === b), "lesionado e suspenso fora do elenco do jogo");
   assert.equal(lado.lineup.xi.length, 11);
-  assert.equal(lado.squad.find((c) => c.id === cansado)?.condicao, 46, "condição passada ao motor (40 + 1 dia de treino normal)");
+  const ct = ctNoClube(s, l.clubes, p.jogo.data); // CT do clube: nível 3 = 0
+  assert.equal(lado.squad.find((c) => c.id === cansado)?.condicao, Math.round(46 + ct), "condição passada ao motor (40 + 1 dia de treino normal + CT)");
   assert.doesNotThrow(() => jogar(p));
 });

@@ -3,7 +3,8 @@
  * nada disso vai para o save. Só "até quando li" fica no aparelho.
  */
 import { ehNacional } from "@/lib/tp/data/pacote";
-import { desfalque, recuperar } from "@/lib/tp/fisico";
+import { desfalque } from "@/lib/tp/fisico";
+import { SETORES, efeitoTexto, fisicoEm, ganho } from "@/lib/tp/estrutura";
 import { hash32 } from "@/lib/tp/rng";
 import { cargoAtual, deDia, paraDia, type Dia, type Save } from "@/lib/tp/save/formato";
 import type { EstadoCompeticao, Jogo } from "@/lib/tp/temporada/motor";
@@ -116,6 +117,14 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
   if (cs.curso && cs.curso.fim <= hoje && cs.curso.fim > paraDia(ano, 1, 1))
     out.push({ id: `licenca:${cs.curso.nivel}`, dia: cs.curso.fim, tipo: "diretoria", titulo: `${LICENCAS[cs.curso.nivel].nome} concluída`, texto: `${LICENCAS[cs.curso.nivel].texto} Os clubes já enxergam seu novo certificado.` });
 
+  // obras do seu clube nesta temporada
+  for (const o of save.obras ?? []) {
+    if (o.clube !== meu || o.inicio > hoje || o.fim < paraDia(ano, 1, 1)) continue;
+    const st = SETORES[o.setor];
+    if (o.fim <= hoje) out.push({ id: `obra:${o.setor}:${o.nivel}:${o.fim}`, dia: o.fim, tipo: "diretoria", titulo: `Obra pronta: ${st.nome.toLowerCase()} nível ${o.nivel}`, texto: `${st.texto} Agora: ${efeitoTexto(o.setor, o.nivel, ganho(save, meu, o.setor, o.fim)).toLowerCase()}.`, link: "aba:estrutura", clubes: [meu] });
+    else if (o.inicio >= paraDia(ano, 1, 1)) out.push({ id: `obra-ini:${o.setor}:${o.nivel}:${o.inicio}`, dia: o.inicio, tipo: "diretoria", titulo: `Obras começaram: ${st.nome.toLowerCase()}`, texto: `Nível ${o.nivel} fica pronto em ${o.fim - hoje} dia${o.fim - hoje > 1 ? "s" : ""}.`, link: "aba:estrutura", clubes: [meu] });
+  }
+
   // janelas de transferência
   for (const [d, t, x] of [
     [paraDia(ano, 1, 10), "Janela de transferências aberta", "Dá para contratar e vender até 31 de março. Jogadores sem clube podem ser contratados a qualquer hora."],
@@ -138,7 +147,7 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
     });
 
   // departamento médico e suspensões (estado de agora)
-  const f = recuperar(save.fisico, hoje);
+  const f = fisicoEm(save, liga.clubes, hoje);
   const elenco = liga.elencos.get(meu) ?? [];
   const lesionados = elenco.filter((j) => desfalque(f, j.id, hoje)?.motivo === "lesao");
   if (lesionados.length)

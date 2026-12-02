@@ -17,7 +17,8 @@ import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { StatusJogador } from "./StatusJogador";
-import { condicao, desfalque, recuperar, textoMoral, TREINOS } from "@/lib/tp/fisico";
+import { condicao, desfalque, textoMoral, TREINOS } from "@/lib/tp/fisico";
+import { fisicoEm } from "@/lib/tp/estrutura";
 import { estados, proximoJogo } from "@/lib/tp/temporada/motor";
 
 const COR = { ok: "bg-[var(--grass)]", adaptado: "bg-[var(--sun)]", ruim: "bg-[var(--red)] text-white" } as const;
@@ -106,7 +107,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const reservas = elenco.filter((j) => !esc.xi.includes(j.id)).sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral);
   const vagaSel = sel !== null ? f.slots[sel] : null;
   const diaJogo = prox?.jogo.data ?? c.save.dia;
-  const fis = recuperar(c.save.fisico, diaJogo);
+  const fis = fisicoEm(c.save, liga.clubes, diaJogo);
   const fora = (id: number) => desfalque(fis, id, diaJogo, prox?.comp.id);
   const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
   const aptos = elenco.filter((j) => !fora(j.id));

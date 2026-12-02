@@ -13,6 +13,7 @@ import { hash32, rng } from "@/lib/tp/rng";
 import { paraDia, type Save } from "@/lib/tp/save/formato";
 import { NOTA_MAX, anoNascimento, evoluirUmAno } from "./evolucao";
 import { NIVEIS_BASE, baseDe, chanceAposentar, empurraoPorJogos, investQueFormou } from "@/lib/tp/base";
+import { CT, EVOLUCAO_POR_NIVEL, ganho } from "@/lib/tp/estrutura";
 
 export const LIVRE = 0; // "clube" dos jogadores livres
 export const APOSENTADO = -1; // pendurou as chuteiras (sai do mundo)
@@ -95,13 +96,15 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
     if (ano > anoPacote) {
       if (ano === save.temporada) for (const e of est.values()) anterior.set(e.j.id, e.geral);
       const meuAntes = tecnicoEm(ano - 1);
+      // níveis de CT construídos no seu clube até o fim da temporada passada: jovens evoluem mais
+      const ctAntes = meuAntes !== undefined ? ganho(save, meuAntes, CT, paraDia(ano - 1, 12, 31)) : 0;
       for (const e of est.values()) {
         const idade = ano - 1 - anoNascimento(e.j, anoPacote);
         const r = rng(hash32(`${save.semente}:evolucao:${e.j.id}:${ano - 1}`));
         const meuJogador = e.clube === meuAntes && e.clube !== LIVRE;
         const bonus = idade <= 23 && meuJogador ? empurrao : 0;
         // no seu clube: quem jogou cresce, quem ficou no banco estagna; o treino também pesa
-        const extra = meuJogador ? (empurraoPorJogos(base.anos.find((a) => a.ano === ano - 1), e.j.id, idade) ?? 0) : 0;
+        const extra = meuJogador ? (empurraoPorJogos(base.anos.find((a) => a.ano === ano - 1), e.j.id, idade) ?? 0) + (idade <= 23 ? ctAntes * EVOLUCAO_POR_NIVEL : 0) : 0;
         ({ geral: e.geral, potencial: e.potencial } = evoluirUmAno(e.geral, e.potencial, idade, r, bonus, extra));
       }
       // aposentadoria: a partir dos 34 (nunca na base)
