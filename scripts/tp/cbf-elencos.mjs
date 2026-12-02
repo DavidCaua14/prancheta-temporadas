@@ -37,8 +37,7 @@ const norm = (s) =>
 // ─── clubes do jogo ───
 const clubes = readdirSync(SRC)
   .filter((f) => /^clubes-.*\.csv$/.test(f))
-  .flatMap(ler)
-  .filter((c) => c.uf.length === 2);
+  .flatMap(ler);
 const reais = new Set(
   readdirSync(SRC)
     .filter((f) => /^jogadores-.*\.csv$/.test(f) && f !== "jogadores-genericos.csv" && f !== SAIDA)
@@ -90,7 +89,7 @@ for (const [jid, j] of jogos) {
 
 // ─── casa time da CBF com clube do jogo (nome + UF) ───
 // nomes da CBF que não batem pelo texto
-const APELIDOS = { voltaco: "volta-redonda", "rio branco a c": "rio-branco", abc: "abc", saojoseense: "sao-joseense" };
+const APELIDOS = { voltaco: "volta-redonda", "rio branco a c": "rio-branco", abc: "abc", "abc f c": "abc", saojoseense: "sao-joseense", "o higgins sadp": "o-higgins", "rivadavia villa maria": "independiente-rivadavia", "santa fe corporacion desportiva": "santa-fe", "l d u quito": "ldu-quito", "deportivo la guaira f c": "deportivo-la-guaira", "rosario central afa": "rosario-central", millionarios: "millonarios", barraca: "barracas-central", "ucv": "universidad-central", "ind medellin": "independiente-medellin" };
 const porSlug = new Map(clubes.map((c) => [c.id, c]));
 const parDe = new Map();
 const semPar = [];
@@ -104,8 +103,10 @@ for (const t of times.values()) {
   if (apelido && porSlug.has(apelido)) {
     melhor = porSlug.get(apelido);
     nota = 3;
-  } else
-    for (const c of clubes.filter((x) => !uf || x.uf === uf)) {
+  } else {
+    // só jogos da Conmebol: é estrangeiro; senão, brasileiro (da UF, quando a CBF diz)
+    const fora = [...t.comps].every((c) => /CONMEBOL/i.test(c));
+    for (const c of clubes.filter((x) => (fora ? x.uf.length === 3 : x.uf.length === 2 && (!uf || x.uf === uf)))) {
       const meus = [norm(c.nome.replace(/-[A-Z]{2}$/, "")), norm(c.wiki ?? ""), norm(c.nome)].filter(Boolean);
       let n = 0;
       if (nomes.some((x) => meus.includes(x))) n = 2;
@@ -115,6 +116,7 @@ for (const t of times.values()) {
         nota = n;
       }
     }
+  }
   if (!melhor) {
     semPar.push(`${[...t.nomes][0]} (${t.ufNome || "?"}; ${[...t.comps].join(", ")})`);
     continue;
@@ -147,7 +149,8 @@ for (const t of times.values()) {
     let pos = p.goleiro ? "GOL" : votos[0]?.[0];
     // reserva que nunca entrou: posição por exclusão (o que falta no elenco)
     if (!pos) pos = ["ZAG", "VOL", "MC", "ATA", "LD", "LE", "PD", "PE", "MEI"][linhas.length % 9];
-    linhas.push([c.id, nome, pos, "", "BR", "", "", "", "", FONTE, pos === "GOL" ? 1 : 0].join(";"));
+    const PAIS = { ARG: "AR", URU: "UY", PAR: "PY", CHI: "CL", COL: "CO", PER: "PE", EQU: "EC", BOL: "BO", VEN: "VE" };
+    linhas.push([c.id, nome, pos, "", PAIS[c.uf] ?? "BR", "", "", "", "", FONTE, pos === "GOL" ? 1 : 0].join(";"));
   }
   feitos.push(`${c.nome} (${Math.min(30, lista.length)})`);
 }

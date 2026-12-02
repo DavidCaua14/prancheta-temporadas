@@ -24,8 +24,14 @@ async function pagina(id) {
     try {
       const r = await fetch(`https://www.cbf.com.br/futebol-brasileiro/jogos/x/x/2026/x/${id}`, { headers: { "User-Agent": "Mozilla/5.0 (PranchetaTemporadas; dados de elencos)" } });
       if (r.status === 404) return "";
-      if (r.status >= 500 || r.status === 429) {
+      if (r.status === 429) {
         await dormir(10000 * (t + 1));
+        continue;
+      }
+      // a CBF responde 500 para jogo que não existe: tenta mais uma vez e desiste
+      if (r.status >= 500) {
+        if (t >= 1) return "";
+        await dormir(3000);
         continue;
       }
       return (await r.text()).replace(/\\"/g, '"');

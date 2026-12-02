@@ -575,28 +575,8 @@ north;Kaio Souza;ATA;2001-05-02;BR;D;;;;gerado
 north;Paulinho;ATA;2002-09-06;BR;D;;;;gerado
 pantanal;Igor Ferreira;GOL;2007-10-20;BR;D;;;;gerado
 pantanal;Jonathan Moreira;GOL;2001-03-20;BR;D;;;;gerado
-pantanal;Alan Castro;GOL;2001-01-15;BR;D;;;;gerado
-pantanal;Luizinho;ZAG;1999-10-04;BR;D;;;;gerado
-pantanal;Ruan Duarte;ZAG;2004-11-22;BR;D;;;;gerado
-pantanal;Pelezinho;ZAG;2002-10-09;BR;D;;;;gerado
-pantanal;Kauã Silva;ZAG;2004-12-25;BR;D;;;;gerado
-pantanal;Goiano;LD;2003-12-09;BR;D;;;;gerado
-pantanal;Pedro Oliveira;LD;1999-03-26;BR;D;;;;gerado
-pantanal;Bahia;LE;2000-07-06;BR;D;;;;gerado
-pantanal;Cearense;LE;1998-04-24;BR;D;;;;gerado
-pantanal;Juan Monteiro;VOL;2003-04-15;BR;E;;;;gerado
-pantanal;Everton Cavalcante;VOL;2002-04-27;BR;D;;;;gerado
-pantanal;Ryan Costa;VOL;1998-11-14;BR;D;;;;gerado
-pantanal;Cristiano Pinheiro;MC;2002-08-22;BR;E;;;;gerado
-pantanal;Zé Carlos;MC;2002-10-16;BR;D;;;;gerado
-pantanal;Pedro Nascimento;MEI;1998-07-23;BR;E;;;;gerado
-pantanal;Gabriel Cardoso;MEI;2001-07-13;BR;E;;;;gerado
-pantanal;Fábio Freitas;PD;2002-08-12;BR;E;;;;gerado
-pantanal;Luan Brito;PD;2005-11-06;BR;E;;;;gerado
-pantanal;Paulinho;PE;2004-06-13;BR;D;;;;gerado
-pantanal;Ryan Lima;PE;1996-08-10;BR;E;;;;gerado
-pantanal;Jonathan Macedo;ATA;1999-03-13;BR;E;;;;gerado
-pantanal;Willian Tavares;ATA;1997-10-27;BR;D;;;;gerado
+pantanal;Alan Castro;ZAG;2001-01-15;BR;D;;;;gerado
+pantanal;Luizinho;LD;1999-10-04;BR;D;;;;gerado
 atletico-pi;Potiguar;GOL;1995-10-19;BR;E;;;;gerado
 atletico-pi;Edu;GOL;2002-07-04;BR;D;;;;gerado
 atletico-pi;Kauã Rocha;GOL;1999-04-03;BR;D;;;;gerado
@@ -979,7 +959,7 @@ atletico-roraima;Patrick Sales;PE;2006-08-18;BR;D;;;;gerado
 atletico-roraima;Gui;ATA;2003-09-26;BR;D;;;;gerado
 atletico-roraima;Matheus Santos;ATA;1996-11-28;BR;D;;;;gerado
 capital-to;Bruninho;GOL;2002-06-14;BR;D;;;;gerado
-capital-to;Moisés Pires;VOL;2001-07-14;BR;D;;;;gerado
+capital-to;Moisés Pires;ZAG;2001-07-14;BR;D;;;;gerado
 capital-to;José Cardoso;VOL;2000-08-09;BR;D;;;;gerado
 capital-to;Breno Oliveira;MC;1997-03-26;BR;D;;;;gerado
 rondoniense;Davi Martins;GOL;2000-11-18;BR;D;;;;gerado
@@ -1106,29 +1086,6 @@ desportiva-ferroviaria;Goiano;GOL;2000-11-23;BR;D;;;;gerado
 desportiva-ferroviaria;Nathan Moreira;ZAG;2001-08-08;BR;E;;;;gerado
 desportiva-ferroviaria;Igor Moreira;ZAG;1998-07-19;BR;D;;;;gerado
 vasco-ac;Cauê Andrade;GOL;2002-03-01;BR;E;;;;gerado
-vasco-ac;Robson Macedo;GOL;2004-07-05;BR;D;;;;gerado
-vasco-ac;Edu;GOL;2004-04-11;BR;D;;;;gerado
-vasco-ac;Cearense;ZAG;2001-03-24;BR;D;;;;gerado
-vasco-ac;Erick Almeida;ZAG;2002-11-05;BR;D;;;;gerado
-vasco-ac;Samuel Nascimento;ZAG;2004-10-03;BR;D;;;;gerado
-vasco-ac;Fabinho;ZAG;2000-05-20;BR;D;;;;gerado
-vasco-ac;Jefferson Cavalcante;LD;1997-05-27;BR;D;;;;gerado
-vasco-ac;Maranhão;LD;2007-09-17;BR;E;;;;gerado
-vasco-ac;Rodrigo Santos;LE;2004-09-11;BR;E;;;;gerado
-vasco-ac;Samuel Cardoso;LE;2003-07-25;BR;D;;;;gerado
-vasco-ac;Moisés Fonseca;VOL;2000-04-27;BR;D;;;;gerado
-vasco-ac;Daniel Castro;VOL;2001-10-06;BR;D;;;;gerado
-vasco-ac;Matheus Monteiro;VOL;2001-06-06;BR;D;;;;gerado
-vasco-ac;Moisés Mendes;MC;2001-11-13;BR;D;;;;gerado
-vasco-ac;Rafinha;MC;2003-05-02;BR;D;;;;gerado
-vasco-ac;Breno Teixeira;MEI;2002-12-06;BR;D;;;;gerado
-vasco-ac;Renan Macedo;MEI;2000-04-22;BR;D;;;;gerado
-vasco-ac;Cauê Nascimento;PD;2000-10-13;BR;E;;;;gerado
-vasco-ac;Eduardo Pereira;PD;1999-09-15;BR;E;;;;gerado
-vasco-ac;Alisson Ribeiro;PE;1998-02-22;BR;D;;;;gerado
-vasco-ac;Mineiro;PE;2008-12-18;BR;E;;;;gerado
-vasco-ac;Caio Cardoso;ATA;2005-02-10;BR;D;;;;gerado
-vasco-ac;Nathan Bezerra;ATA;2002-04-15;BR;D;;;;gerado
 carlos-renaux;Cristiano Batista;GOL;1996-10-24;BR;E;;;;gerado
 carlos-renaux;Renan Castro;GOL;2000-12-22;BR;E;;;;gerado
 carlos-renaux;Juan Lopes;GOL;2000-01-09;BR;E;;;;gerado
@@ -1325,28 +1282,12 @@ barcelona-ro;Anderson Campos;ATA;2003-05-13;BR;D;;;;gerado
 barcelona-ro;Goiano;ATA;2004-10-19;BR;D;;;;gerado
 independente;Dudu;GOL;2003-12-23;BR;D;;;;gerado
 independente;Cauê Siqueira;GOL;1998-10-14;BR;D;;;;gerado
-independente;Marcos Duarte;GOL;2000-10-01;BR;D;;;;gerado
+independente;Marcos Duarte;ZAG;2000-10-01;BR;D;;;;gerado
 independente;Thiago Fonseca;ZAG;2003-07-08;BR;D;;;;gerado
-independente;Marcos Ribeiro;ZAG;2000-09-17;BR;D;;;;gerado
-independente;Ruan Lima;ZAG;1997-02-04;BR;D;;;;gerado
-independente;Daniel Bezerra;ZAG;1999-11-26;BR;D;;;;gerado
-independente;Ramon Assis;LD;2003-09-13;BR;D;;;;gerado
-independente;Igor Bezerra;LD;2000-06-15;BR;D;;;;gerado
-independente;Carlos Moura;LE;2001-01-06;BR;E;;;;gerado
-independente;Ruan Fonseca;LE;2002-07-20;BR;E;;;;gerado
-independente;Vinícius Rezende;VOL;2003-01-24;BR;D;;;;gerado
-independente;Alan Rocha;VOL;2006-12-10;BR;D;;;;gerado
-independente;Nenê;VOL;2003-04-20;BR;D;;;;gerado
-independente;Baiano;MC;2005-03-08;BR;E;;;;gerado
-independente;Bruno Cardoso;MC;1996-11-02;BR;D;;;;gerado
-independente;Bruno Barbosa;MEI;2004-06-27;BR;E;;;;gerado
-independente;Rafinha;MEI;2004-04-12;BR;D;;;;gerado
-independente;Lucas Campos;PD;1997-08-22;BR;E;;;;gerado
-independente;Edu;PD;1996-12-06;BR;E;;;;gerado
-independente;Pedrinho;PE;1997-03-14;BR;D;;;;gerado
-independente;Marcos Barbosa;PE;2006-04-13;BR;D;;;;gerado
-independente;Yuri Moura;ATA;1998-04-05;BR;E;;;;gerado
-independente;Tinga;ATA;2001-04-06;BR;D;;;;gerado
+independente;Marcos Ribeiro;LE;2000-09-17;BR;D;;;;gerado
+independente;Ruan Lima;LE;1997-02-04;BR;D;;;;gerado
+independente;Daniel Bezerra;VOL;1999-11-26;BR;D;;;;gerado
+independente;Ramon Assis;VOL;2003-09-13;BR;D;;;;gerado
 bahia-de-feira;Rafael Almeida;GOL;2005-11-14;BR;D;;;;gerado
 bahia-de-feira;Alisson Pereira;GOL;2002-11-18;BR;D;;;;gerado
 bahia-de-feira;Luan Tavares;GOL;1996-03-12;BR;E;;;;gerado
@@ -1493,9 +1434,9 @@ serra;Lucas Teixeira;ATA;1995-02-07;BR;E;;;;gerado
 serra;Vinícius Batista;ATA;2004-05-18;BR;D;;;;gerado
 penedense;Caio Melo;GOL;2000-09-03;BR;E;;;;gerado
 penedense;Breno Nascimento;GOL;2002-04-19;BR;D;;;;gerado
-penedense;Moisés Oliveira;ZAG;2000-02-19;BR;E;;;;gerado
-penedense;Wesley Oliveira;MC;2004-04-11;BR;D;;;;gerado
-penedense;Marcos Carvalho;MEI;1996-10-21;BR;E;;;;gerado
+penedense;Moisés Oliveira;LD;2000-02-19;BR;E;;;;gerado
+penedense;Wesley Oliveira;LE;2004-04-11;BR;E;;;;gerado
+penedense;Marcos Carvalho;MC;1996-10-21;BR;E;;;;gerado
 sao-raimundo-am;Jonathan Campos;GOL;2001-12-24;BR;D;;;;gerado
 sao-raimundo-am;Bruninho;GOL;2000-10-10;BR;D;;;;gerado
 sao-raimundo-am;Gaúcho;GOL;2005-07-23;BR;D;;;;gerado
@@ -1570,7 +1511,6 @@ cameta;Bruno Carvalho;ATA;2006-08-11;BR;D;;;;gerado
 cameta;Juninho;ATA;2003-04-25;BR;D;;;;gerado
 ji-parana;Everton Monteiro;GOL;2001-10-24;BR;D;;;;gerado
 ji-parana;Samuel Martins;ZAG;2001-03-18;BR;D;;;;gerado
-ji-parana;Matheus Vieira;ZAG;1997-09-07;BR;D;;;;gerado
 inter-sm;Careca;GOL;1995-02-19;BR;E;;;;gerado
 inter-sm;Biel;GOL;1996-12-08;BR;D;;;;gerado
 inter-sm;Jefferson Nascimento;GOL;2004-06-16;BR;E;;;;gerado
@@ -1597,28 +1537,12 @@ inter-sm;Caio Vieira;ATA;2002-06-27;BR;E;;;;gerado
 inter-sm;Danilo Pinheiro;ATA;2007-04-07;BR;D;;;;gerado
 america-se;Patrick Carvalho;GOL;2004-07-17;BR;E;;;;gerado
 america-se;Henrique Lopes;GOL;2004-02-17;BR;E;;;;gerado
-america-se;Potiguar;GOL;1996-01-06;BR;D;;;;gerado
+america-se;Potiguar;ZAG;1996-01-06;BR;D;;;;gerado
 america-se;Guilherme Sales;ZAG;1999-04-11;BR;D;;;;gerado
-america-se;Paulinho;ZAG;2003-11-04;BR;D;;;;gerado
-america-se;Breno Castro;ZAG;1998-11-27;BR;D;;;;gerado
-america-se;Rodrigo Castro;ZAG;1997-07-08;BR;D;;;;gerado
-america-se;Zé Carlos;LD;1996-03-15;BR;D;;;;gerado
-america-se;Carlos Mendes;LD;1999-09-07;BR;D;;;;gerado
-america-se;Jefferson Batista;LE;2007-01-22;BR;E;;;;gerado
-america-se;Luan Siqueira;LE;2006-03-27;BR;D;;;;gerado
-america-se;Ramon Araújo;VOL;2003-07-01;BR;D;;;;gerado
-america-se;Nenê;VOL;2006-09-11;BR;D;;;;gerado
-america-se;Neto;VOL;2002-07-27;BR;D;;;;gerado
-america-se;Samuel Duarte;MC;2003-05-18;BR;D;;;;gerado
-america-se;Bruno Ferreira;MC;1995-01-03;BR;D;;;;gerado
-america-se;Gabriel Bezerra;MEI;2004-09-06;BR;D;;;;gerado
-america-se;Alan Rezende;MEI;2006-10-05;BR;E;;;;gerado
-america-se;Maicon Barbosa;PD;2001-05-28;BR;D;;;;gerado
-america-se;Nathan Fonseca;PD;1996-07-26;BR;D;;;;gerado
-america-se;Douglas Batista;PE;2000-03-27;BR;D;;;;gerado
-america-se;Fábio Silva;PE;1998-04-14;BR;D;;;;gerado
-america-se;Rodrigo Macedo;ATA;2000-06-18;BR;D;;;;gerado
-america-se;Danilo Batista;ATA;2003-02-28;BR;D;;;;gerado
+america-se;Paulinho;LE;2003-11-04;BR;D;;;;gerado
+america-se;Breno Castro;VOL;1998-11-27;BR;D;;;;gerado
+america-se;Rodrigo Castro;VOL;1997-07-08;BR;D;;;;gerado
+america-se;Zé Carlos;MEI;1996-03-15;BR;D;;;;gerado
 vitoria-das-tabocas;Felipe Lopes;GOL;1998-07-21;BR;D;;;;gerado
 vitoria-das-tabocas;Baiano;GOL;2002-04-09;BR;D;;;;gerado
 vitoria-das-tabocas;Arthur Cardoso;GOL;2003-01-01;BR;D;;;;gerado
@@ -1740,29 +1664,12 @@ rio-negro-rr;André Fonseca;PE;2003-03-25;BR;D;;;;gerado
 rio-negro-rr;Renan Araújo;ATA;2001-12-25;BR;D;;;;gerado
 rio-negro-rr;Otávio Cavalcante;ATA;2000-09-14;BR;D;;;;gerado
 bragantino-pa;Cauê Araújo;GOL;2000-08-23;BR;D;;;;gerado
-bragantino-pa;Gabriel Almeida;GOL;2002-11-09;BR;D;;;;gerado
-bragantino-pa;Kaká;GOL;2000-02-19;BR;D;;;;gerado
+bragantino-pa;Gabriel Almeida;ZAG;2002-11-09;BR;D;;;;gerado
+bragantino-pa;Kaká;ZAG;2000-02-19;BR;D;;;;gerado
 bragantino-pa;Edu;ZAG;2003-11-04;BR;D;;;;gerado
-bragantino-pa;Jefferson Brito;ZAG;2003-09-09;BR;D;;;;gerado
-bragantino-pa;Breno Cavalcante;ZAG;1997-02-04;BR;D;;;;gerado
-bragantino-pa;Luizinho;ZAG;2003-08-01;BR;D;;;;gerado
-bragantino-pa;José Assis;LD;2000-09-13;BR;D;;;;gerado
-bragantino-pa;Kaio Almeida;LD;2002-10-03;BR;D;;;;gerado
-bragantino-pa;Wesley Pires;LE;2003-01-05;BR;E;;;;gerado
-bragantino-pa;Robson Nunes;LE;1994-07-08;BR;E;;;;gerado
-bragantino-pa;Pelezinho;VOL;2001-02-22;BR;E;;;;gerado
-bragantino-pa;Henrique Santos;VOL;1999-08-17;BR;E;;;;gerado
-bragantino-pa;Kaio Rocha;VOL;2004-05-28;BR;D;;;;gerado
-bragantino-pa;Cearense;MC;2005-10-23;BR;D;;;;gerado
-bragantino-pa;Gaúcho;MC;2004-07-27;BR;D;;;;gerado
-bragantino-pa;Arthur Pires;MEI;2000-01-21;BR;D;;;;gerado
-bragantino-pa;Lucas Vieira;MEI;2001-02-02;BR;D;;;;gerado
-bragantino-pa;Daniel Macedo;PD;2000-05-23;BR;E;;;;gerado
-bragantino-pa;Moisés Mendes;PD;2004-07-09;BR;E;;;;gerado
-bragantino-pa;José Barbosa;PE;2003-04-08;BR;D;;;;gerado
-bragantino-pa;Anderson Mendes;PE;2002-05-20;BR;D;;;;gerado
-bragantino-pa;Vinícius Batista;ATA;2000-10-11;BR;D;;;;gerado
-bragantino-pa;Moisés Barbosa;ATA;1996-09-14;BR;D;;;;gerado
+bragantino-pa;Jefferson Brito;LD;2003-09-09;BR;D;;;;gerado
+bragantino-pa;Breno Cavalcante;LE;1997-02-04;BR;E;;;;gerado
+bragantino-pa;Luizinho;VOL;2003-08-01;BR;D;;;;gerado
 camboriu;Diego Sales;GOL;1999-07-05;BR;E;;;;gerado
 camboriu;Yuri Monteiro;GOL;2003-12-15;BR;D;;;;gerado
 camboriu;Alan Pinheiro;GOL;1997-03-11;BR;D;;;;gerado
