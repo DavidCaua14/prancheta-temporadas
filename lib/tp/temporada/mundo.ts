@@ -4,7 +4,7 @@ import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
 import { verbaDaTemporada } from "@/lib/tp/financas";
 import { FORMACOES, efeitoTatico, escalacaoValida, forcaDaEscalacao, type Escalacao } from "@/lib/tp/tatica";
-import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno, type Transferencia } from "./elencos";
+import { ACAO, LIVRE, jogadoresNoAno, type Aposentadoria, type JogadorNoAno, type Transferencia } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
 /** Tudo que a tela precisa para mostrar e avançar a temporada de uma carreira. */
@@ -29,6 +29,8 @@ export type Liga = {
   financas: Financas;
   /** Transferências entre clubes da IA nesta temporada (para as notícias). */
   transferencias: Transferencia[];
+  /** Quem se aposentou no começo desta temporada. */
+  aposentadorias: Aposentadoria[];
   /** Escalação em uso (a salva, completada se alguém saiu; ou a automática). */
   escalacao?: Escalacao;
 };
@@ -77,7 +79,8 @@ export async function montarLiga(save: Save): Promise<Liga> {
 export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], jogadores0: Jogador[]): Liga {
   const clubes = new Map(lista.map((c) => [c.id, c]));
   const transferenciasTodas: Transferencia[] = [];
-  const todos = jogadoresNoAno(save, indice.season, jogadores0, clubes, transferenciasTodas);
+  const aposentadoriasTodas: Aposentadoria[] = [];
+  const todos = jogadoresNoAno(save, indice.season, jogadores0, clubes, transferenciasTodas, aposentadoriasTodas);
   const transferencias = transferenciasTodas.filter((t) => t.ano === save.temporada);
   const jogadores = todos.filter((j) => j.clube !== LIVRE && !j.base);
   const base = new Map<number, JogadorNoAno[]>();
@@ -157,6 +160,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     salarioDe,
     financas: financas(folhaInicial, folhaAtual, gasto, verbaDaTemporada(save, clubes, divisaoDe, indice.competitions)),
     transferencias,
+    aposentadorias: aposentadoriasTodas.filter((a) => a.ano === save.temporada),
     escalacao,
   };
 }

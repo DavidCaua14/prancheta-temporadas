@@ -13,7 +13,8 @@ import type { Dia } from "@/lib/tp/save/formato";
 import type { MatchResult } from "@/lib/tp/sim/engine";
 
 /** prom: promessa de titular [partidas do time quando prometeu, jogos como titular até ali, dia em que foi quebrada (0 = em dia)]. */
-export type EstadoJogador = { cond: number; lesaoAte?: Dia; susp?: Record<string, number>; amarelos?: Record<string, number>; tit?: number; prom?: [number, number, number] };
+/** tit/ent: jogos na temporada como titular / saindo do banco (evolução pelos jogos, base.ts). */
+export type EstadoJogador = { cond: number; lesaoAte?: Dia; susp?: Record<string, number>; amarelos?: Record<string, number>; tit?: number; ent?: number; prom?: [number, number, number] };
 /** partidas: jogos ao vivo do seu time na temporada. */
 export type Fisico = { dia: Dia; moral: number; treino: number; jogadores: Record<number, EstadoJogador>; partidas?: number };
 
@@ -38,8 +39,8 @@ export function recuperar(f: Fisico | undefined, dia: Dia): Fisico {
   for (const [id, e] of Object.entries(base.jogadores)) {
     const cond = Math.min(100, e.cond + dias * taxa);
     const lesaoAte = e.lesaoAte && e.lesaoAte > dia ? e.lesaoAte : undefined;
-    const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}), ...(e.tit ? { tit: e.tit } : {}), ...(e.prom ? { prom: e.prom } : {}) };
-    if (cond < 100 || lesaoAte || e.susp || e.amarelos || e.tit || e.prom) jogadores[+id] = limpo;
+    const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}), ...(e.tit ? { tit: e.tit } : {}), ...(e.ent ? { ent: e.ent } : {}), ...(e.prom ? { prom: e.prom } : {}) };
+    if (cond < 100 || lesaoAte || e.susp || e.amarelos || e.tit || e.ent || e.prom) jogadores[+id] = limpo;
   }
   return { ...base, dia, jogadores };
 }
@@ -120,6 +121,10 @@ export function aposPartida(
     const id = ids[c];
     if (id !== undefined) st(id).tit = (st(id).tit ?? 0) + 1;
   }
+  for (const c of entrou.keys()) {
+    const id = ids[c];
+    if (id !== undefined) st(id).ent = (st(id).ent ?? 0) + 1;
+  }
   const resumo: ResumoPartida = { lesoes: [], suspensos: [], promessas: [] };
   let moralPromessas = 0;
   for (const [id, e] of Object.entries(jog)) {
@@ -169,6 +174,6 @@ export function aposPartida(
 
   // guarda só quem não está 100%
   const jogadores: Record<number, EstadoJogador> = {};
-  for (const [id, e] of Object.entries(jog)) if (e.cond < 100 || e.lesaoAte || e.susp || e.amarelos || e.tit || e.prom) jogadores[+id] = e;
+  for (const [id, e] of Object.entries(jog)) if (e.cond < 100 || e.lesaoAte || e.susp || e.amarelos || e.tit || e.ent || e.prom) jogadores[+id] = e;
   return { fisico: { ...f, dia: data, moral, jogadores, partidas }, resumo };
 }

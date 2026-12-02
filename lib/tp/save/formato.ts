@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 13; // 13: finanças (saldo do clube, dia das decisões) · 12: licenças, contrato do técnico, propostas de emprego · 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
+export const FORMATO = 14; // 14: base (investimento, jogos por temporada), entradas do banco · 13: finanças (saldo do clube, dia das decisões) · 12: licenças, contrato do técnico, propostas de emprego · 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -66,6 +66,8 @@ export type Save = {
   escalacao?: { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
   /** Condição, lesões, suspensões, moral e treino do seu clube (ausente = todos inteiros, treino normal). */
   fisico?: import("@/lib/tp/fisico").Fisico;
+  /** Investimento na base e jogos de cada jogador do seu clube nas temporadas encerradas (base.ts). */
+  base?: import("@/lib/tp/base").BaseSave;
   /** Saldo do seu clube no começo do livro-caixa atual (temporada, ou emprego se trocou no meio dela). Ver financas.ts. */
   caixa?: number;
   /** Licença, contrato do técnico e respostas a propostas de emprego (ausente = save antigo: ver emprego.ts). */

@@ -58,6 +58,17 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
       out.push({ id: `conf:${ano}:${p}`, dia: p, tipo: "diretoria", titulo: "A diretoria está preocupada", texto: `Os resultados não estão agradando (confiança ${d.confianca}/100). Se não melhorar, seu cargo corre risco.`, clubes: [meu] });
   }
 
+  // base: a turma que chegou na peneira e quem pendurou as chuteiras
+  if (cargo.inicio <= inicio) {
+    const turma = (liga.base.get(meu) ?? []).filter((j) => j.id >= 2_000_000 + (ano - 2000) * 100_000 && j.id < 2_000_000 + (ano - 1999) * 100_000);
+    const melhor = [...turma].sort((a, b) => b.potencial - a.potencial)[0];
+    if (melhor)
+      out.push({ id: `peneira:${ano}`, dia: inicio, tipo: "diretoria", titulo: `Peneira ${ano}: ${turma.length} jovens na base`, texto: `Destaque: ${melhor.nome} (${NOME_POSICAO[melhor.posicao]?.toLowerCase() ?? melhor.posicao}, ${idadeEm(melhor.nascimento, ano)} anos, potencial ${"★".repeat(estrelas(melhor.potencial))}). Promova quem merecer em Elenco.`, clubes: [meu] });
+    const foram = liga.aposentadorias.filter((a) => a.clube === meu);
+    if (foram.length)
+      out.push({ id: `aposenta:${ano}`, dia: inicio, tipo: "diretoria", titulo: foram.length === 1 ? `${foram[0].nome} pendurou as chuteiras` : `${foram.length} jogadores penduraram as chuteiras`, texto: `${foram.map((a) => a.nome).join(", ")} ${foram.length === 1 ? "encerrou" : "encerraram"} a carreira. O elenco tem ${foram.length === 1 ? "uma vaga" : "vagas"} a mais.`, clubes: [meu] });
+  }
+
   // finanças: o caixa entrou no vermelho / saiu dele
   const livro = livroCaixa(save, liga, es);
   if (livro) {
@@ -227,6 +238,9 @@ export function noticias(save: Save, liga: Liga, es: EstadoCompeticao[], onlineU
   const nome = (id: number) => liga.clubes.get(id)?.nome ?? "?";
   const rep = (id: number) => liga.clubes.get(id)?.reputacao ?? 0;
   const out: Noticia[] = [];
+  // aposentadorias de nomes conhecidos
+  for (const a of liga.aposentadorias.filter((x) => x.geral >= 66 || (liga.clubes.get(x.clube)?.reputacao ?? 0) >= 60).sort((x, y) => y.geral - x.geral).slice(0, 6))
+    out.push({ id: `apos:${a.id}`, dia: paraDia(save.temporada, 1, 10), titulo: `${a.nome} se aposenta${a.clube > 0 ? ` no ${nome(a.clube)}` : ""}`, texto: "Fim de uma carreira", clubes: a.clube > 0 ? [a.clube] : [] });
   for (const e of es) {
     const cn = nomeComp(e);
     // goleadas (5+ gols de diferença)

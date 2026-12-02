@@ -275,6 +275,22 @@ botão da moeda no topo ou "Caixa do clube" na sede).
   entrar no vermelho e ao sair dele.
 - **Virada:** quem fica leva o saldo de 31/dez; clube novo (virada ou troca no meio da temporada) começa com o caixa dele.
 
+## Base e jovens
+
+`lib/tp/base.ts` + `jogadoresNoAno` (elencos.ts). Save formato 14: bloco `base` (15) e `ent` no físico.
+
+- **Jogos:** o físico conta titularidades (`tit`) e entradas do banco (`ent`) do seu elenco. Na virada,
+  `fecharAnoDaBase` guarda por temporada: investimento, treino, partidas do time e jogos de cada jogador.
+- **Evolução pelos jogos** (`empurraoPorJogos`, só no seu clube): até 23 anos, (fatia dos jogos − 0,3) × 2,5 e treino
+  ±0,6; 24–29, metade disso; veterano: treino forte desgasta (−0,3), jogar mantém (+0,2). Para cima, nunca passa
+  do potencial. Sem registro (carreira antiga): evolução de antes.
+- **Investimento na base** (Elenco → Categorias de base): Baixo (3 jovens, −1/−4, sem custo), Médio (4, padrão,
+  2% do `potencial` por mês), Alto (5, +2 de nota e +8 de potencial, 5%/mês). Vale para a turma do ano seguinte;
+  o custo entra no livro-caixa ("Categorias de base").
+- **Aposentadoria:** a partir dos 34 (12% → 95% aos 40; certa aos 41; mais cedo com nota baixa, mais tarde se
+  craque), nunca na base. Sai do mundo; a liga guarda as do ano (`aposentadorias`). Caixa: quem do seu clube parou
+  e a peneira do ano (destaque da turma); notícias: aposentadorias de nomes conhecidos.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker

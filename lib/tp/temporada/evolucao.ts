@@ -1,5 +1,5 @@
 /**
- * Evolução dos jogadores entre temporadas (spec, seção 10.7), sem aposentadoria (decisão do dono).
+ * Evolução dos jogadores entre temporadas (spec, seção 10.7). Aposentadoria: ver base.ts e elencos.ts.
  *
  * Ainda não há minutos jogados nem treino, então a evolução é uma função pura de: pacote + semente da
  * carreira + ano + histórico do técnico. Nada vai para o save. Quando existirem minutos e treino,
@@ -24,7 +24,7 @@ export function anoNascimento(j: Jogador, anoPacote: number): number {
  * Uma temporada de evolução. `bonusJovem` vem do técnico do clube naquele ano (atributo "Jovens").
  * Mesma entrada → mesmo resultado.
  */
-export function evoluirUmAno(geral: number, potencial: number, idade: number, r: () => number, bonusJovem = 0): { geral: number; potencial: number } {
+export function evoluirUmAno(geral: number, potencial: number, idade: number, r: () => number, bonusJovem = 0, extra = 0): { geral: number; potencial: number } {
   let pot = potencial;
   // revelação tardia: alguns jovens ganham potencial
   if (idade <= 21 && r() < 0.08) pot = Math.min(NOTA_MAX, pot + 3 + Math.floor(r() * 4));
@@ -34,7 +34,9 @@ export function evoluirUmAno(geral: number, potencial: number, idade: number, r:
   else if (idade <= 28) ganho = falta * 0.15 + (r() - 0.4) * 2;
   else if (idade <= 31) ganho = (r() - 0.5) * 2;
   else ganho = -(0.8 + (idade - 31) * 0.35) * (0.6 + r() * 0.8); // queda com a idade (sem aposentadoria)
-  const novo = lim(geral + ganho);
+  // extra: jogos e treino no seu clube (base.ts); para cima, nunca passa do potencial
+  let novo = lim(geral + ganho + extra);
+  if (extra > 0) novo = Math.min(novo, Math.max(pot, lim(geral + ganho)));
   if (idade > 28) pot = Math.max(novo, pot - 1);
   return { geral: novo, potencial: Math.max(novo, Math.min(NOTA_MAX, pot)) };
 }

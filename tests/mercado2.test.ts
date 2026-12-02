@@ -32,7 +32,7 @@ test("IA de transferências: clubes compram nas janelas e nunca levam jogador do
 
 test("contrato: quem acaba sem renovação sai livre; renovado fica", { skip: !tem }, () => {
   const fla = clubes.find((c) => c.nome === "Flamengo")!;
-  const em2027 = jogadoresNoAno(save(fla.id, 2027), 2026, jog, mapa).filter((j) => j.clube === fla.id && j.contratoAte === 2027);
+  const em2027 = jogadoresNoAno(save(fla.id, 2027), 2026, jog, mapa).filter((j) => j.clube === fla.id && j.contratoAte === 2027 && Number(j.nascimento.slice(0, 4)) >= 1996); // novos: ninguém se aposenta
   assert.ok(em2027.length >= 2, "alguém do elenco com contrato até 2027");
   const [a, b] = em2027;
   const s = save(fla.id, 2028, [{ id: b.id, ano: 2027, acao: ACAO.renovar, salario: 100_000, anos: 2 }]);

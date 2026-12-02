@@ -47,14 +47,14 @@ export function Financas({ livro, previsao, verbaLivre, folhaLivre, teto, tempor
     ["Folha do elenco/mês", reais(livro.folha), "", `teto ${reais(teto)}`],
   ];
   // extrato: mensalidades e pagamentos do fim do mês viram uma linha cada
-  const MENSAIS = new Set<TipoLancamento>(["tv", "patrocinio", "socios", "salarios", "tecnico", "estrutura"]);
+  const MENSAIS = new Set<TipoLancamento>(["tv", "patrocinio", "socios", "salarios", "tecnico", "estrutura", "base"]);
   const linhas: { dia: Dia; texto: string; valor: number }[] = [];
   for (const l of livro.lancamentos) {
     if (!MENSAIS.has(l.tipo)) {
       linhas.push(l);
       continue;
     }
-    const texto = l.valor >= 0 ? "TV, patrocínio e sócios do mês" : "Salários e CT do mês";
+    const texto = l.valor >= 0 ? "TV, patrocínio e sócios do mês" : "Salários, CT e base do mês";
     const igual = linhas.find((x) => x.dia === l.dia && x.texto === texto);
     if (igual) igual.valor += l.valor;
     else linhas.push({ dia: l.dia, texto, valor: l.valor });

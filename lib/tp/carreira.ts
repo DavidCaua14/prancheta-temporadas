@@ -13,6 +13,7 @@ import { aplicarVirada, balanco } from "@/lib/tp/temporada/virada";
 import { LICENCAS, analisar, carreiraDe, negociar, proximoCurso, salarioTecnico, trocarDeClube, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
 import { saldoInicial } from "@/lib/tp/financas";
+import { baseDe } from "@/lib/tp/base";
 
 /** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
 function atributosIniciais(seed: number, t: NovoTecnico): number[] {
@@ -388,4 +389,10 @@ export async function fazerCurso(uid: string, save: Save, liga: Liga): Promise<S
   if (!p?.ok) throw new Error("curso indisponível");
   const licenca = Math.max(cs.licenca, cs.curso && cs.curso.fim <= save.dia ? cs.curso.nivel : 0);
   return gravar(uid, { ...save, carreira: { ...cs, licenca, curso: { nivel: p.nivel, fim: save.dia + LICENCAS[p.nivel].dias } } }, liga);
+}
+
+/** Investimento nas categorias de base (0 baixo, 1 médio, 2 alto): custa por mês e forma a turma do ano que vem. */
+export async function salvarBase(uid: string, save: Save, liga: Liga, invest: number): Promise<Salvo> {
+  const b = baseDe(save);
+  return gravar(uid, { ...save, base: { ...b, invest } }, liga);
 }

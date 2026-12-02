@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -181,6 +181,28 @@ export function codificar(s: Save): Uint8Array {
         b.uv(j.tit ?? 0);
         b.uv(j.prom ? 1 : 0);
         if (j.prom) for (const v of j.prom) b.uv(v);
+        b.uv(j.ent ?? 0);
+      }
+    });
+  }
+  if (s.base) {
+    const bs = s.base;
+    e.bloco(ETQ.base, (b) => {
+      b.uv(bs.invest);
+      b.uv(bs.anos.length);
+      for (const a of bs.anos) {
+        b.uv(a.ano);
+        b.uv(a.invest);
+        b.uv(a.treino);
+        b.uv(a.partidas);
+        const ids = Object.keys(a.jogos).map(Number).sort((x, y) => x - y);
+        b.uv(ids.length);
+        let ant = 0;
+        for (const id of ids) {
+          b.uv(id - ant); // diferenças: ids do mesmo elenco ficam perto
+          ant = id;
+          b.uv(a.jogos[id]);
+        }
       }
     });
   }
@@ -374,9 +396,26 @@ export function decodificar(bin: Uint8Array): Save {
         const amarelos = mapa();
         const tit = formato >= 11 ? b.uv() : 0;
         const prom = formato >= 11 && b.uv() ? ([b.uv(), b.uv(), b.uv()] as [number, number, number]) : undefined;
-        jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(prom ? { prom } : {}) };
+        const ent = formato >= 14 ? b.uv() : 0;
+        jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(ent ? { ent } : {}), ...(prom ? { prom } : {}) };
       }
       s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}) };
+    } else if (etq === ETQ.base) {
+      const invest = b.uv();
+      const anos = Array.from({ length: b.uv() }, () => {
+        const ano = b.uv();
+        const inv = b.uv();
+        const treino = b.uv();
+        const partidas = b.uv();
+        const jogos: Record<number, number> = {};
+        let ant = 0;
+        for (let n = b.uv(); n > 0; n--) {
+          ant += b.uv();
+          jogos[ant] = b.uv();
+        }
+        return { ano, invest: inv, treino, partidas, jogos };
+      });
+      s.base = { invest, anos };
     } else if (etq === ETQ.caixa) {
       s.caixa = b.sv();
     } else if (etq === ETQ.carreira) {

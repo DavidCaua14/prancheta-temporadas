@@ -11,11 +11,12 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
+import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, salvarBase, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
 import { Financas } from "./Financas";
-import { dinheiro, limites, livroCaixa, projecao } from "@/lib/tp/financas";
+import { custoBase, dinheiro, limites, livroCaixa, projecao } from "@/lib/tp/financas";
+import { NIVEIS_BASE, baseDe } from "@/lib/tp/base";
 import { analisar, carreiraDe, desempenho, ofertaAberta, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
@@ -307,6 +308,15 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       setErro("Não deu para começar o curso. Tente de novo.");
     }
     setAvancando(false);
+  }
+
+  async function investirBase(invest: number) {
+    if (!uid || !c || !liga) return;
+    try {
+      setC(await salvarBase(uid, c.save, liga, invest));
+    } catch {
+      setErro("Não deu para salvar o investimento. Tente de novo.");
+    }
   }
 
   async function treinar(treino: number) {
@@ -751,6 +761,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                             const ate = (j as JogadorNoAno).contratoAte;
                             return ate ? <span className={ate <= c.save.temporada ? "text-[var(--orange)]" : "opacity-55"}>{ate <= c.save.temporada ? "contrato acaba este ano" : `contrato até ${ate}`}</span> : null;
                           })()}
+                          {!!((fis.jogadores[j.id]?.tit ?? 0) + (fis.jogadores[j.id]?.ent ?? 0)) && <span className="opacity-55">· {(fis.jogadores[j.id]?.tit ?? 0) + (fis.jogadores[j.id]?.ent ?? 0)} jogos</span>}
                           {fis.jogadores[j.id]?.prom && <span className={fis.jogadores[j.id]!.prom![2] ? "text-[var(--red)]" : "text-[var(--grass-2)]"}>{fis.jogadores[j.id]!.prom![2] ? "· promessa quebrada" : "· prometido titular"}</span>}
                         </span>
                       </span>
@@ -836,6 +847,25 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </ul>
               )}
               <p className="border-t-[3px] border-[var(--cream)] px-4 py-2 text-xs font-semibold opacity-60 sm:px-6">Quem não for promovido até os 21 anos deixa o clube. Elenco principal: até {LIMITE_ELENCO} jogadores.</p>
+              {clube && (
+                <div className="border-t-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                  <p className="t-heading">Investimento na base</p>
+                  <p className="text-xs font-semibold opacity-65">Vale para a turma que chega na próxima temporada. O custo sai do caixa todo mês.</p>
+                  <div className="mt-2 grid grid-cols-3 gap-2">
+                    {NIVEIS_BASE.map((n, i) => {
+                      const ativo = baseDe(c.save).invest === i;
+                      return (
+                        <button key={n.nome} type="button" aria-pressed={ativo} disabled={avancando} onClick={() => investirBase(i)} className={`rounded-xl border-[3px] border-[var(--ink)] px-2 py-2 text-left disabled:opacity-60 ${ativo ? "bg-[var(--sun)] shadow-[0_3px_0_var(--ink)]" : "bg-white hover:bg-[var(--cream)]"}`}>
+                          <span className="t-heading block text-sm">{n.nome}</span>
+                          <span className="block text-[0.7rem] font-bold opacity-70">{n.texto}</span>
+                          <span className="mt-1 block text-[0.7rem] font-extrabold">{n.custo ? `${reais(custoBase({ ...c.save, base: { ...baseDe(c.save), invest: i } }, clube))}/mês` : "Sem custo"}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-2 text-xs font-semibold opacity-65">Jovem que joga cresce mais; quem fica no banco estagna. Treino forte acelera os jovens e desgasta os veteranos. A partir dos 34 anos, os jogadores podem se aposentar.</p>
+                </div>
+              )}
             </Papel>
           </div>
         )}

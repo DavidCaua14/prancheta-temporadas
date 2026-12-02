@@ -14,12 +14,13 @@ import type { EstadoCompeticao } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { ACAO } from "@/lib/tp/temporada/elencos";
 import { carreiraDe } from "@/lib/tp/emprego";
+import { NIVEIS_BASE, baseDe } from "@/lib/tp/base";
 import { reais, salario } from "@/lib/tp/mercado";
 
 /** Dinheiro com sinal (o saldo pode ser negativo). */
 export const dinheiro = (v: number) => (v < 0 ? `−${reais(-v)}` : reais(v));
 
-export type TipoLancamento = "bilheteria" | "tv" | "patrocinio" | "socios" | "premio" | "venda" | "salarios" | "tecnico" | "estrutura" | "compra";
+export type TipoLancamento = "bilheteria" | "tv" | "patrocinio" | "socios" | "premio" | "venda" | "salarios" | "tecnico" | "estrutura" | "base" | "compra";
 export type Lancamento = { dia: Dia; tipo: TipoLancamento; valor: number; texto: string };
 
 export const NOME_LANCAMENTO: Record<TipoLancamento, string> = {
@@ -32,6 +33,7 @@ export const NOME_LANCAMENTO: Record<TipoLancamento, string> = {
   salarios: "Salários do elenco",
   tecnico: "Salário do técnico",
   estrutura: "CT e funcionários",
+  base: "Categorias de base",
   compra: "Compra de jogadores",
 };
 
@@ -51,6 +53,9 @@ export function mensalidades(c: Clube, tier: number | undefined): { tv: number; 
 
 /** CT, funcionários, viagens: uma parte das receitas fixas. */
 const estrutura = (c: Clube) => arred(potencial(c.reputacao) * 0.08);
+
+/** Custo mensal das categorias de base pelo investimento escolhido. */
+export const custoBase = (save: Save, c: Clube) => arred(potencial(c.reputacao) * (NIVEIS_BASE[baseDe(save).invest]?.custo ?? 0.02));
 
 /** Saldo de um clube que o técnico acaba de assumir (pela semente: alguns chegam com dívida). */
 export function saldoInicial(c: Clube, semente: number, ano: number): number {
@@ -171,6 +176,7 @@ export function livroCaixa(save: Save, liga: Liga, es: EstadoCompeticao[], ate: 
     add(dia, "salarios", -Math.max(0, folhaEm(dia)), "Salários do elenco");
     add(dia, "tecnico", -tecnico, "Seu salário");
     add(dia, "estrutura", -estrutura(clube), "CT e funcionários");
+    add(dia, "base", -custoBase(save, clube), "Categorias de base");
   }
 
   // ─── jogos: bilheteria em casa e premiações ───
@@ -228,7 +234,7 @@ export function projecao(save: Save, liga: Liga, l: Livro): number {
   let meses = 0;
   for (let m = 1; m <= 12; m++) if (fimDoMes(save.temporada, m) > save.dia) meses++;
   const tecnico = carreiraDe(save, liga.clubes).salario;
-  return l.saldo + meses * (l.fixasMes - l.folha - tecnico - estrutura(clube));
+  return l.saldo + meses * (l.fixasMes - l.folha - tecnico - estrutura(clube) - custoBase(save, clube));
 }
 
 /** O que dá para gastar agora: a verba da temporada, mas nunca mais do que há em caixa; no vermelho, a folha não cresce. */

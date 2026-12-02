@@ -1,7 +1,7 @@
 /**
  * Elencos ano a ano (spec, seções 10.7 e 10.8): evolução, chegada dos jovens da base, decisões do
- * técnico (promover/dispensar) e dispensas automáticas dos outros clubes. Sem aposentadoria:
- * quem é dispensado vira jogador livre (clube 0) e continua no mundo.
+ * técnico (promover/dispensar), dispensas automáticas dos outros clubes e aposentadoria (34+, base.ts).
+ * Quem é dispensado vira jogador livre (clube 0) e continua no mundo; quem se aposenta sai.
  *
  * Tudo é recalculado a partir de pacote + semente + histórico + decisões do técnico (o save só guarda
  * as decisões).
@@ -12,8 +12,13 @@ import { valorDeMercado } from "@/lib/tp/mercado";
 import { hash32, rng } from "@/lib/tp/rng";
 import { paraDia, type Save } from "@/lib/tp/save/formato";
 import { NOTA_MAX, anoNascimento, evoluirUmAno } from "./evolucao";
+import { NIVEIS_BASE, baseDe, chanceAposentar, empurraoPorJogos, investQueFormou } from "@/lib/tp/base";
 
 export const LIVRE = 0; // "clube" dos jogadores livres
+export const APOSENTADO = -1; // pendurou as chuteiras (sai do mundo)
+
+/** Quem se aposentou no começo de cada temporada (vira notícia). clube: onde jogava. */
+export type Aposentadoria = { id: number; nome: string; clube: number; geral: number; ano: number };
 export const JOVENS_POR_ANO = 3; // jovens que cada clube recebe por temporada
 export const JOVENS_SEU_CLUBE = 4; // o clube do técnico recebe um a mais, para ter escolha
 export const LIMITE_ELENCO = 32; // elenco principal do seu clube
@@ -35,13 +40,13 @@ const contratoInicial = (id: number, anoPacote: number) => anoPacote + 1 + (hash
 const idJovem = (ano: number, clube: number, k: number) => 2_000_000 + (ano - 2000) * 100_000 + clube * 10 + k;
 
 /** Jovens que chegam à base de um clube no início da temporada `ano`. Clube maior forma jogadores melhores. */
-export function jovensDaBase(clube: Clube, ano: number, semente: number, qtd: number): Jogador[] {
+export function jovensDaBase(clube: Clube, ano: number, semente: number, qtd: number, extra: { geral: number; potencial: number } = { geral: 0, potencial: 0 }): Jogador[] {
   const r = rng(hash32(`${semente}:base:${clube.id}:${ano}`));
   const usados = new Set<string>();
   return Array.from({ length: qtd }, (_, k) => {
     const idade = 16 + Math.floor(r() * 3);
-    const geral = Math.round(28 + clube.reputacao * 0.3 + (r() - 0.5) * 8);
-    const potencial = Math.min(NOTA_MAX, Math.round(geral + 8 + r() * 18 + clube.reputacao * 0.1));
+    const geral = Math.round(28 + clube.reputacao * 0.3 + (r() - 0.5) * 8) + extra.geral;
+    const potencial = Math.min(NOTA_MAX, Math.round(geral + 8 + r() * 18 + clube.reputacao * 0.1) + extra.potencial - extra.geral);
     const mes = String(1 + Math.floor(r() * 12)).padStart(2, "0");
     const dia = String(1 + Math.floor(r() * 28)).padStart(2, "0");
     return {
@@ -72,7 +77,8 @@ type Estado = { j: Jogador; geral: number; potencial: number; clube: number; bas
  * Todos os jogadores do mundo no ano do save: notas do ano, clube (0 = livre), se está na base,
  * e quanto a nota mudou desde a temporada anterior.
  */
-export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[], clubes: Map<number, Clube>, transferencias?: Transferencia[]): JogadorNoAno[] {
+export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[], clubes: Map<number, Clube>, transferencias?: Transferencia[], aposentadorias?: Aposentadoria[]): JogadorNoAno[] {
+  const base = baseDe(save);
   const tecnicoEm = clubeDoTecnico(save);
   const jovensAttr = save.tecnico.atributos[2] ?? 5;
   const empurrao = Math.max(0, ((jovensAttr - 5) / 15) * 1.5);
@@ -92,15 +98,28 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
       for (const e of est.values()) {
         const idade = ano - 1 - anoNascimento(e.j, anoPacote);
         const r = rng(hash32(`${save.semente}:evolucao:${e.j.id}:${ano - 1}`));
-        const bonus = idade <= 23 && e.clube === meuAntes && e.clube !== LIVRE ? empurrao : 0;
-        ({ geral: e.geral, potencial: e.potencial } = evoluirUmAno(e.geral, e.potencial, idade, r, bonus));
+        const meuJogador = e.clube === meuAntes && e.clube !== LIVRE;
+        const bonus = idade <= 23 && meuJogador ? empurrao : 0;
+        // no seu clube: quem jogou cresce, quem ficou no banco estagna; o treino também pesa
+        const extra = meuJogador ? (empurraoPorJogos(base.anos.find((a) => a.ano === ano - 1), e.j.id, idade) ?? 0) : 0;
+        ({ geral: e.geral, potencial: e.potencial } = evoluirUmAno(e.geral, e.potencial, idade, r, bonus, extra));
+      }
+      // aposentadoria: a partir dos 34 (nunca na base)
+      for (const e of est.values()) {
+        if (e.base || e.clube === APOSENTADO) continue;
+        const idade = ano - anoNascimento(e.j, anoPacote);
+        const p = chanceAposentar(idade, e.geral);
+        if (p && rng(hash32(`${save.semente}:aposenta:${e.j.id}:${ano}`))() < p) {
+          aposentadorias?.push({ id: e.j.id, nome: e.j.nome, clube: e.clube, geral: e.geral, ano });
+          e.clube = APOSENTADO;
+        }
       }
     }
     // 1b) contratos que acabaram: no seu clube, sai quem você não renovou; nos outros, a maioria renova
     if (ano > anoPacote) {
       const meuAntes = tecnicoEm(ano - 1);
       for (const e of est.values()) {
-        if (e.clube === LIVRE || e.base || e.contrato >= ano) continue;
+        if (e.clube === LIVRE || e.clube === APOSENTADO || e.base || e.contrato >= ano) continue;
         if (e.clube === meuAntes) {
           e.clube = LIVRE;
           continue;
@@ -114,8 +133,10 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
     // 2) chegam os jovens: no seu clube vão para a base; nos outros, direto para o elenco
     const meu = tecnicoEm(ano);
     for (const c of clubes.values()) {
-      const qtd = c.id === meu ? JOVENS_SEU_CLUBE : JOVENS_POR_ANO;
-      for (const j of jovensDaBase(c, ano, save.semente, qtd)) est.set(j.id, { j, geral: j.geral, potencial: j.potencial, clube: c.id, base: c.id === meu, contrato: ano + 3 });
+      // no seu clube, a turma depende do investimento na base da temporada anterior
+      const nivel = NIVEIS_BASE[investQueFormou(save, ano)] ?? NIVEIS_BASE[1];
+      const qtd = c.id === meu ? nivel.qtd : JOVENS_POR_ANO;
+      for (const j of jovensDaBase(c, ano, save.semente, qtd, c.id === meu ? nivel : undefined)) est.set(j.id, { j, geral: j.geral, potencial: j.potencial, clube: c.id, base: c.id === meu, contrato: ano + 3 });
     }
     // 2b) janela de janeiro dos outros clubes (antes das suas decisões do ano)
     // (no 1º ano os elencos do pacote já são os de depois de janeiro)
@@ -148,7 +169,7 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
 
     // 4) os outros clubes mantêm o tamanho do elenco dispensando os piores (viram livres)
     const porClube = new Map<number, Estado[]>();
-    for (const e of est.values()) if (e.clube !== LIVRE && !e.base) porClube.set(e.clube, [...(porClube.get(e.clube) ?? []), e]);
+    for (const e of est.values()) if (e.clube !== LIVRE && e.clube !== APOSENTADO && !e.base) porClube.set(e.clube, [...(porClube.get(e.clube) ?? []), e]);
     for (const [clube, lista] of porClube) {
       if (clube === meu || ano === anoPacote) continue; // no 1º ano ninguém perde jogador real
       const limite = Math.max(LIMITE_IA, tamanhoInicial.get(clube) ?? 0);
@@ -167,7 +188,7 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
     for (const e of est.values()) if (e.base && e.clube !== meu) e.base = false;
   }
 
-  return [...est.values()].map((e) => ({
+  return [...est.values()].filter((e) => e.clube !== APOSENTADO).map((e) => ({
     ...e.j,
     clube: e.clube,
     geral: e.geral,
