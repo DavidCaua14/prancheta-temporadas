@@ -757,6 +757,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
 
         {aba === "caixa" && caixa && (
+          <div className="flex flex-col gap-3">
+            <button type="button" onClick={() => setAba("inicio")} className="flex w-fit items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--paper)] px-3 py-1.5 text-sm font-extrabold text-[var(--ink)] shadow-[0_3px_0_var(--ink)]">
+              <Icon name="back" className="h-4 w-4" />
+              Voltar para a sede
+            </button>
           <Papel>
             <div className="flex items-center gap-2 border-b-[3px] border-[var(--ink)] p-2.5 sm:px-4" role="tablist">
               {(
@@ -796,7 +801,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                     </li>
                   ) : (
                     <li key={n.id} className="flex items-start gap-3 px-4 py-3 sm:px-5">
-                      <span className="flex shrink-0 -space-x-2">
+                      <span className="flex shrink-0 gap-1">
                         {(n.clubes ?? []).slice(0, 2).map((id) => liga?.clubes.get(id) && <EscudoClube key={id} clube={liga.clubes.get(id)!} className="h-8 w-8" />)}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -814,6 +819,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <p className="p-6 text-center text-sm font-bold opacity-70">As notícias aparecem conforme a temporada anda.</p>
             )}
           </Papel>
+          </div>
         )}
 
         {aba === "carreira" && (

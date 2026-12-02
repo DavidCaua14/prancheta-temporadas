@@ -1,6 +1,6 @@
 id;nome;sigla;uf;cidade;divisao;estadio;capacidade;reputacao;cor1;cor2;escudo;classificacao;wiki
 america-mg;América-MG;AME;MG;Belo Horizonte;br-b;Independência;23018;48;#000000;#ffffff;america-mg;14.º;América Futebol Clube (Belo Horizonte)
-athletic;Athletic;ATH;MG;São João del-Rei;br-b;Arena Sicredi;6324;47;#000000;#ffffff;athletic;15.º;Athletic Club (Minas Gerais)
+athletic;Athletic;ATH;MG;São João del-Rei;br-b;Arena Sicredi;6324;47;#000000;#ffffff;athletic-mg;15.º;Athletic Club (Minas Gerais)
 atletico-go;Atlético-GO;ATL;GO;Goiânia;br-b;Antônio Accioly;12500;49;#ff0000;#000000;atletico-go;11.º;Atlético Clube Goianiense
 avai;Avaí;AVA;SC;Florianópolis;br-b;Ressacada;17800;51;#0040cf;#ffffff;avai;9.º;Avaí Futebol Clube
 botafogo-sp;Botafogo-SP;BOT;SP;Ribeirão Preto;br-b;Santa Cruz;25000;46;#ffffff;#1b1038;botafogo-sp;16.º;Botafogo Futebol Clube (Ribeirão Preto)
