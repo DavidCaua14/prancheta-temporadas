@@ -11,8 +11,10 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { INTERVALO_NUVEM_MS, PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
+import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
+import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
+import { analisar, carreiraDe, desempenho, ofertaAberta, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
 import { StatusJogador } from "./StatusJogador";
@@ -141,7 +143,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     };
     // a liga só muda com o pacote/temporada/decisões; os placares vêm do save a cada render
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, c?.save.decisoes.length, Boolean(c)]);
+  }, [pacoteDoSave?.id, pacoteDoSave?.versao, temporadaDoSave, c?.save.decisoes.length, c?.save.cargos.length, Boolean(c)]);
 
   // checkpoint: ao sair ou esconder a aba, o save do aparelho sobe para a nuvem (se mudou)
   useEffect(() => {
@@ -175,6 +177,12 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const ult = clube && es.length ? ultimoJogo(es, clube.id) : null;
   const propostasVenda = useMemo(() => (liga && c ? propostasRecebidas(c.save, liga) : []), [liga, c]);
   const aVenda = useMemo(() => (c ? aVendaNoAno(c.save) : new Set<number>()), [c]);
+  // emprego: propostas no meio da temporada e demissão (derivadas do save)
+  const emprego = useMemo(() => (liga && c && clube && clube.id === cargoAtual(c.save)?.clube ? analisar(c.save, liga, es) : null), [liga, c, es, clube]);
+  const oferta = emprego && !c?.save.partida ? ofertaAberta(emprego) : null;
+  const demissao = emprego && !c?.save.partida && !temporadaAcabou(es) ? emprego.demissao : null;
+  const [avisoOferta, setAvisoOferta] = useState<string | null>(null);
+  const [nota, setNota] = useState<string | null>(null);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
   const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
   const obj = liga && clube ? objetivo(clube, compAtual, liga) : null;
@@ -250,6 +258,52 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setResolvendo(false);
   }
 
+  async function responder(o: Oferta, acao: "aceitar" | "recusar" | "negociar", pedido?: Pedido) {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      const r = await responderOferta(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, o, acao, pedido);
+      const trocou = r.save.cargos.length !== c.save.cargos.length;
+      setAvisoOferta(r.negociacao === "contra" ? "O clube não chegou lá, mas melhorou a proposta. Veja os novos termos." : null);
+      setNota(trocou ? `Contrato assinado com o ${o.clube.nome}! O elenco agora é seu.` : r.negociacao === "retirada" ? `O ${o.clube.nome} não aceitou o pedido e desistiu da negociação.` : null);
+      if (trocou) {
+        setLiga(null);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      setC(r);
+    } catch (e) {
+      setErro(e instanceof PartidaEmAndamento ? e.message : "Não deu para responder a proposta. Tente de novo.");
+    }
+    setAvancando(false);
+  }
+
+  async function assinar(id: number) {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      const r = await assinarDepoisDaDemissao(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, id);
+      setLiga(null);
+      setC(r);
+      setNota(`Contrato assinado com o ${liga.clubes.get(id)?.nome}. Bola pra frente!`);
+      setAba("inicio");
+      window.scrollTo({ top: 0 });
+    } catch {
+      setErro("Não deu para assinar agora. Tente de novo.");
+    }
+    setAvancando(false);
+  }
+
+  async function curso() {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      setC(await fazerCurso(uid, c.save, liga));
+    } catch {
+      setErro("Não deu para começar o curso. Tente de novo.");
+    }
+    setAvancando(false);
+  }
+
   async function treinar(treino: number) {
     if (!uid || !c || !liga) return;
     try {
@@ -305,7 +359,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
   const dica = !clube
     ? "Carregando o vestiário..."
-    : acabou
+    : oferta
+      ? `Olha só, professor: o ${oferta.clube.nome} quer você! Aceite, negocie ou recuse a proposta aqui embaixo.`
+      : acabou
       ? bal?.demitido
         ? "Que fase, professor... A diretoria te demitiu. Escolha uma das propostas e bola pra frente!"
         : "Temporada encerrada! Veja o balanço, as propostas e comece a próxima temporada."
@@ -462,6 +518,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             {erro}
           </p>
         )}
+        {nota && (
+          <p role="status" className="mb-4 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-4 py-2.5 text-sm font-extrabold text-[var(--ink)]">
+            <span className="min-w-0 flex-1">{nota}</span>
+            <button type="button" onClick={() => setNota(null)} aria-label="Fechar" className="shrink-0">
+              <Icon name="close" className="h-4 w-4" />
+            </button>
+          </p>
+        )}
         {c.nuvem === "conflito" && (
           <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--orange)] p-4 text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
             <p className="t-heading">Esta carreira foi alterada em outro aparelho</p>
@@ -499,6 +563,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             </MascotTipInline>
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6">
               <div className="flex min-w-0 flex-col gap-4">
+                {oferta && liga && <PropostaEmprego key={`${oferta.clube.id}:${oferta.dia}:${oferta.tent}`} o={oferta} liga={liga} ocupado={avancando} aviso={avisoOferta} onResponder={(acao, pedido) => responder(oferta, acao, pedido)} />}
                 {proximoJogoCard}
 
                 {propostasVenda.length > 0 && (
@@ -848,6 +913,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               </div>
             </Papel>
 
+            {clube && liga && (
+              <PainelEmprego clube={clube} cs={carreiraDe(c.save, liga.clubes)} d={desempenho(c.save, liga, es)} rep={t.reputacao} hoje={c.save.dia} temporada={c.save.temporada} ocupado={avancando || Boolean(c.save.partida)} onCurso={curso} />
+            )}
+
             <Papel className="p-4 sm:p-6">
               <h2 className="t-heading text-xl">Histórico</h2>
               {c.save.historico.length === 0 ? (
@@ -856,9 +925,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 <ul className="mt-3 grid gap-2">
                   {[...c.save.historico].reverse().map((h) => {
                     const cl = liga?.clubes.get(h.clube);
-                    const marcas = [h.marcos & 1 ? "Campeão" : "", h.marcos & 2 ? "Acesso" : "", h.marcos & 4 ? "Rebaixado" : "", h.marcos & 16 ? "Demitido" : ""].filter(Boolean);
+                    const marcas = [h.marcos & 1 ? "Campeão" : "", h.marcos & 2 ? "Acesso" : "", h.marcos & 4 ? "Rebaixado" : "", h.marcos & 16 ? (h.marcos & 32 ? "Demitido no meio da temporada" : "Demitido") : h.marcos & 32 ? "Saiu para outro clube" : ""].filter(Boolean);
                     return (
-                      <li key={h.ano} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+                      <li key={`${h.ano}:${h.clube}`} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
                         <span className="t-heading w-12 shrink-0 text-sm">{h.ano}</span>
                         {cl && <EscudoClube clube={cl} className="h-8 w-8 shrink-0" />}
                         <span className="min-w-0 flex-1">
@@ -897,6 +966,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
       </div>
+
+      {demissao && clube && liga && <Demissao clube={clube} propostas={demissao.propostas} liga={liga} rep={t.reputacao} ocupado={avancando} onEscolher={assinar} />}
 
       {renovar && liga && fin && uid && (
         <Renovacao

@@ -10,6 +10,7 @@ import type { EstadoCompeticao, Jogo } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo } from "@/lib/tp/temporada/virada";
 import { propostasRecebidas } from "@/lib/tp/vendas";
+import { LICENCAS, analisar, carreiraDe, desempenho, pontosDeControle } from "@/lib/tp/emprego";
 import { reais } from "@/lib/tp/mercado";
 import { DIAS_RELATORIO, estrelas, observados } from "@/lib/tp/contratos";
 import { NOME_POSICAO, idadeEm } from "@/lib/tp/data/rate";
@@ -47,8 +48,43 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
   const comp = liga.divisaoDe.get(meu) ?? "";
   const obj = objetivo(clube, comp, liga);
   out.push({ id: `obj:${ano}`, dia: inicio, tipo: "diretoria", titulo: `Objetivo para ${ano}`, texto: `A diretoria do ${clube.nome} espera: ${obj.texto.toLowerCase()}. A confiança no seu trabalho começa a contar a partir de agora.`, clubes: [meu] });
-  if (save.confianca < 40 && save.dia > inicio + 30)
-    out.push({ id: `conf:${ano}:${Math.floor(hoje / 30)}`, dia: hoje, tipo: "diretoria", titulo: "A diretoria está preocupada", texto: "Os resultados não estão agradando. Se o objetivo não for cumprido, seu cargo corre risco.", clubes: [meu] });
+  // diretoria de olho: aviso nos pontos de controle em que a confiança está baixa
+  const cargo = cargoAtual(save)!;
+  for (const p of pontosDeControle(ano)) {
+    if (p > hoje || p < cargo.inicio + 30) continue;
+    const d = desempenho(save, liga, es, p);
+    if (d && d.jogos >= 5 && d.confianca < 35)
+      out.push({ id: `conf:${ano}:${p}`, dia: p, tipo: "diretoria", titulo: "A diretoria está preocupada", texto: `Os resultados não estão agradando (confiança ${d.confianca}/100). Se não melhorar, seu cargo corre risco.`, clubes: [meu] });
+  }
+
+  // emprego: sondagens, propostas, demissão, licença
+  const cs = carreiraDe(save, liga.clubes);
+  const an = analisar(save, liga, es);
+  const sal = (v: number) => `${reais(v)}/mês`;
+  for (const o of an.ofertas) {
+    out.push({ id: `sond:${o.clube.id}:${o.dia}`, dia: o.dia, tipo: "proposta", titulo: `O ${o.clube.nome} tem interesse no seu trabalho`, texto: "O clube trocou de técnico e sondou seu nome. Uma proposta formal pode chegar nos próximos dias.", clubes: [o.clube.id] });
+    if (o.proposta > hoje) continue;
+    const quando = deDia(o.expira).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+    const texto =
+      o.estado === "aberta"
+        ? `${sal(o.salario)}, contrato de ${o.anos} temporada${o.anos > 1 ? "s" : ""}. Responda na sede até ${quando}.`
+        : o.estado === "recusada"
+          ? "Você recusou."
+          : o.estado === "retirada"
+            ? "O clube desistiu depois da negociação."
+            : o.estado === "expirada"
+              ? "O prazo acabou sem resposta."
+              : `${sal(o.salario)}, contrato de ${o.anos} temporada${o.anos > 1 ? "s" : ""}.`;
+    out.push({ id: `oferta:${o.clube.id}:${o.dia}`, dia: o.proposta, tipo: "proposta", titulo: `Proposta de emprego: ${o.clube.nome}`, texto, clubes: [o.clube.id] });
+  }
+  for (const o of cs.ofertas.filter((x) => x.r === 1 || x.r === 4)) {
+    const c = liga.clubes.get(o.clube);
+    if (c) out.push({ id: `assinou:${o.clube}:${o.dia}`, dia: o.clube === cargo.clube ? cargo.inicio : o.dia, tipo: "diretoria", titulo: `Bem-vindo ao ${c.nome}!`, texto: `Contrato assinado: ${sal(o.salario)} até o fim de ${ano + o.anos}. O elenco já é seu.`, clubes: [o.clube] });
+  }
+  if (an.demissao)
+    out.push({ id: `demissao:${an.demissao.dia}`, dia: an.demissao.dia, tipo: "diretoria", titulo: `A diretoria do ${clube.nome} te demitiu`, texto: "A confiança acabou. Três clubes já ligaram: escolha seu próximo emprego na sede.", clubes: [meu] });
+  if (cs.curso && cs.curso.fim <= hoje && cs.curso.fim > paraDia(ano, 1, 1))
+    out.push({ id: `licenca:${cs.curso.nivel}`, dia: cs.curso.fim, tipo: "diretoria", titulo: `${LICENCAS[cs.curso.nivel].nome} concluída`, texto: `${LICENCAS[cs.curso.nivel].texto} Os clubes já enxergam seu novo certificado.` });
 
   // janelas de transferência
   for (const [d, t, x] of [

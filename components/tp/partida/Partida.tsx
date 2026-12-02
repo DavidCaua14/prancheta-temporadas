@@ -15,6 +15,8 @@ import { LINES, MARKINGS, POSTURES, TEMPOS, WIDTHS } from "@/lib/tp/sim/lineup";
 import { TRAINING_SPEEDS } from "@/lib/tp/sim/pace";
 import { FORMACOES, jogar, proximaPartida, type Partida as P } from "@/lib/tp/sim/partida";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
+import { analisar } from "@/lib/tp/emprego";
+import { estados } from "@/lib/tp/temporada/motor";
 import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
 
@@ -76,6 +78,8 @@ export function Partida() {
           l = await montarLiga(r.save);
         }
         if (!vivo) return;
+        // demitido no meio da temporada (sem jogo começado): primeiro escolhe o novo clube na sede
+        if (!r.save.partida && analisar(r.save, l, estados({ ...l.mundo, resultados: r.save.resultados })).demissao) return router.replace("/carreira");
         const prox = proximaPartida(r.save, l);
         // partida que já tinha começado: volta exatamente de onde parou
         const salva = r.save.partida;

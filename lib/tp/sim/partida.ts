@@ -5,6 +5,7 @@
  */
 import type { Clube, Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { hash32 } from "@/lib/tp/rng";
+import { PENALIDADE_CURSO, emCurso } from "@/lib/tp/emprego";
 import { condicao, desfalque, formaDoTime, recuperar } from "@/lib/tp/fisico";
 import { cargoAtual, type Dia, type Save } from "@/lib/tp/save/formato";
 import { FORMACOES, escalacaoValida, melhorFormacao } from "@/lib/tp/tatica";
@@ -43,7 +44,7 @@ function lado(clube: Clube, elenco: Jogador[], temporada: number, meu: boolean, 
     const aptos = elenco.filter((j) => !desfalque(f, j.id, data, comp));
     const squad = aptos.map((j) => ({ ...cartaDe(j, temporada), condicao: condicao(f, j.id) }));
     const e = escalacaoValida(save.escalacao, aptos);
-    return { clube, squad, lineup: lineupDe(squad, e.formacao, e.xi, e.postura, e.marcacao, e.ritmo), ai: false, forma: formaDoTime(f) };
+    return { clube, squad, lineup: lineupDe(squad, e.formacao, e.xi, e.postura, e.marcacao, e.ritmo), ai: false, forma: formaDoTime(f) * (emCurso(save.carreira, data) ? 1 - PENALIDADE_CURSO : 1) };
   }
   const squad = elenco.map((j) => cartaDe(j, temporada));
   const m = melhorFormacao(elenco);

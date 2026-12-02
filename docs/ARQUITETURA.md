@@ -229,6 +229,30 @@ Só o seu clube (os outros jogam inteiros). Fica em `save.fisico` (bloco 12 do a
 - Save formato 11: contratação com `anos`/`promessa`, `renovar` (salário, anos), `observar` (dia); no físico,
   partidas do time, titularidades e promessas.
 
+## Carreira do técnico (Fase 5)
+
+Tudo em `lib/tp/emprego.ts` (puro, derivado do save + semente); telas em `components/tp/Emprego.tsx`.
+
+- **Licenças:** Básica → A (90 dias, reputação 20) → Pro (150 dias, reputação 40). Clube com reputação ≥ 40 exige A;
+  ≥ 60 (Série A), Pro. Durante o curso o time rende 2% menos na partida ao vivo. Aba Carreira → Emprego.
+- **Contrato do técnico:** último ano e salário mensal (pelo tamanho do clube e pela reputação). Primeiro contrato:
+  2 temporadas. Na virada, contrato vencendo: a diretoria que não demitiu oferece renovar; contrato em vigor: segue.
+  Trocar de clube com contrato em vigor custa reputação (multa): 1 na virada, 2 no meio da temporada.
+- **Confiança ao vivo:** pontos por jogo na competição principal desde que chegou × o que o objetivo pede
+  (1,05 / 1,40 / 1,75), somado à confiança do save. Aparece em Carreira e gera aviso na caixa (< 35).
+- **Pontos de controle:** de 1º/mar a 15/nov, a cada 21 dias (45 dias de carência para quem acabou de chegar).
+  Em cada um: confiança < 15 com 8+ jogos = **demissão** (3 propostas de clubes do mesmo porte ou menores; a sede trava
+  até assinar, contrato de 1 temporada, reputação −5). Senão, técnico 0,25 ponto/jogo acima do alvo tem 20% de chance
+  de **sondagem** de um clube maior (licença permitindo; no máximo 2 por temporada). A proposta formal chega 4 dias
+  depois e vale 14 dias: aceitar, recusar ou negociar (teto pela semente + atributo Negociação; prazo diferente pesa;
+  2 contrapropostas e o clube desiste).
+- **Troca no meio da temporada** (`trocarDeClube`): fecha o cargo, guarda uma passagem parcial no histórico
+  (marco 32 = saiu; 16|32 = demitido no meio), zera físico e escalação, confiança 60 (50 se demitido). Contratações
+  feitas no clube antigo ganham `clube` na decisão (ficam lá); a verba do novo clube só conta decisões a partir de
+  `carreira.desde`.
+- Save formato 12: bloco `carreira` (licença, curso, contrato, respostas às propostas, `desde`) e `clube` nas
+  contratações. Save antigo sem o bloco: licença = a exigida pelo clube atual, contrato vence no fim da temporada.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker

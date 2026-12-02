@@ -132,11 +132,13 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
   const meu = cargoAtual(save)?.clube;
   const folha = (lista: Jogador[]) => lista.reduce((t, j) => t + salarioDe(j), 0);
   const folhaAtual = meu ? folha(elencos.get(meu) ?? []) : 0;
-  const doAno = save.decisoes.filter((d) => d.ano === save.temporada);
+  // decisões do emprego atual (se trocou de clube no meio da temporada, as de antes ficaram no outro clube)
+  const desde = save.carreira?.desde ?? 0;
+  const doAno = save.decisoes.filter((d, i) => d.ano === save.temporada && i >= desde);
   // folha do início da temporada: o elenco sem as decisões deste ano
   const folhaInicial =
     meu && doAno.length
-      ? folha(jogadoresNoAno({ ...save, decisoes: save.decisoes.filter((d) => d.ano < save.temporada) }, indice.season, jogadores0, clubes).filter((j) => j.clube === meu && !j.base))
+      ? folha(jogadoresNoAno({ ...save, decisoes: save.decisoes.filter((d, i) => d.ano < save.temporada || i < desde) }, indice.season, jogadores0, clubes).filter((j) => j.clube === meu && !j.base))
       : folhaAtual;
   // gasto líquido: contratações menos vendas (venda devolve dinheiro à verba)
   const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar ? (d.valor ?? 0) : d.acao === ACAO.vender ? -(d.valor ?? 0) : 0), 0);

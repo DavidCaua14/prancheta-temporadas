@@ -7,6 +7,7 @@ import type { EstadoCompeticao } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo, type Balanco } from "@/lib/tp/temporada/virada";
 import { seloReputacao } from "@/lib/tp/tecnico";
+import { reais } from "@/lib/tp/mercado";
 import { EscudoClube } from "./EscudoClube";
 import { PromoSlot } from "./promo/PromoSlot";
 
@@ -30,6 +31,8 @@ export function Virada({
 }) {
   const [escolha, setEscolha] = useState<number | null>(b.demitido ? (b.propostas[0] ?? null) : null);
   const delta = b.repDepois - b.repAntes;
+  const termo = (x: { salario: number; anos: number }) => `${reais(x.salario)}/mês · ${x.anos} temporada${x.anos > 1 ? "s" : ""}`;
+  const comContrato = b.contratoAte > ano;
   const nome = (id?: number) => (id ? (liga.clubes.get(id)?.nome ?? "?") : "—");
 
   const diretoria = b.demitido
@@ -107,7 +110,13 @@ export function Virada({
         <p className="t-heading text-lg">{b.propostas.length ? "Propostas para " + (ano + 1) : "Nenhuma proposta desta vez"}</p>
         <ul className="mt-2 grid grid-cols-1 gap-2 [&>*]:min-w-0">
           {!b.demitido && (
-            <Opcao marcado={escolha === null} onClick={() => setEscolha(null)} clube={clube} titulo={`Ficar no ${clube.nome}`} detalhe="Renovar por mais uma temporada" />
+            <Opcao
+              marcado={escolha === null}
+              onClick={() => setEscolha(null)}
+              clube={clube}
+              titulo={`Ficar no ${clube.nome}`}
+              detalhe={b.renovacao ? `A diretoria oferece renovar: ${termo(b.renovacao)}` : `Seu contrato vai até ${b.contratoAte}`}
+            />
           )}
           {b.propostas.map((id) => {
             const c = liga.clubes.get(id)!;
@@ -120,10 +129,13 @@ export function Virada({
                 clube={c}
                 titulo={c.nome}
                 detalhe={`${serie} · ${c.cidade}-${c.uf} · Objetivo: ${objetivo(c, liga.divisaoDe.get(id) ?? "", liga).texto}`}
+                extra={b.termos[id] ? termo(b.termos[id]) : undefined}
               />
             );
           })}
         </ul>
+        {comContrato && !b.demitido && escolha !== null && <p className="mt-2 text-xs font-bold opacity-70">Você ainda tem contrato até {b.contratoAte}: sair agora custa 1 ponto de reputação (multa rescisória).</p>}
+        <p className="mt-2 text-xs font-bold opacity-60">Clubes maiores só chamam técnico com a licença certa (A para o porte da Série B, Pro para a Série A). Veja em Carreira.</p>
       </div>
 
       <button type="button" disabled={ocupado || (b.demitido && escolha === null)} onClick={() => onComecar(escolha)} className="btn btn-green btn-lg w-full disabled:opacity-70">
@@ -136,7 +148,7 @@ export function Virada({
   );
 }
 
-function Opcao({ clube, titulo, detalhe, marcado, onClick }: { clube: Clube; titulo: string; detalhe: string; marcado: boolean; onClick: () => void }) {
+function Opcao({ clube, titulo, detalhe, extra, marcado, onClick }: { clube: Clube; titulo: string; detalhe: string; extra?: string; marcado: boolean; onClick: () => void }) {
   return (
     <li className="min-w-0">
       <button
@@ -151,6 +163,7 @@ function Opcao({ clube, titulo, detalhe, marcado, onClick }: { clube: Clube; tit
         <span className="min-w-0 flex-1">
           <span className="t-heading block truncate text-base">{titulo}</span>
           <span className="block truncate text-xs font-bold opacity-70">{detalhe}</span>
+          {extra && <span className="block truncate text-xs font-extrabold">{extra}</span>}
         </span>
         {marcado && <Icon name="check" className="h-5 w-5 shrink-0" />}
       </button>

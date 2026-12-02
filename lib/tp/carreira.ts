@@ -10,6 +10,7 @@ import { estados, proximoJogo, simularAte } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { aplicarVirada, balanco } from "@/lib/tp/temporada/virada";
 
+import { LICENCAS, analisar, carreiraDe, negociar, proximoCurso, salarioTecnico, trocarDeClube, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
 
 /** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
@@ -41,6 +42,8 @@ export function novaCarreira(t: NovoTecnico, clube: Clube, temporada: number): S
     historico: [],
     confianca: CONFIANCA_INICIAL,
     decisoes: [],
+    // primeiro contrato: duas temporadas, licença básica
+    carreira: { licenca: 0, ate: temporada + 1, salario: salarioTecnico(clube, REPUTACAO_INICIAL), ofertas: [], desde: 0 },
   };
 }
 
@@ -322,4 +325,65 @@ export async function observar(uid: string, save: Save, liga: Liga, id: number):
   const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 8, dia: save.dia }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
+}
+
+type Salvo = { save: Save; local: SaveLocal; nuvem: EstadoNuvem };
+
+async function gravar(uid: string, novo: Save, liga: Liga, agora = false): Promise<Salvo> {
+  const divisaoDe = liga.divisaoDe;
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, divisaoDe), agora);
+  return { save: novo, ...r };
+}
+
+/**
+ * Resposta a uma proposta de emprego aberta: aceitar (troca de clube na hora), recusar, ou pedir outros termos.
+ * Negociando, o clube pode aceitar (troca na hora), fazer contraproposta ou desistir.
+ */
+export async function responderOferta(
+  uid: string,
+  save: Save,
+  liga: Liga,
+  o: Oferta,
+  acao: "aceitar" | "recusar" | "negociar",
+  pedido?: Pedido,
+): Promise<Salvo & { negociacao?: "aceito" | "contra" | "retirada" }> {
+  exigirSemPartida(save);
+  const es = estados({ ...liga.mundo, resultados: save.resultados });
+  const atual = analisar(save, liga, es).ofertas.find((x) => x.clube.id === o.clube.id && x.dia === o.dia);
+  if (!atual || atual.estado !== "aberta") throw new Error("proposta não está mais aberta");
+  const cs = carreiraDe(save, liga.clubes);
+  const base = { clube: o.clube.id, dia: o.dia, tent: atual.tent, salario: atual.salario, anos: atual.anos };
+  const semEsta = cs.ofertas.filter((x) => !(x.clube === o.clube.id && x.dia === o.dia));
+  if (acao === "recusar") return gravar(uid, { ...save, carreira: { ...cs, ofertas: [...semEsta, { ...base, r: 2 }] } }, liga);
+  if (acao === "aceitar") {
+    const novo = trocarDeClube(save, liga, es, o.clube.id, { salario: atual.salario, anos: atual.anos }, "proposta", { ...base, r: 1 });
+    return gravar(uid, novo, liga, true);
+  }
+  const n = negociar(save, atual, pedido ?? { salario: atual.salario, anos: atual.anos });
+  if (n.r === "aceito") {
+    const novo = trocarDeClube(save, liga, es, o.clube.id, { salario: n.salario, anos: n.anos }, "proposta", { ...base, r: 1, tent: atual.tent + 1, salario: n.salario, anos: n.anos });
+    return { ...(await gravar(uid, novo, liga, true)), negociacao: "aceito" };
+  }
+  const resp = { ...base, r: n.r === "retirada" ? 3 : 0, tent: atual.tent + 1, salario: n.salario, anos: n.anos };
+  return { ...(await gravar(uid, { ...save, carreira: { ...cs, ofertas: [...semEsta, resp] } }, liga)), negociacao: n.r };
+}
+
+/** Demitido no meio da temporada: assina com um dos clubes que fizeram proposta. */
+export async function assinarDepoisDaDemissao(uid: string, save: Save, liga: Liga, clube: number): Promise<Salvo> {
+  const es = estados({ ...liga.mundo, resultados: save.resultados });
+  const d = analisar(save, liga, es).demissao;
+  if (!d || !d.propostas.includes(clube)) throw new Error("sem demissão");
+  const c = liga.clubes.get(clube)!;
+  const termos = { salario: salarioTecnico(c, Math.max(0, save.tecnico.reputacao - 5)), anos: 1 };
+  const novo = trocarDeClube(save, liga, es, clube, termos, "demissao", { clube, dia: d.dia, r: 4, tent: 0, ...termos });
+  return gravar(uid, novo, liga, true);
+}
+
+/** Começa o curso da próxima licença (leva semanas; enquanto isso o time rende um pouco menos). */
+export async function fazerCurso(uid: string, save: Save, liga: Liga): Promise<Salvo> {
+  const cs = carreiraDe(save, liga.clubes);
+  const p = proximoCurso(cs, save.tecnico.reputacao, save.dia);
+  if (!p?.ok) throw new Error("curso indisponível");
+  const licenca = Math.max(cs.licenca, cs.curso && cs.curso.fim <= save.dia ? cs.curso.nivel : 0);
+  return gravar(uid, { ...save, carreira: { ...cs, licenca, curso: { nivel: p.nivel, fim: save.dia + LICENCAS[p.nivel].dias } } }, liga);
 }

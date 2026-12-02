@@ -5,6 +5,7 @@
  */
 import { ehBrasileiro, ehNacional, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
+import { carreiraDe, licencaEm, licencaExigida, salarioTecnico } from "@/lib/tp/emprego";
 import { MARCO, cargoAtual, paraDia, type Passagem, type Save } from "@/lib/tp/save/formato";
 import type { EstadoCompeticao } from "./motor";
 import type { Liga } from "./mundo";
@@ -60,7 +61,15 @@ export type Balanco = {
   propostas: number[]; // ids de clubes interessados
   /** Outros títulos da temporada (estadual, Copa do Brasil, continentais). */
   conquistas: string[];
+  /** Último ano do contrato atual do técnico. */
+  contratoAte: number;
+  /** Renovação oferecida pela diretoria (null: o contrato continua, ou foi demitido). */
+  renovacao: Termos | null;
+  /** Salário e duração de cada proposta. */
+  termos: Record<number, Termos>;
 };
+
+export type Termos = { salario: number; anos: number };
 
 const lim = (v: number, a: number, b: number) => Math.max(a, Math.min(b, Math.round(v)));
 const PESO_SERIE: Record<number, number> = { 1: 4, 2: 3, 3: 2, 4: 1 };
@@ -117,6 +126,13 @@ export function balanco(save: Save, liga: Liga, es: EstadoCompeticao[]): Balanco
   const demitido = !cumpriu && confiancaDepois < 30;
   if (demitido) delta -= 4;
   const repDepois = lim(repAntes + delta, 0, 100);
+  const cs = carreiraDe(save, liga.clubes);
+  const lic = licencaEm(cs, paraDia(save.temporada, 12, 31));
+  const ofertas = propostas(save, liga, clube, repDepois, cumpriu, demitido, lic);
+  const rt = rng(hash32(`${save.semente}:termos:${save.temporada}`));
+  const termos = Object.fromEntries(ofertas.map((id) => [id, { salario: salarioTecnico(liga.clubes.get(id)!, repDepois), anos: 1 + Math.floor(rt() * 3) }]));
+  // contrato vencendo: a diretoria que gostou oferece renovar (com aumento se cumpriu); senão, ele segue até o fim
+  const renovacao = demitido || cs.ate > save.temporada ? null : { salario: Math.max(cs.salario, salarioTecnico(clube, repDepois)), anos: cumpriu ? 2 : 1 };
 
   return {
     comp,
@@ -134,15 +150,19 @@ export function balanco(save: Save, liga: Liga, es: EstadoCompeticao[]): Balanco
     confiancaDepois,
     demitido,
     aviso: !cumpriu && !demitido,
-    propostas: propostas(save, liga, clube, repDepois, cumpriu, demitido),
+    propostas: ofertas,
     conquistas: outras.map((c) => c.nomeCompleto?.replace(/ \d{4}$/, "") ?? c.name),
+    contratoAte: cs.ate,
+    renovacao,
+    termos,
   };
 }
 
-/** Clubes interessados: quem vai bem recebe propostas de clubes maiores; demitido, de clubes do tamanho da reputação. */
-function propostas(save: Save, liga: Liga, atual: Clube, rep: number, cumpriu: boolean, demitido: boolean): number[] {
+/** Clubes interessados (só os que a licença do técnico permite): quem vai bem recebe propostas de clubes maiores; demitido, de clubes do tamanho da reputação. */
+function propostas(save: Save, liga: Liga, atual: Clube, rep: number, cumpriu: boolean, demitido: boolean, lic: number): number[] {
   const r = rng(hash32(`${save.semente}:propostas:${save.temporada}`));
-  const todos = [...liga.clubes.values()].filter((c) => c.id !== atual.id && liga.divisaoDe.has(c.id));
+  // clubes grandes exigem licença (Pro para a Série A, A para o porte da Série B)
+  const todos = [...liga.clubes.values()].filter((c) => c.id !== atual.id && liga.divisaoDe.has(c.id) && licencaExigida(c) <= lic);
   let candidatos: Clube[];
   if (demitido) {
     candidatos = todos.filter((c) => c.reputacao <= rep + 12).sort((a, b) => b.reputacao - a.reputacao || a.id - b.id);
@@ -188,6 +208,10 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
   const muda = escolha !== null && escolha !== cargoAntigo?.clube;
   if (b.demitido && !muda) throw new Error("demitido precisa aceitar uma proposta");
 
+  const cs = carreiraDe(save, liga.clubes);
+  const termos = muda ? b.termos[escolha!] : (b.renovacao ?? { salario: cs.salario, anos: cs.ate - save.temporada });
+  // sair com contrato em vigor custa um pouco de reputação (multa rescisória)
+  const multa = muda && !b.demitido && cs.ate > save.temporada ? 1 : 0;
   const cargos = save.cargos.map((c) => (c === cargoAntigo ? { ...c, titulos: c.titulos + (b.titulo ? 1 : 0) + (b.conquistas?.length ?? 0), fim: muda ? save.dia : 0 } : c));
   if (muda) cargos.push({ clube: escolha!, inicio, fim: 0, titulos: 0 });
 
@@ -221,7 +245,15 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
     cargos,
     historico: [...save.historico, passagem],
     confianca: muda ? 60 : b.confiancaDepois,
-    tecnico: { ...save.tecnico, idade: save.tecnico.idade + 1, reputacao: b.repDepois, atributos },
+    tecnico: { ...save.tecnico, idade: save.tecnico.idade + 1, reputacao: Math.max(0, b.repDepois - multa), atributos },
+    carreira: {
+      licenca: licencaEm(cs, inicio),
+      ...(cs.curso && cs.curso.fim > inicio ? { curso: cs.curso } : {}),
+      ate: muda || b.renovacao ? save.temporada + Math.max(1, termos?.anos ?? 1) : cs.ate,
+      salario: termos?.salario ?? cs.salario,
+      ofertas: [],
+      desde: 0,
+    },
   };
 }
 

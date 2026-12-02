@@ -132,8 +132,8 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
       else if (d.acao === ACAO.dispensar) {
         e.clube = LIVRE;
         e.base = false;
-      } else if (d.acao === ACAO.contratar && meu !== undefined) {
-        e.clube = meu;
+      } else if (d.acao === ACAO.contratar && (d.clube ?? meu) !== undefined) {
+        e.clube = d.clube ?? meu!; // d.clube: contratado num clube que o técnico deixou no meio da temporada
         e.base = false;
         e.contrato = ano + (d.anos ?? 3) - 1;
       } else if (d.acao === ACAO.vender && d.clube) {

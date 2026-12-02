@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -184,6 +184,19 @@ export function codificar(s: Save): Uint8Array {
       }
     });
   }
+  if (s.carreira) {
+    const k = s.carreira;
+    e.bloco(ETQ.carreira, (b) => {
+      b.uv(k.licenca);
+      b.uv(k.curso ? k.curso.nivel : 0);
+      if (k.curso) b.uv(k.curso.fim);
+      b.uv(k.ate);
+      b.uv(k.salario);
+      b.uv(k.desde);
+      b.uv(k.ofertas.length);
+      for (const o of k.ofertas) for (const v of [o.clube, o.dia, o.r, o.tent, o.salario, o.anos]) b.uv(v);
+    });
+  }
   if (s.divisoes) {
     const divs = s.divisoes;
     e.bloco(ETQ.divisoes, (b) => {
@@ -226,6 +239,7 @@ export function codificar(s: Save): Uint8Array {
         b.uv(d.salario ?? 0);
         b.uv(d.anos ?? 0);
         b.uv(d.promessa ?? 0);
+        b.uv(d.clube ?? 0); // clube onde foi contratado (só quando o técnico trocou de clube no meio da temporada)
       } else if (d.acao === 7) {
         // renovação: novo salário e anos a mais
         b.uv(d.salario ?? 0);
@@ -358,6 +372,15 @@ export function decodificar(bin: Uint8Array): Save {
         jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(prom ? { prom } : {}) };
       }
       s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}) };
+    } else if (etq === ETQ.carreira) {
+      const licenca = b.uv();
+      const nivel = b.uv();
+      const curso = nivel ? { nivel, fim: b.uv() } : undefined;
+      const ate = b.uv();
+      const salario = b.uv();
+      const desde = b.uv();
+      const ofertas = Array.from({ length: b.uv() }, () => ({ clube: b.uv(), dia: b.uv(), r: b.uv(), tent: b.uv(), salario: b.uv(), anos: b.uv() }));
+      s.carreira = { licenca, ...(curso ? { curso } : {}), ate, salario, desde, ofertas };
     } else if (etq === ETQ.historico) {
       s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));
     } else if (etq === ETQ.diretoria) {
@@ -373,6 +396,10 @@ export function decodificar(bin: Uint8Array): Save {
             const promessa = b.uv();
             if (anos) d.anos = anos;
             if (promessa) d.promessa = promessa;
+          }
+          if (formato >= 12) {
+            const clube = b.uv();
+            if (clube) d.clube = clube;
           }
         } else if (d.acao === 7) {
           d.salario = b.uv();

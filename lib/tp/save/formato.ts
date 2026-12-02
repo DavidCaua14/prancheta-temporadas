@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 11; // 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
+export const FORMATO = 12; // 12: licenças, contrato do técnico, propostas de emprego · 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -37,11 +37,11 @@ export type Passagem = {
   comp: string; // competição principal em que o clube jogou
   pos: number; // colocação na fase de pontos (ou no grupo, na Série D)
   fase: number; // até onde chegou no mata-mata: 0 = não jogou mata-mata, 1 = 2ª fase... (ver virada.ts)
-  marcos: number; // bits: 1 título, 2 acesso, 4 queda, 8 objetivo cumprido, 16 demitido
+  marcos: number; // bits: 1 título, 2 acesso, 4 queda, 8 objetivo cumprido, 16 demitido, 32 saiu no meio da temporada
   rep: number; // reputação do técnico no fim da temporada
 };
 
-export const MARCO = { titulo: 1, acesso: 2, queda: 4, cumpriu: 8, demitido: 16 } as const;
+export const MARCO = { titulo: 1, acesso: 2, queda: 4, cumpriu: 8, demitido: 16, saiu: 32 } as const;
 
 export type Save = {
   formato: number;
@@ -66,6 +66,8 @@ export type Save = {
   escalacao?: { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
   /** Condição, lesões, suspensões, moral e treino do seu clube (ausente = todos inteiros, treino normal). */
   fisico?: import("@/lib/tp/fisico").Fisico;
+  /** Licença, contrato do técnico e respostas a propostas de emprego (ausente = save antigo: ver emprego.ts). */
+  carreira?: import("@/lib/tp/emprego").CarreiraSave;
   /** Partida ao vivo em andamento: com o motor determinístico, isto basta para voltar ao mesmo lance. */
   partida?: PartidaSalva;
 };
