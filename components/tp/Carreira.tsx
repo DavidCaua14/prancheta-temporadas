@@ -14,6 +14,7 @@ import { sair } from "@/lib/supabase/conta";
 import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
 import { StatusJogador } from "./StatusJogador";
+import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { janelaAberta, reais } from "@/lib/tp/mercado";
@@ -31,7 +32,7 @@ import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { Virada } from "./Virada";
 
-type Aba = "inicio" | "elenco" | "campeonatos" | "carreira";
+type Aba = "inicio" | "elenco" | "campeonatos" | "carreira" | "caixa";
 
 const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
   { id: "inicio", label: "Início", icon: "icon-inicio", fallback: "home" },
@@ -43,7 +44,7 @@ const NAV: { id: Aba; label: string; icon: string; fallback: IconName }[] = [
 /** Como no online: ilustração com o ícone de reserva por baixo, caso a imagem não carregue. */
 function NavIcon({ icon, fallback, className }: { icon: string; fallback: IconName; className: string }) {
   const [falhou, setFalhou] = useState(false);
-  if (falhou)
+  if (falhou || !icon)
     return (
       <span className={`${className} flex items-center justify-center`}>
         <Icon name={fallback} className="h-[70%] w-[70%]" />
@@ -92,6 +93,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [avancando, setAvancando] = useState(false);
   const [gerenciar, setGerenciar] = useState(false);
   const [confirmar, setConfirmar] = useState<number | null>(null);
+  const [lidaAte, setLidaAte] = useState(-1);
+  const [destaqueAte, setDestaqueAte] = useState(-1);
 
   useEffect(() => {
     let vivo = true;
@@ -105,6 +108,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         if (!vivo) return;
         if (!r) return router.replace("/tecnico/novo");
         setUid(s.user.id);
+        try {
+          setLidaAte(Number(localStorage.getItem(`tp:caixa-lida:${s.user.id}`) ?? -1));
+        } catch {
+          /* sem armazenamento no aparelho */
+        }
         setC(r);
       } catch {
         if (vivo) setErro("Não deu para abrir a carreira. Confira a internet e recarregue a página.");
@@ -159,6 +167,25 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const minhaComp = es.find((e) => e.comp.id === compAtual);
   const minhaTabela = minhaComp?.tabelas.find((t) => t.linhas.some((l) => l.clube === clube?.id));
   const posicao = minhaTabela ? minhaTabela.linhas.findIndex((l) => l.clube === clube?.id) + 1 : 0;
+
+  // caixa de entrada e notícias (derivadas do jogo); "lidas até" fica só neste aparelho
+  const caixa = useMemo(() => (liga && c && clube ? { m: mensagens(c.save, liga, es, ONLINE_URL), n: noticias(c.save, liga, es, ONLINE_URL) } : null), [liga, c, es, clube]);
+  const [abaCaixa, setAbaCaixa] = useState<"mensagens" | "noticias">("mensagens");
+  const novas = caixa ? caixa.m.filter((m) => m.dia > lidaAte).length : 0;
+  const abrirCaixa = () => {
+    // marca tudo como lido; a lista ainda destaca o que era novo ao abrir
+    setDestaqueAte(lidaAte);
+    if (c) {
+      setLidaAte(c.save.dia);
+      try {
+        localStorage.setItem(`tp:caixa-lida:${uid}`, String(c.save.dia));
+      } catch {
+        /* sem armazenamento no aparelho: tudo volta a aparecer como novo */
+      }
+    }
+    setAba("caixa");
+    window.scrollTo({ top: 0 });
+  };
 
   async function decisao(id: number, acao: number) {
     if (!uid || !c || !liga) return;
@@ -281,7 +308,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     { label: "Escalação", icon: "icon-tatica", fallback: "clipboard", acao: () => router.push("/escalacao") },
     { label: "Campeonatos", icon: "icon-liga", fallback: "trophy", acao: () => setAba("campeonatos") },
     { label: "Mercado", icon: "icon-leilao", fallback: "gavel", badge: propostasVenda.length, acao: () => router.push(propostasVenda.length ? "/mercado#propostas" : "/mercado") },
-    { label: "Base", icon: "icon-treino", fallback: "whistle", badge: base.length, acao: () => setAba("elenco") },
+    { label: "Caixa de entrada", icon: "", fallback: "mail", badge: novas, acao: abrirCaixa },
     { label: "Carreira", icon: "icon-ranking", fallback: "star", acao: () => setAba("carreira") },
   ];
 
@@ -387,6 +414,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <span className="t-num text-sm leading-none text-[var(--sun)]">{reais(verbaLivre).replace("R$ ", "")}</span>
             </Link>
           )}
+          <button type="button" onClick={abrirCaixa} aria-label={`Caixa de entrada${novas ? `: ${novas} nova${novas > 1 ? "s" : ""}` : ""}`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-white/10 text-white hover:bg-white/20">
+            <Icon name="mail" className="h-5 w-5" />
+            {novas > 0 && <span className="t-num absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--red)] px-1 text-[0.6rem] text-white">{novas > 9 ? "9+" : novas}</span>}
+          </button>
           <span className="flex shrink-0 flex-col items-center rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-2.5 py-0.5 text-[var(--ink)]" title={`Reputação: ${seloReputacao(t.reputacao)}`}>
             <span className="text-[0.55rem] font-extrabold uppercase leading-none tracking-wider">Rep</span>
             <span className="t-num text-lg leading-none">{t.reputacao}</span>
@@ -531,6 +562,41 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </div>
                 </Panel>
 
+                {caixa && caixa.n.filter((n) => !n.online).length > 0 && (
+                  <Panel>
+                    <div className="mb-2 flex items-center justify-between">
+                      <p className="t-heading">Notícias</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAbaCaixa("noticias");
+                          abrirCaixa();
+                        }}
+                        className="text-xs font-extrabold text-[var(--sun)]"
+                      >
+                        Ver todas <Icon name="arrow-right" className="inline h-3.5 w-3.5 align-[-2px]" />
+                      </button>
+                    </div>
+                    <ul className="grid gap-2">
+                      {caixa.n
+                        .filter((n) => !n.online)
+                        .slice(0, 4)
+                        .map((n) => (
+                          <li key={n.id} className="flex items-start gap-2">
+                            {n.clubes?.[0] && liga?.clubes.get(n.clubes[0]) && <EscudoClube clube={liga.clubes.get(n.clubes[0])!} className="mt-0.5 h-6 w-6 shrink-0" />}
+                            <span className="min-w-0">
+                              <span className="block text-sm font-bold leading-snug">{n.titulo}</span>
+                              <span className="block text-[0.7rem] font-bold text-white/55">
+                                {diaCurto(n.dia)}
+                                {n.texto ? ` · ${n.texto}` : ""}
+                              </span>
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                  </Panel>
+                )}
+
                 {/* save: discreto; só pede ação em caso de conflito (que aparece lá em cima) */}
                 {c.nuvem !== "conflito" && (
                   <div className="rounded-2xl border-[3px] border-white/10 bg-black/20 px-4 py-3 text-white">
@@ -674,6 +740,66 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
         {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
 
+        {aba === "caixa" && caixa && (
+          <Papel>
+            <div className="flex items-center gap-2 border-b-[3px] border-[var(--ink)] p-2.5 sm:px-4" role="tablist">
+              {(
+                [
+                  ["mensagens", `Mensagens${novas ? ` (${novas})` : ""}`],
+                  ["noticias", "Notícias"],
+                ] as const
+              ).map(([id, nome]) => (
+                <button key={id} type="button" role="tab" aria-selected={abaCaixa === id} onClick={() => setAbaCaixa(id)} className={`flex-1 rounded-xl border-[3px] border-[var(--ink)] px-3 py-1.5 text-sm font-extrabold sm:flex-none ${abaCaixa === id ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}>
+                  {nome}
+                </button>
+              ))}
+            </div>
+            {abaCaixa === "mensagens" ? (
+              caixa.m.length ? (
+                <ul className="divide-y-2 divide-[var(--cream)]">
+                  {caixa.m.map((m) => (
+                    <ItemMensagem key={m.id} m={m} nova={m.dia > destaqueAte} clubes={liga?.clubes} />
+                  ))}
+                </ul>
+              ) : (
+                <p className="p-6 text-center text-sm font-bold opacity-70">Nenhuma mensagem ainda.</p>
+              )
+            ) : caixa.n.length ? (
+              <ul className="divide-y-2 divide-[var(--cream)]">
+                {caixa.n.map((n) =>
+                  n.online ? (
+                    <li key={n.id}>
+                      <a href={n.link} className="flex items-center gap-3 bg-[var(--hot)]/10 px-4 py-3 sm:px-5">
+                        <img src="/art/icon-pvp.webp" alt="" className="h-8 w-8 shrink-0 object-contain" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[var(--hot)]">Prancheta Online</span>
+                          <span className="block font-bold">{n.titulo}</span>
+                        </span>
+                        <Icon name="chevron-right" className="h-5 w-5 shrink-0 opacity-60" />
+                      </a>
+                    </li>
+                  ) : (
+                    <li key={n.id} className="flex items-start gap-3 px-4 py-3 sm:px-5">
+                      <span className="flex shrink-0 -space-x-2">
+                        {(n.clubes ?? []).slice(0, 2).map((id) => liga?.clubes.get(id) && <EscudoClube key={id} clube={liga.clubes.get(id)!} className="h-8 w-8" />)}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-extrabold leading-snug">{n.titulo}</span>
+                        <span className="block text-xs font-bold opacity-60">
+                          {diaCurto(n.dia)}
+                          {n.texto ? ` · ${n.texto}` : ""}
+                        </span>
+                      </span>
+                    </li>
+                  ),
+                )}
+              </ul>
+            ) : (
+              <p className="p-6 text-center text-sm font-bold opacity-70">As notícias aparecem conforme a temporada anda.</p>
+            )}
+          </Papel>
+        )}
+
         {aba === "carreira" && (
           <div className="flex flex-col gap-4">
             <Papel className="p-4 sm:p-6">
@@ -777,4 +903,28 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       </nav>
     </div>
   );
+}
+
+const COR_MSG: Record<Mensagem["tipo"], string> = { diretoria: "bg-[var(--night-2)] text-[var(--sun)]", proposta: "bg-[var(--sun)]", medico: "bg-[var(--red)] text-white", competicao: "bg-[var(--grass)]", mercado: "bg-[var(--sky)]", online: "bg-[var(--hot)] text-white" };
+const ROTULO_MSG: Record<Mensagem["tipo"], string> = { diretoria: "Diretoria", proposta: "Proposta", medico: "Depto. médico", competicao: "Competição", mercado: "Mercado", online: "Prancheta Online" };
+
+function ItemMensagem({ m, nova, clubes }: { m: Mensagem; nova: boolean; clubes?: Map<number, Clube> }) {
+  const escudo = m.clubes?.map((id) => clubes?.get(id)).find(Boolean);
+  const corpo = (
+    <span className="flex items-start gap-3 px-4 py-3 sm:px-5">
+      {escudo ? <EscudoClube clube={escudo} className="mt-0.5 h-9 w-9 shrink-0" /> : <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-[var(--ink)] ${COR_MSG[m.tipo]}`}><Icon name="mail" className="h-5 w-5" /></span>}
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2">
+          <span className={`rounded-md border-2 border-[var(--ink)] px-1.5 text-[0.6rem] font-extrabold uppercase ${COR_MSG[m.tipo]}`}>{ROTULO_MSG[m.tipo]}</span>
+          <span className="text-xs font-bold opacity-60">{diaCurto(m.dia)}</span>
+          {nova && <span className="h-2.5 w-2.5 rounded-full bg-[var(--red)]" title="Nova" />}
+        </span>
+        <span className={`mt-0.5 block leading-snug ${nova ? "font-extrabold" : "font-bold"}`}>{m.titulo}</span>
+        <span className="block text-sm opacity-75">{m.texto}</span>
+      </span>
+      {m.link && <Icon name="chevron-right" className="mt-2 h-5 w-5 shrink-0 opacity-50" />}
+    </span>
+  );
+  if (!m.link) return <li>{corpo}</li>;
+  return <li>{m.link.startsWith("http") ? <a href={m.link} className="block hover:bg-[var(--cream)]">{corpo}</a> : <Link href={m.link} className="block hover:bg-[var(--cream)]">{corpo}</Link>}</li>;
 }

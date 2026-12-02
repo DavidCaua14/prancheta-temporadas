@@ -199,3 +199,15 @@ Só o seu clube (os outros jogam inteiros). Fica em `save.fisico` (bloco 12 do a
 - **Moral do time:** vitória +8, empate +1, derrota −8 (20–100). Moral e treino mudam a força do time (`forma`, ±4%).
 - Lesionado/suspenso fica fora do elenco da partida; a escalação salva é completada automaticamente.
 - Virada de temporada: todos inteiros, cartões zerados, moral 60 (o treino escolhido continua).
+
+## Caixa de entrada e notícias (Fase 6)
+
+`lib/tp/caixa.ts`, tudo derivado do save e da temporada montada (nada novo no save). "Lida até" fica no aparelho
+(`localStorage`, `tp:caixa-lida:<uid>`).
+
+- **Mensagens:** objetivo da diretoria, aviso de confiança baixa, janelas abrindo/fechando, propostas pelos seus
+  jogadores, departamento médico e suspensos, classificação/eliminação/título nas competições e a mensagem semanal
+  do Prancheta Online (espaço `inbox`, uma por semana, a partir da 2ª).
+- **Notícias:** goleadas (6+ gols, ou 5 em cima de clube médio/grande), zebras no mata-mata (25+ de reputação de
+  diferença), líder das séries a cada 5 rodadas e campeões; nota do online a cada 10 notícias (espaço `news`).
+- Telas: envelope com contador no topo, atalho na sede, painel "Notícias" e aba Caixa (Mensagens | Notícias).
