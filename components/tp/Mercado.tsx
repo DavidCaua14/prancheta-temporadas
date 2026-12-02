@@ -7,9 +7,10 @@ import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
-import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, type Carregada } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, observar, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm, type Posicao } from "@/lib/tp/data/rate";
+import { DESCONTO_PROMESSA, estrelas, olheiroDe } from "@/lib/tp/contratos";
 import { janelaAberta, pedidoDoClube, proximaJanela, reais, responderOferta, respostaDoJogador, valorDeMercado, type Resposta, type RespostaJogador } from "@/lib/tp/mercado";
 import { cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
@@ -302,8 +303,13 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
           elencoCheio={elencoTam >= LIMITE_ELENCO}
           aberta={aberta}
           onFechar={() => setAlvo(null)}
-          onContratar={async (valor, sal) => {
-            const r = await contratar(uid, c.save, liga, alvo.id, valor, sal);
+          onObservar={async () => {
+            const r = await observar(uid, c.save, liga, alvo.id);
+            setC(r);
+            setAviso(`O olheiro vai observar ${alvo.nome}. O relatório chega na caixa de entrada em 7 dias.`);
+          }}
+          onContratar={async (valor, sal, anos, promessa) => {
+            const r = await contratar(uid, c.save, liga, alvo.id, valor, sal, anos, promessa);
             setC(r);
             setLiga(await montarLiga(r.save));
             setAviso(`${alvo.nome} é o novo reforço do ${meuClube.nome}!`);
@@ -338,6 +344,7 @@ function Negociacao({
   elencoCheio,
   aberta,
   onFechar,
+  onObservar,
   onContratar,
 }: {
   j: JogadorNoAno;
@@ -349,7 +356,8 @@ function Negociacao({
   elencoCheio: boolean;
   aberta: boolean;
   onFechar: () => void;
-  onContratar: (valor: number, salario: number) => Promise<void>;
+  onContratar: (valor: number, salario: number, anos: number, promessa: boolean) => Promise<void>;
+  onObservar: () => Promise<void>;
 }) {
   const ano = c.save.temporada;
   const clube = liga.clubes.get(j.clube);
@@ -362,6 +370,9 @@ function Negociacao({
   const [fechadoValor, setFechadoValor] = useState<number | null>(livre ? 0 : null);
   const [ocupado, setOcupado] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
+  const [anos, setAnos] = useState(3);
+  const [promessa, setPromessa] = useState(false);
+  const olheiro = olheiroDe(c.save, j, meuClube.id);
   // o empresário avisa logo se o jogador não quer vir (antes de negociar com o clube)
   const interesse = respostaDoJogador(j, clube, meuClube);
   const jogador: RespostaJogador | null = fechadoValor !== null ? interesse : null;
@@ -387,6 +398,7 @@ function Negociacao({
   const passo = (v: number) => setOferta((o) => Math.max(10_000, Math.round((o + v) / 10_000) * 10_000));
   const encerrada = resposta?.tipo === "recusa";
   const idade = idadeEm(j.nascimento, ano) || "—";
+  const salarioFinal = jogador?.aceita ? (promessa ? Math.round((jogador.salario * DESCONTO_PROMESSA) / 1000) * 1000 : jogador.salario) : 0;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(27,16,56,0.6)] p-3 sm:items-center" onClick={onFechar}>
@@ -419,6 +431,8 @@ function Negociacao({
           {[
             ["Clube", clube?.nome ?? "Sem clube"],
             ["Valor de mercado", livre ? "Sem custo" : reais(valor)],
+            ["Contrato até", j.contratoAte && !livre ? String(j.contratoAte) : "—"],
+            ["Potencial", olheiro.tipo === "conhecido" ? "★".repeat(estrelas(j.potencial)) + "☆".repeat(5 - estrelas(j.potencial)) : olheiro.tipo === "observando" ? `Relatório em ${olheiro.dias} dia(s)` : "?"],
           ].map(([k, v]) => (
             <div key={k} className="min-w-0 rounded-xl bg-[var(--cream)] px-3 py-2">
               <dt className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-55">{k}</dt>
@@ -426,6 +440,13 @@ function Negociacao({
             </div>
           ))}
         </dl>
+
+        {olheiro.tipo === "livre" && (
+          <button type="button" disabled={!olheiro.pode || ocupado} onClick={() => onObservar()} className="btn btn-paper btn-sm mt-3 w-full disabled:opacity-60">
+            <Icon name="star" className="h-4 w-4" />
+            {olheiro.pode ? "Mandar o olheiro (relatório do potencial em 7 dias)" : "O olheiro já está com 3 jogadores"}
+          </button>
+        )}
 
         {c.save.partida ? (
           <p className="mt-4 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--cream)] px-4 py-3 text-sm font-bold">Termine a partida em andamento antes de negociar.</p>
@@ -480,18 +501,32 @@ function Negociacao({
               <p className="mt-3 text-sm font-bold">{jogador.texto}</p>
               <div className="mt-2 rounded-xl bg-[var(--cream)] px-4 py-3">
                 <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-55">Salário pedido</p>
-                <p className="t-display text-2xl">{reais(jogador.salario)}/mês</p>
+                <p className="t-display text-2xl">{reais(salarioFinal)}/mês</p>
                 <p className="text-xs font-bold opacity-60">Folha livre: {reais(Math.max(0, folhaLivre))}/mês</p>
               </div>
-              {jogador.salario > folhaLivre && <p className="mt-2 text-sm font-bold text-[var(--red)]">Não cabe na folha. Dispense alguém do elenco para abrir espaço.</p>}
+              <p className="mt-3 text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Contrato</p>
+              <div className="mt-1 grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="Anos de contrato">
+                {[1, 2, 3, 4].map((n) => (
+                  <button key={n} type="button" role="radio" aria-checked={anos === n} onClick={() => setAnos(n)} className={`rounded-lg border-2 border-[var(--ink)] py-1 text-sm font-extrabold ${anos === n ? "bg-[var(--sun)]" : "bg-white"}`}>
+                    {n} ano{n > 1 ? "s" : ""}
+                  </button>
+                ))}
+              </div>
+              <label className="mt-3 flex items-start gap-2 text-sm font-bold">
+                <input type="checkbox" checked={promessa} onChange={(e) => setPromessa(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--grass-2)]" />
+                <span>
+                  Prometer vaga de titular <span className="font-semibold opacity-70">(ele aceita 15% a menos; se for titular em menos da metade dos próximos 6 jogos, a moral do time cai)</span>
+                </span>
+              </label>
+              {salarioFinal > folhaLivre && <p className="mt-2 text-sm font-bold text-[var(--red)]">Não cabe na folha. Dispense alguém do elenco para abrir espaço.</p>}
               {falha && <p className="mt-2 text-sm font-bold text-[var(--red)]">{falha}</p>}
               <button
                 type="button"
-                disabled={ocupado || jogador.salario > folhaLivre}
+                disabled={ocupado || salarioFinal > folhaLivre}
                 onClick={async () => {
                   setOcupado(true);
                   try {
-                    await onContratar(fechadoValor, jogador.salario);
+                    await onContratar(fechadoValor, salarioFinal, anos, promessa);
                   } catch {
                     setFalha("Não deu para salvar. Tente de novo.");
                     setOcupado(false);

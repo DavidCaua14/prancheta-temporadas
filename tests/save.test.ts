@@ -19,7 +19,7 @@ function saveComTemporada(): Save {
   );
   const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
   return {
-    formato: 10,
+    formato: 11,
     pacote: { id: "real", versao: 1 },
     semente: 42,
     temporada: 2026,
@@ -28,11 +28,11 @@ function saveComTemporada(): Save {
     cargos: [{ clube: 101, inicio: paraDia(2026, 1, 10), fim: 0, titulos: 0 }],
     resultados,
     divisoes: { "br-a": [101, 102, 140], "br-d": [103, 200, 201] },
-    fisico: { dia: paraDia(2026, 5, 3), moral: 72, treino: 2, jogadores: { 100123: { cond: 64 }, 100200: { cond: 90, lesaoAte: paraDia(2026, 5, 20) }, 100201: { cond: 100, susp: { "br-d": 1 }, amarelos: { "est-sp": 2 } } } },
+    fisico: { dia: paraDia(2026, 5, 3), moral: 72, treino: 2, partidas: 9, jogadores: { 100123: { cond: 64, tit: 5, prom: [2, 1, 0] }, 100200: { cond: 90, lesaoAte: paraDia(2026, 5, 20) }, 100201: { cond: 100, susp: { "br-d": 1 }, amarelos: { "est-sp": 2 } } } },
     vagas: { "lib:1": [104, 150], "lib:3": [101, 102, 103, 110, 120, 140], "sula:1": [105, 106, 107, 108, 109, 111] },
     historico: [{ ano: 2025, clube: 101, comp: "br-d", pos: 2, fase: 3, marcos: 10, rep: 14 }],
     confianca: 45,
-    decisoes: [{ id: 2_600_000 + 1010, ano: 2026, acao: 0 }, { id: 100123, ano: 2026, acao: 1 }],
+    decisoes: [{ id: 2_600_000 + 1010, ano: 2026, acao: 0 }, { id: 100123, ano: 2026, acao: 1 }, { id: 100300, ano: 2026, acao: 2, valor: 500000, salario: 20000, anos: 3, promessa: 1 }, { id: 100301, ano: 2026, acao: 7, salario: 30000, anos: 2 }, { id: 100302, ano: 2026, acao: 8, dia: 9500 }],
   };
 }
 

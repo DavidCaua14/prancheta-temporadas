@@ -11,7 +11,8 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { Renovacao } from "./Renovacao";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
 import { StatusJogador } from "./StatusJogador";
 import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
@@ -21,7 +22,7 @@ import { janelaAberta, reais } from "@/lib/tp/mercado";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { FORMACOES, POSTURAS, forcaDaEscalacao } from "@/lib/tp/tatica";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
-import { ACAO, LIMITE_ELENCO } from "@/lib/tp/temporada/elencos";
+import { ACAO, LIMITE_ELENCO, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import { estados, proximoJogo, temporadaAcabou, type EstadoCompeticao, type Jogo, type Placar } from "@/lib/tp/temporada/motor";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
@@ -93,6 +94,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [avancando, setAvancando] = useState(false);
   const [gerenciar, setGerenciar] = useState(false);
   const [confirmar, setConfirmar] = useState<number | null>(null);
+  const [renovar, setRenovarJ] = useState<Jogador | null>(null);
+  const setRenovar = setRenovarJ;
   const [lidaAte, setLidaAte] = useState(-1);
   const [destaqueAte, setDestaqueAte] = useState(-1);
 
@@ -266,6 +269,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   }
 
   const t = c.save.tecnico;
+  const renovados = new Set(c.save.decisoes.filter((d) => d.ano === c.save.temporada && d.acao === ACAO.renovar).map((d) => d.id));
   // físico do elenco no dia do próximo jogo (lesionados e suspensos para ele ficam de fora)
   const diaRef = prox?.jogo.data ?? c.save.dia;
   const fis = recuperar(c.save.fisico, diaRef);
@@ -656,7 +660,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                         {j.posicao}
                       </span>
                       <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
-                      <span className={`min-w-0 flex-1 truncate font-bold ${fora(j.id) ? "opacity-50" : ""}`}>{j.nome}</span>
+                      <span className={`min-w-0 flex-1 ${fora(j.id) ? "opacity-50" : ""}`}>
+                        <span className="block truncate font-bold">{j.nome}</span>
+                        <span className="flex gap-1.5 truncate text-[0.65rem] font-bold">
+                          {(() => {
+                            const ate = (j as JogadorNoAno).contratoAte;
+                            return ate ? <span className={ate <= c.save.temporada ? "text-[var(--orange)]" : "opacity-55"}>{ate <= c.save.temporada ? "contrato acaba este ano" : `contrato até ${ate}`}</span> : null;
+                          })()}
+                          {fis.jogadores[j.id]?.prom && <span className={fis.jogadores[j.id]!.prom![2] ? "text-[var(--red)]" : "text-[var(--grass-2)]"}>{fis.jogadores[j.id]!.prom![2] ? "· promessa quebrada" : "· prometido titular"}</span>}
+                        </span>
+                      </span>
                       <StatusJogador cond={condicao(fis, j.id)} fora={fora(j.id)} amarelos={amarelosDe(j.id)} compacto={gerenciar} />
                       <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
                       {j.variacao !== undefined && (
@@ -666,6 +679,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                       )}
                       <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
                       {!gerenciar && aVenda.has(j.id) && <span className="shrink-0 rounded-md bg-[var(--sun)] px-1.5 text-[0.6rem] font-extrabold uppercase">À venda</span>}
+                      {gerenciar && ((j as JogadorNoAno).contratoAte ?? 9999) <= c.save.temporada && !renovados.has(j.id) && (
+                        <button type="button" onClick={() => setRenovar(j)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--grass)] px-2 py-0.5 text-xs font-extrabold">
+                          Renovar
+                        </button>
+                      )}
                       {gerenciar && (
                         <button
                           type="button"
@@ -878,6 +896,21 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </div>
         )}
       </div>
+
+      {renovar && liga && fin && uid && (
+        <Renovacao
+          j={renovar}
+          temporada={c.save.temporada}
+          semente={c.save.semente}
+          salarioAtual={liga.salarioDe(renovar)}
+          folhaLivre={fin.tetoFolha - fin.folhaAtual}
+          onFechar={() => setRenovar(null)}
+          onRenovar={async (sal, anos) => {
+            setC(await renovarContrato(uid, c.save, liga, renovar.id, sal, anos));
+            setRenovar(null);
+          }}
+        />
+      )}
 
       {/* menu inferior no celular (spec, seção 11) */}
       <nav aria-label="Seções" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-[3px] border-[var(--ink)] bg-[var(--night-2)] px-1 pb-[env(safe-area-inset-bottom)] lg:hidden">

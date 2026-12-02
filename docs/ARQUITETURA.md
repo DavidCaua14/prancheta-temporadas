@@ -211,3 +211,19 @@ Só o seu clube (os outros jogam inteiros). Fica em `save.fisico` (bloco 12 do a
 - **Notícias:** goleadas (6+ gols, ou 5 em cima de clube médio/grande), zebras no mata-mata (25+ de reputação de
   diferença), líder das séries a cada 5 rodadas e campeões; nota do online a cada 10 notícias (espaço `news`).
 - Telas: envelope com contador no topo, atalho na sede, painel "Notícias" e aba Caixa (Mensagens | Notícias).
+
+## Mercado completo (Fase 4)
+
+- **Contratos:** todo jogador tem `contratoAte` (último ano). Do pacote: 1–4 anos depois de 2026 (fixo por jogador).
+  Contratação escolhe 1–4 anos; renovação (`ACAO.renovar`, Elenco → Gerenciar, só no último ano) dá mais anos e um
+  novo salário (o jogador pede; dá para tentar 10% a menos uma vez). No seu clube, quem não renova sai livre na virada;
+  nos outros, ~80% renovam (até 31 anos) e o resto vai para o mercado.
+- **IA de transferências** (`janelaDaIA` em `elencos.ts`): em janeiro (a partir de 2027) e julho, clubes das séries
+  tapam a posição mais fraca com um jogador melhor de clube menor ou livre. Determinístico pela semente; o seu clube
+  fica de fora. As maiores viram notícia.
+- **Olheiros:** "Mandar o olheiro" na negociação (até 3 ao mesmo tempo); em 7 dias o relatório chega na caixa e o
+  potencial passa a aparecer. Sem relatório, o potencial de quem não é do seu clube fica "?".
+- **Promessa de titular:** opcional ao contratar (salário 15% menor). Se ele for titular em menos da metade dos 6
+  jogos seguintes, a promessa quebra: moral do time −10 e mensagem na caixa.
+- Save formato 11: contratação com `anos`/`promessa`, `renovar` (salário, anos), `observar` (dia); no físico,
+  partidas do time, titularidades e promessas.

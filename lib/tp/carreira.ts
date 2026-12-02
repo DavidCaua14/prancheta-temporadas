@@ -216,9 +216,18 @@ export async function contratar(
   id: number,
   valor: number,
   salario: number,
+  anos = 3,
+  promessa = false,
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
-  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario }] };
+  // promessa de titular: começa a contar a partir de agora
+  let fisico = save.fisico;
+  if (promessa) {
+    const f = recuperar(save.fisico, save.dia);
+    const e = f.jogadores[id] ?? { cond: 100 };
+    fisico = { ...f, jogadores: { ...f.jogadores, [id]: { ...e, prom: [f.partidas ?? 0, e.tit ?? 0, 0] } } };
+  }
+  const novo: Save = { ...save, ...(fisico ? { fisico } : {}), decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario, anos, ...(promessa ? { promessa: 1 } : {}) }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
@@ -294,4 +303,19 @@ export class PartidaEmAndamento extends Error {
 /** Com partida em andamento, o elenco e a escalação ficam travados (senão daria para mudar o jogo pela metade). */
 function exigirSemPartida(save: Save) {
   if (save.partida) throw new PartidaEmAndamento();
+}
+
+/** Renova o contrato de um jogador do seu clube (novo salário, mais `anos` a partir desta temporada). */
+export async function renovar(uid: string, save: Save, liga: Liga, id: number, salario: number, anos: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  exigirSemPartida(save);
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 7, salario, anos }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Manda o olheiro observar um jogador (relatório chega em 7 dias). */
+export async function observar(uid: string, save: Save, liga: Liga, id: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 8, dia: save.dia }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
 }

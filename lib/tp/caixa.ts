@@ -11,6 +11,8 @@ import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo } from "@/lib/tp/temporada/virada";
 import { propostasRecebidas } from "@/lib/tp/vendas";
 import { reais } from "@/lib/tp/mercado";
+import { DIAS_RELATORIO, estrelas, observados } from "@/lib/tp/contratos";
+import { NOME_POSICAO, idadeEm } from "@/lib/tp/data/rate";
 
 export type TipoMensagem = "diretoria" | "proposta" | "medico" | "competicao" | "mercado" | "online";
 export type Mensagem = { id: string; dia: Dia; tipo: TipoMensagem; titulo: string; texto: string; link?: string; clubes?: number[] };
@@ -98,6 +100,38 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
       link: "/escalacao",
     });
 
+  // relatórios do olheiro
+  for (const [id, d] of observados(save)) {
+    const pronto = d + DIAS_RELATORIO;
+    const j = liga.todos.find((x) => x.id === id);
+    if (pronto > hoje || !j) continue;
+    const e = estrelas(j.potencial);
+    const veredito = e >= 4 && j.potencial - j.geral >= 8 ? "Pode virar craque. Vale o investimento." : e >= 3 ? "Bom jogador, pode crescer mais um pouco." : "Já está perto do limite dele.";
+    out.push({
+      id: `olheiro:${id}:${d}`,
+      dia: pronto,
+      tipo: "mercado",
+      titulo: `Relatório do olheiro: ${j.nome}`,
+      texto: `${NOME_POSICAO[j.posicao]}, ${idadeEm(j.nascimento, ano) || "?"} anos, nota ${j.geral}, potencial ${"★".repeat(e)}${"☆".repeat(5 - e)}. ${veredito}`,
+      link: "/mercado",
+      clubes: j.clube ? [j.clube] : undefined,
+    });
+  }
+
+  // contratos terminando (aviso em 1º de julho)
+  const avisoContrato = paraDia(ano, 7, 1);
+  const renovados = new Set(save.decisoes.filter((d) => d.ano === ano && d.acao === 7).map((d) => d.id));
+  const acabando = (liga.todos.filter((j) => j.clube === meu && !j.base && (j.contratoAte ?? 9999) <= ano && !renovados.has(j.id)) as { nome: string }[]).map((j) => j.nome);
+  if (hoje >= avisoContrato && acabando.length)
+    out.push({ id: `contratos:${ano}`, dia: avisoContrato, tipo: "diretoria", titulo: `${acabando.length} contrato${acabando.length > 1 ? "s terminam" : " termina"} no fim da temporada`, texto: `${acabando.join(", ")}. Renove em Elenco → Gerenciar, ou eles saem de graça.`, clubes: [meu] });
+
+  // promessas quebradas
+  for (const [id, e] of Object.entries(f.jogadores)) {
+    if (!e.prom?.[2]) continue;
+    const j = elenco.find((x) => x.id === +id);
+    if (j) out.push({ id: `prom:${id}:${e.prom[2]}`, dia: e.prom[2], tipo: "diretoria", titulo: `${j.nome} reclama: prometeram que seria titular`, texto: "O vestiário não gostou da promessa quebrada. A moral do time caiu.", clubes: [meu] });
+  }
+
   // competições: confrontos decididos, títulos
   for (const e of es) {
     for (const cf of e.confrontos) {
@@ -177,6 +211,16 @@ export function noticias(save: Save, liga: Liga, es: EstadoCompeticao[], onlineU
     // campeões
     const u = ultimoJogo(e);
     if (e.fim && e.campeao && u && u.data <= hoje) out.push({ id: `campeao:${e.comp.id}`, dia: u.data, titulo: `${nome(e.campeao)} é campeão do ${cn}`, texto: `Temporada ${save.temporada}`, clubes: [e.campeao] });
+  }
+  // maiores transferências entre os outros clubes (até 10 por janela)
+  for (const janela of [0, 1] as const) {
+    const d = paraDia(save.temporada, janela === 0 ? 1 : 7, janela === 0 ? 20 : 15);
+    if (d > hoje) continue;
+    const top = liga.transferencias.filter((t) => t.janela === janela && t.de !== 0).sort((a, b) => b.valor - a.valor).slice(0, 10);
+    for (const t of top) {
+      const j = liga.todos.find((x) => x.id === t.id);
+      if (j) out.push({ id: `transf:${t.id}:${t.ano}:${janela}`, dia: d, titulo: `${nome(t.para)} contrata ${j.nome}, do ${nome(t.de)}`, texto: `${NOME_POSICAO[j.posicao]} · ${reais(t.valor)}`, clubes: [t.para, t.de] });
+    }
   }
   const lista = out.sort((a, b) => b.dia - a.dia || a.id.localeCompare(b.id)).slice(0, 60);
   // nota do online a cada ~10 notícias (espaço "news")

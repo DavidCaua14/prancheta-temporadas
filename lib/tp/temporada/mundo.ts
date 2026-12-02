@@ -3,7 +3,7 @@ import type { Save } from "@/lib/tp/save/formato";
 import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
 import { FORMACOES, efeitoTatico, escalacaoValida, forcaDaEscalacao, type Escalacao } from "@/lib/tp/tatica";
-import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno } from "./elencos";
+import { ACAO, LIVRE, jogadoresNoAno, type JogadorNoAno, type Transferencia } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
 /** Tudo que a tela precisa para mostrar e avançar a temporada de uma carreira. */
@@ -26,6 +26,8 @@ export type Liga = {
   salarioDe: (j: Jogador) => number;
   /** Dinheiro do seu clube nesta temporada. */
   financas: Financas;
+  /** Transferências entre clubes da IA nesta temporada (para as notícias). */
+  transferencias: Transferencia[];
   /** Escalação em uso (a salva, completada se alguém saiu; ou a automática). */
   escalacao?: Escalacao;
 };
@@ -73,7 +75,9 @@ export async function montarLiga(save: Save): Promise<Liga> {
 /** Mesma coisa, com os dados já em mãos (usado nos testes). */
 export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], jogadores0: Jogador[]): Liga {
   const clubes = new Map(lista.map((c) => [c.id, c]));
-  const todos = jogadoresNoAno(save, indice.season, jogadores0, clubes);
+  const transferenciasTodas: Transferencia[] = [];
+  const todos = jogadoresNoAno(save, indice.season, jogadores0, clubes, transferenciasTodas);
+  const transferencias = transferenciasTodas.filter((t) => t.ano === save.temporada);
   const jogadores = todos.filter((j) => j.clube !== LIVRE && !j.base);
   const base = new Map<number, JogadorNoAno[]>();
   for (const j of todos) if (j.base) base.set(j.clube, [...(base.get(j.clube) ?? []), j]);
@@ -123,7 +127,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
   }
   // salários: o acertado na contratação vale até o fim; os outros, pelo mercado
   const contratado = new Map<number, number>();
-  for (const d of save.decisoes) if (d.acao === ACAO.contratar && d.salario) contratado.set(d.id, d.salario);
+  for (const d of save.decisoes) if ((d.acao === ACAO.contratar || d.acao === ACAO.renovar) && d.salario) contratado.set(d.id, d.salario);
   const salarioDe = (j: Jogador) => contratado.get(j.id) ?? salario(j.geral);
   const meu = cargoAtual(save)?.clube;
   const folha = (lista: Jogador[]) => lista.reduce((t, j) => t + salarioDe(j), 0);
@@ -149,6 +153,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
     todos,
     salarioDe,
     financas: financas(folhaInicial, folhaAtual, gasto),
+    transferencias,
     escalacao,
   };
 }

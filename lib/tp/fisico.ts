@@ -12,8 +12,10 @@ import { hash32, rng } from "@/lib/tp/rng";
 import type { Dia } from "@/lib/tp/save/formato";
 import type { MatchResult } from "@/lib/tp/sim/engine";
 
-export type EstadoJogador = { cond: number; lesaoAte?: Dia; susp?: Record<string, number>; amarelos?: Record<string, number> };
-export type Fisico = { dia: Dia; moral: number; treino: number; jogadores: Record<number, EstadoJogador> };
+/** prom: promessa de titular [partidas do time quando prometeu, jogos como titular até ali, dia em que foi quebrada (0 = em dia)]. */
+export type EstadoJogador = { cond: number; lesaoAte?: Dia; susp?: Record<string, number>; amarelos?: Record<string, number>; tit?: number; prom?: [number, number, number] };
+/** partidas: jogos ao vivo do seu time na temporada. */
+export type Fisico = { dia: Dia; moral: number; treino: number; jogadores: Record<number, EstadoJogador>; partidas?: number };
 
 export const TREINOS = [
   { nome: "Leve", texto: "Recupera mais rápido entre os jogos, mas o time rende um pouco menos.", recupera: 8, forma: -0.015 },
@@ -36,8 +38,8 @@ export function recuperar(f: Fisico | undefined, dia: Dia): Fisico {
   for (const [id, e] of Object.entries(base.jogadores)) {
     const cond = Math.min(100, e.cond + dias * taxa);
     const lesaoAte = e.lesaoAte && e.lesaoAte > dia ? e.lesaoAte : undefined;
-    const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}) };
-    if (cond < 100 || lesaoAte || e.susp || e.amarelos) jogadores[+id] = limpo;
+    const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}), ...(e.tit ? { tit: e.tit } : {}), ...(e.prom ? { prom: e.prom } : {}) };
+    if (cond < 100 || lesaoAte || e.susp || e.amarelos || e.tit || e.prom) jogadores[+id] = limpo;
   }
   return { ...base, dia, jogadores };
 }
@@ -63,7 +65,10 @@ export function formaDoTime(f: Fisico): number {
 
 export const textoMoral = (m: number) => (m >= 85 ? "Excelente" : m >= 65 ? "Boa" : m >= 50 ? "Normal" : m >= 35 ? "Baixa" : "Péssima");
 
-export type ResumoPartida = { lesoes: { id: number; dias: number }[]; suspensos: { id: number; motivo: "vermelho" | "amarelos" }[] };
+export type ResumoPartida = { lesoes: { id: number; dias: number }[]; suspensos: { id: number; motivo: "vermelho" | "amarelos" }[]; promessas: number[] };
+
+/** Promessa de titular: depois de 6 jogos, precisa ter sido titular em pelo menos metade deles. */
+export const JOGOS_PROMESSA = 6;
 
 /**
  * Atualiza o físico depois da sua partida ao vivo: minutos jogados, lesões, cartões, suspensões cumpridas e moral.
@@ -109,7 +114,24 @@ export function aposPartida(
     e.cond = Math.max(0, Math.round(e.cond - m * CANSACO_POR_MINUTO));
   }
 
-  const resumo: ResumoPartida = { lesoes: [], suspensos: [] };
+  // titulares contam para as promessas
+  const partidas = (f.partidas ?? 0) + 1;
+  for (const c of xi) {
+    const id = ids[c];
+    if (id !== undefined) st(id).tit = (st(id).tit ?? 0) + 1;
+  }
+  const resumo: ResumoPartida = { lesoes: [], suspensos: [], promessas: [] };
+  let moralPromessas = 0;
+  for (const [id, e] of Object.entries(jog)) {
+    if (!e.prom || e.prom[2]) continue;
+    const jogos = partidas - e.prom[0];
+    const titular = (e.tit ?? 0) - e.prom[1];
+    if (jogos >= JOGOS_PROMESSA && titular * 2 < jogos) {
+      e.prom = [e.prom[0], e.prom[1], data];
+      resumo.promessas.push(+id);
+      moralPromessas -= 10;
+    }
+  }
   // lesões
   for (const e of meus.filter((x) => x.type === "injury" && x.player !== undefined)) {
     const id = ids[e.player!];
@@ -143,10 +165,10 @@ export function aposPartida(
   // moral pelo resultado
   const [a, b] = result.score;
   const saldo = meu === 0 ? a - b : b - a;
-  const moral = Math.max(20, Math.min(100, f.moral + (saldo > 0 ? 8 : saldo === 0 ? 1 : -8)));
+  const moral = Math.max(20, Math.min(100, f.moral + (saldo > 0 ? 8 : saldo === 0 ? 1 : -8) + moralPromessas));
 
   // guarda só quem não está 100%
   const jogadores: Record<number, EstadoJogador> = {};
-  for (const [id, e] of Object.entries(jog)) if (e.cond < 100 || e.lesaoAte || e.susp || e.amarelos) jogadores[+id] = e;
-  return { fisico: { ...f, dia: data, moral, jogadores }, resumo };
+  for (const [id, e] of Object.entries(jog)) if (e.cond < 100 || e.lesaoAte || e.susp || e.amarelos || e.tit || e.prom) jogadores[+id] = e;
+  return { fisico: { ...f, dia: data, moral, jogadores, partidas }, resumo };
 }

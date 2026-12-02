@@ -160,6 +160,7 @@ export function codificar(s: Save): Uint8Array {
       b.uv(f.dia);
       b.uv(f.moral);
       b.uv(f.treino);
+      b.uv(f.partidas ?? 0);
       const ids = Object.keys(f.jogadores).map(Number).sort((x, y) => x - y);
       b.uv(ids.length);
       const mapa = (m?: Record<string, number>) => {
@@ -177,6 +178,9 @@ export function codificar(s: Save): Uint8Array {
         b.uv(j.lesaoAte ?? 0);
         mapa(j.susp);
         mapa(j.amarelos);
+        b.uv(j.tit ?? 0);
+        b.uv(j.prom ? 1 : 0);
+        if (j.prom) for (const v of j.prom) b.uv(v);
       }
     });
   }
@@ -217,9 +221,17 @@ export function codificar(s: Save): Uint8Array {
       b.uv(d.ano);
       b.uv(d.acao);
       if (d.acao === 2) {
-        // contratação: valor pago e salário mensal (em reais)
+        // contratação: valor pago, salário mensal (em reais), anos de contrato e promessa de titular
         b.uv(d.valor ?? 0);
         b.uv(d.salario ?? 0);
+        b.uv(d.anos ?? 0);
+        b.uv(d.promessa ?? 0);
+      } else if (d.acao === 7) {
+        // renovação: novo salário e anos a mais
+        b.uv(d.salario ?? 0);
+        b.uv(d.anos ?? 0);
+      } else if (d.acao === 8) {
+        b.uv(d.dia ?? 0); // olheiro mandado observar neste dia
       } else if (d.acao === 4) {
         // venda: valor recebido e clube comprador
         b.uv(d.valor ?? 0);
@@ -325,6 +337,7 @@ export function decodificar(bin: Uint8Array): Save {
       const dia = b.uv();
       const moral = b.uv();
       const treino = b.uv();
+      const partidas = formato >= 11 ? b.uv() : 0;
       const mapa = () => {
         const n = b.uv();
         if (!n) return undefined;
@@ -340,9 +353,11 @@ export function decodificar(bin: Uint8Array): Save {
         const lesaoAte = b.uv();
         const susp = mapa();
         const amarelos = mapa();
-        jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}) };
+        const tit = formato >= 11 ? b.uv() : 0;
+        const prom = formato >= 11 && b.uv() ? ([b.uv(), b.uv(), b.uv()] as [number, number, number]) : undefined;
+        jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(prom ? { prom } : {}) };
       }
-      s.fisico = { dia, moral, treino, jogadores };
+      s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}) };
     } else if (etq === ETQ.historico) {
       s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));
     } else if (etq === ETQ.diretoria) {
@@ -353,6 +368,17 @@ export function decodificar(bin: Uint8Array): Save {
         if (d.acao === 2) {
           d.valor = b.uv();
           d.salario = b.uv();
+          if (formato >= 11) {
+            const anos = b.uv();
+            const promessa = b.uv();
+            if (anos) d.anos = anos;
+            if (promessa) d.promessa = promessa;
+          }
+        } else if (d.acao === 7) {
+          d.salario = b.uv();
+          d.anos = b.uv();
+        } else if (d.acao === 8) {
+          d.dia = b.uv();
         } else if (d.acao === 4) {
           d.valor = b.uv();
           d.clube = b.uv();

@@ -8,8 +8,9 @@
  */
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { MOLDE, gerarNome } from "@/lib/tp/data/nomes";
+import { valorDeMercado } from "@/lib/tp/mercado";
 import { hash32, rng } from "@/lib/tp/rng";
-import type { Save } from "@/lib/tp/save/formato";
+import { paraDia, type Save } from "@/lib/tp/save/formato";
 import { NOTA_MAX, anoNascimento, evoluirUmAno } from "./evolucao";
 
 export const LIVRE = 0; // "clube" dos jogadores livres
@@ -18,10 +19,17 @@ export const JOVENS_SEU_CLUBE = 4; // o clube do técnico recebe um a mais, para
 export const LIMITE_ELENCO = 32; // elenco principal do seu clube
 const LIMITE_IA = 32; // os outros clubes mantêm no máximo isso (ou o tamanho real inicial, se maior)
 
-export const ACAO = { promover: 0, dispensar: 1, contratar: 2, listar: 3, vender: 4, recusarProposta: 5, tirarDaVenda: 6 } as const;
-export type Decisao = { id: number; ano: number; acao: number; valor?: number; salario?: number; clube?: number };
+export const ACAO = { promover: 0, dispensar: 1, contratar: 2, listar: 3, vender: 4, recusarProposta: 5, tirarDaVenda: 6, renovar: 7, observar: 8 } as const;
+export type Decisao = { id: number; ano: number; acao: number; valor?: number; salario?: number; clube?: number; anos?: number; promessa?: number; dia?: number };
 
-export type JogadorNoAno = Jogador & { base?: boolean };
+/** contratoAte: último ano do contrato (vale até o fim daquela temporada). */
+export type JogadorNoAno = Jogador & { base?: boolean; contratoAte?: number };
+
+/** Transferência entre clubes da IA (vira notícia). janela 0 = janeiro, 1 = julho. */
+export type Transferencia = { id: number; de: number; para: number; valor: number; ano: number; janela: 0 | 1 };
+
+/** Contrato dos jogadores do pacote: termina entre 1 e 4 anos depois (sempre o mesmo para o mesmo jogador). */
+const contratoInicial = (id: number, anoPacote: number) => anoPacote + 1 + (hash32(`contrato:${id}`) % 4);
 
 /** Ids dos jovens: 2.000.000 + (ano − 2000) × 100.000 + clube × 10 + ordem (únicos e estáveis). */
 const idJovem = (ano: number, clube: number, k: number) => 2_000_000 + (ano - 2000) * 100_000 + clube * 10 + k;
@@ -58,20 +66,20 @@ export function clubeDoTecnico(save: Save): (ano: number) => number | undefined 
   return (ano) => (ano === save.temporada ? atual : porAno.get(ano));
 }
 
-type Estado = { j: Jogador; geral: number; potencial: number; clube: number; base: boolean };
+type Estado = { j: Jogador; geral: number; potencial: number; clube: number; base: boolean; contrato: number };
 
 /**
  * Todos os jogadores do mundo no ano do save: notas do ano, clube (0 = livre), se está na base,
  * e quanto a nota mudou desde a temporada anterior.
  */
-export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[], clubes: Map<number, Clube>): JogadorNoAno[] {
+export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[], clubes: Map<number, Clube>, transferencias?: Transferencia[]): JogadorNoAno[] {
   const tecnicoEm = clubeDoTecnico(save);
   const jovensAttr = save.tecnico.atributos[2] ?? 5;
   const empurrao = Math.max(0, ((jovensAttr - 5) / 15) * 1.5);
   const decisoesPorAno = new Map<number, Decisao[]>();
   for (const d of save.decisoes ?? []) decisoesPorAno.set(d.ano, [...(decisoesPorAno.get(d.ano) ?? []), d]);
 
-  const est = new Map<number, Estado>(pacote.map((j) => [j.id, { j, geral: j.geral, potencial: j.potencial, clube: j.clube, base: false }]));
+  const est = new Map<number, Estado>(pacote.map((j) => [j.id, { j, geral: j.geral, potencial: j.potencial, clube: j.clube, base: false, contrato: contratoInicial(j.id, anoPacote) }]));
   const tamanhoInicial = new Map<number, number>();
   for (const e of est.values()) tamanhoInicial.set(e.clube, (tamanhoInicial.get(e.clube) ?? 0) + 1);
   const anterior = new Map<number, number>();
@@ -88,29 +96,55 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
         ({ geral: e.geral, potencial: e.potencial } = evoluirUmAno(e.geral, e.potencial, idade, r, bonus));
       }
     }
+    // 1b) contratos que acabaram: no seu clube, sai quem você não renovou; nos outros, a maioria renova
+    if (ano > anoPacote) {
+      const meuAntes = tecnicoEm(ano - 1);
+      for (const e of est.values()) {
+        if (e.clube === LIVRE || e.base || e.contrato >= ano) continue;
+        if (e.clube === meuAntes) {
+          e.clube = LIVRE;
+          continue;
+        }
+        const idade = ano - anoNascimento(e.j, anoPacote);
+        const r = rng(hash32(`${save.semente}:renova:${e.j.id}:${ano}`));
+        if (idade <= 31 ? r() < 0.8 : r() < 0.45) e.contrato = ano + 1 + Math.floor(r() * 3);
+        else e.clube = LIVRE;
+      }
+    }
     // 2) chegam os jovens: no seu clube vão para a base; nos outros, direto para o elenco
     const meu = tecnicoEm(ano);
     for (const c of clubes.values()) {
       const qtd = c.id === meu ? JOVENS_SEU_CLUBE : JOVENS_POR_ANO;
-      for (const j of jovensDaBase(c, ano, save.semente, qtd)) est.set(j.id, { j, geral: j.geral, potencial: j.potencial, clube: c.id, base: c.id === meu });
+      for (const j of jovensDaBase(c, ano, save.semente, qtd)) est.set(j.id, { j, geral: j.geral, potencial: j.potencial, clube: c.id, base: c.id === meu, contrato: ano + 3 });
     }
+    // 2b) janela de janeiro dos outros clubes (antes das suas decisões do ano)
+    // (no 1º ano os elencos do pacote já são os de depois de janeiro)
+    if (ano > anoPacote) janelaDaIA(est, ano, 0, meu, clubes, save.semente, anoPacote, transferencias);
 
     // 3) suas decisões desta temporada
     for (const d of decisoesPorAno.get(ano) ?? []) {
       const e = est.get(d.id);
       if (!e) continue;
-      if (d.acao === ACAO.promover) e.base = false;
+      if (d.acao === ACAO.promover) {
+        e.base = false;
+        e.contrato = ano + 3;
+      } else if (d.acao === ACAO.renovar) e.contrato = ano + (d.anos ?? 2);
       else if (d.acao === ACAO.dispensar) {
         e.clube = LIVRE;
         e.base = false;
       } else if (d.acao === ACAO.contratar && meu !== undefined) {
         e.clube = meu;
         e.base = false;
+        e.contrato = ano + (d.anos ?? 3) - 1;
       } else if (d.acao === ACAO.vender && d.clube) {
         e.clube = d.clube;
         e.base = false;
+        e.contrato = ano + 3;
       }
     }
+
+    // 3b) janela de julho dos outros clubes (só depois de 1º de julho na temporada atual)
+    if (ano < save.temporada || save.dia >= paraDia(ano, 7, 1)) janelaDaIA(est, ano, 1, meu, clubes, save.semente, anoPacote, transferencias);
 
     // 4) os outros clubes mantêm o tamanho do elenco dispensando os piores (viram livres)
     const porClube = new Map<number, Estado[]>();
@@ -139,6 +173,52 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
     geral: e.geral,
     potencial: e.potencial,
     base: e.base || undefined,
+    contratoAte: e.contrato,
     variacao: anterior.has(e.j.id) ? e.geral - anterior.get(e.j.id)! : undefined,
   }));
+}
+
+/**
+ * Uma janela de transferências entre os clubes da IA (só clubes das séries; o seu fica de fora).
+ * Cada comprador, com alguma chance, tapa a posição mais fraca com um jogador melhor de um clube menor
+ * ou um jogador livre. Determinístico pela semente da carreira.
+ */
+function janelaDaIA(est: Map<number, Estado>, ano: number, janela: 0 | 1, meu: number | undefined, clubes: Map<number, Clube>, semente: number, anoPacote: number, registro?: Transferencia[]) {
+  const r = rng(hash32(`${semente}:ia-mercado:${ano}:${janela}`));
+  const porClube = new Map<number, Estado[]>();
+  for (const e of est.values()) if (e.clube !== LIVRE && !e.base) porClube.set(e.clube, [...(porClube.get(e.clube) ?? []), e]);
+  const idade = (e: Estado) => ano - anoNascimento(e.j, anoPacote);
+  // vitrine: jogadores de até 31 anos, do melhor para o pior (livres entram também)
+  const vitrine = [...est.values()].filter((e) => !e.base && e.clube !== meu && idade(e) <= 31 && (e.clube === LIVRE || clubes.get(e.clube)?.uf.length === 2)).sort((a, b) => b.geral - a.geral || a.j.id - b.j.id);
+  const compradores = [...clubes.values()].filter((c) => c.competicao && c.id !== meu);
+  for (let i = compradores.length - 1; i > 0; i--) {
+    const k = Math.floor(r() * (i + 1));
+    [compradores[i], compradores[k]] = [compradores[k], compradores[i]];
+  }
+  const limite = janela === 0 ? 40 : 20;
+  let feitas = 0;
+  const vendido = new Set<number>();
+  for (const c of compradores) {
+    if (feitas >= limite) break;
+    if (r() > (janela === 0 ? 0.3 : 0.18)) continue;
+    const elenco = (porClube.get(c.id) ?? []).sort((a, b) => b.geral - a.geral);
+    if (elenco.length < 11) continue;
+    const top = elenco.slice(0, 14);
+    const media = top.slice(0, 11).reduce((t, e) => t + e.geral, 0) / 11;
+    const fraco = top[top.length - 1];
+    const alvo = vitrine.find((e) => {
+      if (vendido.has(e.j.id) || e.clube === c.id || e.j.posicao !== fraco.j.posicao) return false;
+      if (e.geral < fraco.geral + 3 || e.geral > media + 6) return false;
+      if (e.clube === LIVRE) return true;
+      const vendedor = clubes.get(e.clube);
+      return !!vendedor && vendedor.id !== meu && vendedor.reputacao < c.reputacao - 3;
+    });
+    if (!alvo) continue;
+    const de = alvo.clube;
+    vendido.add(alvo.j.id);
+    alvo.clube = c.id;
+    alvo.contrato = ano + 2 + Math.floor(r() * 3);
+    feitas++;
+    registro?.push({ id: alvo.j.id, de, para: c.id, valor: de === LIVRE ? 0 : valorDeMercado({ geral: alvo.geral, potencial: alvo.potencial, nascimento: alvo.j.nascimento }, ano), ano, janela });
+  }
 }
