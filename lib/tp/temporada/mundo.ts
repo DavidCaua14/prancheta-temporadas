@@ -19,7 +19,7 @@ export type Liga = {
   divisoes: Record<string, number[]>;
   /** Jovens na base de cada clube (só o seu clube usa a base; os outros promovem direto). */
   base: Map<number, JogadorNoAno[]>;
-  /** Jogadores sem clube (dispensados; sem aposentadoria eles continuam no mundo). */
+  /** Jogadores sem clube (dispensados; continuam no mundo até se aposentarem). */
   livres: JogadorNoAno[];
   /** Todos os jogadores do mundo (para o mercado). */
   todos: JogadorNoAno[];

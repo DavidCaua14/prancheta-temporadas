@@ -33,7 +33,7 @@ export function evoluirUmAno(geral: number, potencial: number, idade: number, r:
   if (idade <= 23) ganho = falta * (0.22 + r() * 0.2) + bonusJovem;
   else if (idade <= 28) ganho = falta * 0.15 + (r() - 0.4) * 2;
   else if (idade <= 31) ganho = (r() - 0.5) * 2;
-  else ganho = -(0.8 + (idade - 31) * 0.35) * (0.6 + r() * 0.8); // queda com a idade (sem aposentadoria)
+  else ganho = -(0.8 + (idade - 31) * 0.35) * (0.6 + r() * 0.8); // queda com a idade (aposentadoria: base.ts)
   // extra: jogos e treino no seu clube (base.ts); para cima, nunca passa do potencial
   let novo = lim(geral + ganho + extra);
   if (extra > 0) novo = Math.min(novo, Math.max(pot, lim(geral + ganho)));

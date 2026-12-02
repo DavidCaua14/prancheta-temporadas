@@ -134,7 +134,7 @@ status de save; só um conflito entre aparelhos aparece.
   for promovido até os 21 sai. Você também pode dispensar qualquer jogador do elenco ("Gerenciar").
 - **Outros clubes:** promovem todos e dispensam os de menor valor para não passar de 32 (ou do tamanho real
   inicial, se maior). No 1º ano ninguém é dispensado.
-- **Sem aposentadoria:** dispensado vira **livre** (clube 0) e continua no mundo (para o mercado).
+- Dispensado vira **livre** (clube 0) e continua no mundo (para o mercado) até se aposentar (ver "Base e jovens").
 - O save guarda só as **suas decisões** (`decisoes`: id, ano, ação). O resto é recalculado ano a ano junto com a
   evolução. Nível médio dos elencos em 10 anos: 53,5 → 55,4 (sem a base caía para 48).
 - Testes: `tests/base.test.ts`.
@@ -144,7 +144,7 @@ status de save; só um conflito entre aparelhos aparece.
 - A cada temporada, pela idade: até 23 crescem rumo ao potencial (22–42% do que falta por ano); 24–28 crescem
   pouco; 29–31 estáveis; 32+ caem (0,8 + 0,35 por ano acima de 31, com sorteio). 8% dos jovens até 21 ganham
   potencial extra (revelação tardia). Notas entre 25 e 95; potencial nunca abaixo da nota.
-- **Sem aposentadoria** (decisão do dono).
+- Aposentadoria a partir dos 34 (ver "Base e jovens").
 - O técnico dá um empurrão aos jovens (até 23) do clube onde trabalhou em cada ano, pelo atributo "Jovens".
 - Sem minutos e treino ainda, é função pura de pacote + semente da carreira + histórico: **nada vai para o save**.
   Quando houver minutos/treino, as diferenças passam a ser guardadas (spec, 7.2).
