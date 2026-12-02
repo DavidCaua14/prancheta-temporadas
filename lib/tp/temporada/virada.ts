@@ -216,6 +216,8 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
     resultados: {},
     divisoes: proximasDivisoes(liga, es),
     vagas: proximasVagas(liga, es),
+    // pré-temporada: todo mundo inteiro, cartões zerados, moral de volta ao normal (o treino escolhido continua)
+    fisico: { dia: inicio, moral: 60, treino: muda ? 1 : (save.fisico?.treino ?? 1), jogadores: {} },
     cargos,
     historico: [...save.historico, passagem],
     confianca: muda ? 60 : b.confiancaDepois,

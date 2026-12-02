@@ -30,6 +30,8 @@ export type TeamInput = {
   lineup: Lineup;
   /** IA do técnico: substituições e ajustes de postura automáticos. */
   ai?: boolean;
+  /** Forma do time (moral e treino): multiplica a força. 1 = normal. */
+  forma?: number;
 };
 
 export type Change =
@@ -394,7 +396,8 @@ const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 
 function initTeam(input: TeamInput, r: () => number, boost: number): TState {
   const formation = FORMATIONS[input.lineup.formation];
-  const field: OnField[] = formation.slots.map((s, i) => ({ card: input.lineup.xi[i], role: s.role, energy: 100, yellow: false, out: false }));
+  // condição física de cada jogador ao entrar em campo (Temporadas); sem isso, 100
+  const field: OnField[] = formation.slots.map((s, i) => ({ card: input.lineup.xi[i], role: s.role, energy: input.squad[input.lineup.xi[i]]?.condicao ?? 100, yellow: false, out: false }));
   const bench = input.squad.map((_, i) => i).filter((i) => !input.lineup.xi.includes(i));
   return {
     input,
@@ -410,7 +413,7 @@ function initTeam(input: TeamInput, r: () => number, boost: number): TState {
     subsLeft: TUNING.maxSubs,
     // "dia" de cada jogador: entre 0,94 e 1,06
     form: input.squad.map(() => 0.94 + r() * 0.12),
-    boost,
+    boost: boost * (input.forma ?? 1),
     stats: { possession: 0, shots: 0, onTarget: 0, corners: 0, fouls: 0, yellows: 0, reds: 0, saves: 0, subs: 0 },
     goals: new Map(),
     assists: new Map(),
@@ -477,7 +480,7 @@ export function simulate(input: MatchInput): MatchResult {
     st.stats.subs++;
     st.played.add(inCard);
     slot.card = inCard;
-    slot.energy = 100;
+    slot.energy = st.input.squad[inCard]?.condicao ?? 100;
     slot.yellow = false;
     push("sub", t, inCard, outCard);
     if (reason === "injury") return true;

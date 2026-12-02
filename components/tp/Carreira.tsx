@@ -11,7 +11,9 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, resolverConflito, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, avancar, carregar, decidir, enviarAgora, resolverConflito, salvarTreino, virar, type Carregada, type EstadoNuvem } from "@/lib/tp/carreira";
+import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
+import { StatusJogador } from "./StatusJogador";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
 import { janelaAberta, reais } from "@/lib/tp/mercado";
@@ -207,6 +209,15 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setResolvendo(false);
   }
 
+  async function treinar(treino: number) {
+    if (!uid || !c || !liga) return;
+    try {
+      setC(await salvarTreino(uid, c.save, liga, treino));
+    } catch {
+      setErro("Não deu para salvar o treino. Tente de novo.");
+    }
+  }
+
   async function enviarJa() {
     if (!uid || !c) return;
     setEnviando(true);
@@ -228,6 +239,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   }
 
   const t = c.save.tecnico;
+  // físico do elenco no dia do próximo jogo (lesionados e suspensos para ele ficam de fora)
+  const diaRef = prox?.jogo.data ?? c.save.dia;
+  const fis = recuperar(c.save.fisico, diaRef);
+  const fora = (id: number) => desfalque(fis, id, diaRef, prox?.comp.id);
+  const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
   const nac = pais(t.nacionalidade);
   const fin = liga?.financas;
   const verbaLivre = fin ? fin.verba - fin.gasto : 0;
@@ -481,6 +497,18 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                       <p className="mt-2 text-center text-xs font-bold text-white/60">
                         {FORMACOES[escalacao.formacao].name} · {POSTURAS[escalacao.postura]?.label} · Força {forca}
                       </p>
+                      <p className="mt-1 text-center text-xs font-bold text-white/60">
+                        Moral {textoMoral(fis.moral).toLowerCase()} · Treino {TREINOS[fis.treino]?.nome.toLowerCase()}
+                      </p>
+                      {(() => {
+                        const desf = escalacao.xi.filter((id) => fora(id));
+                        if (!desf.length) return null;
+                        return (
+                          <Link href="/escalacao" className="mt-2 block rounded-xl border-2 border-[var(--sun)] bg-black/20 px-3 py-2 text-xs font-bold text-[var(--sun)]">
+                            {desf.map((id) => porId.get(id)?.nome).join(", ")} não {desf.length > 1 ? "podem" : "pode"} jogar o próximo jogo ({desf.map((id) => (fora(id)!.motivo === "lesao" ? "lesão" : "suspensão")).join(", ")}). Ajuste a escalação →
+                          </Link>
+                        );
+                      })()}
                     </>
                   ) : (
                     <p className="py-8 text-center text-sm text-white/60">Carregando...</p>
@@ -525,6 +553,21 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
         {aba === "elenco" && (
           <div className="flex flex-col gap-4">
+            {/* treino da semana (spec, Fase 3) */}
+            <Panel>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="t-heading">Treino</p>
+                <span className="text-xs font-bold text-white/60">Moral do time: {textoMoral(fis.moral)}</span>
+              </div>
+              <div role="radiogroup" aria-label="Intensidade do treino" className="mt-2 grid grid-cols-3 gap-2">
+                {TREINOS.map((x, i) => (
+                  <button key={x.nome} type="button" role="radio" aria-checked={fis.treino === i} onClick={() => treinar(i)} className={`rounded-xl border-[3px] border-[var(--ink)] py-1.5 text-sm font-extrabold ${fis.treino === i ? "bg-[var(--sun)] text-[var(--ink)]" : "bg-white/10 text-white hover:bg-white/20"}`}>
+                    {x.nome}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-white/70">{TREINOS[fis.treino]?.texto} O % ao lado de cada jogador é a condição física: cansado rende menos e se recupera dia a dia.</p>
+            </Panel>
             <Papel>
               <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
                 <h2 className="t-heading text-xl">Elenco</h2>
@@ -547,7 +590,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                         {j.posicao}
                       </span>
                       <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
-                      <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
+                      <span className={`min-w-0 flex-1 truncate font-bold ${fora(j.id) ? "opacity-50" : ""}`}>{j.nome}</span>
+                      <StatusJogador cond={condicao(fis, j.id)} fora={fora(j.id)} amarelos={amarelosDe(j.id)} compacto={gerenciar} />
                       <span className="hidden w-14 shrink-0 text-right text-sm font-semibold opacity-60 min-[400px]:block">{idadeEm(j.nascimento, c.save.temporada) || "—"} anos</span>
                       {j.variacao !== undefined && (
                         <span title="Desde a temporada passada" className={`w-8 shrink-0 text-right text-xs font-extrabold ${j.variacao > 0 ? "text-[var(--grass-2)]" : j.variacao < 0 ? "text-[var(--red)]" : "opacity-40"}`}>

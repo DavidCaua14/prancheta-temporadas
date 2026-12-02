@@ -1,5 +1,6 @@
 import type { Clube, Competicao } from "@/lib/tp/data/pacote";
 import { PACOTE_ATUAL } from "@/lib/tp/data/pacote";
+import { recuperar } from "@/lib/tp/fisico";
 import { novaSemente, rng, semente as sem } from "@/lib/tp/rng";
 import { checksum, desempacotar, empacotar } from "@/lib/tp/save/codec";
 import { ATRIBUTOS_TECNICO, CONFIANCA_INICIAL, FORMATO, cargoAtual, paraDia, type Save } from "@/lib/tp/save/formato";
@@ -258,12 +259,21 @@ export async function registrarPartida(
   indice: number,
   dataDoJogo: number,
   placar: [number, number],
+  fisico?: Save["fisico"],
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   const ctx = new Map(liga.mundo.ctx);
   const c = ctx.get(compId)!;
   ctx.set(compId, { ...c, fixos: new Map([[indice, [Math.min(15, placar[0]), Math.min(15, placar[1])] as [number, number]]]) });
   const resultados = simularAte({ ...liga.mundo, ctx, resultados: save.resultados }, dataDoJogo);
-  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados, partida: undefined };
+  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados, partida: undefined, ...(fisico ? { fisico } : {}) };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Intensidade do treino do seu clube (0 leve, 1 normal, 2 forte). Vale a partir de hoje. */
+export async function salvarTreino(uid: string, save: Save, liga: Liga, treino: number): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
+  const fisico = { ...recuperar(save.fisico, save.dia), treino };
+  const novo: Save = { ...save, fisico };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

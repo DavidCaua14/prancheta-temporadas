@@ -19,7 +19,7 @@ function saveComTemporada(): Save {
   );
   const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
   return {
-    formato: 9,
+    formato: 10,
     pacote: { id: "real", versao: 1 },
     semente: 42,
     temporada: 2026,
@@ -28,6 +28,7 @@ function saveComTemporada(): Save {
     cargos: [{ clube: 101, inicio: paraDia(2026, 1, 10), fim: 0, titulos: 0 }],
     resultados,
     divisoes: { "br-a": [101, 102, 140], "br-d": [103, 200, 201] },
+    fisico: { dia: paraDia(2026, 5, 3), moral: 72, treino: 2, jogadores: { 100123: { cond: 64 }, 100200: { cond: 90, lesaoAte: paraDia(2026, 5, 20) }, 100201: { cond: 100, susp: { "br-d": 1 }, amarelos: { "est-sp": 2 } } } },
     vagas: { "lib:1": [104, 150], "lib:3": [101, 102, 103, 110, 120, 140], "sula:1": [105, 106, 107, 108, 109, 111] },
     historico: [{ ano: 2025, clube: 101, comp: "br-d", pos: 2, fase: 3, marcos: 10, rep: 14 }],
     confianca: 45,

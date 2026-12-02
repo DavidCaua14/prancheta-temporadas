@@ -24,6 +24,8 @@ export type BaseCard = {
   exata?: boolean;
   /** id do jogador no Temporadas */
   id: number;
+  /** condição física (0–100) com que começa a partida; sem isso, 100 */
+  condicao?: number;
 };
 
 export const FIELD_LABELS = ["VEL", "FIN", "PAS", "DRI", "DEF", "FÍS"];

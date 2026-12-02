@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -154,6 +154,32 @@ export function codificar(s: Save): Uint8Array {
       }
     });
   if (s.vagas) listas(ETQ.vagas, s.vagas);
+  if (s.fisico) {
+    const f = s.fisico;
+    e.bloco(ETQ.fisico, (b) => {
+      b.uv(f.dia);
+      b.uv(f.moral);
+      b.uv(f.treino);
+      const ids = Object.keys(f.jogadores).map(Number).sort((x, y) => x - y);
+      b.uv(ids.length);
+      const mapa = (m?: Record<string, number>) => {
+        const ks = Object.keys(m ?? {}).sort();
+        b.uv(ks.length);
+        for (const k of ks) {
+          b.txt(k);
+          b.uv(m![k]);
+        }
+      };
+      for (const id of ids) {
+        const j = f.jogadores[id];
+        b.uv(id);
+        b.uv(j.cond);
+        b.uv(j.lesaoAte ?? 0);
+        mapa(j.susp);
+        mapa(j.amarelos);
+      }
+    });
+  }
   if (s.divisoes) {
     const divs = s.divisoes;
     e.bloco(ETQ.divisoes, (b) => {
@@ -295,6 +321,28 @@ export function decodificar(bin: Uint8Array): Save {
         let ant = 0;
         s.vagas[id] = Array.from({ length: b.uv() }, () => (ant += b.uv()));
       }
+    } else if (etq === ETQ.fisico) {
+      const dia = b.uv();
+      const moral = b.uv();
+      const treino = b.uv();
+      const mapa = () => {
+        const n = b.uv();
+        if (!n) return undefined;
+        const m: Record<string, number> = {};
+        for (let k = 0; k < n; k++) m[b.txt()] = b.uv();
+        return m;
+      };
+      const jogadores: NonNullable<Save["fisico"]>["jogadores"] = {};
+      const n = b.uv();
+      for (let k = 0; k < n; k++) {
+        const id = b.uv();
+        const cond = b.uv();
+        const lesaoAte = b.uv();
+        const susp = mapa();
+        const amarelos = mapa();
+        jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}) };
+      }
+      s.fisico = { dia, moral, treino, jogadores };
     } else if (etq === ETQ.historico) {
       s.historico = Array.from({ length: b.uv() }, () => ({ ano: b.uv(), clube: b.uv(), comp: b.txt(), pos: b.uv(), fase: b.uv(), marcos: b.uv(), rep: b.uv() }));
     } else if (etq === ETQ.diretoria) {

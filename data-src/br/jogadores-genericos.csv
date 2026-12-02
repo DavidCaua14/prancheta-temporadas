@@ -960,7 +960,7 @@ atletico-roraima;Gui;ATA;2003-09-26;BR;D;;;;gerado
 atletico-roraima;Matheus Santos;ATA;1996-11-28;BR;D;;;;gerado
 capital-to;Bruninho;GOL;2002-06-14;BR;D;;;;gerado
 capital-to;Moisés Pires;ZAG;2001-07-14;BR;D;;;;gerado
-capital-to;José Cardoso;VOL;2000-08-09;BR;D;;;;gerado
+capital-to;José Cardoso;LE;2000-08-09;BR;E;;;;gerado
 capital-to;Breno Oliveira;MC;1997-03-26;BR;D;;;;gerado
 rondoniense;Davi Martins;GOL;2000-11-18;BR;D;;;;gerado
 rondoniense;Bruno Assis;GOL;1999-12-28;BR;D;;;;gerado
@@ -1084,7 +1084,7 @@ anapolina;Patrick Castro;ATA;1999-07-12;BR;D;;;;gerado
 anapolina;Mineiro;ATA;2003-03-27;BR;E;;;;gerado
 desportiva-ferroviaria;Goiano;GOL;2000-11-23;BR;D;;;;gerado
 desportiva-ferroviaria;Nathan Moreira;ZAG;2001-08-08;BR;E;;;;gerado
-desportiva-ferroviaria;Igor Moreira;ZAG;1998-07-19;BR;D;;;;gerado
+desportiva-ferroviaria;Igor Moreira;VOL;1998-07-19;BR;D;;;;gerado
 vasco-ac;Cauê Andrade;GOL;2002-03-01;BR;E;;;;gerado
 carlos-renaux;Cristiano Batista;GOL;1996-10-24;BR;E;;;;gerado
 carlos-renaux;Renan Castro;GOL;2000-12-22;BR;E;;;;gerado
@@ -1285,9 +1285,11 @@ independente;Cauê Siqueira;GOL;1998-10-14;BR;D;;;;gerado
 independente;Marcos Duarte;ZAG;2000-10-01;BR;D;;;;gerado
 independente;Thiago Fonseca;ZAG;2003-07-08;BR;D;;;;gerado
 independente;Marcos Ribeiro;LE;2000-09-17;BR;D;;;;gerado
-independente;Ruan Lima;LE;1997-02-04;BR;D;;;;gerado
+independente;Ruan Lima;VOL;1997-02-04;BR;D;;;;gerado
 independente;Daniel Bezerra;VOL;1999-11-26;BR;D;;;;gerado
 independente;Ramon Assis;VOL;2003-09-13;BR;D;;;;gerado
+independente;Igor Bezerra;MEI;2000-06-15;BR;D;;;;gerado
+independente;Carlos Moura;PE;2001-01-06;BR;D;;;;gerado
 bahia-de-feira;Rafael Almeida;GOL;2005-11-14;BR;D;;;;gerado
 bahia-de-feira;Alisson Pereira;GOL;2002-11-18;BR;D;;;;gerado
 bahia-de-feira;Luan Tavares;GOL;1996-03-12;BR;E;;;;gerado
@@ -1434,9 +1436,9 @@ serra;Lucas Teixeira;ATA;1995-02-07;BR;E;;;;gerado
 serra;Vinícius Batista;ATA;2004-05-18;BR;D;;;;gerado
 penedense;Caio Melo;GOL;2000-09-03;BR;E;;;;gerado
 penedense;Breno Nascimento;GOL;2002-04-19;BR;D;;;;gerado
-penedense;Moisés Oliveira;LD;2000-02-19;BR;E;;;;gerado
+penedense;Moisés Oliveira;ZAG;2000-02-19;BR;E;;;;gerado
 penedense;Wesley Oliveira;LE;2004-04-11;BR;E;;;;gerado
-penedense;Marcos Carvalho;MC;1996-10-21;BR;E;;;;gerado
+penedense;Marcos Carvalho;VOL;1996-10-21;BR;E;;;;gerado
 sao-raimundo-am;Jonathan Campos;GOL;2001-12-24;BR;D;;;;gerado
 sao-raimundo-am;Bruninho;GOL;2000-10-10;BR;D;;;;gerado
 sao-raimundo-am;Gaúcho;GOL;2005-07-23;BR;D;;;;gerado
@@ -1540,9 +1542,9 @@ america-se;Henrique Lopes;GOL;2004-02-17;BR;E;;;;gerado
 america-se;Potiguar;ZAG;1996-01-06;BR;D;;;;gerado
 america-se;Guilherme Sales;ZAG;1999-04-11;BR;D;;;;gerado
 america-se;Paulinho;LE;2003-11-04;BR;D;;;;gerado
-america-se;Breno Castro;VOL;1998-11-27;BR;D;;;;gerado
+america-se;Breno Castro;LE;1998-11-27;BR;E;;;;gerado
 america-se;Rodrigo Castro;VOL;1997-07-08;BR;D;;;;gerado
-america-se;Zé Carlos;MEI;1996-03-15;BR;D;;;;gerado
+america-se;Zé Carlos;VOL;1996-03-15;BR;D;;;;gerado
 vitoria-das-tabocas;Felipe Lopes;GOL;1998-07-21;BR;D;;;;gerado
 vitoria-das-tabocas;Baiano;GOL;2002-04-09;BR;D;;;;gerado
 vitoria-das-tabocas;Arthur Cardoso;GOL;2003-01-01;BR;D;;;;gerado
@@ -1666,10 +1668,10 @@ rio-negro-rr;Otávio Cavalcante;ATA;2000-09-14;BR;D;;;;gerado
 bragantino-pa;Cauê Araújo;GOL;2000-08-23;BR;D;;;;gerado
 bragantino-pa;Gabriel Almeida;ZAG;2002-11-09;BR;D;;;;gerado
 bragantino-pa;Kaká;ZAG;2000-02-19;BR;D;;;;gerado
-bragantino-pa;Edu;ZAG;2003-11-04;BR;D;;;;gerado
-bragantino-pa;Jefferson Brito;LD;2003-09-09;BR;D;;;;gerado
-bragantino-pa;Breno Cavalcante;LE;1997-02-04;BR;E;;;;gerado
-bragantino-pa;Luizinho;VOL;2003-08-01;BR;D;;;;gerado
+bragantino-pa;Edu;VOL;2003-11-04;BR;D;;;;gerado
+bragantino-pa;Jefferson Brito;MC;2003-09-09;BR;D;;;;gerado
+bragantino-pa;Breno Cavalcante;PD;1997-02-04;BR;E;;;;gerado
+bragantino-pa;Luizinho;PD;2003-08-01;BR;E;;;;gerado
 camboriu;Diego Sales;GOL;1999-07-05;BR;E;;;;gerado
 camboriu;Yuri Monteiro;GOL;2003-12-15;BR;D;;;;gerado
 camboriu;Alan Pinheiro;GOL;1997-03-11;BR;D;;;;gerado

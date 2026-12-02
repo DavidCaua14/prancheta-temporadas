@@ -84,3 +84,18 @@ test("placar fixo da partida ao vivo entra na tabela", () => {
   const e = estados({ ...l.mundo, resultados: r }).find((x) => x.comp.id === p.comp.id)!;
   assert.deepEqual(e.placares[p.jogo.i], [7, 0]);
 });
+
+test("físico: lesionado e suspenso ficam fora do time; cansaço entra no motor", () => {
+  const s0 = save("Flamengo");
+  const l = montarLigaDe(s0, indice, clubes, jog);
+  const p0 = proximaPartida(s0, l)!;
+  const lado0 = p0.meu === 0 ? p0.casa : p0.fora;
+  const [a, b, cansado] = lado0.lineup.xi.map((i) => lado0.squad[i].id);
+  const s: Save = { ...s0, fisico: { dia: p0.jogo.data - 1, moral: 60, treino: 1, jogadores: { [a]: { cond: 100, lesaoAte: p0.jogo.data + 10 }, [b]: { cond: 100, susp: { [p0.comp.id]: 1 } }, [cansado]: { cond: 40 } } } };
+  const p = proximaPartida(s, l)!;
+  const lado = p.meu === 0 ? p.casa : p.fora;
+  assert.ok(!lado.squad.some((c) => c.id === a || c.id === b), "lesionado e suspenso fora do elenco do jogo");
+  assert.equal(lado.lineup.xi.length, 11);
+  assert.equal(lado.squad.find((c) => c.id === cansado)?.condicao, 46, "condição passada ao motor (40 + 1 dia de treino normal)");
+  assert.doesNotThrow(() => jogar(p));
+});

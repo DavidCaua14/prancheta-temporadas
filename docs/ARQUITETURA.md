@@ -186,3 +186,16 @@ Sem elencos ainda: força, folha salarial e objetivo do clube saem da reputaçã
 
 - Fase 0, pendente: Web Worker, `PromoSlot` com os espaços de divulgação (hoje há cartões fixos), autosave em rodízio.
 - Fase 1, pendente: Séries A, B e C; elencos (Wikidata → planilha); atributos estimados; liga simulada.
+
+## Condição, lesões, suspensões, moral e treino (Fase 3)
+
+Só o seu clube (os outros jogam inteiros). Fica em `save.fisico` (bloco 12 do arquivo, formato 10), regras em `lib/tp/fisico.ts`:
+
+- **Condição** 0–100: cada minuto em campo tira 0,33 (jogo inteiro ≈ −30); recupera por dia conforme o treino
+  (leve +8, normal +6, forte +4). Entra no motor como a energia com que o jogador começa a partida.
+- **Lesão:** vem do motor ao vivo; o jogador fica 4–31 dias fora (determinístico pela semente do jogo).
+- **Cartões:** 3 amarelos na mesma competição ou um vermelho = suspenso no próximo jogo dela (o amarelo que vira
+  vermelho no 2º não acumula). A suspensão é cumprida no jogo seguinte da competição.
+- **Moral do time:** vitória +8, empate +1, derrota −8 (20–100). Moral e treino mudam a força do time (`forma`, ±4%).
+- Lesionado/suspenso fica fora do elenco da partida; a escalação salva é completada automaticamente.
+- Virada de temporada: todos inteiros, cartões zerados, moral 60 (o treino escolhido continua).

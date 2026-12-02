@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
+import { aposPartida } from "@/lib/tp/fisico";
 import { carregar, enviarAgora, prepararPartida, registrarPartida, salvarPartida, type Carregada } from "@/lib/tp/carreira";
 import { deDia } from "@/lib/tp/save/formato";
 import type { Change, MatchEvent } from "@/lib/tp/sim/engine";
@@ -231,7 +232,7 @@ export function Partida() {
     try {
       await salvando.current; // espera o último "guardar" para ele não gravar a partida por cima do resultado
       const save = estado.current.c?.save ?? c.save;
-      await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score);
+      await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score, depois?.fisico);
       // limpa a tela antes de sair: na volta ela abre já com o próximo jogo
       setP(null);
       setC(null);
@@ -255,6 +256,10 @@ export function Partida() {
     await salvando.current;
     router.push("/carreira");
   }
+
+  // condição, lesões e cartões do seu time depois do jogo (vai para o save ao registrar)
+  const depois = ended ? aposPartida(c.save.fisico, { data: p.jogo.data, comp: p.comp.id, meu, result, ids: eu.squad.map((x) => x.id), semente: p.semente }) : null;
+  const nomeId = (id: number) => eu.squad.find((x) => x.id === id)?.name ?? "";
 
   const data = deDia(p.jogo.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", timeZone: "UTC" });
 
@@ -391,6 +396,22 @@ export function Partida() {
                   </p>
                 ) : null;
               })()}
+              {depois && (depois.resumo.lesoes.length > 0 || depois.resumo.suspensos.length > 0) && (
+                <ul className="mt-3 grid gap-1 text-left text-sm font-bold">
+                  {depois.resumo.lesoes.map((l) => (
+                    <li key={`l${l.id}`} className="flex items-center gap-2">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-[var(--red)] text-xs text-white">+</span>
+                      {nomeId(l.id)} se machucou: fora por cerca de {l.dias} dias
+                    </li>
+                  ))}
+                  {depois.resumo.suspensos.map((x) => (
+                    <li key={`s${x.id}`} className="flex items-center gap-2">
+                      <span className={`h-5 w-3.5 shrink-0 rounded-sm border border-[var(--ink)] ${x.motivo === "vermelho" ? "bg-[var(--red)]" : "bg-[var(--sun)]"}`} />
+                      {nomeId(x.id)} {x.motivo === "vermelho" ? "foi expulso" : "levou o 3º amarelo"}: suspenso no próximo jogo do {p.comp.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {erro && <p className="mt-2 text-sm font-bold text-[var(--red)]">{erro}</p>}
               <button type="button" disabled={gravando} onClick={encerrar} className="btn btn-green btn-lg mt-4 w-full sm:w-auto">
                 <Icon name="check" className="h-5 w-5" />

@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 9; // 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
+export const FORMATO = 10; // 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -64,6 +64,8 @@ export type Save = {
   decisoes: { id: number; ano: number; acao: number; valor?: number; salario?: number; clube?: number }[];
   /** Escalação e tática do seu clube (ausente = automática). */
   escalacao?: { formacao: number; xi: number[]; postura: number; marcacao: number; ritmo: number };
+  /** Condição, lesões, suspensões, moral e treino do seu clube (ausente = todos inteiros, treino normal). */
+  fisico?: import("@/lib/tp/fisico").Fisico;
   /** Partida ao vivo em andamento: com o motor determinístico, isto basta para voltar ao mesmo lance. */
   partida?: PartidaSalva;
 };

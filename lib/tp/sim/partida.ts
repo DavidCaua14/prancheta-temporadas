@@ -5,7 +5,8 @@
  */
 import type { Clube, Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { hash32 } from "@/lib/tp/rng";
-import { cargoAtual, type Save } from "@/lib/tp/save/formato";
+import { condicao, desfalque, formaDoTime, recuperar } from "@/lib/tp/fisico";
+import { cargoAtual, type Dia, type Save } from "@/lib/tp/save/formato";
 import { FORMACOES, escalacaoValida, melhorFormacao } from "@/lib/tp/tatica";
 import { estados, proximoJogo, type Jogo } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
@@ -13,7 +14,7 @@ import { cartaDe, type BaseCard } from "./carta";
 import { simulate, type Change, type MatchResult } from "./engine";
 import { pickLeaders, type Lineup } from "./lineup";
 
-export type Lado = { clube: Clube; squad: BaseCard[]; lineup: Lineup; ai: boolean };
+export type Lado = { clube: Clube; squad: BaseCard[]; lineup: Lineup; ai: boolean; forma?: number };
 
 export type Partida = {
   comp: Competicao;
@@ -35,12 +36,16 @@ function lineupDe(squad: BaseCard[], formacao: number, xiIds: number[], postura:
   return { formation: formacao, xi, posture: postura, marking: marcacao, passing: 1, captain, penalty, line: 1, width: 1, tempo: ritmo };
 }
 
-function lado(clube: Clube, elenco: Jogador[], temporada: number, meu: boolean, save: Save): Lado {
-  const squad = elenco.map((j) => cartaDe(j, temporada));
+function lado(clube: Clube, elenco: Jogador[], temporada: number, meu: boolean, save: Save, data: Dia, comp: string): Lado {
   if (meu) {
-    const e = escalacaoValida(save.escalacao, elenco);
-    return { clube, squad, lineup: lineupDe(squad, e.formacao, e.xi, e.postura, e.marcacao, e.ritmo), ai: false };
+    // seu clube: lesionados e suspensos ficam de fora; cada um entra com a condição que tem; moral e treino na forma
+    const f = recuperar(save.fisico, data);
+    const aptos = elenco.filter((j) => !desfalque(f, j.id, data, comp));
+    const squad = aptos.map((j) => ({ ...cartaDe(j, temporada), condicao: condicao(f, j.id) }));
+    const e = escalacaoValida(save.escalacao, aptos);
+    return { clube, squad, lineup: lineupDe(squad, e.formacao, e.xi, e.postura, e.marcacao, e.ritmo), ai: false, forma: formaDoTime(f) };
   }
+  const squad = elenco.map((j) => cartaDe(j, temporada));
   const m = melhorFormacao(elenco);
   return { clube, squad, lineup: lineupDe(squad, m.formacao, m.xi, 2, 1, 1), ai: true };
 }
@@ -53,8 +58,8 @@ export function proximaPartida(save: Save, liga: Liga): Partida | null {
   const p = proximoJogo(es, meuId);
   if (!p) return null;
   const meu: 0 | 1 = p.jogo.casa === meuId ? 0 : 1;
-  const casa = lado(liga.clubes.get(p.jogo.casa)!, liga.elencos.get(p.jogo.casa) ?? [], save.temporada, meu === 0, save);
-  const fora = lado(liga.clubes.get(p.jogo.fora)!, liga.elencos.get(p.jogo.fora) ?? [], save.temporada, meu === 1, save);
+  const casa = lado(liga.clubes.get(p.jogo.casa)!, liga.elencos.get(p.jogo.casa) ?? [], save.temporada, meu === 0, save, p.jogo.data, p.comp.id);
+  const fora = lado(liga.clubes.get(p.jogo.fora)!, liga.elencos.get(p.jogo.fora) ?? [], save.temporada, meu === 1, save, p.jogo.data, p.comp.id);
   return { comp: p.comp, jogo: p.jogo, casa, fora, meu, semente: hash32(`${save.semente}:${save.temporada}:aovivo:${p.comp.id}:${p.jogo.i}`) };
 }
 
@@ -62,8 +67,8 @@ export function proximaPartida(save: Save, liga: Liga): Partida | null {
 export function jogar(p: Partida, changes: Change[] = []): MatchResult {
   return simulate({
     seed: p.semente,
-    home: { name: p.casa.clube.nome, short: p.casa.clube.sigla, squad: p.casa.squad, lineup: p.casa.lineup, ai: p.casa.ai },
-    away: { name: p.fora.clube.nome, short: p.fora.clube.sigla, squad: p.fora.squad, lineup: p.fora.lineup, ai: p.fora.ai },
+    home: { name: p.casa.clube.nome, short: p.casa.clube.sigla, squad: p.casa.squad, lineup: p.casa.lineup, ai: p.casa.ai, forma: p.casa.forma },
+    away: { name: p.fora.clube.nome, short: p.fora.clube.sigla, squad: p.fora.squad, lineup: p.fora.lineup, ai: p.fora.ai, forma: p.fora.forma },
     changes,
   });
 }

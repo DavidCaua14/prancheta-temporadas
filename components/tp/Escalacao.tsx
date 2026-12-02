@@ -14,6 +14,9 @@ import { FORMACOES, MARCACOES, POSTURAS, RITMOS, efetivo, escalarAutomatico, for
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
+import { StatusJogador } from "./StatusJogador";
+import { condicao, desfalque, recuperar, textoMoral, TREINOS } from "@/lib/tp/fisico";
+import { estados, proximoJogo } from "@/lib/tp/temporada/motor";
 
 const COR = { ok: "bg-[var(--grass)]", adaptado: "bg-[var(--sun)]", ruim: "bg-[var(--red)] text-white" } as const;
 const ANEL = { ok: "", adaptado: "outline outline-[3px] outline-[var(--sun)]", ruim: "outline outline-[3px] outline-[var(--red)]" } as const;
@@ -70,6 +73,8 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const meu = c ? cargoAtual(c.save)?.clube : undefined;
   const elenco = useMemo(() => (liga && meu ? (liga.elencos.get(meu) ?? []) : []), [liga, meu]);
   const porId = useMemo(() => new Map(elenco.map((j) => [j.id, j])), [elenco]);
+  // próximo jogo: quem está lesionado ou suspenso para ele não pode ser escalado
+  const prox = useMemo(() => (liga && c && meu ? proximoJogo(estados({ ...liga.mundo, resultados: c.save.resultados }), meu) : null), [liga, c, meu]);
 
   if (!c || !liga || !esc || !meu) {
     return (
@@ -85,6 +90,12 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const forca = forcaDaEscalacao(f, titulares);
   const reservas = elenco.filter((j) => !esc.xi.includes(j.id)).sort((a, b) => POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao) || b.geral - a.geral);
   const vagaSel = sel !== null ? f.slots[sel] : null;
+  const diaJogo = prox?.jogo.data ?? c.save.dia;
+  const fis = recuperar(c.save.fisico, diaJogo);
+  const fora = (id: number) => desfalque(fis, id, diaJogo, prox?.comp.id);
+  const amarelosDe = (id: number) => (prox ? (fis.jogadores[id]?.amarelos?.[prox.comp.id] ?? 0) : 0);
+  const aptos = elenco.filter((j) => !fora(j.id));
+  const titularesFora = esc.xi.filter((id) => fora(id)).map((id) => porId.get(id)?.nome).filter(Boolean);
 
   const mudar = (novo: Esc) => {
     setEsc(novo);
@@ -102,6 +113,8 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   }
 
   function tocarReserva(j: Jogador) {
+    const d = fora(j.id);
+    if (d) return setAviso(`${j.nome} não pode jogar o próximo jogo: ${d.motivo === "lesao" ? `lesionado (volta em ${d.dias} dia${d.dias > 1 ? "s" : ""})` : "suspenso"}.`);
     if (sel === null) return setAviso("Toque primeiro numa posição do campo, depois no reserva que vai entrar.");
     const xi = [...esc!.xi];
     xi[sel] = j.id;
@@ -138,7 +151,9 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
     : aviso ??
     (sel !== null
       ? `Escolha quem joga de ${NOME_POSICAO[vagaSel!.role].toLowerCase()}: toque num reserva, ou em outro titular para trocar de lugar.`
-      : "Toque numa posição do campo para trocar o jogador. Verde: na posição; amarelo: adaptado; vermelho: improvisado (rende bem menos).");
+      : titularesFora.length
+        ? `${titularesFora.join(", ")} não ${titularesFora.length > 1 ? "podem" : "pode"} jogar o próximo jogo (lesão ou suspensão). Se não trocar, o jogo escala outro no lugar.`
+        : `Toque numa posição do campo para trocar o jogador. Moral do time: ${textoMoral(fis.moral).toLowerCase()} · treino ${TREINOS[fis.treino]?.nome.toLowerCase()}. O % é a condição física: cansado rende menos.`);
 
   return (
     <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_280px] lg:pt-4">
@@ -211,6 +226,16 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                         <span className="t-heading grid h-10 w-10 place-items-center rounded-full border-2 border-[var(--ink)] bg-white sm:h-12 sm:w-12">?</span>
                       )}
                       <span className={`t-heading absolute -bottom-1 -right-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] px-0.5 text-[0.62rem] ${COR[nivel]} ${ANEL[nivel]}`}>{j ? efetivo(j, s.role) : "?"}</span>
+                      {j && fora(j.id) && (
+                        <span title={fora(j.id)!.motivo === "lesao" ? "Lesionado" : "Suspenso"} className={`absolute -left-2 -top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--ink)] text-[0.6rem] font-extrabold ${fora(j.id)!.motivo === "lesao" ? "bg-[var(--red)] text-white" : "bg-[var(--sun)]"}`}>
+                          {fora(j.id)!.motivo === "lesao" ? "✚" : "S"}
+                        </span>
+                      )}
+                      {j && !fora(j.id) && condicao(fis, j.id) < 75 && (
+                        <span title={`Cansado: ${condicao(fis, j.id)}%`} className="absolute -left-2 -top-1 rounded-full border-2 border-[var(--ink)] bg-[var(--orange)] px-0.5 text-[0.5rem] font-extrabold">
+                          {condicao(fis, j.id)}
+                        </span>
+                      )}
                     </span>
                     <span className="mt-0.5 max-w-full truncate rounded bg-[var(--ink)]/80 px-1 text-[0.6rem] font-extrabold text-white sm:text-[0.68rem]">
                       {s.role} · {j ? curto(j.nome) : "—"}
@@ -244,7 +269,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
               <button
                 type="button"
                 onClick={() => {
-                  mudar({ ...esc, xi: escalarAutomatico(f, elenco) });
+                  mudar({ ...esc, xi: escalarAutomatico(f, aptos) });
                   setSel(null);
                 }}
                 className="btn btn-paper btn-sm"
@@ -271,7 +296,8 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                     <button type="button" onClick={() => tocarReserva(j)} className="flex w-full min-w-0 items-center gap-3 px-4 py-2 text-left hover:bg-[var(--cream)] sm:px-5">
                       <span className="w-10 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">{j.posicao}</span>
                       <RostoJogador id={j.id} cor1={clube.cor1} cor2={clube.cor2} className="h-9 w-9 shrink-0" />
-                      <span className="min-w-0 flex-1 truncate font-bold">{j.nome}</span>
+                      <span className={`min-w-0 flex-1 truncate font-bold ${fora(j.id) ? "opacity-50" : ""}`}>{j.nome}</span>
+                      <StatusJogador cond={condicao(fis, j.id)} fora={fora(j.id)} amarelos={amarelosDe(j.id)} />
                       {vagaSel && nivel && <span className={`t-heading w-10 shrink-0 rounded-md border-2 border-[var(--ink)] text-center text-sm ${COR[nivel]}`}>{efetivo(j, vagaSel.role)}</span>}
                       <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
                     </button>
