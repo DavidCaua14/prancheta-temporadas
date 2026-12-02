@@ -89,21 +89,40 @@ for (const [jid, j] of jogos) {
 }
 
 // ─── casa time da CBF com clube do jogo (nome + UF) ───
+// nomes da CBF que não batem pelo texto
+const APELIDOS = { voltaco: "volta-redonda", "rio branco a c": "rio-branco", abc: "abc", saojoseense: "sao-joseense" };
+const porSlug = new Map(clubes.map((c) => [c.id, c]));
 const parDe = new Map();
 const semPar = [];
+const escolhido = new Map(); // clube → { time, nota, jogadores } (um time da CBF por clube: o de nome mais exato)
 for (const t of times.values()) {
   const uf = t.ufNome.match(/ - ([A-Z]{2})$/)?.[1];
   const nomes = [...t.nomes, t.ufNome.replace(/ - [A-Z]{2}$/, "")].map(norm).filter(Boolean);
-  const cands = clubes.filter((c) => !uf || c.uf === uf);
   let melhor = null;
-  for (const c of cands) {
-    const meus = [norm(c.nome.replace(/-[A-Z]{2}$/, "")), norm(c.wiki ?? ""), norm(c.nome)];
-    const ok = nomes.some((n) => meus.some((m) => m && (m === n || (n.length >= 4 && m.split(" ").includes(n)) || (m.length >= 4 && n.split(" ").includes(m)))));
-    if (ok && (!melhor || c.nome.length < melhor.nome.length)) melhor = c;
+  let nota = 0;
+  const apelido = nomes.map((n) => APELIDOS[n]).find(Boolean);
+  if (apelido && porSlug.has(apelido)) {
+    melhor = porSlug.get(apelido);
+    nota = 3;
+  } else
+    for (const c of clubes.filter((x) => !uf || x.uf === uf)) {
+      const meus = [norm(c.nome.replace(/-[A-Z]{2}$/, "")), norm(c.wiki ?? ""), norm(c.nome)].filter(Boolean);
+      let n = 0;
+      if (nomes.some((x) => meus.includes(x))) n = 2;
+      else if (nomes.some((x) => meus.some((m) => (x.length >= 4 && m.split(" ").includes(x)) || (m.length >= 4 && x.split(" ").includes(m))))) n = 1;
+      if (n > nota || (n === nota && n > 0 && c.nome.length < melhor.nome.length)) {
+        melhor = c;
+        nota = n;
+      }
+    }
+  if (!melhor) {
+    semPar.push(`${[...t.nomes][0]} (${t.ufNome || "?"}; ${[...t.comps].join(", ")})`);
+    continue;
   }
-  if (melhor) parDe.set(t.id, melhor);
-  else semPar.push(`${[...t.nomes][0]} (${t.ufNome || "?"}; ${[...t.comps].join(", ")})`);
+  const atual = escolhido.get(melhor.id);
+  if (!atual || nota > atual.nota || (nota === atual.nota && t.jogadores.size > atual.n)) escolhido.set(melhor.id, { time: t.id, nota, n: t.jogadores.size });
 }
+for (const [slug, e] of escolhido) parDe.set(e.time, porSlug.get(slug));
 
 // cada jogador fica no clube em que jogou por último
 const dono = new Map();
