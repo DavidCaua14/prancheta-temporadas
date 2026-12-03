@@ -18,7 +18,7 @@ export function RelatorioAdversario({ r }: { r: Relatorio }) {
     ["Geral", r.minha.geral, r.forca.geral],
   ] as const;
   return (
-    <section id="adversario" className="mt-6 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
+    <section id="adversario" data-tut="adversario" className="mt-6 overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_6px_0_var(--ink)]">
       <div className="flex items-center gap-3 border-b-[3px] border-[var(--ink)] p-4 sm:p-5">
         <EscudoClube clube={r.clube} className="h-12 w-12 shrink-0" />
         <div className="min-w-0 flex-1">

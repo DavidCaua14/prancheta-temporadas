@@ -20,6 +20,8 @@ import { analisar } from "@/lib/tp/emprego";
 import { estados } from "@/lib/tp/temporada/motor";
 import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
+import { Tutorial } from "../Tutorial";
+import { carreiraNova } from "@/lib/tp/tutorial";
 
 const SPEEDS = TRAINING_SPEEDS;
 type Tatica = { posture: number; marking: number; passing: number; line: number; width: number; tempo: number };
@@ -273,6 +275,7 @@ export function Partida() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <Tutorial uid={uid} pagina="partida" nova={carreiraNova(c.save)} ativo={tick === 0 && !playing} />
       {/* placar */}
       <header className="sticky top-0 z-30 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)]">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2 sm:px-6">
@@ -327,7 +330,7 @@ export function Partida() {
           )}
 
           {tick === 0 && !playing && (
-            <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-center text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
+            <div data-tut="partida-inicio" className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-center text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
               <span className="tag">
                 {p.comp.name} · {p.jogo.fase}
               </span>

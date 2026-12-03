@@ -186,7 +186,8 @@ Sem elencos ainda: força, folha salarial e objetivo do clube saem da reputaçã
 ## Próximos passos (fases da spec, seção 13)
 
 - Fase 0, pendente: Web Worker, `PromoSlot` com os espaços de divulgação (hoje há cartões fixos), autosave em rodízio.
-- Fase 1, pendente: Séries A, B e C; elencos (Wikidata → planilha); atributos estimados; liga simulada.
+- Feito desde a spec: Séries A a D, estaduais e copas; físico; mercado; carreira do técnico; finanças; base; tática estendida; estrutura; tutorial.
+- Ideias em aberto: estatísticas e artilharia (página do jogador, recordes), jogo rápido do seu time sem abrir a partida, mercado no meio do ano (venda forçada, empréstimo), seleção brasileira, vários saves e dificuldade.
 
 ## Condição, lesões, suspensões, moral e treino (Fase 3)
 
@@ -312,6 +313,15 @@ botão da moeda no topo ou "Caixa do clube" na sede).
 - **Efeitos**: CT muda a recuperação física diária (`recuperar(f, dia, extra)`; nível 3 = a de sempre, ±0,5/dia por nível) — use `fisicoEm(save, clubes, dia)` para o seu clube; médico multiplica os dias de lesão (`aposPartida({ medico })`, nível 3 = 1); estádio construído = +15% de lugares e +1,5 ponto de ocupação por nível na bilheteria; CT construído = +0,3 na evolução anual dos jovens (até 23) do seu clube.
 - O que se recalcula do passado (evolução em `jogadoresNoAno`, bilheteria do livro-caixa) só usa **níveis construídos**: saves sem obras dão os mesmos números de antes. Recuperação e lesão usam o nível absoluto, mas só mexem dali para a frente.
 - Caixa de entrada: "Obras começaram" e "Obra pronta" (link abre a aba Estrutura). Obras ficam no clube: trocando de emprego, o novo clube tem a estrutura dele.
+
+## Tutorial e glossário
+
+`lib/tp/tutorial.ts` (passos) + `components/tp/Tutorial.tsx` (sobreposição) + `components/tp/Glossario.tsx` (botão "?").
+
+- 14 passos em 3 páginas: sede (próximo jogo, diretoria, atalhos, caixa, ir à escalação), escalação (campinho, escalar os melhores, instruções, relatório do adversário, salvar e voltar), sede (jogar) e partida (antes do apito, despedida). Cada passo aponta para um elemento com `data-tut="..."`; sem o elemento (ex.: ainda carregando), tenta por ~3 s e cai no balão no meio da tela.
+- Sobreposição: escurece a tela com um "buraco" no alvo (box-shadow), balão com a mascote embaixo do alvo, em cima, ou preso no pé da tela quando o alvo é alto. Botões: Próximo (ou o de ir para a próxima página) e Pular tutorial. A sede só mostra o tutorial na aba Início, sem modal aberto; a partida, só antes do apito.
+- Progresso no aparelho: `localStorage["tp-tutorial:<uid>"]` = índice do passo ou "fim" (lido com `useSyncExternalStore`). Sem registro, começa sozinho só em carreira nova (`carreiraNova`: sem histórico, sem partida jogada, primeiro emprego). "Rever o tutorial" (aba Carreira) volta ao passo 0.
+- Glossário: geral, potencial, condição, moral, encaixe, confiança, reputação, lesão/suspensão e folha. Botão "?" no Elenco, na força do time da escalação e no card Ajuda da aba Carreira.
 
 ## Lançamento (Fase 7, parte do Temporadas)
 

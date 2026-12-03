@@ -13,6 +13,9 @@ import { cargoAtual } from "@/lib/tp/save/formato";
 import { AMPLITUDES, FORMACOES, INSTRUCOES, LINHAS, MARCACOES, PASSES, POSTURAS, RITMOS, efetivo, escalacaoValida, escalarAutomatico, forcaDaEscalacao, instrucaoAtual, lideres, nivelEncaixe, type Escalacao as Esc } from "@/lib/tp/tatica";
 import { relatorioAdversario } from "@/lib/tp/relatorio";
 import { RelatorioAdversario } from "./RelatorioAdversario";
+import { Glossario } from "./Glossario";
+import { Tutorial } from "./Tutorial";
+import { carreiraNova } from "@/lib/tp/tutorial";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
@@ -203,7 +206,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                 Voltar à partida
               </Link>
             ) : (
-              <button type="button" onClick={salvar} disabled={!mudou || salvando} className="btn btn-green shrink-0 disabled:opacity-60">
+              <button type="button" data-tut="salvar-escalacao" onClick={salvar} disabled={!mudou || salvando} className="btn btn-green shrink-0 disabled:opacity-60">
                 {salvando ? "Salvando..." : mudou ? "Salvar" : "Salvo"}
               </button>
             )}
@@ -250,7 +253,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
 
           <div className="grid gap-4 p-3 sm:p-5 md:grid-cols-[minmax(0,1fr)_14rem]">
             {/* campinho */}
-            <div className="pitch relative mx-auto aspect-[68/90] w-full max-w-[26rem] overflow-hidden rounded-2xl border-[3px] border-[var(--ink)]">
+            <div data-tut="campinho" className="pitch relative mx-auto aspect-[68/90] w-full max-w-[26rem] overflow-hidden rounded-2xl border-[3px] border-[var(--ink)]">
               <svg viewBox="0 0 68 90" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
                 <g fill="none" stroke="#fff" strokeWidth="0.5" opacity="0.85">
                   <rect x="2" y="2" width="64" height="86" />
@@ -307,7 +310,10 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
             {/* força e tática */}
             <div className="grid content-start gap-3">
               <div className="rounded-xl border-[3px] border-[var(--ink)] bg-white p-3">
-                <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-60">Força do time</p>
+                <p className="flex items-center justify-between text-[0.65rem] font-extrabold uppercase tracking-[0.12em]">
+                  <span className="opacity-60">Força do time</span>
+                  <Glossario className="!h-6 !w-6 !text-xs" />
+                </p>
                 {(
                   [
                     ["DEF", forca.def],
@@ -331,6 +337,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
                   mudar({ ...esc, xi: escalarAutomatico(f, aptos) });
                   setSel(null);
                 }}
+                data-tut="escalar-melhores"
                 className="btn btn-paper btn-sm"
               >
                 <Icon name="dice" className="h-4 w-4" />
@@ -376,7 +383,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
           </div>
 
           {/* instruções de equipe */}
-          <div className="border-t-[3px] border-[var(--ink)] p-3 sm:p-5">
+          <div data-tut="instrucoes" className="border-t-[3px] border-[var(--ink)] p-3 sm:p-5">
             <p className="text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Instruções de equipe</p>
             <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Instruções prontas">
               {INSTRUCOES.map((x, i) => (
@@ -433,6 +440,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>
+      <Tutorial uid={uid} pagina="escalacao" nova={carreiraNova(c.save)} />
     </div>
   );
 }

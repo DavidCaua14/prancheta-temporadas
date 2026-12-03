@@ -22,6 +22,9 @@ import { PromoSlot } from "./promo/PromoSlot";
 import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fisico";
 import { SETORES, fisicoEm, nivel, obraEmAndamento } from "@/lib/tp/estrutura";
 import { Estrutura } from "./Estrutura";
+import { Glossario } from "./Glossario";
+import { Tutorial } from "./Tutorial";
+import { carreiraNova, gravarTutorial } from "@/lib/tp/tutorial";
 import { StatusJogador } from "./StatusJogador";
 import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
@@ -62,8 +65,8 @@ function NavIcon({ icon, fallback, className }: { icon: string; fallback: IconNa
   return <img src={`/art/${icon}.webp`} alt="" className={`${className} object-contain`} onError={() => setFalhou(true)} />;
 }
 
-function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-white shadow-[0_5px_0_var(--ink)] ${className}`}>{children}</section>;
+function Panel({ children, className = "", tut }: { children: ReactNode; className?: string; tut?: string }) {
+  return <section data-tut={tut} className={`rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-white shadow-[0_5px_0_var(--ink)] ${className}`}>{children}</section>;
 }
 
 function Papel({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -416,7 +419,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         <Virada b={bal} es={es} clube={clube} liga={liga} ano={c.save.temporada} ocupado={avancando} onComecar={comecar} />
       </Papel>
     ) : (
-      <Panel className="relative overflow-hidden !p-0">
+      <Panel tut="proximo-jogo" className="relative overflow-hidden !p-0">
         <div className="pitch absolute inset-0 opacity-25" aria-hidden />
         <div className="relative p-4 sm:p-5">
           {prox && liga ? (
@@ -445,10 +448,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 )}
               </div>
               <div className="mt-5 grid grid-cols-2 gap-2">
-                <Link href="/escalacao" className="btn btn-paper">
+                <Link href="/escalacao" data-tut="btn-escalacao" className="btn btn-paper">
                   Escalação
                 </Link>
-                <Link href="/partida" className={`btn btn-green ${c.nuvem === "conflito" ? "pointer-events-none opacity-60" : ""}`}>
+                <Link href="/partida" data-tut="btn-jogar" className={`btn btn-green ${c.nuvem === "conflito" ? "pointer-events-none opacity-60" : ""}`}>
                   <Icon name="play" className="h-5 w-5" />
                   {c.save.partida ? "Voltar ao jogo" : "Jogar"}
                 </Link>
@@ -607,7 +610,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 )}
 
                 {/* atalhos */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                <div data-tut="atalhos" className="grid grid-cols-3 gap-2 sm:gap-3">
                   {tiles.map((x) => (
                     <button
                       key={x.label}
@@ -661,7 +664,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   )}
                 </Panel>
 
-                <Panel className="flex items-center gap-3">
+                <Panel tut="diretoria" className="flex items-center gap-3">
                   <AvatarSvg avatar={t.avatar} className="h-16 w-16 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="t-heading truncate">{t.nome}</p>
@@ -678,7 +681,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </Panel>
 
                 {livro && (
-                  <button type="button" onClick={() => { setAba("financas"); window.scrollTo({ top: 0 }); }} className="flex items-center gap-3 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-left text-white shadow-[0_5px_0_var(--ink)] hover:bg-[#2a2170]">
+                  <button type="button" data-tut="caixa-clube" onClick={() => { setAba("financas"); window.scrollTo({ top: 0 }); }} className="flex items-center gap-3 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--night-2)] p-4 text-left text-white shadow-[0_5px_0_var(--ink)] hover:bg-[#2a2170]">
                     <img src="/art/icon-moeda.webp" alt="" className="h-10 w-10 shrink-0 object-contain" />
                     <span className="min-w-0 flex-1">
                       <span className="t-heading block">Caixa do clube</span>
@@ -768,6 +771,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 <h2 className="t-heading text-xl">Elenco</h2>
                 <span className="flex items-center gap-2">
                   {elenco && elenco.length > 0 && <span className="tag !mt-0">{elenco.length} jogadores</span>}
+                  <Glossario />
                   {elenco && elenco.length > 0 && (
                     <button type="button" onClick={() => setGerenciar((g) => !g)} aria-pressed={gerenciar} className="btn btn-paper btn-sm">
                       {gerenciar ? "Pronto" : "Gerenciar"}
@@ -995,6 +999,26 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               </div>
             </Papel>
 
+            <Papel className="flex flex-wrap items-center gap-3 p-4 sm:px-6">
+              <div className="min-w-0 flex-1">
+                <p className="t-heading">Ajuda</p>
+                <p className="text-sm font-semibold opacity-70">Reveja o passo a passo do começo ou o que significa cada número.</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!uid) return;
+                  gravarTutorial(uid, 0);
+                  setAba("inicio");
+                  window.scrollTo({ top: 0 });
+                }}
+                className="btn btn-paper btn-sm"
+              >
+                Rever o tutorial
+              </button>
+              <Glossario />
+            </Papel>
+
             {clube && liga && (
               <PainelEmprego clube={clube} cs={carreiraDe(c.save, liga.clubes)} d={desempenho(c.save, liga, es)} rep={t.reputacao} hoje={c.save.dia} temporada={c.save.temporada} ocupado={avancando || Boolean(c.save.partida)} onCurso={curso} />
             )}
@@ -1049,6 +1073,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         )}
       </div>
 
+      <Tutorial uid={uid} pagina="sede" nova={carreiraNova(c.save)} ativo={aba === "inicio" && !acabou && !demissao && !oferta && !nota} />
       {demissao && clube && liga && <Demissao clube={clube} propostas={demissao.propostas} liga={liga} rep={t.reputacao} ocupado={avancando} onEscolher={assinar} />}
 
       {renovar && liga && fin && uid && (
