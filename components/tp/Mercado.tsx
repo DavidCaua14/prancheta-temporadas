@@ -266,7 +266,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
               const clube = liga.clubes.get(j.clube);
               return (
                 <li key={j.id}>
-                  <button type="button" onClick={() => setAlvo(j)} className="flex w-full min-w-0 items-center gap-3 px-3 py-2 text-left hover:bg-[var(--cream)] sm:px-4">
+                  <button type="button" onClick={() => { setAviso(null); setAlvo(j); }} className="flex w-full min-w-0 items-center gap-3 px-3 py-2 text-left hover:bg-[var(--cream)] sm:px-4">
                     <span className="w-10 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">{j.posicao}</span>
                     <span className="relative shrink-0">
                       <RostoJogador id={j.id} cor1={clube?.cor1 ?? "#cfd6e0"} cor2={clube?.cor2 ?? "#fffaf0"} className="h-10 w-10" />
