@@ -638,6 +638,12 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <span className={`t-num text-sm leading-none ${livro.saldo < 0 ? "text-[#ff8a8a]" : "text-[var(--sun)]"}`}>{dinheiro(livro.saldo).replace("R$ ", "")}</span>
             </button>
           )}
+          {admin && (
+            <Link href="/admin" title="Painel do admin" className="flex h-10 shrink-0 items-center gap-1 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--purple)] px-2 text-xs font-extrabold text-white hover:brightness-110">
+              <Icon name="lock" className="h-4 w-4" />
+              <span className="max-[379px]:hidden">Admin</span>
+            </Link>
+          )}
           <button type="button" onClick={abrirCaixa} aria-label={`Caixa de entrada${novas ? `: ${novas} nova${novas > 1 ? "s" : ""}` : ""}`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-white/10 text-white hover:bg-white/20">
             <img src="/art/icon-caixa.webp" alt="" className="h-7 w-7 object-contain" />
             {novas > 0 && <span className="t-num absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--red)] px-1 text-[0.6rem] text-white">{novas > 9 ? "9+" : novas}</span>}

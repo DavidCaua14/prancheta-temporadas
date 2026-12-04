@@ -12,7 +12,7 @@ promover outra conta. O e-mail está escrito em dois lugares e os dois precisam 
 
 1. Supabase → projeto `aztfhpcjbilwqiiatfdt` → **SQL Editor** → New query.
 2. Colar todo o conteúdo de `supabase/migrations/20261204000000_tp_admin.sql` e rodar (**Run**).
-3. Entrar no jogo com o Google nessa conta e abrir `/admin` (ou aba **Carreira** → "Painel do admin", no rodapé).
+3. Entrar no jogo com o Google nessa conta: botão roxo **Admin** no topo da sede (ou abrir `/admin` direto).
 
 Antes disso o painel abre, mas mostra "Não deu para ler os números" (as funções ainda não existem no banco).
 
