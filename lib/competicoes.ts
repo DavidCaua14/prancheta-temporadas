@@ -48,3 +48,10 @@ export const COMPETICOES: CompeticaoVitrine[] = [
   e("SE", "Sergipano"),
   e("TO", "Tocantinense"),
 ];
+
+/** Séries e copas são femininas ("na Série D", "da Libertadores"); estaduais, masculinos ("no Paulistão"). */
+export const feminina = (id: string) => /^(br-|cdb$|lib$|sula$)/.test(id);
+export const na = (id: string) => (feminina(id) ? "na" : "no");
+export const da = (id: string) => (feminina(id) ? "da" : "do");
+/** "na 2ª fase", "nas quartas de final", "no mata-mata". */
+export const naFase = (f: string) => `${/^(quartas|oitavas)/i.test(f) ? "nas" : /^mata/i.test(f) ? "no" : "na"} ${f.toLowerCase()}`;

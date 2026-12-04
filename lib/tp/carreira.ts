@@ -68,9 +68,36 @@ export function resumir(s: Save, clubes: Map<number, Clube>, comps: Map<string, 
 
 export type EstadoNuvem = "sincronizado" | "pendente" | "conflito" | "sem-conexao";
 
+export class SaveDesatualizado extends Error {
+  constructor() {
+    super("A carreira mudou em outra tela. Recarregando com a versão mais nova.");
+    this.name = "SaveDesatualizado";
+  }
+}
+
+/** O save gravado no aparelho está à frente do que se quer gravar? (temporada, dia, decisões e placares) */
+async function maisAdiantado(arquivo: Uint8Array, novo: Save): Promise<boolean> {
+  let velho: Save;
+  try {
+    velho = await desempacotar(arquivo);
+  } catch {
+    return false;
+  }
+  if (velho.temporada !== novo.temporada) return velho.temporada > novo.temporada;
+  if (velho.dia !== novo.dia) return velho.dia > novo.dia;
+  if (velho.decisoes.length > novo.decisoes.length) return true;
+  const jogos = (x: Save) => Object.values(x.resultados).reduce((t, r) => t + r.length, 0);
+  return jogos(velho) > jogos(novo);
+}
+
 /** Salva no aparelho e tenta copiar para a nuvem. O jogo nunca espera a nuvem para seguir. */
 export async function salvar(uid: string, s: Save, resumo: Resumo, agora = false): Promise<{ local: SaveLocal; nuvem: EstadoNuvem }> {
   const anterior = await lerLocal(uid);
+  // trava contra tela desatualizada: nunca grava por cima de um save mais adiantado (outra aba, tela velha)
+  if (anterior && (await maisAdiantado(anterior.arquivo, s))) {
+    if (typeof window !== "undefined") window.location.reload();
+    throw new SaveDesatualizado();
+  }
   const { arquivo, checksum: ck, bytes } = await empacotar(s);
   const local: SaveLocal = { chave: chaveLocal(uid), slot: 0, arquivo, checksum: ck, bytes, resumo, atualizado: Date.now(), nuvem: anterior?.nuvem ?? null, usuario: uid };
   await gravarLocal(local);
@@ -221,11 +248,12 @@ export async function decidir(
   id: number,
   acao: number,
   extra: { valor?: number; clube?: number } = {},
+  { semCastigo = false }: { semCastigo?: boolean } = {},
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
   let novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra, dia: save.dia }] };
-  // recusar proposta do exterior: o jogador (e o vestiário) ficam chateados
-  if (acao === ACAO.recusarProposta && ehExterior(extra.clube)) {
+  // recusar proposta do exterior: o jogador (e o vestiário) ficam chateados (não quando foi o comprador que desistiu)
+  if (acao === ACAO.recusarProposta && ehExterior(extra.clube) && !semCastigo) {
     const f = fisicoEm(save, liga.clubes, save.dia);
     novo = { ...novo, fisico: { ...f, moral: Math.max(20, f.moral - MORAL_RECUSA_EXTERIOR) } };
   }

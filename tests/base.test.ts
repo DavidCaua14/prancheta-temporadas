@@ -6,6 +6,7 @@ import { test } from "node:test";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { CONFIANCA_INICIAL, paraDia, type Save } from "@/lib/tp/save/formato";
 import { ACAO, JOVENS_POR_ANO, JOVENS_SEU_CLUBE, LIVRE, jogadoresNoAno, type Aposentadoria } from "@/lib/tp/temporada/elencos";
+import { anoNascimento } from "@/lib/tp/temporada/evolucao";
 
 const br = JSON.parse(readFileSync("public/tp/data/real@1/br.json", "utf8"));
 const lista: Clube[] = br.clubs.map((c: unknown[]) => ({ id: c[0], nome: c[1], sigla: c[2], competicao: c[3], cor1: c[4], cor2: c[5], capacidade: c[6], reputacao: c[7], uf: c[8], cidade: c[9], estadio: c[10], escudo: c[11] }));
@@ -48,7 +49,7 @@ test("ninguém some sem motivo: quem sai do mundo se aposentou (34+); elencos n�
   const esperado = pacote.length + 9 * (lista.length - 1) * JOVENS_POR_ANO + 9 * JOVENS_SEU_CLUBE;
   assert.equal(todos.length + apos.length, esperado);
   assert.ok(apos.length > 0, "alguém se aposentou em 8 anos");
-  const nasc = new Map(pacote.map((j) => [j.id, Number(j.nascimento.slice(0, 4)) || ANO - 26]));
+  const nasc = new Map(pacote.map((j) => [j.id, anoNascimento(j, ANO)]));
   for (const a of apos) if (nasc.has(a.id)) assert.ok(a.ano - nasc.get(a.id)! >= 34, `${a.nome} aposentou novo`);
   const porClube = new Map<number, number>();
   for (const j of todos) if (j.clube !== LIVRE && !j.base) porClube.set(j.clube, (porClube.get(j.clube) ?? 0) + 1);

@@ -18,10 +18,12 @@ import { dinheiro, livroCaixa } from "@/lib/tp/financas";
 import { reais } from "@/lib/tp/mercado";
 import { DIAS_RELATORIO, estrelas, observados } from "@/lib/tp/contratos";
 import { NOME_POSICAO, idadeEm } from "@/lib/tp/data/rate";
+import { da, feminina, na, naFase } from "@/lib/competicoes";
 
 export type TipoMensagem = "diretoria" | "proposta" | "medico" | "competicao" | "mercado" | "online";
 export type Mensagem = { id: string; dia: Dia; tipo: TipoMensagem; titulo: string; texto: string; link?: string; clubes?: number[] };
 export type Noticia = { id: string; dia: Dia; titulo: string; texto?: string; clubes?: number[]; online?: boolean; link?: string };
+
 
 const nomeComp = (e: EstadoCompeticao) => (e.comp.categoria === "nacional" || (!e.comp.categoria && e.comp.tier) ? `Série ${e.comp.name.replace("Série ", "")}` : e.comp.name);
 
@@ -249,14 +251,14 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
         id: `cf:${e.comp.id}:${cf.chave}`,
         dia: d,
         tipo: "competicao",
-        titulo: passou ? `Classificado no ${nomeComp(e)}` : `Eliminado do ${nomeComp(e)}`,
-        texto: passou ? `O ${clube.nome} passou pelo ${rival?.nome} na ${cf.fase.toLowerCase()}.` : `O ${rival?.nome} eliminou o ${clube.nome} na ${cf.fase.toLowerCase()}.`,
+        titulo: passou ? `Classificado ${na(e.comp.id)} ${nomeComp(e)}` : `Eliminado ${da(e.comp.id)} ${nomeComp(e)}`,
+        texto: passou ? `O ${clube.nome} passou pelo ${rival?.nome} ${naFase(cf.fase)}.` : `O ${rival?.nome} eliminou o ${clube.nome} ${naFase(cf.fase)}.`,
         clubes: [meu, rival?.id ?? 0],
       });
     }
     const u = ultimoJogo(e);
     if (e.fim && e.campeao === meu && u && u.data <= hoje)
-      out.push({ id: `tit:${e.comp.id}:${ano}`, dia: u.data, tipo: "competicao", titulo: `🏆 Campeão do ${nomeComp(e)}!`, texto: `Título do ${clube.nome} na temporada ${ano}. A diretoria e a torcida estão em festa.`, clubes: [meu] });
+      out.push({ id: `tit:${e.comp.id}:${ano}`, dia: u.data, tipo: "competicao", titulo: `🏆 Campeão ${da(e.comp.id)} ${nomeComp(e)}!`, texto: `Título do ${clube.nome} na temporada ${ano}. A diretoria e a torcida estão em festa.`, clubes: [meu] });
   }
 
   // mensagem semanal do Prancheta Online
@@ -313,12 +315,12 @@ export function noticias(save: Save, liga: Liga, es: EstadoCompeticao[], onlineU
           pts.set(g.fora, (pts.get(g.fora) ?? 0) + (p[1] > p[0] ? 3 : p[0] === p[1] ? 1 : 0));
         }
         const [lider, p] = [...pts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
-        out.push({ id: `lider:${e.comp.id}:${r}`, dia: d, titulo: `${nome(lider)} lidera a ${cn} depois de ${r + 1} rodadas`, texto: `${p} pontos`, clubes: [lider] });
+        out.push({ id: `lider:${e.comp.id}:${r}`, dia: d, titulo: `${nome(lider)} lidera ${feminina(e.comp.id) ? "a" : "o"} ${cn} depois de ${r + 1} rodadas`, texto: `${p} pontos`, clubes: [lider] });
       }
     }
     // campeões
     const u = ultimoJogo(e);
-    if (e.fim && e.campeao && u && u.data <= hoje) out.push({ id: `campeao:${e.comp.id}`, dia: u.data, titulo: `${nome(e.campeao)} é campeão do ${cn}`, texto: `Temporada ${save.temporada}`, clubes: [e.campeao] });
+    if (e.fim && e.campeao && u && u.data <= hoje) out.push({ id: `campeao:${e.comp.id}`, dia: u.data, titulo: `${nome(e.campeao)} é campeão ${da(e.comp.id)} ${cn}`, texto: `Temporada ${save.temporada}`, clubes: [e.campeao] });
   }
   // maiores transferências entre os outros clubes (até 10 por janela)
   for (const janela of [0, 1] as const) {

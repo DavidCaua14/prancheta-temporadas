@@ -14,6 +14,7 @@ import { sair } from "@/lib/supabase/conta";
 import { destinoCessao, emprestimosDoClube, motivoSemCessao } from "@/lib/tp/emprestimos";
 import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, ceder, salvarBase, iniciarObra, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
+import { AvisoFlutuante, Confirmacao } from "./Feedback";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
 import { Financas } from "./Financas";
 import { custoBase, dinheiro, limites, livroCaixa, projecao } from "@/lib/tp/financas";
@@ -32,7 +33,7 @@ import { StatusJogador } from "./StatusJogador";
 import { dataCurta as diaCurto, mensagens, noticias, type Mensagem } from "@/lib/tp/caixa";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm } from "@/lib/tp/data/rate";
-import { janelaAberta, reais } from "@/lib/tp/mercado";
+import { janelaAberta, proximaJanela, reais } from "@/lib/tp/mercado";
 import { ATRIBUTOS_TECNICO, cargoAtual, deDia } from "@/lib/tp/save/formato";
 import { FORMACOES, POSTURAS, forcaDaEscalacao } from "@/lib/tp/tatica";
 import { ESTILOS, pais, seloReputacao } from "@/lib/tp/tecnico";
@@ -41,7 +42,7 @@ import { estados, proximoJogo, temporadaAcabou, type EstadoCompeticao, type Jogo
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { balanco, objetivo } from "@/lib/tp/temporada/virada";
 import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
-import { Campeonatos } from "./Campeonatos";
+import { Campeonatos, suaPosicao } from "./Campeonatos";
 import { CampoTitular } from "./CampoTitular";
 import { EscudoClube } from "./EscudoClube";
 import { LogoCompeticao } from "./LogoCompeticao";
@@ -201,6 +202,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const livro = useMemo(() => (liga && c && clube && clube.id === cargoAtual(c.save)?.clube ? livroCaixa(c.save, liga, es) : null), [liga, c, es, clube]);
   const confAoVivo = useMemo(() => (liga && c && clube && clube.id === cargoAtual(c.save)?.clube ? (desempenho(c.save, liga, es)?.confianca ?? c.save.confianca) : (c?.save.confianca ?? 60)), [liga, c, es, clube]);
   const [nota, setNota] = useState<string | null>(null);
+  const [avisoJanela, setAvisoJanela] = useState<"jogar" | "semana" | "fim" | null>(null);
   const bal = useMemo(() => (acabou && liga && c ? balanco(c.save, liga, es) : null), [acabou, liga, c, es]);
   const compAtual = liga && clube ? (liga.divisaoDe.get(clube.id) ?? "") : "";
   const obj = liga && clube ? objetivo(clube, compAtual, liga) : null;
@@ -231,8 +233,16 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     if (!uid || !c || !liga) return;
     setAvancando(true);
     try {
+      const nome = liga.todos.find((j) => j.id === id)?.nome ?? (liga.base.get(cargoAtual(c.save)?.clube ?? -1) ?? []).find((j) => j.id === id)?.nome ?? "Jogador";
       setC(await decidir(uid, c.save, liga, id, acao));
       setConfirmar(null);
+      const textos: Record<number, string> = {
+        [ACAO.promover]: `${nome} foi promovido ao elenco principal.`,
+        [ACAO.dispensar]: `${nome} foi dispensado. O salário sai da folha.`,
+        [ACAO.listar]: `${nome} está à venda. As propostas chegam na caixa de entrada e no mercado.`,
+        [ACAO.tirarDaVenda]: `${nome} saiu da lista de venda.`,
+      };
+      setNota(textos[acao] ?? "Decisão salva.");
     } catch (e) {
       setErro(e instanceof PartidaEmAndamento ? e.message : "Não deu para salvar a decisão. Tente de novo.");
     }
@@ -259,6 +269,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       const r = await virar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, escolha);
       setLiga(null);
       setC(r);
+      setNota(escolha !== null ? `Temporada ${r.save.temporada} começou no novo clube. Boa sorte!` : `Temporada ${r.save.temporada} começou! Estaduais e Copa do Brasil vêm aí.`);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setErro("Não deu para começar a nova temporada. Tente de novo.");
@@ -271,7 +282,19 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     if (!uid || !c || !liga) return;
     setAvancando(true);
     try {
-      setC(await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias));
+      const antes = c.save.dia;
+      const r = await avancar(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, dias);
+      setC(r);
+      const quando = deDia(r.save.dia).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+      const fechou = janelaAberta(antes) && !janelaAberta(r.save.dia);
+      const vendidos = r.save.decisoes.length - c.save.decisoes.length;
+      setNota(
+        vendidos > 0
+          ? `Caixa no vermelho: a diretoria vendeu ${vendidos} jogador${vendidos > 1 ? "es" : ""} no fim da janela. Veja a caixa de entrada.`
+          : dias === undefined
+            ? "Calendário avançado até o fim da temporada."
+            : `Semana avançada: hoje é ${quando}.${fechou ? " A janela de transferências fechou." : ""}`,
+      );
     } catch {
       setErro("Não deu para salvar neste aparelho. Tente de novo.");
     }
@@ -295,8 +318,19 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     try {
       const r = await responderOferta(uid, c.save, { ...liga, mundo: { ...liga.mundo, resultados: c.save.resultados } }, o, acao, pedido);
       const trocou = r.save.cargos.length !== c.save.cargos.length;
-      setAvisoOferta(r.negociacao === "contra" ? "O clube não chegou lá, mas melhorou a proposta. Veja os novos termos." : null);
-      setNota(trocou ? `Contrato assinado com o ${o.clube.nome}! O elenco agora é seu.` : r.negociacao === "retirada" ? `O ${o.clube.nome} não aceitou o pedido e desistiu da negociação.` : null);
+      const pedi = pedido ? "Você pediu um contrato melhor. " : "";
+      setAvisoOferta(r.negociacao === "contra" ? `${pedi}O clube não chegou lá, mas melhorou a proposta. Veja os novos termos.` : null);
+      setNota(
+        trocou
+          ? `Contrato assinado com o ${o.clube.nome}! O elenco agora é seu.`
+          : r.negociacao === "retirada"
+            ? `${pedi}O ${o.clube.nome} não aceitou o pedido e desistiu da negociação.`
+            : r.negociacao === "contra"
+              ? `${pedi}O ${o.clube.nome} respondeu com uma nova proposta.`
+              : acao === "recusar"
+                ? `Você recusou a proposta do ${o.clube.nome}. Segue no ${clube?.nome ?? "clube"}.`
+                : null,
+      );
       if (trocou) {
         setLiga(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -329,6 +363,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     setAvancando(true);
     try {
       setC(await fazerCurso(uid, c.save, liga));
+      setNota("Curso iniciado! O atributo sobe quando o curso terminar.");
     } catch {
       setErro("Não deu para começar o curso. Tente de novo.");
     }
@@ -339,6 +374,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     if (!uid || !c || !liga) return;
     try {
       setC(await salvarBase(uid, c.save, liga, invest));
+      setNota(`Investimento na base: ${NIVEIS_BASE[invest]?.nome.toLowerCase()}. Vale para a turma da próxima temporada.`);
     } catch {
       setErro("Não deu para salvar o investimento. Tente de novo.");
     }
@@ -360,6 +396,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     if (!uid || !c || !liga) return;
     try {
       setC(await salvarTreino(uid, c.save, liga, treino));
+      setNota(`Treino ${TREINOS[treino]?.nome.toLowerCase()} a partir de hoje. ${TREINOS[treino]?.texto ?? ""}`);
     } catch {
       setErro("Não deu para salvar o treino. Tente de novo.");
     }
@@ -396,6 +433,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const base = clube && liga ? (liga.base.get(clube.id) ?? []) : [];
   const emprestimos = clube && liga ? emprestimosDoClube(liga, clube.id) : { recebidos: [], cedidos: [] };
   const janela = janelaAberta(c.save.dia);
+  // a janela fecha no meio do caminho? (jogar vai até a data do jogo; "avançar 1 semana" para na véspera dele)
+  const fimDaJanela = deDia(c.save.dia).getUTCMonth() + 1 <= 3 ? "31 de março" : "31 de julho";
+  const fechaAoJogar = janela && !!prox && !janelaAberta(prox.jogo.data);
+  const fechaNaSemana = janela && !janelaAberta(Math.min(prox ? prox.jogo.data - 1 : c.save.dia + 7, c.save.dia + 7));
   const escalacao = liga?.escalacao;
   const porId = new Map((elenco ?? []).map((j) => [j.id, j]));
   const estat = estatDe(c.save);
@@ -475,7 +516,18 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 <Link href="/escalacao" data-tut="btn-escalacao" className="btn btn-paper">
                   Escalação
                 </Link>
-                <Link href="/partida" data-tut="btn-jogar" className={`btn btn-green ${c.nuvem === "conflito" ? "pointer-events-none opacity-60" : ""}`}>
+                <Link
+                  href="/partida"
+                  data-tut="btn-jogar"
+                  onClick={(e) => {
+                    // jogar agora passa do fim da janela: avisa antes
+                    if (!c.save.partida && fechaAoJogar) {
+                      e.preventDefault();
+                      setAvisoJanela("jogar");
+                    }
+                  }}
+                  className={`btn btn-green ${c.nuvem === "conflito" ? "pointer-events-none opacity-60" : ""}`}
+                >
                   <Icon name="play" className="h-5 w-5" />
                   {c.save.partida ? "Voltar ao jogo" : "Jogar"}
                 </Link>
@@ -483,8 +535,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <Link href="/escalacao#adversario" className="mt-2 block text-center text-xs font-extrabold text-[var(--sun)] underline-offset-2 hover:underline">
                 Ver relatório do adversário
               </Link>
-              {janelaAberta(c.save.dia) && !c.save.partida && (
-                <button type="button" onClick={() => avancarDias(7)} disabled={avancando || c.nuvem === "conflito"} className="mt-2 w-full rounded-xl border-[3px] border-white/20 py-2 text-sm font-extrabold text-white/85 hover:bg-white/10 disabled:opacity-60">
+              {janela && !c.save.partida && prox.jogo.data - 1 > c.save.dia && (
+                <button type="button" onClick={() => (fechaNaSemana ? setAvisoJanela("semana") : avancarDias(7))} disabled={avancando || c.nuvem === "conflito"} className="mt-2 w-full rounded-xl border-[3px] border-white/20 py-2 text-sm font-extrabold text-white/85 hover:bg-white/10 disabled:opacity-60">
                   {avancando ? "Avançando..." : "Avançar 1 semana (janela de transferências)"}
                 </button>
               )}
@@ -494,10 +546,17 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <span className="tag !bg-[var(--sky)]">Temporada {c.save.temporada}</span>
               <p className="mt-3 font-bold">{liga ? "Seu clube já fez todos os jogos da temporada. Os outros campeonatos ainda estão rolando." : "Carregando o calendário..."}</p>
               {liga && (
-                <button type="button" onClick={() => avancarDias()} disabled={avancando} className="btn btn-green mt-4">
-                  <Icon name="play" className="h-5 w-5" />
-                  {avancando ? "Avançando..." : "Ir para o fim da temporada"}
-                </button>
+                <>
+                  <button type="button" onClick={() => (janela ? setAvisoJanela("fim") : avancarDias())} disabled={avancando} className="btn btn-green mt-4">
+                    <Icon name="play" className="h-5 w-5" />
+                    {avancando ? "Avançando..." : "Ir para o fim da temporada"}
+                  </button>
+                  {janela && (
+                    <button type="button" onClick={() => (fechaNaSemana ? setAvisoJanela("semana") : avancarDias(7))} disabled={avancando} className="mx-auto mt-2 block w-full max-w-sm rounded-xl border-[3px] border-white/20 py-2 text-sm font-extrabold text-white/85 hover:bg-white/10 disabled:opacity-60">
+                      Avançar 1 semana (janela de transferências)
+                    </button>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -534,7 +593,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               {minhaComp && <LogoCompeticao id={minhaComp.comp.id} className="h-5 w-5 !rounded-md !border-[1.5px] !p-px" />}
               <span className="truncate">
               {minhaComp?.comp.name ?? c.local.resumo.l}
-              {posicao ? ` · ${posicao}º ${minhaTabela?.nome.startsWith("Grupo") ? `no ${minhaTabela.nome}` : "lugar"}` : ""}
+              {minhaComp && clube ? ((x) => (x ? ` · ${x}` : ""))(suaPosicao(minhaComp, clube.id)) : posicao ? ` · ${posicao}º lugar` : ""}
               </span>
             </p>
           </div>
@@ -575,19 +634,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       </header>
 
       <div className="mx-auto w-full max-w-6xl flex-1 px-3 pb-28 pt-4 sm:px-6 lg:pb-10">
-        {erro && (
-          <p role="alert" className="mb-4 rounded-xl border-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold text-[var(--ink)]">
-            {erro}
-          </p>
-        )}
-        {nota && (
-          <p role="status" className="mb-4 flex items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-4 py-2.5 text-sm font-extrabold text-[var(--ink)]">
-            <span className="min-w-0 flex-1">{nota}</span>
-            <button type="button" onClick={() => setNota(null)} aria-label="Fechar" className="shrink-0">
-              <Icon name="close" className="h-4 w-4" />
-            </button>
-          </p>
-        )}
+        <AvisoFlutuante texto={erro} tipo="erro" onFechar={() => setErro(null)} ms={10000} />
+        <AvisoFlutuante texto={nota} onFechar={() => setNota(null)} />
         {c.nuvem === "conflito" && (
           <div className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--orange)] p-4 text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
             <p className="t-heading">Esta carreira foi alterada em outro aparelho</p>
@@ -1246,6 +1294,42 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       <Tutorial uid={uid} pagina="sede" nova={carreiraNova(c.save)} ativo={aba === "inicio" && !acabou && !demissao && !oferta && !nota} />
       {demissao && clube && liga && <Demissao clube={clube} propostas={demissao.propostas} liga={liga} rep={t.reputacao} ocupado={avancando} onEscolher={assinar} />}
 
+      {avisoJanela && (
+        <Confirmacao
+          titulo="A janela de transferências vai fechar"
+          confirmar={avisoJanela === "jogar" ? "Jogar mesmo assim" : avisoJanela === "fim" ? "Ir para o fim mesmo assim" : "Avançar mesmo assim"}
+          cancelar="Ficar na janela"
+          ocupado={avancando}
+          extra={
+            <Link href="/mercado" className="btn btn-paper">
+              Ir ao mercado
+            </Link>
+          }
+          onCancelar={() => setAvisoJanela(null)}
+          onConfirmar={() => {
+            const qual = avisoJanela;
+            setAvisoJanela(null);
+            if (qual === "jogar") router.push("/partida");
+            else avancarDias(qual === "fim" ? undefined : 7);
+          }}
+        >
+          <p>
+            A janela fecha em <strong>{fimDaJanela}</strong>.{" "}
+            {avisoJanela === "jogar" && prox
+              ? `O próximo jogo é em ${deDia(prox.jogo.data).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" })}, depois disso.`
+              : avisoJanela === "fim"
+                ? "Ir para o fim da temporada passa direto por ela, até 31 de dezembro."
+                : "Avançar uma semana passa dessa data."}
+          </p>
+          {propostasVenda.length > 0 && (
+            <p className="mt-2 rounded-xl border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-2 font-extrabold">
+              Você tem {propostasVenda.length} proposta{propostasVenda.length > 1 ? "s" : ""} pelos seus jogadores esperando resposta. Elas expiram quando a janela fechar.
+            </p>
+          )}
+          <p className="mt-2">Depois, só dá para contratar jogador sem clube, e propostas pelos seus jogadores só voltam na próxima janela ({proximaJanela(c.save.dia)}).</p>
+        </Confirmacao>
+      )}
+
       {renovar && liga && fin && uid && (
         <Renovacao
           j={renovar}
@@ -1256,6 +1340,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           onFechar={() => setRenovar(null)}
           onRenovar={async (sal, anos) => {
             setC(await renovarContrato(uid, c.save, liga, renovar.id, sal, anos));
+            setNota(`${renovar.nome} renovou por ${anos} ano${anos > 1 ? "s" : ""}, ganhando ${reais(sal)}/mês.`);
             setRenovar(null);
           }}
         />

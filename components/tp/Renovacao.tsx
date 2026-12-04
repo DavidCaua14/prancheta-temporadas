@@ -100,8 +100,8 @@ export function Renovacao({
               if (aceitaDesconto(j, temporada, semente)) {
                 const novo = Math.round((pedido.salario * 0.9) / 1000) * 1000;
                 setSalario(novo);
-                setAviso(`Ele topou baixar para ${reais(novo)}/mês.`);
-              } else setAviso("O empresário não quis baixar. O pedido continua o mesmo.");
+                setAviso(`Você pediu 10% a menos (${reais(novo)}/mês). Ele topou!`);
+              } else setAviso(`Você pediu 10% a menos (${reais(Math.round((pedido.salario * 0.9) / 1000) * 1000)}/mês). O empresário não quis baixar: o pedido continua ${reais(pedido.salario)}/mês.`);
             }}
             className="btn btn-paper btn-sm disabled:opacity-50"
           >

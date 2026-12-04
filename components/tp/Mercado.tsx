@@ -20,6 +20,7 @@ import { dinheiro, limites, livroCaixa } from "@/lib/tp/financas";
 import { EscudoClube } from "./EscudoClube";
 import { RostoJogador } from "./RostoJogador";
 import { PromoSlot } from "./promo/PromoSlot";
+import { AvisoFlutuante } from "./Feedback";
 
 const POR_PAGINA = 40;
 
@@ -91,12 +92,13 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
         setAviso(p.exterior ? `Proposta do ${p.comprador.nome} recusada. ${p.jogador.nome} ficou chateado, e o vestiário sentiu (moral −${MORAL_RECUSA_EXTERIOR}).` : `Proposta do ${p.comprador.nome} por ${p.jogador.nome} recusada.`);
       } else {
         const pedido = como === "mais" ? Math.round((p.valor * 1.2) / 10_000) * 10_000 : p.valor;
+        const pedi = como === "mais" ? `Você pediu 20% a mais (${reais(pedido)}). ` : "";
         if (pedido <= p.maximo) {
           r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.vender, { valor: pedido, clube: p.comprador.id });
-          setAviso(p.exterior ? `${p.jogador.nome} vendido ao ${p.comprador.nome} (${p.exterior.pais}) por ${reais(pedido)}. Ele vai jogar fora do Brasil!` : `${p.jogador.nome} vendido ao ${p.comprador.nome} por ${reais(pedido)}. O dinheiro já está na sua verba.`);
+          setAviso(pedi + (p.exterior ? `${p.jogador.nome} vendido ao ${p.comprador.nome} (${p.exterior.pais}) por ${reais(pedido)}. Ele vai jogar fora do Brasil!` : `${como === "mais" ? `O ${p.comprador.nome} topou! ` : ""}${p.jogador.nome} vendido ao ${p.comprador.nome} por ${reais(pedido)}. O dinheiro já está na sua verba.`));
         } else {
-          r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id });
-          setAviso(`O ${p.comprador.nome} achou caro e desistiu de ${p.jogador.nome}.`);
+          r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id }, { semCastigo: true });
+          setAviso(`${pedi}O ${p.comprador.nome} achou caro e desistiu de ${p.jogador.nome}.`);
         }
       }
       setC(r);
@@ -298,6 +300,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>
+      <AvisoFlutuante texto={aviso} onFechar={() => setAviso(null)} ms={9000} />
 
       {alvo && uid && (
         <Negociacao
@@ -383,6 +386,7 @@ function Negociacao({
   const [oferta, setOferta] = useState(() => Math.min(valor, Math.max(10_000, verbaLivre)));
   const [tentativa, setTentativa] = useState(1);
   const [resposta, setResposta] = useState<Resposta | null>(null);
+  const [ofereceu, setOfereceu] = useState(0);
   const [fechadoValor, setFechadoValor] = useState<number | null>(livre ? 0 : null);
   const [ocupado, setOcupado] = useState(false);
   const [falha, setFalha] = useState<string | null>(null);
@@ -406,6 +410,7 @@ function Negociacao({
     }
     setFalha(null);
     const r = responderOferta(v, pedido, tentativa);
+    setOfereceu(v);
     setTentativa((t) => t + 1);
     setResposta(r);
     if (r.tipo === "aceita") setFechadoValor(r.valor);
@@ -458,8 +463,8 @@ function Negociacao({
         </dl>
 
         {olheiro.tipo === "livre" && (
-          <button type="button" disabled={!olheiro.pode || ocupado} onClick={() => onObservar()} className="btn btn-paper btn-sm mt-3 w-full disabled:opacity-60">
-            <Icon name="star" className="h-4 w-4" />
+          <button type="button" disabled={!olheiro.pode || ocupado} onClick={() => onObservar()} className="btn btn-paper btn-sm mt-3 w-full whitespace-normal text-center leading-tight disabled:opacity-60">
+            <Icon name="star" className="h-4 w-4 shrink-0" />
             {olheiro.pode ? "Mandar o olheiro (relatório do potencial em 7 dias)" : "O olheiro já está com 3 jogadores"}
           </button>
         )}
@@ -487,6 +492,7 @@ function Negociacao({
             </div>
             {resposta && resposta.tipo !== "aceita" && (
               <p className={`mt-3 rounded-xl border-[3px] border-[var(--ink)] px-4 py-2.5 text-sm font-bold ${resposta.tipo === "recusa" ? "bg-[#ffe0e0]" : "bg-[var(--sun)]"}`}>
+                <span className="block text-xs font-extrabold uppercase tracking-[0.1em] opacity-70">Você ofereceu {reais(ofereceu)}</span>
                 {resposta.texto}
                 {resposta.tipo === "contraproposta" && <> Pedem {reais(resposta.valor)}.</>}
               </p>

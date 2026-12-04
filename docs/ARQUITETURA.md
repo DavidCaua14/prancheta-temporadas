@@ -412,3 +412,33 @@ contorno escuro, fundo branco (ou `--night-2` para os logos de letra branca, `es
 cai no troféu. Aparece em: barra de status (campeonato principal), painel "Próximo jogo", aba Campeonatos (cartões,
 lista de estaduais e cabeçalho do campeonato aberto), início da partida, relatório do adversário, histórico da
 carreira, "Campeões de ..." na virada, "Por campeonato" na página do jogador e escolha do primeiro clube (Série D).
+
+## Testes de jogo real: continuidade, retorno das ações e janela
+
+Rodada de testes jogando como usuário (robô no navegador em 390 e 1440 px + simulação de 4 temporadas semana a semana).
+O que mudou:
+
+- **Tela velha regravando o save (grave).** Com `cacheComponents`, o Next 16 esconde a página ao navegar (React
+  `<Activity>`) em vez de desmontar. A sede voltava da partida com o save de antes do jogo, e um clique em "Avançar
+  1 semana" gravava esse save velho por cima: o resultado sumia e o jogo voltava a ficar pendente. Duas travas:
+  - `components/system/Recarregar.tsx` envolve as telas da carreira (sede, mercado, escalação, partida, escolha do
+    clube): quando a tela é escondida, o conteúdo ganha chave nova e, ao voltar, monta do zero lendo o save do aparelho;
+  - `salvar()` (`lib/tp/carreira.ts`) recusa gravar um save mais atrasado que o do aparelho (temporada, dia, decisões,
+    placares) e recarrega a página (`SaveDesatualizado`).
+- **Janela de transferências.** `Confirmacao` (`components/tp/Feedback.tsx`) avisa antes de "Jogar", "Avançar 1
+  semana" ou "Ir para o fim da temporada" quando isso passa do fim da janela (31/03 ou 31/07), com atalho para o
+  mercado e o número de propostas pendentes. Eliminado no meio do ano, a sede também oferece "Avançar 1 semana"
+  enquanto a janela está aberta. O botão de semana some quando o próximo jogo é amanhã (não andava).
+- **Retorno de toda ação.** `AvisoFlutuante` (fixo acima da barra do celular, some em 7 s) na sede, mercado e
+  escalação: treino, investimento na base, promover/dispensar/pôr à venda, renovar (inclusive "pedir 10% a menos"),
+  curso, obra, avançar semana (com a data e se a janela fechou), venda forçada, nova temporada, propostas de emprego
+  ("você pediu um contrato melhor..."), propostas recebidas ("você pediu 20% a mais...") e escalação salva. Na
+  negociação, a resposta do clube mostra "Você ofereceu R$ X".
+- **Proposta do exterior que desiste** depois do "Pedir +20%" não derruba mais a moral do time (só recusar derruba).
+- **Idade de quem não tem data no pacote** (4.585 de 9.310 jogadores, quase todos de Série C/D e estaduais):
+  `idadeEstimada()` (`lib/tp/temporada/evolucao.ts`) dá uma idade fixa por id, jovem quando ainda tem muito a crescer.
+  A mesma idade vale para evolução, aposentadoria, valor de mercado e tela (antes: "— anos" na tela e 26 anos para sempre
+  no valor de mercado).
+- **Textos.** "na Série D", "da Copa do Brasil", "no Paulistão" (`na`/`da`/`naFase` em `lib/competicoes.ts`);
+  "nas quartas de final". Cabeçalho da sede mostra a situação real ("Eliminado na 3ª fase", "Estreia 07 de fev") em vez
+  da posição no grupo.

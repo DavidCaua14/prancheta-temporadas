@@ -7,6 +7,7 @@ import { deDia, type Dia } from "@/lib/tp/save/formato";
 import type { Confronto, EstadoCompeticao, Jogo, Linha } from "@/lib/tp/temporada/motor";
 import { EscudoClube } from "./EscudoClube";
 import { LogoCompeticao } from "./LogoCompeticao";
+import { naFase } from "@/lib/competicoes";
 import type { Artilheiro } from "@/lib/tp/estatisticas";
 
 type Regras = {
@@ -99,12 +100,20 @@ function situacao(e: EstadoCompeticao, clubes: Map<number, Clube>): string {
 }
 
 /** Situação do seu clube: posição, fase em que está, eliminado ou campeão. */
-function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
+export function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
   if (e.campeao === clube) return "Campeão!";
   const meus = e.confrontos.filter((x) => x.a === clube || x.b === clube);
   const ult = meus[meus.length - 1];
-  if (ult?.vencedor && ult.vencedor !== clube) return `Eliminado na ${ult.fase.toLowerCase()}`;
-  if (ult) return `Na ${ult.fase.toLowerCase()}`;
+  if (ult?.vencedor && ult.vencedor !== clube) return `Eliminado ${naFase(ult.fase)}`;
+  if (ult) {
+    const t = naFase(ult.fase);
+    return t[0].toUpperCase() + t.slice(1);
+  }
+  // ainda não jogou: a posição na tabela não diz nada
+  if (!e.jogos.some((g) => (g.casa === clube || g.fora === clube) && e.placares[g.i])) {
+    const prox = e.jogos.find((g) => g.casa === clube || g.fora === clube);
+    if (prox) return `Estreia ${dataCurta(prox.data)}`;
+  }
   for (const t of tabelasDe(e).slice().reverse()) {
     const k = t.linhas.findIndex((l) => l.clube === clube);
     if (k >= 0) return `${k + 1}º ${/Grupo|Pote/.test(t.nome) ? `no ${t.nome.replace(/^.* · (Grupo|Pote)/, "$1")}` : t.nome === e.comp.name ? "lugar" : `na ${t.nome.toLowerCase()}`}`;
@@ -113,7 +122,7 @@ function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
   if (ent) {
     const k = Object.keys(ent).find((x) => (e.participantes ?? []).includes(clube) && ent[x].includes(clube));
     const f = k !== undefined ? fasesDe(e)[+k] : undefined;
-    if (f) return `Estreia na ${f.nome.toLowerCase()}`;
+    if (f) return `Estreia ${naFase(f.nome)}`;
   }
   return null;
 }

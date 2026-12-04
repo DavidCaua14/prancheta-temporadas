@@ -10,14 +10,26 @@ import { hash32, rng } from "@/lib/tp/rng";
 
 export const NOTA_MIN = 25;
 export const NOTA_MAX = 95;
-const IDADE_SEM_DATA = 26; // jogador sem data de nascimento conta como 26 anos no ano do pacote
 
 const lim = (v: number) => Math.max(NOTA_MIN, Math.min(NOTA_MAX, Math.round(v)));
 
 /** Ano de nascimento (para quem não tem data, estimado a partir do ano do pacote). */
-export function anoNascimento(j: Jogador, anoPacote: number): number {
+export function anoNascimento(j: Pick<Jogador, "id" | "nascimento" | "geral" | "potencial">, anoPacote: number): number {
   const a = Number(j.nascimento.slice(0, 4));
-  return a > 1900 ? a : anoPacote - IDADE_SEM_DATA;
+  return a > 1900 ? a : anoPacote - idadeEstimada(j);
+}
+
+/**
+ * Idade de quem não tem data de nascimento no pacote (no ano do pacote): quem ainda tem muito a crescer é jovem,
+ * quem já chegou no teto é mais rodado. Sorteio fixo pelo id (o mesmo em todas as carreiras).
+ */
+export function idadeEstimada(j: Pick<Jogador, "id" | "geral" | "potencial">): number {
+  const folga = j.potencial - j.geral;
+  const r = hash32(`idade:${j.id}`) / 2 ** 32;
+  if (folga >= 10) return 18 + Math.floor(r * 4); // 18–21
+  if (folga >= 5) return 21 + Math.floor(r * 5); // 21–25
+  if (folga >= 2) return 24 + Math.floor(r * 6); // 24–29
+  return 27 + Math.floor(r * 7); // 27–33
 }
 
 /**

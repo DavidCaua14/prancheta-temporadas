@@ -231,6 +231,8 @@ export function jogadoresNoAno(save: Save, anoPacote: number, pacote: Jogador[],
 
   return [...est.values()].filter((e) => e.clube !== APOSENTADO && e.clube !== EXTERIOR).map((e) => ({
     ...e.j,
+    // sem data no pacote: o ano estimado (o mesmo da evolução), para a tela e o valor de mercado mostrarem a idade
+    ...(Number(e.j.nascimento.slice(0, 4)) > 1900 ? {} : { nascimento: String(anoNascimento(e.j, anoPacote)) }),
     clube: e.clube,
     geral: e.geral,
     potencial: e.potencial,

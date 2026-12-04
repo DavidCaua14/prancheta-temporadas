@@ -21,6 +21,7 @@ import { estados } from "@/lib/tp/temporada/motor";
 import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
 import { LogoCompeticao } from "../LogoCompeticao";
+import { da } from "@/lib/competicoes";
 import { Tutorial } from "../Tutorial";
 import { somarPartida } from "@/lib/tp/estatisticas";
 import { carreiraNova } from "@/lib/tp/tutorial";
@@ -427,7 +428,7 @@ export function Partida() {
                   {depois.resumo.suspensos.map((x) => (
                     <li key={`s${x.id}`} className="flex items-center gap-2">
                       <span className={`h-5 w-3.5 shrink-0 rounded-sm border border-[var(--ink)] ${x.motivo === "vermelho" ? "bg-[var(--red)]" : "bg-[var(--sun)]"}`} />
-                      {nomeId(x.id)} {x.motivo === "vermelho" ? "foi expulso" : "levou o 3º amarelo"}: suspenso no próximo jogo do {p.comp.name}
+                      {nomeId(x.id)} {x.motivo === "vermelho" ? "foi expulso" : "levou o 3º amarelo"}: suspenso no próximo jogo {da(p.comp.id)} {p.comp.name}
                     </li>
                   ))}
                 </ul>

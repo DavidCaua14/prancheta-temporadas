@@ -23,6 +23,7 @@ import { StatusJogador } from "./StatusJogador";
 import { condicao, desfalque, textoMoral, TREINOS } from "@/lib/tp/fisico";
 import { fisicoEm } from "@/lib/tp/estrutura";
 import { estados, proximoJogo } from "@/lib/tp/temporada/motor";
+import { AvisoFlutuante } from "./Feedback";
 
 const COR = { ok: "bg-[var(--grass)]", adaptado: "bg-[var(--sun)]", ruim: "bg-[var(--red)] text-white" } as const;
 const ANEL = { ok: "", adaptado: "outline outline-[3px] outline-[var(--sun)]", ruim: "outline outline-[3px] outline-[var(--red)]" } as const;
@@ -41,6 +42,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
   const [salvando, setSalvando] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const [retorno, setRetorno] = useState<{ t: string; erro?: boolean } | null>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -174,8 +176,10 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
       setC(r);
       setMudou(false);
       setAviso("Escalação salva! Ela vale a partir do próximo jogo.");
+      setRetorno({ t: "Escalação salva! Ela vale a partir do próximo jogo." });
     } catch {
       setAviso("Não deu para salvar. Tente de novo.");
+      setRetorno({ t: "Não deu para salvar a escalação. Tente de novo.", erro: true });
     }
     setSalvando(false);
   }
@@ -440,6 +444,7 @@ export function Escalacao({ mascot }: { mascot: ReactNode }) {
       </div>
 
       <MascotTipSide mascot={mascot}>{dica}</MascotTipSide>
+      <AvisoFlutuante texto={retorno?.t ?? null} tipo={retorno?.erro ? "erro" : "ok"} onFechar={() => setRetorno(null)} />
       <Tutorial uid={uid} pagina="escalacao" nova={carreiraNova(c.save)} />
     </div>
   );
