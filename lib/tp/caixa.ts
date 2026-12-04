@@ -11,6 +11,8 @@ import type { EstadoCompeticao, Jogo } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 import { objetivo } from "@/lib/tp/temporada/virada";
 import { propostasRecebidas } from "@/lib/tp/vendas";
+import { clubeExterior, ehExterior } from "@/lib/tp/exterior";
+import { ACAO } from "@/lib/tp/temporada/elencos";
 import { LICENCAS, analisar, carreiraDe, desempenho, pontosDeControle } from "@/lib/tp/emprego";
 import { dinheiro, livroCaixa } from "@/lib/tp/financas";
 import { reais } from "@/lib/tp/mercado";
@@ -72,6 +74,13 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
 
   // finanças: o caixa entrou no vermelho / saiu dele
   const livro = livroCaixa(save, liga, es);
+  // janela de julho com o caixa negativo: a diretoria avisa que vai vender no fim do mês
+  const julho = paraDia(ano, 7, 1);
+  if (livro && julho <= hoje && livro.inicio <= julho) {
+    const saldoJulho = livro.saldoInicial + livro.lancamentos.filter((l) => l.dia < julho).reduce((t, l) => t + l.valor, 0);
+    if (saldoJulho < 0)
+      out.push({ id: `exige:${ano}`, dia: julho, tipo: "diretoria", titulo: "A diretoria exige vendas", texto: `O caixa está em ${dinheiro(saldoJulho)}. Venda jogadores até 31 de julho para cobrir o buraco, ou a diretoria vende quem vale mais por conta própria.`, link: "/mercado", clubes: [meu] });
+  }
   if (livro) {
     let saldo = livro.saldoInicial;
     let vermelho = saldo < 0;
@@ -140,11 +149,32 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
       id: `prop:${p.chave}`,
       dia: Math.max(inicio, p.expira - 7),
       tipo: "proposta",
-      titulo: `Proposta por ${p.jogador.nome}`,
-      texto: `O ${p.comprador.nome} oferece ${reais(p.valor)}. Responda no mercado antes que expire.`,
+      titulo: p.exterior ? `Proposta do exterior por ${p.jogador.nome}` : `Proposta por ${p.jogador.nome}`,
+      texto: p.exterior
+        ? `O ${p.exterior.nome} (${p.exterior.pais}) oferece ${reais(p.valor)}. Ele quer ir: se você recusar, o vestiário fica chateado.`
+        : `O ${p.comprador.nome} oferece ${reais(p.valor)}. Responda no mercado antes que expire.`,
       link: "/mercado#propostas",
-      clubes: [p.comprador.id],
+      ...(p.exterior ? {} : { clubes: [p.comprador.id] }),
     });
+
+  // mercado do ano: empréstimos, vendas para fora e vendas forçadas pela diretoria
+  const porIdTodos = new Map(liga.todos.map((j) => [j.id, j]));
+  const desde = save.carreira?.desde ?? 0;
+  save.decisoes.forEach((d, i) => {
+    if (d.ano !== ano || i < desde || (d.dia ?? 0) > hoje) return;
+    const nome = porIdTodos.get(d.id)?.nome ?? "O jogador";
+    const outro = d.clube ? (liga.clubes.get(d.clube)?.nome ?? clubeExterior(d.clube)?.nome) : undefined;
+    const dia = d.dia ?? inicio;
+    if (d.acao === ACAO.vendaForcada)
+      out.push({ id: `forcada:${d.id}:${ano}`, dia, tipo: "diretoria", titulo: `A diretoria vendeu ${nome}`, texto: `O caixa fechou julho no vermelho. Para pagar as contas, ${nome} foi vendido ao ${outro} por ${reais(d.valor ?? 0)}.`, clubes: [meu] });
+    else if (d.acao === ACAO.vender && ehExterior(d.clube)) {
+      const c = clubeExterior(d.clube!);
+      out.push({ id: `fora:${d.id}:${ano}`, dia, tipo: "mercado", titulo: `${nome} vai jogar fora do Brasil`, texto: `Vendido ao ${c?.nome} (${c?.pais}) por ${reais(d.valor ?? 0)}. Boa sorte na nova casa!` });
+    } else if (d.acao === ACAO.pegarEmprestado)
+      out.push({ id: `empr:${d.id}:${ano}`, dia, tipo: "mercado", titulo: `${nome} chegou emprestado`, texto: `Veio do ${outro} até dezembro. Você paga ${reais(d.salario ?? 0)}/mês de salário. Na virada ele volta.`, clubes: d.clube ? [d.clube] : undefined });
+    else if (d.acao === ACAO.ceder)
+      out.push({ id: `cede:${d.id}:${ano}`, dia, tipo: "mercado", titulo: `${nome} emprestado ao ${outro}`, texto: `Vai jogar lá até dezembro, com o salário pago por eles. Volta na virada, mais rodado.`, clubes: d.clube ? [d.clube] : undefined });
+  });
 
   // departamento médico e suspensões (estado de agora)
   const f = fisicoEm(save, liga.clubes, hoje);

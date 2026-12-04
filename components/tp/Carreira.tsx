@@ -11,7 +11,8 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { sair } from "@/lib/supabase/conta";
-import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, salvarBase, iniciarObra, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
+import { destinoCessao, emprestimosDoClube, motivoSemCessao } from "@/lib/tp/emprestimos";
+import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, ceder, salvarBase, iniciarObra, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
 import { Financas } from "./Financas";
@@ -103,6 +104,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [confirmar, setConfirmar] = useState<number | null>(null);
   const [renovar, setRenovarJ] = useState<Jogador | null>(null);
   const [jogadorAberto, setJogadorAberto] = useState<number | null>(null);
+  const [cedendo, setCedendo] = useState<number | null>(null);
   const setRenovar = setRenovarJ;
   const [lidaAte, setLidaAte] = useState(-1);
   const [destaqueAte, setDestaqueAte] = useState(-1);
@@ -230,6 +232,19 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     try {
       setC(await decidir(uid, c.save, liga, id, acao));
       setConfirmar(null);
+    } catch (e) {
+      setErro(e instanceof PartidaEmAndamento ? e.message : "Não deu para salvar a decisão. Tente de novo.");
+    }
+    setAvancando(false);
+  }
+
+  async function emprestar(j: Jogador, destino: number) {
+    if (!uid || !c || !liga) return;
+    setAvancando(true);
+    try {
+      setC(await ceder(uid, c.save, liga, j.id, destino));
+      setCedendo(null);
+      setNota(`${j.nome} foi emprestado ao ${liga.clubes.get(destino)?.nome} até dezembro. O salário sai da sua folha.`);
     } catch (e) {
       setErro(e instanceof PartidaEmAndamento ? e.message : "Não deu para salvar a decisão. Tente de novo.");
     }
@@ -378,6 +393,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const lim = liga ? limites(liga, livro) : null;
   const jogou = Object.values(c.save.resultados).some((r) => r.length > 0);
   const base = clube && liga ? (liga.base.get(clube.id) ?? []) : [];
+  const emprestimos = clube && liga ? emprestimosDoClube(liga, clube.id) : { recebidos: [], cedidos: [] };
+  const janela = janelaAberta(c.save.dia);
   const escalacao = liga?.escalacao;
   const porId = new Map((elenco ?? []).map((j) => [j.id, j]));
   const estat = estatDe(c.save);
@@ -789,7 +806,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               ) : (
                 <ul className="divide-y-2 divide-[var(--cream)]">
                   {elenco.map((j) => (
-                    <li key={j.id} className="flex items-center gap-2.5 px-3 py-2 sm:gap-3 sm:px-6">
+                    <li key={j.id} className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 px-3 py-2 sm:flex-nowrap sm:gap-3 sm:px-6">
                       <span title={NOME_POSICAO[j.posicao]} className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">
                         {j.posicao}
                       </span>
@@ -803,7 +820,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                           </button>
                         )}
                         <span className="flex gap-1.5 truncate text-[0.65rem] font-bold">
-                          {(() => {
+                          {(j as JogadorNoAno).emprestimo ? (
+                            <span className="text-[#1a7fb0]">emprestado pelo {liga?.clubes.get((j as JogadorNoAno).emprestimo!.de)?.sigla ?? "clube"} até dez</span>
+                          ) : null}
+                          {!(j as JogadorNoAno).emprestimo && (() => {
                             const ate = (j as JogadorNoAno).contratoAte;
                             return ate ? <span className={ate <= c.save.temporada ? "text-[var(--orange)]" : "opacity-55"}>{ate <= c.save.temporada ? "contrato acaba este ano" : `contrato até ${ate}`}</span> : null;
                           })()}
@@ -821,12 +841,29 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                       )}
                       <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
                       {!gerenciar && aVenda.has(j.id) && <span className="shrink-0 rounded-md bg-[var(--sun)] px-1.5 text-[0.6rem] font-extrabold uppercase">À venda</span>}
-                      {gerenciar && ((j as JogadorNoAno).contratoAte ?? 9999) <= c.save.temporada && !renovados.has(j.id) && (
+                      {gerenciar && (
+                      <div className="flex w-full flex-wrap justify-end gap-1.5 sm:w-auto sm:flex-nowrap">
+                      {!(j as JogadorNoAno).emprestimo && janela && liga && (() => {
+                        const motivo = motivoSemCessao(c.save, liga, j as JogadorNoAno);
+                        const destino = motivo ? null : destinoCessao(c.save, liga, j);
+                        if (cedendo === j.id && destino)
+                          return (
+                            <button type="button" disabled={avancando} onClick={() => emprestar(j, destino.id)} title={`Emprestar ao ${destino.nome} até dezembro`} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--sky)] px-2 py-0.5 text-xs font-extrabold">
+                              Confirmar → {destino.sigla}
+                            </button>
+                          );
+                        return (
+                          <button type="button" disabled={!destino} onClick={() => setCedendo(j.id)} title={motivo ?? (destino ? "Emprestar até dezembro a um clube onde ele joga sempre" : "Nenhum clube quer ele emprestado agora")} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-white px-2 py-0.5 text-xs font-extrabold hover:bg-[var(--cream)] disabled:opacity-40">
+                            Emprestar
+                          </button>
+                        );
+                      })()}
+                      {!(j as JogadorNoAno).emprestimo && ((j as JogadorNoAno).contratoAte ?? 9999) <= c.save.temporada && !renovados.has(j.id) && (
                         <button type="button" onClick={() => setRenovar(j)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--grass)] px-2 py-0.5 text-xs font-extrabold">
                           Renovar
                         </button>
                       )}
-                      {gerenciar && (
+                      {!(j as JogadorNoAno).emprestimo && (
                         <button
                           type="button"
                           disabled={avancando}
@@ -837,7 +874,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                           À venda
                         </button>
                       )}
-                      {gerenciar &&
+                      {!(j as JogadorNoAno).emprestimo &&
                         (confirmar === j.id ? (
                           <button type="button" disabled={avancando} onClick={() => decisao(j.id, ACAO.dispensar)} className="shrink-0 rounded-lg border-2 border-[var(--ink)] bg-[var(--red)] px-2 py-0.5 text-xs font-extrabold text-white">
                             Confirmar
@@ -847,11 +884,43 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                             Dispensar
                           </button>
                         ))}
+                      </div>
+                      )}
                     </li>
                   ))}
                 </ul>
               )}
             </Papel>
+
+            {/* emprestados a outros clubes (voltam na virada) */}
+            {emprestimos.cedidos.length > 0 && (
+              <Papel>
+                <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                  <h2 className="t-heading text-xl">Emprestados a outros clubes</h2>
+                  <span className="tag !mt-0">voltam em janeiro</span>
+                </div>
+                <ul className="divide-y-2 divide-[var(--cream)]">
+                  {emprestimos.cedidos.map((j) => {
+                    const onde = liga?.clubes.get(j.emprestimo!.para);
+                    return (
+                      <li key={j.id} className="flex items-center gap-2.5 px-3 py-2 sm:gap-3 sm:px-6">
+                        <span className="w-11 shrink-0 rounded-md border-2 border-[var(--ink)] bg-[var(--cream)] py-0.5 text-center text-xs font-extrabold">{j.posicao}</span>
+                        <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-bold">{j.nome}</span>
+                          <span className="block truncate text-[0.65rem] font-bold opacity-60">
+                            jogando no {onde?.nome ?? "outro clube"}
+                            {(j.contratoAte ?? 9999) <= c.save.temporada ? " · contrato acaba: volta e sai livre" : ""}
+                          </span>
+                        </span>
+                        {onde && <EscudoClube clube={onde} className="h-8 w-8 shrink-0" />}
+                        <span className="t-heading w-10 shrink-0 rounded-md bg-[var(--ink)] text-center text-sm text-[var(--sun)]">{j.geral}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Papel>
+            )}
 
             {/* estatísticas da temporada (jogos ao vivo) */}
             {elenco && elenco.length > 0 && (

@@ -187,7 +187,7 @@ Sem elencos ainda: força, folha salarial e objetivo do clube saem da reputaçã
 
 - Fase 0, pendente: Web Worker, `PromoSlot` com os espaços de divulgação (hoje há cartões fixos), autosave em rodízio.
 - Feito desde a spec: Séries A a D, estaduais e copas; físico; mercado; carreira do técnico; finanças; base; tática estendida; estrutura; tutorial.
-- Ideias em aberto: jogo rápido do seu time sem abrir a partida, mercado no meio do ano (venda forçada, empréstimo), seleção brasileira, vários saves e dificuldade.
+- Ideias em aberto: jogo rápido do seu time sem abrir a partida, seleção brasileira, vários saves e dificuldade.
 
 ## Condição, lesões, suspensões, moral e treino (Fase 3)
 
@@ -347,6 +347,37 @@ botão da moeda no topo ou "Caixa do clube" na sede).
   - **Elenco:** o número de gols aparece embaixo de cada nome. A tabela "Estatísticas da temporada" mostra J, G, A e a nota média. Clicar no nome abre a página do jogador (`components/tp/JogadorModal.tsx`), com a temporada atual, os gols por campeonato e o histórico das temporadas com você.
   - **Carreira:** card "Recordes com você".
 - Teste: `tests/estatisticas.test.ts`.
+
+## Mercado do meio do ano: empréstimos, exterior e venda forçada
+
+- **Empréstimos** (`lib/tp/emprestimos.ts`) só com a janela aberta, valem até dezembro, e o jogador volta na virada:
+  - **Pegar emprestado** (Mercado → jogador → "Ou: pegar emprestado até dezembro"):
+    - O dono só libera quem não está entre os 11 melhores dele, ou jovens de até 21 anos.
+    - O jogador recusa se o clube dele tiver mais de 45 de reputação acima do seu.
+    - Você paga uma taxa (8% do valor) e o salário inteiro.
+    - Dá para ter no máximo 4 emprestados ao mesmo tempo.
+    - Emprestado não entra nas propostas de venda e não dá para renovar nem dispensar.
+  - **Ceder** (Elenco → Gerenciar → "Emprestar"):
+    - O jogador vai para um clube das séries onde seria titular: nível do time entre o geral dele −8 e +1, com reputação até 5 acima da sua.
+    - O clube é sorteado pela semente.
+    - O salário sai da sua folha.
+    - Na virada ele volta mais rodado: +1,25 de evolução até 23 anos, +0,5 até 29.
+    - O elenco não pode ficar com menos de 18.
+    - Se o contrato dele acabar no fim do ano, ele volta e sai livre.
+- **Exterior** (`lib/tp/exterior.ts`): 18 clubes de fora, em faixas de nível mínimo do jogador (Portugal, Europa, Arábia, Japão etc.).
+  - Em julho, no máximo uma proposta de fora por semana. Os alvos são os 3 melhores do elenco ou jovens de até 22 anos que ainda têm pelo menos 10 de potencial para crescer.
+  - A oferta paga de 1,5 a 2,2 vezes o valor. Pedir +20% faz o clube desistir, porque ele aceita no máximo +10%.
+  - Recusar baixa a moral do time em 6. Vendido para fora, o jogador sai do mundo (`EXTERIOR`).
+- **Venda forçada:**
+  - Em 1º de julho, se o caixa estiver negativo, a diretoria avisa na caixa de entrada.
+  - Se o "Avançar" passar de 31 de julho com o caixa ainda no vermelho, a diretoria vende quem vale mais: no máximo 2 jogadores, por 80% do valor, para clubes das séries, até cobrir o buraco. Isso vira a decisão `vendaForcada` e uma mensagem.
+- Na derivação (`elencos.ts`):
+  - Os empréstimos são aplicados com as decisões do ano e desfeitos no começo do ano seguinte.
+  - Emprestados ficam fora da janela da IA e dos cortes de elenco dos outros clubes.
+- Save formato 18:
+  - Decisões novas: `vendaForcada` (9), `pegarEmprestado` (10) e `ceder` (11).
+  - Campo novo `para`, o seu clube, guardado para o caso de você trocar de emprego no meio do ano.
+- Teste: `tests/emprestimos.test.ts`.
 
 ## Lançamento (Fase 7, parte do Temporadas)
 

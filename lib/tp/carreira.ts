@@ -12,7 +12,10 @@ import { aplicarVirada, balanco } from "@/lib/tp/temporada/virada";
 
 import { LICENCAS, analisar, carreiraDe, negociar, proximoCurso, salarioTecnico, trocarDeClube, type Oferta, type Pedido } from "@/lib/tp/emprego";
 import { REPUTACAO_INICIAL, type NovoTecnico } from "@/lib/tp/tecnico";
-import { saldoInicial } from "@/lib/tp/financas";
+import { livroCaixa, saldoInicial } from "@/lib/tp/financas";
+import { ACAO } from "@/lib/tp/temporada/elencos";
+import { ehExterior } from "@/lib/tp/exterior";
+import { MORAL_RECUSA_EXTERIOR, vendaForcada } from "@/lib/tp/vendas";
 import { baseDe } from "@/lib/tp/base";
 
 /** Atributos iniciais do técnico (1–20): modestos, pela semente e pelo estilo. Sobem com a carreira. */
@@ -184,8 +187,15 @@ export async function avancar(uid: string, save: Save, liga: Liga, dias?: number
   // (nunca passa por cima do dia do seu jogo: ele é jogado ao vivo ou pelo "Simular")
   if (dias !== undefined) ate = Math.min(prox ? prox.jogo.data - 1 : ate, save.dia + dias);
   const resultados = simularAte(liga.mundo, ate);
-  const novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
+  let novo: Save = { ...save, dia: Math.max(save.dia, ate), resultados };
   liga.mundo.resultados = resultados;
+  // fim da janela de julho com o caixa no vermelho: a diretoria vende para cobrir
+  const fimJulho = paraDia(save.temporada, 7, 31);
+  if (cargo && save.dia <= fimJulho && novo.dia > fimJulho) {
+    const livro = livroCaixa(novo, liga, estados(liga.mundo), fimJulho);
+    const vendas = livro ? vendaForcada(novo, liga, livro.saldo) : [];
+    if (vendas.length) novo = { ...novo, decisoes: [...novo.decisoes, ...vendas.map((v) => ({ id: v.jogador.id, ano: save.temporada, acao: ACAO.vendaForcada, valor: v.valor, clube: v.comprador.id, dia: fimJulho }))] };
+  }
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
@@ -213,7 +223,12 @@ export async function decidir(
   extra: { valor?: number; clube?: number } = {},
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   exigirSemPartida(save);
-  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra, dia: save.dia }] };
+  let novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao, ...extra, dia: save.dia }] };
+  // recusar proposta do exterior: o jogador (e o vestiário) ficam chateados
+  if (acao === ACAO.recusarProposta && ehExterior(extra.clube)) {
+    const f = fisicoEm(save, liga.clubes, save.dia);
+    novo = { ...novo, fisico: { ...f, moral: Math.max(20, f.moral - MORAL_RECUSA_EXTERIOR) } };
+  }
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }
@@ -238,6 +253,26 @@ export async function contratar(
     fisico = { ...f, jogadores: { ...f.jogadores, [id]: { ...e, prom: [f.partidas ?? 0, e.tit ?? 0, 0] } } };
   }
   const novo: Save = { ...save, ...(fisico ? { fisico } : {}), decisoes: [...save.decisoes, { id, ano: save.temporada, acao: 2, valor, salario, anos, ...(promessa ? { promessa: 1 } : {}), dia: save.dia }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Empréstimo de um jogador de outro clube até dezembro: taxa paga agora, salário todo por sua conta. */
+export async function pegarEmprestado(uid: string, save: Save, liga: Liga, id: number, dono: number, taxa: number, salario: number): Promise<Salvo> {
+  exigirSemPartida(save);
+  const meu = cargoAtual(save)?.clube;
+  if (!meu) throw new Error("sem clube");
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: ACAO.pegarEmprestado, valor: taxa, salario, clube: dono, para: meu, dia: save.dia }] };
+  const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
+  return { save: novo, ...r };
+}
+
+/** Empresta o seu jogador até dezembro a um clube onde ele joga sempre. */
+export async function ceder(uid: string, save: Save, liga: Liga, id: number, destino: number): Promise<Salvo> {
+  exigirSemPartida(save);
+  const meu = cargoAtual(save)?.clube;
+  if (!meu) throw new Error("sem clube");
+  const novo: Save = { ...save, decisoes: [...save.decisoes, { id, ano: save.temporada, acao: ACAO.ceder, clube: destino, para: meu, dia: save.dia }] };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe));
   return { save: novo, ...r };
 }

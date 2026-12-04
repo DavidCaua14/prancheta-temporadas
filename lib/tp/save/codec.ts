@@ -398,10 +398,20 @@ export function codificar(s: Save): Uint8Array {
         b.uv(d.anos ?? 0);
       } else if (d.acao === 8) {
         b.uv(d.dia ?? 0); // olheiro mandado observar neste dia
-      } else if (d.acao === 4) {
-        // venda: valor recebido e clube comprador
+      } else if (d.acao === 4 || d.acao === 9) {
+        // venda (9: forçada pela diretoria): valor recebido e clube comprador
         b.uv(d.valor ?? 0);
         b.uv(d.clube ?? 0);
+      } else if (d.acao === 10) {
+        // empréstimo recebido: taxa, salário, clube dono e seu clube
+        b.uv(d.valor ?? 0);
+        b.uv(d.salario ?? 0);
+        b.uv(d.clube ?? 0);
+        b.uv(d.para ?? 0);
+      } else if (d.acao === 11) {
+        // empréstimo cedido: clube que recebe e seu clube
+        b.uv(d.clube ?? 0);
+        b.uv(d.para ?? 0);
       } else if (d.acao === 5) {
         b.uv(d.clube ?? 0); // proposta recusada: de qual clube
       }
@@ -621,9 +631,17 @@ export function decodificar(bin: Uint8Array): Save {
           d.anos = b.uv();
         } else if (d.acao === 8) {
           d.dia = b.uv();
-        } else if (d.acao === 4) {
+        } else if (d.acao === 4 || d.acao === 9) {
           d.valor = b.uv();
           d.clube = b.uv();
+        } else if (d.acao === 10) {
+          d.valor = b.uv();
+          d.salario = b.uv();
+          d.clube = b.uv();
+          d.para = b.uv();
+        } else if (d.acao === 11) {
+          d.clube = b.uv();
+          d.para = b.uv();
         } else if (d.acao === 5) d.clube = b.uv();
         if (formato >= 13 && d.acao !== 8) {
           const dia = b.uv();

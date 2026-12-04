@@ -12,7 +12,7 @@ import { hash32, rng } from "@/lib/tp/rng";
 import { cargoAtual, paraDia, type Dia, type Save } from "@/lib/tp/save/formato";
 import type { EstadoCompeticao } from "@/lib/tp/temporada/motor";
 import type { Liga } from "@/lib/tp/temporada/mundo";
-import { ACAO } from "@/lib/tp/temporada/elencos";
+import { ACAO, ehVenda } from "@/lib/tp/temporada/elencos";
 import { carreiraDe } from "@/lib/tp/emprego";
 import { NIVEIS_BASE, baseDe } from "@/lib/tp/base";
 import { ESTADIO, LUGARES_POR_NIVEL, PUBLICO_POR_NIVEL, SETORES, ganho, manutencao } from "@/lib/tp/estrutura";
@@ -152,8 +152,15 @@ export function livroCaixa(save: Save, liga: Liga, es: EstadoCompeticao[], ate: 
       add(dia, "compra", -(d.valor ?? 0), `Compra de ${nome}`);
       mudancas.push({ dia, delta: d.salario ?? 0 });
       salarioAntes.set(d.id, d.salario ?? 0);
-    } else if (d.acao === ACAO.vender) {
-      add(dia, "venda", d.valor ?? 0, `Venda de ${nome}`);
+    } else if (ehVenda(d.acao)) {
+      add(dia, "venda", d.valor ?? 0, d.acao === ACAO.vendaForcada ? `Venda forçada de ${nome}` : `Venda de ${nome}`);
+      mudancas.push({ dia, delta: -salarioDe(d.id) });
+    } else if (d.acao === ACAO.pegarEmprestado) {
+      add(dia, "compra", -(d.valor ?? 0), `Empréstimo de ${nome} (até dezembro)`);
+      mudancas.push({ dia, delta: d.salario ?? 0 });
+      salarioAntes.set(d.id, d.salario ?? 0);
+    } else if (d.acao === ACAO.ceder) {
+      // o clube que recebe paga o salário enquanto ele estiver lá
       mudancas.push({ dia, delta: -salarioDe(d.id) });
     } else if (d.acao === ACAO.dispensar) {
       mudancas.push({ dia, delta: -salarioDe(d.id) });

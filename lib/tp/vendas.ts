@@ -6,12 +6,17 @@
  * - Compradores: clubes do seu tamanho ou maiores para quem o jogador seria reforço e que podem pagar.
  * - Jogador "à venda" recebe propostas bem mais rápido (e um pouco mais baixas).
  * - Proposta vale 2 semanas. Você aceita, recusa ou pede 20% a mais (o clube paga se puder, senão desiste).
+ * - Julho: clubes do exterior (exterior.ts) cobiçam os melhores e os jovens promissores, pagando bem acima do valor.
+ *   Recusar chateia o elenco (moral −6). Vendido para fora, o jogador sai do jogo.
+ * - Venda forçada: se o caixa termina julho no vermelho, a diretoria vende quem vale mais até cobrir o buraco.
  */
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { valorDeMercado } from "@/lib/tp/mercado";
+import { idadeEm } from "@/lib/tp/data/rate";
+import { interessadosDeFora, type ClubeExterior } from "@/lib/tp/exterior";
 import { hash32, rng } from "@/lib/tp/rng";
 import { cargoAtual, deDia, paraDia, type Dia, type Save } from "@/lib/tp/save/formato";
-import { ACAO } from "@/lib/tp/temporada/elencos";
+import { ACAO, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import type { Liga } from "@/lib/tp/temporada/mundo";
 
 export type PropostaRecebida = {
@@ -22,7 +27,10 @@ export type PropostaRecebida = {
   maximo: number; // quanto o comprador aceitaria pagar se você pedir mais
   semana: number;
   expira: Dia;
+  exterior?: ClubeExterior; // proposta de fora do país
 };
+
+export const MORAL_RECUSA_EXTERIOR = 6;
 
 const SEMANAS_VALIDADE = 2;
 
@@ -56,7 +64,8 @@ export function propostasRecebidas(save: Save, liga: Liga): PropostaRecebida[] {
   const ini = inicioDaJanela(save.dia);
   if (!meu || ini === null) return [];
   const meuClube = liga.clubes.get(meu)!;
-  const elenco = liga.elencos.get(meu) ?? [];
+  // emprestados por outros clubes não são seus para vender
+  const elenco = (liga.elencos.get(meu) ?? []).filter((j) => !(j as JogadorNoAno).emprestimo);
   const semanaAtual = Math.floor((save.dia - ini) / 7);
   const fim = fimDaJanela(ini);
 
@@ -106,6 +115,31 @@ export function propostasRecebidas(save: Save, liga: Liga): PropostaRecebida[] {
       });
       nestaSemana++;
     }
+    // julho: no máximo uma proposta do exterior por semana
+    if (deDia(ini).getUTCMonth() === 6) {
+      const top3 = new Set([...elenco].sort((a, b) => b.geral - a.geral).slice(0, 3).map((j) => j.id));
+      const r = rng(hash32(`${save.semente}:exterior:${meu}:${save.temporada}:${s}`));
+      const alvos = [...elenco]
+        .filter((j) => {
+          const idade = idadeEm(j.nascimento, save.temporada) || 26;
+          return idade <= 29 && (top3.has(j.id) || (idade <= 22 && j.potencial - j.geral >= 10)) && interessadosDeFora(j.geral).length > 0;
+        })
+        .sort((a, b) => a.id - b.id);
+      const sorteio = r();
+      const qual = r();
+      const quem = r();
+      const sorteioValor = r();
+      if (alvos.length) {
+        const j = alvos[Math.floor(qual * alvos.length)];
+        const chance = aVenda.has(j.id) ? 0.45 : 0.22;
+        const clubesFora = interessadosDeFora(j.geral);
+        const comprador = clubesFora[Math.floor(quem * clubesFora.length)];
+        if (sorteio < chance && !recusadas.has(`${j.id}:${comprador.id}`)) {
+          const valor = arred(valorDeMercado(j, save.temporada) * (1.5 + sorteioValor * 0.7));
+          out.push({ chave: `${j.id}:${comprador.id}:${s}`, jogador: j, comprador, valor, maximo: arred(valor * 1.1), semana: s, expira: Math.min(fim, ini + (s + SEMANAS_VALIDADE) * 7 - 1), exterior: comprador });
+        }
+      }
+    }
   }
   // uma proposta por jogador (a melhor)
   const melhor = new Map<number, PropostaRecebida>();
@@ -121,4 +155,33 @@ export function aVendaNoAno(save: Save): Set<number> {
     if (d.acao === ACAO.tirarDaVenda) s.delete(d.id);
   }
   return s;
+}
+
+export type VendaForcada = { jogador: Jogador; comprador: Clube; valor: number };
+
+/**
+ * Venda forçada: o caixa está em `saldo` (negativo) no fim da janela de julho. A diretoria vende os que valem
+ * mais (no máximo 2) para clubes das séries que podem usar o jogador, por 80% do valor, até cobrir o buraco.
+ */
+export function vendaForcada(save: Save, liga: Liga, saldo: number): VendaForcada[] {
+  const meu = cargoAtual(save)?.clube;
+  if (!meu || saldo >= 0) return [];
+  const meuClube = liga.clubes.get(meu)!;
+  const elenco = (liga.elencos.get(meu) ?? []).filter((j) => !(j as JogadorNoAno).emprestimo);
+  const compradores = [...liga.clubes.values()]
+    .filter((c) => c.id !== meu && liga.divisaoDe.has(c.id) && c.reputacao >= meuClube.reputacao - 10)
+    .map((c) => ({ c, nivel: nivel(liga.elencos.get(c.id) ?? []) }))
+    .sort((a, b) => b.c.reputacao - a.c.reputacao || a.c.id - b.c.id);
+  const out: VendaForcada[] = [];
+  let falta = -saldo;
+  for (const j of [...elenco].sort((a, b) => valorDeMercado(b, save.temporada) - valorDeMercado(a, save.temporada) || a.id - b.id)) {
+    if (falta <= 0 || out.length >= 2 || elenco.length - out.length <= 18) break;
+    const quem = compradores.filter((x) => j.geral >= x.nivel - 4);
+    if (!quem.length) continue;
+    const comprador = quem[hash32(`${save.semente}:forcada:${j.id}:${save.temporada}`) % Math.min(5, quem.length)].c;
+    const valor = arred(valorDeMercado(j, save.temporada) * 0.8);
+    out.push({ jogador: j, comprador, valor });
+    falta -= valor;
+  }
+  return out;
 }

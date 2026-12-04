@@ -4,7 +4,7 @@ import { financas, salario, type Financas } from "@/lib/tp/mercado";
 import { cargoAtual } from "@/lib/tp/save/formato";
 import { verbaDaTemporada } from "@/lib/tp/financas";
 import { FORMACOES, efeitoTatico, escalacaoValida, forcaDaEscalacao, type Escalacao } from "@/lib/tp/tatica";
-import { ACAO, LIVRE, jogadoresNoAno, type Aposentadoria, type JogadorNoAno, type Transferencia } from "./elencos";
+import { ACAO, LIVRE, ehVenda, jogadoresNoAno, type Aposentadoria, type JogadorNoAno, type Transferencia } from "./elencos";
 import { forcaDoTime, type Contexto, type Mundo } from "./motor";
 
 /** Tudo que a tela precisa para mostrar e avançar a temporada de uma carreira. */
@@ -131,7 +131,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
   }
   // salários: o acertado na contratação vale até o fim; os outros, pelo mercado
   const contratado = new Map<number, number>();
-  for (const d of save.decisoes) if ((d.acao === ACAO.contratar || d.acao === ACAO.renovar) && d.salario) contratado.set(d.id, d.salario);
+  for (const d of save.decisoes) if ((d.acao === ACAO.contratar || d.acao === ACAO.renovar || (d.acao === ACAO.pegarEmprestado && d.ano === save.temporada)) && d.salario) contratado.set(d.id, d.salario);
   const salarioDe = (j: Jogador) => contratado.get(j.id) ?? salario(j.geral);
   const meu = cargoAtual(save)?.clube;
   const folha = (lista: Jogador[]) => lista.reduce((t, j) => t + salarioDe(j), 0);
@@ -145,7 +145,7 @@ export function montarLigaDe(save: Save, indice: IndicePacote, lista: Clube[], j
       ? folha(jogadoresNoAno({ ...save, decisoes: save.decisoes.filter((d, i) => d.ano < save.temporada || i < desde) }, indice.season, jogadores0, clubes).filter((j) => j.clube === meu && !j.base))
       : folhaAtual;
   // gasto líquido: contratações menos vendas (venda devolve dinheiro à verba)
-  const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar ? (d.valor ?? 0) : d.acao === ACAO.vender ? -(d.valor ?? 0) : 0), 0);
+  const gasto = doAno.reduce((t, d) => t + (d.acao === ACAO.contratar || d.acao === ACAO.pegarEmprestado ? (d.valor ?? 0) : ehVenda(d.acao) ? -(d.valor ?? 0) : 0), 0);
 
   return {
     mundo: { comps: indice.competitions, ctx, resultados: save.resultados },

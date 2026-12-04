@@ -5,13 +5,14 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { Icon } from "@/components/ui/Icon";
 import { supabase } from "@/lib/supabase/cliente";
-import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, observar, type Carregada } from "@/lib/tp/carreira";
+import { PartidaEmAndamento, carregar, contratar, decidir, enviarAgora, observar, pegarEmprestado, type Carregada } from "@/lib/tp/carreira";
 import type { Clube, Jogador } from "@/lib/tp/data/pacote";
 import { NOME_POSICAO, POSICOES, idadeEm, type Posicao } from "@/lib/tp/data/rate";
 import { DESCONTO_PROMESSA, estrelas, olheiroDe } from "@/lib/tp/contratos";
 import { janelaAberta, pedidoDoClube, proximaJanela, reais, responderOferta, respostaDoJogador, valorDeMercado, type Resposta, type RespostaJogador } from "@/lib/tp/mercado";
 import { cargoAtual, deDia } from "@/lib/tp/save/formato";
-import { propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
+import { MORAL_RECUSA_EXTERIOR, propostasRecebidas, type PropostaRecebida } from "@/lib/tp/vendas";
+import { motivoSemEmprestimo, pedidoEmprestimo } from "@/lib/tp/emprestimos";
 import { ACAO, LIMITE_ELENCO, LIVRE, type JogadorNoAno } from "@/lib/tp/temporada/elencos";
 import { montarLiga, type Liga } from "@/lib/tp/temporada/mundo";
 import { estados } from "@/lib/tp/temporada/motor";
@@ -87,12 +88,12 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
       let r;
       if (como === "recusar") {
         r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id });
-        setAviso(`Proposta do ${p.comprador.nome} por ${p.jogador.nome} recusada.`);
+        setAviso(p.exterior ? `Proposta do ${p.comprador.nome} recusada. ${p.jogador.nome} ficou chateado, e o vestiário sentiu (moral −${MORAL_RECUSA_EXTERIOR}).` : `Proposta do ${p.comprador.nome} por ${p.jogador.nome} recusada.`);
       } else {
         const pedido = como === "mais" ? Math.round((p.valor * 1.2) / 10_000) * 10_000 : p.valor;
         if (pedido <= p.maximo) {
           r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.vender, { valor: pedido, clube: p.comprador.id });
-          setAviso(`${p.jogador.nome} vendido ao ${p.comprador.nome} por ${reais(pedido)}. O dinheiro já está na sua verba.`);
+          setAviso(p.exterior ? `${p.jogador.nome} vendido ao ${p.comprador.nome} (${p.exterior.pais}) por ${reais(pedido)}. Ele vai jogar fora do Brasil!` : `${p.jogador.nome} vendido ao ${p.comprador.nome} por ${reais(pedido)}. O dinheiro já está na sua verba.`);
         } else {
           r = await decidir(uid, c.save, liga, p.jogador.id, ACAO.recusarProposta, { clube: p.comprador.id });
           setAviso(`O ${p.comprador.nome} achou caro e desistiu de ${p.jogador.nome}.`);
@@ -115,7 +116,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
         .toLowerCase();
     const q = norm(busca.trim());
     return liga.todos
-      .filter((j) => !j.base && j.clube !== meu)
+      .filter((j) => !j.base && j.clube !== meu && !j.emprestimo)
       .filter((j) => (!soLivres || j.clube === LIVRE) && (!pos || j.posicao === pos))
       .filter((j) => !q || norm(`${j.nome} ${liga.clubes.get(j.clube)?.nome ?? "livre"}`).includes(q))
       .filter((j) => {
@@ -173,6 +174,7 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
           {vermelho && (
             <p className="border-b-[3px] border-[var(--ink)] bg-[#ffe0e0] px-4 py-2.5 text-sm font-bold">
               O caixa do clube está no vermelho ({dinheiro(livro?.saldo ?? 0)}). Contratação com custo está travada, e a folha não pode passar da do começo da temporada (dá para repor quem saiu com um livre). Vender ajuda a sair do buraco.
+              {deDia(c.save.dia).getUTCMonth() === 6 && " Atenção: se julho terminar no vermelho, a diretoria vende quem vale mais por conta própria."}
             </p>
           )}
 
@@ -183,6 +185,11 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
               <ul className="mt-2 grid grid-cols-1 gap-2 [&>*]:min-w-0">
                 {propostas.map((p) => (
                   <li key={p.chave} className="rounded-xl border-[3px] border-[var(--ink)] bg-white p-2.5">
+                    {p.exterior && (
+                      <p className="mb-1.5 rounded-lg bg-[var(--sky)] px-2 py-1 text-xs font-extrabold">
+                        Proposta do exterior ({p.exterior.pais}). Ele quer ir: recusar baixa a moral do time.
+                      </p>
+                    )}
                     <div className="flex min-w-0 items-center gap-3">
                       <EscudoClube clube={p.comprador} className="h-10 w-10 shrink-0" />
                       <span className="min-w-0 flex-1">
@@ -308,6 +315,13 @@ export function Mercado({ mascot }: { mascot: ReactNode }) {
             setC(r);
             setAviso(`O olheiro vai observar ${alvo.nome}. O relatório chega na caixa de entrada em 7 dias.`);
           }}
+          onEmprestar={async (taxa, sal) => {
+            const r = await pegarEmprestado(uid, c.save, liga, alvo.id, alvo.clube, taxa, sal);
+            setC(r);
+            setLiga(await montarLiga(r.save));
+            setAviso(`${alvo.nome} chegou emprestado até dezembro!`);
+            setAlvo(null);
+          }}
           onContratar={async (valor, sal, anos, promessa) => {
             const r = await contratar(uid, c.save, liga, alvo.id, valor, sal, anos, promessa);
             setC(r);
@@ -346,6 +360,7 @@ function Negociacao({
   onFechar,
   onObservar,
   onContratar,
+  onEmprestar,
 }: {
   j: JogadorNoAno;
   liga: Liga;
@@ -358,6 +373,7 @@ function Negociacao({
   onFechar: () => void;
   onContratar: (valor: number, salario: number, anos: number, promessa: boolean) => Promise<void>;
   onObservar: () => Promise<void>;
+  onEmprestar: (taxa: number, salario: number) => Promise<void>;
 }) {
   const ano = c.save.temporada;
   const clube = liga.clubes.get(j.clube);
@@ -540,7 +556,57 @@ function Negociacao({
             </div>
           )
         )}
+
+        {/* alternativa: empréstimo até dezembro */}
+        {!c.save.partida && !livre && aberta && !elencoCheio && fechadoValor === null && interesse.aceita && (
+          <Emprestimo j={j} liga={liga} c={c} meuClube={meuClube} verbaLivre={verbaLivre} folhaLivre={folhaLivre} onEmprestar={onEmprestar} />
+        )}
       </div>
+    </div>
+  );
+}
+
+/** Pedir emprestado até dezembro: taxa pequena e o salário todo por sua conta. */
+function Emprestimo({ j, liga, c, meuClube, verbaLivre, folhaLivre, onEmprestar }: { j: JogadorNoAno; liga: Liga; c: NonNullable<Carregada>; meuClube: Clube; verbaLivre: number; folhaLivre: number; onEmprestar: (taxa: number, salario: number) => Promise<void> }) {
+  const [ocupado, setOcupado] = useState(false);
+  const [falha, setFalha] = useState<string | null>(null);
+  const motivo = motivoSemEmprestimo(c.save, liga, j);
+  const r = pedidoEmprestimo(j, liga.clubes.get(j.clube), (liga.elencos.get(j.clube) ?? []) as Jogador[], meuClube, c.save.temporada);
+  const semVerba = r.ok && r.taxa > verbaLivre;
+  const semFolha = r.ok && r.salario > folhaLivre;
+  return (
+    <div className="mt-4 rounded-xl border-[3px] border-dashed border-[var(--ink)] bg-white p-3">
+      <p className="text-xs font-extrabold uppercase tracking-[0.12em] opacity-60">Ou: pegar emprestado até dezembro</p>
+      {motivo ? (
+        <p className="mt-1 text-sm font-bold">{motivo}</p>
+      ) : !r.ok ? (
+        <p className="mt-1 text-sm font-bold">{r.texto}</p>
+      ) : (
+        <>
+          <p className="mt-1 text-sm font-bold">{r.texto}</p>
+          <p className="mt-1 text-sm font-semibold opacity-75">
+            Taxa de {reais(r.taxa)} e o salário de {reais(r.salario)}/mês por sua conta. Na virada ele volta para o {liga.clubes.get(j.clube)?.nome}.
+          </p>
+          {(semVerba || semFolha) && <p className="mt-1 text-sm font-bold text-[var(--red)]">{semVerba ? `A taxa não cabe na verba (${reais(verbaLivre)}).` : "O salário não cabe na folha."}</p>}
+          {falha && <p className="mt-1 text-sm font-bold text-[var(--red)]">{falha}</p>}
+          <button
+            type="button"
+            disabled={ocupado || semVerba || semFolha}
+            onClick={async () => {
+              setOcupado(true);
+              try {
+                await onEmprestar(r.taxa, r.salario);
+              } catch {
+                setFalha("Não deu para salvar. Tente de novo.");
+                setOcupado(false);
+              }
+            }}
+            className="btn btn-paper btn-sm mt-2 w-full disabled:opacity-60"
+          >
+            {ocupado ? "Acertando..." : "Pegar emprestado"}
+          </button>
+        </>
+      )}
     </div>
   );
 }
