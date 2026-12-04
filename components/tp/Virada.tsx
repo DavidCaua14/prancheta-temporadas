@@ -39,7 +39,9 @@ export function Virada({
   const diretoria = b.demitido
     ? { texto: `A diretoria do ${clube.nome} decidiu te demitir.`, cor: "bg-[var(--red)] text-white" }
     : b.aviso
-      ? { texto: "A diretoria ficou insatisfeita. Mais uma temporada ruim e você está fora.", cor: "bg-[var(--orange)]" }
+      ? b.confiancaDepois - 25 < 30 // outra temporada sem cumprir o objetivo tira 25 e abaixo de 30 é demissão (virada.ts)
+        ? { texto: "A diretoria ficou insatisfeita. Mais uma temporada ruim e você está fora.", cor: "bg-[var(--orange)]" }
+        : { texto: `A diretoria ficou insatisfeita, mas ainda confia no seu trabalho e segue com você em ${ano + 1}. Cumpra o objetivo para recuperar o crédito.`, cor: "bg-[var(--orange)]" }
       : { texto: `A diretoria gostou e quer você no ${clube.nome} em ${ano + 1}.`, cor: "bg-[var(--grass)]" };
 
   return (

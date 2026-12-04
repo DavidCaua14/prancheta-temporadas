@@ -158,7 +158,7 @@ status de save; só um conflito entre aparelhos aparece.
   da tabela/2ª fase/sair dos grupos; o resto: não cair/boa campanha). Na Série D usa a reputação (como na escolha
   do primeiro clube).
 - **Diretoria:** confiança começa em 60 (e em 60 a cada clube novo). Objetivo cumprido +15 (título +10), falhou −25.
-  Abaixo de 30, demissão; entre 30 e o resto, aviso.
+  Abaixo de 30, demissão; entre 30 e o resto, aviso. O texto do aviso só diz "mais uma temporada ruim e você está fora" se outra (−25) derrubar abaixo de 30; senão, a diretoria segue confiando.
 - **Reputação do técnico** (0–100, começa em 0): objetivo cumprido +4 +2×peso da série (A 4, B 3, C 2, D 1),
   título +5×peso, acesso +7, falhou −4, queda −6, demissão −4.
 - **Propostas:** quem cumpre recebe até 3 de clubes maiores que o atual com reputação até a do técnico +22;
