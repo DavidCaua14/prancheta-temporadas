@@ -44,6 +44,7 @@ import { aVendaNoAno, propostasRecebidas } from "@/lib/tp/vendas";
 import { Campeonatos } from "./Campeonatos";
 import { CampoTitular } from "./CampoTitular";
 import { EscudoClube } from "./EscudoClube";
+import { LogoCompeticao } from "./LogoCompeticao";
 import { RostoJogador } from "./RostoJogador";
 import { Virada } from "./Virada";
 
@@ -448,8 +449,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             <>
               <div className="flex items-center justify-between gap-2">
                 <span className={`tag ${c.save.partida ? "!bg-[var(--red)] text-white" : "!bg-[var(--sky)]"}`}>{c.save.partida ? "Partida em andamento" : "Próximo jogo"}</span>
-                <span className="min-w-0 truncate text-xs font-extrabold text-white/70">
-                  {prox.comp.name} · {prox.jogo.fase}
+                <span className="flex min-w-0 items-center gap-1.5 text-xs font-extrabold text-white/70">
+                  <LogoCompeticao id={prox.comp.id} className="h-7 w-7" />
+                  <span className="truncate">{prox.comp.name} · {prox.jogo.fase}</span>
                 </span>
               </div>
               <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
@@ -528,9 +530,12 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           {clube && <EscudoClube clube={clube} className="h-10 w-10 shrink-0" />}
           <div className="min-w-0 flex-1">
             <p className="t-heading truncate text-white">{clube?.nome ?? c.local.resumo.c}</p>
-            <p className="truncate text-xs font-bold text-white/60">
+            <p className="flex min-w-0 items-center gap-1 text-xs font-bold text-white/60">
+              {minhaComp && <LogoCompeticao id={minhaComp.comp.id} className="h-5 w-5 !rounded-md !border-[1.5px] !p-px" />}
+              <span className="truncate">
               {minhaComp?.comp.name ?? c.local.resumo.l}
               {posicao ? ` · ${posicao}º ${minhaTabela?.nome.startsWith("Grupo") ? `no ${minhaTabela.nome}` : "lugar"}` : ""}
+              </span>
             </p>
           </div>
           {livro && (
@@ -1203,6 +1208,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                             {liga?.comps.get(h.comp)?.name} · {marcas.length ? marcas.join(" · ") : h.marcos & 8 ? "Objetivo cumprido" : "Objetivo não cumprido"}
                           </span>
                         </span>
+                        <LogoCompeticao id={h.comp} className="h-8 w-8" />
                         <span className="shrink-0 text-xs font-extrabold opacity-70">Rep. {h.rep}</span>
                       </li>
                     );

@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { MascotTipInline, MascotTipSide } from "@/components/game/MascotTip";
 import { AvatarSvg } from "@/components/tecnico/AvatarSvg";
 import { Icon } from "@/components/ui/Icon";
+import { LogoCompeticao } from "./LogoCompeticao";
 import { ONLINE_URL } from "@/lib/clubs";
 import { supabase } from "@/lib/supabase/cliente";
 import { novaCarreira, resumir, salvar, temCarreira } from "@/lib/tp/carreira";
@@ -108,6 +109,7 @@ export function EscolherClube({ mascot }: { mascot: ReactNode }) {
           <div className="relative h-24 border-b-[3px] border-[var(--ink)] sm:h-28">
             <img src="/art/banner-login-temporadas.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
             <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 sm:inset-x-5">
+              <LogoCompeticao id={comp?.id ?? "br-d"} className="h-12 w-12 !rounded-xl !border-[3px] !p-1 shadow-[0_3px_0_var(--ink)]" />
               <span className="tag !mt-0 !bg-white">
                 {comp?.name ?? "Série D"} {temporada || ""}
               </span>

@@ -3,6 +3,7 @@
 import type { Relatorio } from "@/lib/tp/relatorio";
 import { deDia } from "@/lib/tp/save/formato";
 import { EscudoClube } from "./EscudoClube";
+import { LogoCompeticao } from "./LogoCompeticao";
 import { RostoJogador } from "./RostoJogador";
 
 const COR_FORMA = { V: "bg-[var(--grass)]", E: "bg-[var(--sun)]", D: "bg-[var(--red)] text-white" } as const;
@@ -24,8 +25,9 @@ export function RelatorioAdversario({ r }: { r: Relatorio }) {
         <div className="min-w-0 flex-1">
           <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-60">Relatório do adversário</p>
           <h2 className="t-heading truncate text-lg">{r.clube.nome}</h2>
-          <p className="truncate text-xs font-bold opacity-65">
-            {r.comp.name} · {data} · {r.emCasa ? "em casa" : "fora de casa"}
+          <p className="flex min-w-0 items-center gap-1 text-xs font-bold opacity-65">
+            <LogoCompeticao id={r.comp.id} className="h-5 w-5 !rounded-md !border-[1.5px] !p-px" />
+            <span className="truncate">{r.comp.name} · {data} · {r.emCasa ? "em casa" : "fora de casa"}</span>
           </p>
         </div>
       </div>

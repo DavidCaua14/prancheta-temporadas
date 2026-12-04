@@ -20,6 +20,7 @@ import { analisar } from "@/lib/tp/emprego";
 import { estados } from "@/lib/tp/temporada/motor";
 import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
+import { LogoCompeticao } from "../LogoCompeticao";
 import { Tutorial } from "../Tutorial";
 import { somarPartida } from "@/lib/tp/estatisticas";
 import { carreiraNova } from "@/lib/tp/tutorial";
@@ -334,6 +335,7 @@ export function Partida() {
 
           {tick === 0 && !playing && (
             <div data-tut="partida-inicio" className="mb-4 rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-center text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
+              <LogoCompeticao id={p.comp.id} className="mx-auto mb-3 h-16 w-16 !rounded-2xl !border-[3px] !p-1.5" />
               <span className="tag">
                 {p.comp.name} · {p.jogo.fase}
               </span>

@@ -404,3 +404,11 @@ botão da moeda no topo ou "Caixa do clube" na sede).
 - **Créditos:** `/creditos` (fontes dos dados e licenças), linkado no rodapé da landing e na aba Carreira.
 - **Pendente no Prancheta Online** (outro repositório, aguardando o dono): coluna `clubs.ref` para medir de qual
   espaço veio cada clube novo e o resumo do Temporadas no `/admin`. Os links já levam `?ref=tp&slot=<espaço>`.
+
+### Logos dos campeonatos dentro do jogo
+
+`components/tp/LogoCompeticao.tsx` mostra o logo (`logoCompeticao(id)` de `lib/competicoes.ts`) num selinho cartoon:
+contorno escuro, fundo branco (ou `--night-2` para os logos de letra branca, `escuro`). Campeonato sem logo conhecido
+cai no troféu. Aparece em: barra de status (campeonato principal), painel "Próximo jogo", aba Campeonatos (cartões,
+lista de estaduais e cabeçalho do campeonato aberto), início da partida, relatório do adversário, histórico da
+carreira, "Campeões de ..." na virada, "Por campeonato" na página do jogador e escolha do primeiro clube (Série D).

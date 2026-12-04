@@ -6,6 +6,7 @@ import { NOME_POSICAO, idadeEm } from "@/lib/tp/data/rate";
 import { estatDe, golsPorCompeticao, historicoDoJogador, notaMedia } from "@/lib/tp/estatisticas";
 import type { Save } from "@/lib/tp/save/formato";
 import type { JogadorNoAno } from "@/lib/tp/temporada/elencos";
+import { LogoCompeticao } from "./LogoCompeticao";
 import { RostoJogador } from "./RostoJogador";
 
 const estrelas = (p: number) => (p >= 74 ? 5 : p >= 66 ? 4 : p >= 58 ? 3 : p >= 50 ? 2 : 1);
@@ -78,8 +79,11 @@ export function JogadorModal({ j, save, clube, clubes, comps, onFechar }: { j: J
               <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.12em] opacity-60">Por campeonato</p>
               <ul className="mt-1 grid gap-1 text-sm">
                 {porComp.map((x) => (
-                  <li key={x.comp} className="flex justify-between gap-2 font-bold">
-                    <span className="truncate">{comps.get(x.comp)?.name ?? x.comp}</span>
+                  <li key={x.comp} className="flex items-center justify-between gap-2 font-bold">
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <LogoCompeticao id={x.comp} className="h-6 w-6" />
+                      <span className="truncate">{comps.get(x.comp)?.name ?? x.comp}</span>
+                    </span>
                     <span className="shrink-0 opacity-75">
                       {x.g} gol{x.g === 1 ? "" : "s"} · {x.a} assist.
                     </span>

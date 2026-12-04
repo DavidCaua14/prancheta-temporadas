@@ -6,6 +6,7 @@ import type { Clube } from "@/lib/tp/data/pacote";
 import { deDia, type Dia } from "@/lib/tp/save/formato";
 import type { Confronto, EstadoCompeticao, Jogo, Linha } from "@/lib/tp/temporada/motor";
 import { EscudoClube } from "./EscudoClube";
+import { LogoCompeticao } from "./LogoCompeticao";
 import type { Artilheiro } from "@/lib/tp/estatisticas";
 
 type Regras = {
@@ -143,15 +144,7 @@ export function Campeonatos({ es, clube, clubes, temporada, artilharia, nomeJoga
         aria-current={on ? "true" : undefined}
         className={`flex w-full items-center gap-3 rounded-2xl border-[3px] border-[var(--ink)] p-3 text-left text-[var(--ink)] shadow-[0_4px_0_var(--ink)] transition-transform active:translate-y-0.5 ${on ? "bg-[var(--sun)] lg:bg-[var(--sun)]" : "bg-[var(--paper)]"}`}
       >
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-[var(--night-2)] text-[var(--sun)]">
-          {e.comp.tier && categoria(e) === "nacional" ? (
-            <span className="t-display text-xl leading-none">{"ABCD"[e.comp.tier - 1] ?? e.comp.tier}</span>
-          ) : categoria(e) === "estadual" ? (
-            <span className="t-display text-base leading-none">{e.comp.uf}</span>
-          ) : (
-            <Icon name="trophy" className="h-6 w-6" />
-          )}
-        </span>
+        <LogoCompeticao id={e.comp.id} className="h-12 w-12 !rounded-xl !border-[3px] !p-1" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[0.6rem] font-extrabold uppercase tracking-[0.14em] opacity-60">
             {{ nacional: "Brasileirão", estadual: "Estadual", copa: "Copa nacional", continental: "Conmebol" }[categoria(e)]} {temporada}
@@ -185,7 +178,7 @@ export function Campeonatos({ es, clube, clubes, temporada, artilharia, nomeJoga
               aria-current={e.comp.id === ativo?.comp.id ? "true" : undefined}
               className={`flex min-w-0 items-center gap-2 rounded-xl border-[3px] border-[var(--ink)] px-2 py-1.5 text-left text-[var(--ink)] shadow-[0_3px_0_var(--ink)] ${e.comp.id === ativo?.comp.id ? "bg-[var(--sun)]" : "bg-[var(--paper)]"}`}
             >
-              <span className="t-heading grid h-7 w-8 shrink-0 place-items-center rounded-md bg-[var(--night-2)] text-xs text-[var(--sun)]">{e.comp.uf}</span>
+              <LogoCompeticao id={e.comp.id} className="h-8 w-8" />
               <span className="min-w-0 truncate text-xs font-extrabold">{e.comp.name}</span>
             </button>
           ))}
@@ -236,7 +229,7 @@ function Detalhe({ e, clube, clubes, temporada, artilharia, nomeJogador, onJogad
   return (
     <section className="overflow-hidden rounded-[20px] border-[3px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] shadow-[0_5px_0_var(--ink)]">
       <div className="flex items-center gap-3 border-b-[3px] border-[var(--ink)] bg-[var(--night-2)] px-4 py-3 text-white sm:px-5">
-        <Icon name="trophy" className="h-7 w-7 shrink-0 text-[var(--sun)]" />
+        <LogoCompeticao id={e.comp.id} className="h-12 w-12 !rounded-xl !border-[3px] !p-1 sm:h-14 sm:w-14" />
         <div className="min-w-0 flex-1">
           <h2 className="t-heading truncate text-lg sm:text-xl">{nomeDaCompeticao(e, temporada)}</h2>
           <p className="truncate text-xs font-bold text-white/65">{situacao(e, clubes)}</p>

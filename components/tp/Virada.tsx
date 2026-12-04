@@ -9,6 +9,7 @@ import { objetivo, type Balanco } from "@/lib/tp/temporada/virada";
 import { seloReputacao } from "@/lib/tp/tecnico";
 import { reais } from "@/lib/tp/mercado";
 import { EscudoClube } from "./EscudoClube";
+import { LogoCompeticao } from "./LogoCompeticao";
 import { PromoSlot } from "./promo/PromoSlot";
 
 /** Fim de temporada: como foi, o que a diretoria decidiu, propostas e o botão da próxima temporada. */
@@ -97,7 +98,7 @@ export function Virada({
         <ul className="mt-2 grid gap-1 text-sm font-bold sm:grid-cols-2">
           {es.map((e) => (
             <li key={e.comp.id} className="flex min-w-0 items-center gap-2">
-              <Icon name="trophy" className="h-4 w-4 shrink-0" />
+              <LogoCompeticao id={e.comp.id} className="h-7 w-7" />
               <span className="min-w-0 truncate">
                 {e.comp.name}: {nome(e.campeao)}
               </span>
