@@ -15,8 +15,16 @@ Link: **prancheta-temporadas.vercel.app**
 | `v2-partida.mp4` | 42 s | História de uma partida: gol deles no 1º minuto, pressão, empate aos 39', pênalti aos 87' defendido |
 | `v3-pediu-20.mp4` | 16 s | Meme "POV": pediu +20% pelo volante, eles toparam, e você foi às compras |
 
-Os vídeos estão **sem som de propósito**. No TikTok, escolha um som em alta na hora de postar (som em alta ajuda o
-alcance mais que qualquer trilha nossa). No X, eles funcionam sem som.
+**Trilha sonora original**, sintetizada em `fonte/trilha.py` (chiptune / MIDI anos 90, cara de manager de PC e de
+desenho animado). Nada foi baixado nem sampleado, então não há direitos de terceiros. Os efeitos batem com os cortes:
+apito no começo, torcida no gol, rufar de tambor no pênalti, moedinha e caixa registradora no mercado, fanfarra no
+cartão final.
+
+- `v1`: tema principal em Dó maior, 140 BPM.
+- `v2`: começa tenso em Lá menor e vira o tema principal no gol e na defesa do pênalti.
+- `v3`: tema saltitante de desenho em Fá maior, com o apito de "subida" no +20%.
+
+No TikTok dá para postar com a trilha original ou trocar por um som em alta na hora de postar.
 
 ### Imagens (`posts/`, PNG)
 
@@ -129,7 +137,8 @@ node videos.js
 - `capturar.js`: fotos das telas (390×844, 3x) em `telas/`.
 - `gravar.js`: grava as cenas em alta (quadros do navegador, 897×1380) em `brutos/`.
 - `posts/*.html` + `estilo.css`: as artes; `posts.js` vira PNG.
-- `quadro.html` (moldura com legenda) e `fim.html` (cartão final); `videos.js` define as cenas e legendas de cada vídeo.
+- `quadro.html` (moldura com legenda) e `fim.html` (cartão final); `videos.js` define as cenas, legendas e o tipo
+  de cada cena (usado pela trilha); `trilha.py` (Python 3 + numpy) compõe o áudio sincronizado com os cortes.
 - `saves/`: carreiras de exemplo (Operário-MS, técnico "Zé Prancheta") usadas nas capturas.
 - `brutos/` e `tmp/` não vão para o git (pesados e refeitos pelos scripts). Se a interface do jogo mudar, os trechos
   de cada cena em `videos.js` (`ini`/`fim`, em segundos) podem precisar de ajuste.
