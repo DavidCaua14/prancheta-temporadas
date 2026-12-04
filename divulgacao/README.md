@@ -9,20 +9,21 @@ Link: **prancheta-temporadas.vercel.app**
 
 ### Vídeos (`videos/`, 1080×1920, 30 fps, MP4)
 
-Propagandas curtas: gancho no 1º segundo, uma ideia por cartela, cortes rápidos com zoom só nos momentos de impacto
-e uma pergunta no fim que provoca a pessoa a testar.
+Propagandas curtas: gancho no 1º segundo, uma ideia por cartela, telas do jogo inteiras (sem zoom forte) e com 2 a 2,6 s
+cada para dar tempo de ver, e uma pergunta no fim que provoca a pessoa a testar.
 
 | Arquivo | Duração | Ideia |
 |---|---|---|
-| `a1-voce-consegue.mp4` | 17 s | "Você pega um time da Série D… a diretoria quer resultado" → gol, +20%, ACESSO → "Até onde VOCÊ leva o seu?" |
-| `a2-dois-finais.mp4` | 14 s | "No fim do ano só existem 2 finais: ACESSO 🏆 ou DEMISSÃO 📦" → tática, jogo, mercado, pênalti → "Qual vai ser o seu final?" |
-| `a3-saudade.mp4` | 15 s | "Saudade do Brasfoot?" → "E se desse pra jogar no celular?" → clubes reais, estaduais, jogo ao vivo, propostas → "De graça. Sem instalar." |
+| `a1-voce-consegue.mp4` | 20 s | "Você pega um time da Série D… a diretoria quer resultado" → gol, +20%, ACESSO → "Até onde VOCÊ leva o seu?" |
+| `a2-dois-finais.mp4` | 18,5 s | "No fim do ano só existem 2 finais: ACESSO 🏆 ou DEMISSÃO 📦" → tática, jogo, mercado, pênalti → "Qual vai ser o seu final?" |
+| `a3-saudade.mp4` | 17,5 s | "Saudade do Brasfoot?" → "E se desse pra jogar no celular?" → clubes reais, estaduais, jogo ao vivo, propostas → "De graça. Sem instalar." |
 
-**Trilha sonora original**, sintetizada em `fonte/trilha.py` (chiptune / MIDI anos 90, cara de manager de PC e de
-desenho animado). Nada foi baixado nem sampleado, então não há direitos de terceiros. O tema toca a 150 BPM e para nas
-perguntas (só chimbal e uma subida de suspense) para voltar com tudo no corte seguinte. Os efeitos batem com os
-cortes: batida e prato nas cartelas, "vush" nas telas, torcida no gol e no acesso, caixa registradora no +20%,
-trombone triste de desenho na demissão e fanfarra no cartão final.
+**Trilha sonora original**, composta em MIDI por `fonte/musica.py` e tocada com o banco de timbres General MIDI
+FluidR3 (licença MIT), o mesmo tipo de som dos jogos de PC dos anos 90. Pop-rock em Dó maior (~130 BPM): bateria com
+pandeiro, baixo, piano elétrico nos contratempos e melodia de sintetizador dobrada com trompete. O andamento se ajusta
+para o cartão final cair no início de um compasso, com virada, prato e acorde de metais. Metais de comemoração no gol
+e no acesso, trombone triste de desenho na demissão (a banda para). Por cima, poucos efeitos de `fonte/trilha.py`:
+"vush" nos cortes, torcida no gol e no acesso, caixa registradora no +20%. Nada foi baixado nem sampleado.
 
 No TikTok dá para postar com a trilha original ou trocar por um som em alta na hora de postar.
 
@@ -135,8 +136,10 @@ node anuncios.js
 - `capturar.js`: fotos das telas (390×844, 3x) em `telas/`.
 - `gravar.js`: grava as cenas em alta (quadros do navegador, 897×1380) em `brutos/`.
 - `posts/*.html` + `estilo.css`: as artes; `posts.js` vira PNG.
-- `anuncios.js` define as cenas de cada propaganda (cartelas, trechos do jogo com zoom, selos, som de cada corte);
-  `anuncio.html` desenha cada quadro (animação determinística, 30 fps); `trilha.py` (Python 3 + numpy) compõe o áudio.
+- `anuncios.js` define as cenas de cada propaganda (cartelas, trechos do jogo, selos, som de cada corte);
+  `anuncio.html` desenha cada quadro (animação determinística, 30 fps); `musica.py` compõe a trilha (Python 3 com
+  numpy e mido, mais `fluidsynth` e o banco `/usr/share/sounds/sf2/FluidR3_GM.sf2`: `apt-get install fluidsynth
+  fluid-soundfont-gm`, `pip install mido`) e usa os efeitos de `trilha.py`.
 - `videos.js` + `quadro.html` + `fim.html`: versão antiga dos vídeos (tour longo), mantida caso queira um vídeo explicativo.
 - `saves/`: carreiras de exemplo (Operário-MS, técnico "Zé Prancheta") usadas nas capturas.
 - `brutos/` e `tmp/` não vão para o git (pesados e refeitos pelos scripts). Se a interface do jogo mudar, os trechos

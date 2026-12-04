@@ -31,7 +31,8 @@ def adsr(n, a=0.005, d=0.06, s=0.6, r=0.04):
 
 def onda(tipo, f, n, duty=0.5, vib=0.0):
     t = np.arange(n) / SR
-    fase = f * t + (vib * np.sin(2 * np.pi * 5.5 * t) * np.clip(t / 0.25, 0, 1) if vib else 0) * f / 40
+    desvio = vib * 0.006 * np.sin(2 * np.pi * 5.5 * t) * np.clip(t / 0.25, 0, 1) if vib else 0  # vibrato de ~10 cents
+    fase = np.cumsum(f * (1 + desvio)) / SR
     x = fase % 1.0
     if tipo == "quadrada":
         return np.where(x < duty, 1.0, -1.0)
