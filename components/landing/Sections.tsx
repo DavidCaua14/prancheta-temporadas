@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- artes já otimizadas em WebP */
 import type { ReactNode } from "react";
-import { Crest, CrestArt } from "@/components/Crest";
+import { CrestArt } from "@/components/Crest";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { ONLINE_URL } from "@/lib/clubs";
-import { LeagueExplorer } from "./LeagueExplorer";
+import { LeagueExplorer, type ClubeVitrine } from "./LeagueExplorer";
 
-function Section({ id, tone = "plain", children }: { id?: string; tone?: "plain" | "band" | "green" | "pink"; children: ReactNode }) {
+export function Section({ id, tone = "plain", children }: { id?: string; tone?: "plain" | "band" | "green" | "pink"; children: ReactNode }) {
   const tones = {
     plain: "",
     band: "border-y-[3px] border-[var(--ink)] bg-[var(--night-2)]",
@@ -19,7 +19,7 @@ function Section({ id, tone = "plain", children }: { id?: string; tone?: "plain"
   );
 }
 
-function SectionTitle({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
+export function SectionTitle({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
   return (
     <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
       <span className="tag">{kicker}</span>
@@ -30,9 +30,9 @@ function SectionTitle({ kicker, title, children }: { kicker: string; title: Reac
 }
 
 const PERKS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "shield", title: "Clubes reais", text: "Escudos oficiais de mais de 370 clubes do Brasil, da Europa e da América do Sul." },
-  { icon: "trophy", title: "Carreira de técnico", text: "Você não é dono do clube: é o técnico. Bata as metas da diretoria ou perca o emprego." },
-  { icon: "clipboard", title: "Tática de verdade", text: "Formação, funções e postura. Os atributos de cada jogador fazem diferença em campo." },
+  { icon: "shield", title: "Futebol brasileiro", text: "257 clubes reais de todos os 27 estados, do Acre ao Rio Grande do Sul, e mais de 9 mil jogadores." },
+  { icon: "trophy", title: "Calendário completo", text: "27 estaduais, Séries A a D, Copa do Brasil, Libertadores e Sul-Americana na mesma temporada." },
+  { icon: "clipboard", title: "Tática de verdade", text: "Formação, marcação, linha, bola parada e planos A, B e C. Mexa no time durante o jogo ao vivo." },
   { icon: "bolt", title: "Grátis e leve", text: "Roda no navegador, até no celular, e o seu progresso fica salvo na sua conta." },
 ];
 
@@ -54,13 +54,13 @@ export function Perks() {
   );
 }
 
-export function Clubs() {
+export function Clubs({ series }: { series: { id: string; nome: string; clubes: ClubeVitrine[] }[] }) {
   return (
-    <Section id="clubes" tone="band">
+    <Section id="clubes">
       <SectionTitle kicker="Clubes reais" title={<>Escolha o seu <span className="text-[var(--sun)]">escudo</span></>}>
-        Do Brasileirão à Premier League, da LaLiga à Libertadores. Comece num clube de acesso e construa o seu caminho até os gigantes.
+        Da Série A à Série D, com os escudos dos clubes. Comece num time pequeno do interior e construa o seu caminho até os gigantes.
       </SectionTitle>
-      <LeagueExplorer />
+      <LeagueExplorer series={series} />
     </Section>
   );
 }
@@ -69,17 +69,17 @@ export function Career() {
   return (
     <Section id="carreira">
       <div className="grid items-center gap-10 md:grid-cols-2">
-        <CrestArt art="promo-tp-hero" clubs={["itabaiana", "flamengo", "real-madrid"]} className="overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] shadow-[0_6px_0_var(--ink)]" />
+        <CrestArt art="promo-tp-hero" clubs={["itabaiana", "remo", "flamengo"]} className="overflow-hidden rounded-[24px] border-[3px] border-[var(--ink)] shadow-[0_6px_0_var(--ink)]" />
         <div className="min-w-0 text-center md:text-left">
           <span className="tag">Sua carreira</span>
           <h2 className="t-display mt-4 text-3xl sm:text-5xl">
             Cada vitória vale <span className="text-[var(--sun)]">reputação</span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-white/85">
-            Ganhar com um time pequeno chama atenção. A reputação sobe, e os clubes maiores começam a ligar. Perdeu demais? A diretoria também liga, para te demitir.
+            Ganhar com um time pequeno chama atenção. A reputação sobe, e os clubes maiores do Brasil começam a ligar. Perdeu demais? A diretoria também liga, para te demitir.
           </p>
           <ul className="mt-5 grid gap-2 text-left text-white/85">
-            {["Objetivos da diretoria a cada temporada", "Acesso, rebaixamento, títulos e copas", "Selo de reputação: de Desconhecido a Mundial"].map((t) => (
+            {["Objetivos da diretoria a cada temporada", "Acesso, rebaixamento, títulos estaduais e copas", "Caixa do clube, CT, estádio e categorias de base", "Recordes, artilharia e histórico de cada jogador"].map((t) => (
               <li key={t} className="flex gap-2">
                 <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-[var(--grass)]" /> {t}
               </li>
@@ -95,18 +95,18 @@ export function Offers() {
   return (
     <Section tone="band">
       <SectionTitle kicker="Propostas" title={<>O telefone <span className="text-[var(--sun)]">não para</span></>}>
-        Clubes de todo o mundo de olho no seu trabalho. Negocie salário, verba para reforços e objetivos, ou recuse e vire ídolo onde está.
+        Clubes do Brasil inteiro de olho no seu trabalho. Negocie salário e contrato, ou recuse e vire ídolo onde está. No mercado, o telefone também toca: tem proposta até do exterior pelos seus craques.
       </SectionTitle>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="panel overflow-hidden">
-          <CrestArt art="promo-tp-cartao" clubs={["benfica", "palmeiras", "man-city"]} />
+          <CrestArt art="promo-tp-cartao" clubs={["bahia", "palmeiras", "corinthians"]} />
           <div className="border-t-[3px] border-[var(--ink)] p-4">
             <p className="t-heading text-lg">Propostas na mesa</p>
             <p className="text-sm opacity-75">Sondagens, propostas formais e contrapropostas: você decide o próximo passo.</p>
           </div>
         </div>
         <div className="panel overflow-hidden">
-          <CrestArt art="promo-tp-proposta" clubs={["barcelona"]} />
+          <CrestArt art="promo-tp-proposta" clubs={["sao-paulo"]} />
           <div className="border-t-[3px] border-[var(--ink)] p-4">
             <p className="t-heading text-lg">O aperto de mão</p>
             <p className="text-sm opacity-75">Assine com um gigante e encare a pressão de uma torcida que só aceita título.</p>
@@ -127,10 +127,10 @@ export function Tactics() {
             O jogo é <span className="text-[var(--sun)]">seu</span>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-white/85">
-            Cada jogador tem atributos, posição, moral e forma. Monte a formação, escolha funções e mexa no time no intervalo: tática coerente com o elenco ganha jogo.
+            Cada jogador tem atributos, posição, moral e condição física. Monte a formação, escolha capitão e batedores, estude o relatório do adversário e mexa no time ao vivo: tática coerente com o elenco ganha jogo.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-2 text-left text-sm font-bold sm:grid-cols-3">
-            {["Formações", "Funções", "Postura", "Bola parada", "Treino e CT", "Mercado"].map((t) => (
+            {["Formações", "Bola parada", "Treino e CT", "Empréstimos", "Base", "Estatísticas"].map((t) => (
               <span key={t} className="rounded-xl border-[3px] border-[var(--ink)] bg-[var(--night-2)] px-3 py-2">
                 {t}
               </span>
@@ -179,19 +179,5 @@ export function Online() {
         ))}
       </ul>
     </Section>
-  );
-}
-
-/** Faixa de escudos rolando (marquee), só CSS. */
-export function CrestBand({ clubs }: { clubs: { slug: string; name: string }[] }) {
-  const list = [...clubs, ...clubs];
-  return (
-    <div className="overflow-hidden border-y-[3px] border-[var(--ink)] bg-[var(--sun)] py-3" aria-hidden>
-      <div className="crest-marquee flex w-max gap-4">
-        {list.map((c, i) => (
-          <Crest key={`${c.slug}-${i}`} slug={c.slug} name={c.name} className="h-14 w-14 shrink-0" />
-        ))}
-      </div>
-    </div>
   );
 }

@@ -4,7 +4,7 @@ import { ONLINE_URL } from "@/lib/clubs";
 const FAQ = [
   {
     q: "É parecido com o Brasfoot?",
-    a: "A ideia é a mesma: você é o técnico, escala o time e as partidas são simuladas. Aqui os clubes têm escudos oficiais, a tática faz diferença de verdade e a sua carreira anda de clube em clube conforme a sua reputação.",
+    a: "A ideia é a mesma: você é o técnico, escala o time e acompanha as partidas. Aqui o calendário é o do futebol brasileiro de verdade (estadual, Brasileirão e copas), a tática faz diferença e a sua carreira anda de clube em clube conforme a sua reputação.",
   },
   { q: "Preciso pagar?", a: "Não. O Prancheta Temporadas é grátis e roda no navegador, sem instalar nada." },
   {
@@ -12,12 +12,12 @@ const FAQ = [
     a: "Fica. O jogo roda no seu aparelho e guarda uma cópia da carreira na sua conta, para você continuar de onde parou, até em outro aparelho.",
   },
   {
-    q: "Quais clubes e ligas tem?",
-    a: "Mais de 370 clubes com escudo oficial: Brasileirão e divisões de acesso, LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Liga Portugal e os gigantes da América do Sul.",
+    q: "Quais clubes e campeonatos tem?",
+    a: "É tudo futebol brasileiro: 257 clubes de todos os 27 estados, nas Séries A, B, C e D, na Copa do Brasil e nos 27 estaduais, do Acreano ao Gauchão. Na Libertadores e na Sul-Americana você enfrenta também os rivais da América do Sul.",
   },
   {
     q: "Posso começar num time grande?",
-    a: "A carreira começa num clube de divisão de acesso, como todo técnico de verdade. Os gigantes vêm com o tempo, pela sua reputação.",
+    a: "A carreira começa num clube de divisão de acesso, como todo técnico de verdade. Os gigantes do Brasil vêm com o tempo, pela sua reputação.",
   },
   {
     q: "E o Prancheta Online?",
@@ -80,7 +80,7 @@ export function SiteFooter() {
           <a href="#" className="hover:text-white">Termos de uso</a>
           <a href="#" className="hover:text-white">Privacidade</a>
         </nav>
-        <p className="max-w-xs text-center text-xs md:text-right">Nomes e escudos dos clubes pertencem aos respectivos clubes.</p>
+        <p className="max-w-xs text-center text-xs md:text-right">Nomes e escudos dos clubes pertencem aos clubes; logos dos campeonatos, à CBF, à Conmebol e às federações.</p>
       </div>
     </footer>
   );

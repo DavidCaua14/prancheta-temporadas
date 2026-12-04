@@ -36,6 +36,8 @@ export default function Creditos() {
           </ul>
           <h2 className="t-heading mt-5 text-lg">Clubes</h2>
           <p className="mt-1 text-sm">Nomes e escudos dos clubes pertencem aos respectivos clubes. O jogo não tem vínculo com clubes, federações, a CBF ou a Conmebol.</p>
+          <h2 className="t-heading mt-5 text-lg">Campeonatos</h2>
+          <p className="mt-1 text-sm">Os logos dos campeonatos pertencem à CBF, à Conmebol e às federações estaduais; as imagens vieram da Wikipédia e do Wikimedia Commons. Mato-Grossense e Rondoniense usam um emblema desenhado para o jogo.</p>
           <h2 className="t-heading mt-5 text-lg">Jogo</h2>
           <ul className="mt-1 list-disc pl-5 text-sm">
             <li>Motor da partida, cartas e identidade visual: Prancheta Online.</li>

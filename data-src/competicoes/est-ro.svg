@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="186" fill="#1b1038"/>
+  <circle cx="200" cy="200" r="172" fill="#2a8a3e"/>
+  <path d="M200 28 A172 172 0 0 1 372 200 L28 200 A172 172 0 0 1 200 28Z" fill="#1d4fa0"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#1b1038" stroke-width="10"/>
+  <path d="M200 46 l9 27 h28 l-23 17 9 27 -23 -17 -23 17 9 -27 -23 -17 h28z" fill="#ffffff" stroke="#1b1038" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#1b1038" stroke-width="9" stroke-linejoin="round">
+    <path d="M150 120 h100 v40 c0 42 -22 66 -50 70 c-28 -4 -50 -28 -50 -70z" fill="#f5c518"/>
+    <path d="M150 132 c-34 0 -34 46 4 52 M250 132 c34 0 34 46 -4 52" fill="none" stroke-linecap="round"/>
+    <path d="M188 230 h24 v22 h-24z" fill="#f5c518"/>
+    <path d="M166 252 h68 v20 h-68z" fill="#ffffff"/>
+  </g>
+  <path d="M168 136 c0 30 8 52 22 64" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+  <g>
+    <path d="M24 280 h352 l-18 30 18 30 h-352 l18 -30z" fill="#ffffff" stroke="#1b1038" stroke-width="10" stroke-linejoin="round"/>
+    <text x="200" y="321" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="900" font-size="34" fill="#1b1038" letter-spacing="1">RONDONIENSE</text>
+  </g>
+  <text x="200" y="364" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="900" font-size="18" fill="#ffffff" letter-spacing="4">CAMPEONATO</text>
+</svg>

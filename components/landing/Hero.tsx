@@ -1,7 +1,21 @@
 /* eslint-disable @next/next/no-img-element -- artes já otimizadas em WebP */
 import { Crest } from "@/components/Crest";
 import { Icon } from "@/components/ui/Icon";
-import { STARS } from "@/lib/clubs";
+import { COMPETICOES, logoCompeticao } from "@/lib/competicoes";
+
+// gigantes do Brasil em volta da prancheta
+const RODA = [
+  ["flamengo", "Flamengo"],
+  ["palmeiras", "Palmeiras"],
+  ["corinthians", "Corinthians"],
+  ["sao-paulo", "São Paulo"],
+  ["gremio", "Grêmio"],
+  ["internacional", "Internacional"],
+  ["atletico-mg", "Atlético-MG"],
+  ["cruzeiro", "Cruzeiro"],
+  ["vasco", "Vasco"],
+  ["bahia", "Bahia"],
+] as const;
 
 /** Raios estáticos atrás dos escudos (mesmo desenho do destaque do online). */
 function Sunburst({ className }: { className?: string }) {
@@ -18,7 +32,7 @@ function Sunburst({ className }: { className?: string }) {
 
 /** Roda de escudos dos gigantes em volta da prancheta do técnico. */
 function CrestWheel() {
-  const ring = STARS.slice(0, 10);
+  const ring = RODA.map(([slug, name]) => ({ slug, name }));
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[460px]">
       <Sunburst className="absolute inset-[3%] h-[94%] w-[94%]" />
@@ -56,16 +70,16 @@ export function Hero() {
         <div className="text-center lg:text-left">
           <span className="tag">
             <span className="h-2 w-2 rounded-full bg-[var(--grass)]" />
-            Modo carreira · grátis
+            Futebol brasileiro · carreira de técnico · grátis
           </span>
           <h1 className="t-display mt-5 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4rem]">
-            Do campinho
+            Da Série D à
             <br />
-            ao <span className="text-[var(--sun)]">Bernabéu.</span>
+            <span className="text-[var(--sun)]">Libertadores.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl lg:mx-0">
-            Seja técnico de <strong className="font-extrabold text-white">clubes reais</strong> do Brasil e do mundo. Comece numa divisão de acesso,
-            ganhe reputação e receba propostas de Flamengo, Real Madrid, Manchester City e companhia.
+            Seja técnico de <strong className="font-extrabold text-white">clubes reais</strong> de todos os estados do Brasil. Comece no estadual e na Série D,
+            suba de divisão, encare a Copa do Brasil e receba propostas de Flamengo, Palmeiras, Corinthians e companhia.
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <a href="/entrar" className="btn btn-green btn-lg">
@@ -75,7 +89,19 @@ export function Hero() {
               Ver os clubes
             </a>
           </div>
-          <p className="mt-5 text-sm font-semibold text-[var(--sky)]">Curtia Brasfoot? Aqui é carreira de técnico, com clubes de verdade, direto no navegador.</p>
+          <ul className="mx-auto mt-6 flex max-w-sm flex-wrap justify-center gap-2 sm:max-w-none lg:mx-0 lg:justify-start" aria-label="Campeonatos principais">
+            {COMPETICOES.filter((c) => c.grupo !== "estadual").map((c, i) => (
+              <li key={c.id} className={`grid h-14 w-14 place-items-center rounded-2xl border-[3px] border-[var(--ink)] p-1.5 shadow-[0_3px_0_var(--ink)] ${i % 2 ? "rotate-2" : "-rotate-2"} ${c.escuro ? "bg-[var(--night-2)]" : "bg-white"}`}>
+                <img src={logoCompeticao(c.id)} alt={c.nome} title={c.nome} className="h-full w-full object-contain" />
+              </li>
+            ))}
+            <li className="grid h-14 place-items-center rounded-2xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-3 text-center text-xs font-extrabold leading-tight text-[var(--ink)] shadow-[0_3px_0_var(--ink)]">
+              + 27
+              <br />
+              estaduais
+            </li>
+          </ul>
+          <p className="mt-5 text-sm font-semibold text-[var(--sky)]">Curtia Brasfoot? Aqui é carreira de técnico no futebol brasileiro, com clubes de verdade, direto no navegador.</p>
         </div>
         <CrestWheel />
       </div>
@@ -83,9 +109,9 @@ export function Hero() {
       <div className="relative border-t-[3px] border-[var(--ink)] bg-[var(--night-2)]">
         <ul className="mx-auto grid max-w-6xl grid-cols-2 divide-[var(--ink)] px-4 sm:px-6 md:grid-cols-4 md:divide-x-[3px]">
           {[
-            ["370+", "clubes reais com escudo oficial"],
-            ["9", "ligas e regiões do mundo"],
-            ["1", "carreira: da Série D à Europa"],
+            ["257", "clubes brasileiros de 27 estados"],
+            ["34", "campeonatos: séries, copas e estaduais"],
+            ["9 mil", "jogadores com nota e potencial"],
             ["0", "downloads necessários"],
           ].map(([n, label]) => (
             <li key={label} className="flex items-center justify-center gap-3 py-4 md:py-5">

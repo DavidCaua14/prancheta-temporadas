@@ -379,6 +379,18 @@ botão da moeda no topo ou "Caixa do clube" na sede).
   - Campo novo `para`, o seu clube, guardado para o caso de você trocar de emprego no meio do ano.
 - Teste: `tests/emprestimos.test.ts`.
 
+## Tela inicial (landing) e logos dos campeonatos
+
+- A landing (`app/page.tsx`, `components/landing/`) fala só do futebol brasileiro do jogo: 257 clubes de 27 estados, 34 campeonatos e cerca de 9 mil jogadores.
+- **Hero:** título "Da Série D à Libertadores", roda com os gigantes do Brasil e logos das séries e das copas.
+- **Faixa** com os logos de todos os campeonatos rolando.
+- **Seção "Campeonatos"** (`Campeonatos.tsx`): Brasileirão, copas e os 27 estaduais. Cada logo aparece num "adesivo" cartoon: contorno grosso, sombra dura, leve giro e a sigla do estado.
+- **Clubes por série:** lidos do pacote atual no build (a página continua estática). Mostra os primeiros 24 de cada série e um botão "Ver todos". Clube sem escudo oficial usa o escudo gerado pelas cores (`EscudoClube`).
+- **Logos:** `data-src/competicoes/<id>.svg|png|jpg`, baixados da Wikipédia e do Wikimedia Commons, viram `public/competicoes/<id>.webp` (256 px) com `node scripts/build-competicoes.mjs`.
+  - Lista e nomes em `lib/competicoes.ts`. `escuro` indica logo de texto branco, mostrado em cartão escuro.
+  - Mato-Grossense e Rondoniense não têm logo público: usam um emblema desenhado para o jogo (SVG em `data-src`).
+  - Os direitos dos logos estão na página de créditos e no rodapé.
+
 ## Lançamento (Fase 7, parte do Temporadas)
 
 - **PWA:** `app/manifest.ts` (instalável, ícones em `public/icons/`) e `public/sw.js`. Na instalação o service worker

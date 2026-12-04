@@ -3,6 +3,7 @@ import { Logo } from "@/components/ui/Logo";
 import { ONLINE_URL } from "@/lib/clubs";
 
 const NAV = [
+  { href: "#campeonatos", label: "Campeonatos" },
   { href: "#clubes", label: "Clubes" },
   { href: "#carreira", label: "Carreira" },
   { href: "#tatica", label: "Tática" },
