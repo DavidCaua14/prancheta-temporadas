@@ -15,6 +15,8 @@ import { destinoCessao, emprestimosDoClube, motivoSemCessao } from "@/lib/tp/emp
 import { INTERVALO_NUVEM_MS, PartidaEmAndamento, assinarDepoisDaDemissao, ceder, salvarBase, iniciarObra, avancar, carregar, decidir, enviarAgora, fazerCurso, responderOferta, renovar as renovarContrato, resolverConflito, salvarTreino, virar, type Carregada } from "@/lib/tp/carreira";
 import { Renovacao } from "./Renovacao";
 import { AvisoFlutuante, Confirmacao } from "./Feedback";
+import { AvisoFaixa } from "./AvisoFaixa";
+import { ehEmailAdmin, lerAviso, minhaSuspensao, type Aviso } from "@/lib/admin";
 import { Demissao, PainelEmprego, PropostaEmprego } from "./Emprego";
 import { Financas } from "./Financas";
 import { custoBase, dinheiro, limites, livroCaixa, projecao } from "@/lib/tp/financas";
@@ -95,6 +97,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const router = useRouter();
   const [aba, setAba] = useState<Aba>("inicio");
   const [uid, setUid] = useState<string | null>(null);
+  const [admin, setAdmin] = useState(false);
+  const [avisoGeral, setAvisoGeral] = useState<Aviso | null>(null);
+  const [suspensao, setSuspensao] = useState<{ motivo: string; ate: string | null } | null>(null);
   const [c, setC] = useState<Carregada>(null);
   const [clube, setClube] = useState<Clube | null>(null);
   const [elenco, setElenco] = useState<Jogador[] | null>(null);
@@ -123,6 +128,10 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         if (!vivo) return;
         if (!r) return router.replace("/tecnico/novo");
         setUid(s.user.id);
+        setAdmin(ehEmailAdmin(s.user.email));
+        // aviso do admin e suspensão: não seguram a abertura da carreira
+        lerAviso().then((a) => vivo && setAvisoGeral(a?.ativo ? a : null));
+        minhaSuspensao(s.user.id).then((x) => vivo && setSuspensao(x));
         try {
           setLidaAte(Number(localStorage.getItem(`tp:caixa-lida:${s.user.id}`) ?? -1));
         } catch {
@@ -418,6 +427,31 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     );
   }
 
+  if (suspensao) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center p-4">
+        <Papel className="w-full max-w-md p-6 text-center">
+          <Icon name="lock" className="mx-auto h-10 w-10" />
+          <p className="t-heading mt-2 text-xl">Conta suspensa</p>
+          <p className="mt-2 text-sm font-semibold">
+            {suspensao.ate ? `Sua conta está suspensa até ${new Date(suspensao.ate).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}.` : "Sua conta está suspensa."}
+          </p>
+          {suspensao.motivo && <p className="mt-2 rounded-xl bg-[var(--cream)] px-3 py-2 text-sm font-bold">Motivo: {suspensao.motivo}</p>}
+          <button
+            type="button"
+            onClick={async () => {
+              await sair();
+              router.replace("/entrar");
+            }}
+            className="btn btn-sm btn-paper mt-5"
+          >
+            Sair da conta
+          </button>
+        </Papel>
+      </div>
+    );
+  }
+
   const t = c.save.tecnico;
   const renovados = new Set(c.save.decisoes.filter((d) => d.ano === c.save.temporada && d.acao === ACAO.renovar).map((d) => d.id));
   // físico do elenco no dia do próximo jogo (lesionados e suspensos para ele ficam de fora)
@@ -669,6 +703,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
         {aba === "inicio" && (
           <>
+            {avisoGeral && <AvisoFaixa texto={avisoGeral.texto} tipo={avisoGeral.tipo} />}
             <MascotTipInline mascot={mascot} always>
               {dica}
             </MascotTipInline>
@@ -1284,6 +1319,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               <Link href="/creditos" className="text-sm font-bold text-white/70 underline-offset-4 hover:text-white hover:underline">
                 Créditos e fontes dos dados
               </Link>
+              {admin && (
+                <>
+                  <span className="mx-3 text-white/30">·</span>
+                  <Link href="/admin" className="text-sm font-extrabold text-[var(--sun)] underline-offset-4 hover:underline">
+                    Painel do admin
+                  </Link>
+                </>
+              )}
             </p>
           </div>
         )}

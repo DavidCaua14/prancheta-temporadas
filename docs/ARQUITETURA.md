@@ -29,6 +29,7 @@ cada parte no código.
 | Sementes | `lib/tp/rng.ts` (`hash32`, `rng`) |
 | Dados | `data-src/br/` (planilhas que o dono revisa) → `scripts/tp/build-pack.mjs` → `public/tp/data/real@1/` |
 | Escudo na tela | `components/tp/EscudoClube.tsx` (real ou gerado pelas cores e sigla) |
+| Admin | `/admin`: `components/admin/Painel.tsx`, `lib/admin.ts`, migração `supabase/migrations/20261204000000_tp_admin.sql` — ver `docs/ADMIN.md` (admin fixo: contatodavidcaua@gmail.com) |
 
 ## Save hoje (formato 2)
 
