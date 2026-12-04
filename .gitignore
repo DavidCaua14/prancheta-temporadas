@@ -58,3 +58,4 @@ public/tp/precache.json
 !/divulgacao/fonte/telas/virada.png
 !/divulgacao/fonte/telas/sede.png
 !/divulgacao/fonte/telas/escalacao.png
+__pycache__/
