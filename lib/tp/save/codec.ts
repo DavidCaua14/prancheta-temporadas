@@ -228,6 +228,8 @@ export function codificar(s: Save): Uint8Array {
       b.uv(f.moral);
       b.uv(f.treino);
       b.uv(f.partidas ?? 0);
+      b.uv(f.tdias ?? 0);
+      b.uv(f.tsoma ?? 0);
       const ids = Object.keys(f.jogadores).map(Number).sort((x, y) => x - y);
       b.uv(ids.length);
       const mapa = (m?: Record<string, number>) => {
@@ -261,6 +263,7 @@ export function codificar(s: Save): Uint8Array {
         b.uv(a.ano);
         b.uv(a.invest);
         b.uv(a.treino);
+        b.uv(a.media === undefined ? 0 : a.media + 1);
         b.uv(a.partidas);
         const ids = Object.keys(a.jogos).map(Number).sort((x, y) => x - y);
         b.uv(ids.length);
@@ -519,6 +522,8 @@ export function decodificar(bin: Uint8Array): Save {
       const moral = b.uv();
       const treino = b.uv();
       const partidas = formato >= 11 ? b.uv() : 0;
+      const tdias = formato >= 19 ? b.uv() : 0;
+      const tsoma = formato >= 19 ? b.uv() : 0;
       const mapa = () => {
         const n = b.uv();
         if (!n) return undefined;
@@ -539,13 +544,14 @@ export function decodificar(bin: Uint8Array): Save {
         const ent = formato >= 14 ? b.uv() : 0;
         jogadores[id] = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(susp ? { susp } : {}), ...(amarelos ? { amarelos } : {}), ...(tit ? { tit } : {}), ...(ent ? { ent } : {}), ...(prom ? { prom } : {}) };
       }
-      s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}) };
+      s.fisico = { dia, moral, treino, jogadores, ...(partidas ? { partidas } : {}), ...(tdias ? { tdias, tsoma } : {}) };
     } else if (etq === ETQ.base) {
       const invest = b.uv();
       const anos = Array.from({ length: b.uv() }, () => {
         const ano = b.uv();
         const inv = b.uv();
         const treino = b.uv();
+        const media = formato >= 19 ? b.uv() - 1 : -1;
         const partidas = b.uv();
         const jogos: Record<number, number> = {};
         let ant = 0;
@@ -553,7 +559,7 @@ export function decodificar(bin: Uint8Array): Save {
           ant += b.uv();
           jogos[ant] = b.uv();
         }
-        return { ano, invest: inv, treino, partidas, jogos };
+        return { ano, invest: inv, treino, ...(media >= 0 ? { media } : {}), partidas, jogos };
       });
       s.base = { invest, anos };
     } else if (etq === ETQ.estat) {

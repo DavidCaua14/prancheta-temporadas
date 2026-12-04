@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Competicao, Jogador } from "@/lib/tp/data/pacote";
 import { desempacotar, empacotar } from "@/lib/tp/save/codec";
-import { paraDia, type Save } from "@/lib/tp/save/formato";
+import { FORMATO, paraDia, type Save } from "@/lib/tp/save/formato";
 import { forcaDoTime, simularAte, type Contexto } from "@/lib/tp/temporada/motor";
 
 const indice = JSON.parse(readFileSync("public/tp/data/real@1/index.json", "utf8")) as { season: number; competitions: Competicao[] };
@@ -19,7 +19,7 @@ function saveComTemporada(): Save {
   );
   const resultados = simularAte({ comps: indice.competitions, ctx, resultados: {} }, paraDia(2026, 12, 31));
   return {
-    formato: 18,
+    formato: FORMATO,
     pacote: { id: "real", versao: 1 },
     semente: 42,
     temporada: 2026,

@@ -282,6 +282,8 @@ botão da moeda no topo ou "Caixa do clube" na sede).
 
 - **Jogos:** o físico conta titularidades (`tit`) e entradas do banco (`ent`) do seu elenco. Na virada,
   `fecharAnoDaBase` guarda por temporada: investimento, treino, partidas do time e jogos de cada jogador.
+  O treino que pesa é a **média do ano** (`media`, em décimos 0–20): `recuperar` soma `tdias`/`tsoma` (dias × treino)
+  no físico, então trocar para forte só na véspera da virada quase não muda nada (FORMATO 19; save antigo usa `treino`).
 - **Evolução pelos jogos** (`empurraoPorJogos`, só no seu clube): até 23 anos, (fatia dos jogos − 0,3) × 2,5 e treino
   ±0,6; 24–29, metade disso; veterano: treino forte desgasta (−0,3), jogar mantém (+0,2). Para cima, nunca passa
   do potencial. Sem registro (carreira antiga): evolução de antes.

@@ -6,8 +6,10 @@
  * O save guarda o investimento e, por temporada encerrada, os jogos de cada jogador do seu clube.
  */
 import type { Save } from "@/lib/tp/save/formato";
+import { treinoMedio } from "@/lib/tp/fisico";
 
-export type AnoDeBase = { ano: number; invest: number; treino: number; partidas: number; jogos: Record<number, number> };
+/** treino: o marcado na virada; media: treino médio da temporada em décimos (0–20; ausente = save antigo, vale `treino`). */
+export type AnoDeBase = { ano: number; invest: number; treino: number; media?: number; partidas: number; jogos: Record<number, number> };
 export type BaseSave = { invest: number; anos: AnoDeBase[] };
 
 export const NIVEIS_BASE = [
@@ -33,7 +35,7 @@ export function investQueFormou(s: Save, ano: number): number {
 export function empurraoPorJogos(h: AnoDeBase | undefined, id: number, idade: number): number | null {
   if (!h || !h.partidas) return null;
   const fatia = Math.min(1, (h.jogos[id] ?? 0) / h.partidas);
-  const treino = h.treino === 2 ? 1 : h.treino === 0 ? -1 : 0; // forte / leve
+  const treino = (h.media ?? h.treino * 10) / 10 - 1; // média do ano: −1 leve … +1 forte
   if (idade <= 23) return (fatia - 0.3) * 2.5 + treino * 0.6;
   if (idade <= 29) return (fatia - 0.3) * 1 + treino * 0.3;
   return treino * -0.3 + (fatia > 0.5 ? 0.2 : 0); // veterano: treino forte desgasta, jogar mantém o ritmo
@@ -60,6 +62,6 @@ export function jogosDaTemporada(s: Save): Record<number, number> {
 /** Fecha a temporada da base (na virada): guarda investimento, treino e jogos. */
 export function fecharAnoDaBase(s: Save): BaseSave {
   const b = baseDe(s);
-  const ano: AnoDeBase = { ano: s.temporada, invest: b.invest, treino: s.fisico?.treino ?? 1, partidas: s.fisico?.partidas ?? 0, jogos: jogosDaTemporada(s) };
+  const ano: AnoDeBase = { ano: s.temporada, invest: b.invest, treino: s.fisico?.treino ?? 1, media: treinoMedio(s.fisico), partidas: s.fisico?.partidas ?? 0, jogos: jogosDaTemporada(s) };
   return { invest: b.invest, anos: [...b.anos.filter((a) => a.ano !== s.temporada), ano] };
 }

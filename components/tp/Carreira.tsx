@@ -839,7 +839,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-white/70">{TREINOS[fis.treino]?.texto} O % ao lado de cada jogador é a condição física: cansado rende menos e se recupera dia a dia.</p>
+              <p className="mt-2 text-xs text-white/70">{TREINOS[fis.treino]?.texto} Na virada do ano, a evolução dos jovens conta a média do treino na temporada. O % ao lado de cada jogador é a condição física: cansado rende menos e se recupera dia a dia.</p>
             </Panel>
             <Papel>
               <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">

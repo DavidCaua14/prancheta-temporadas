@@ -75,5 +75,21 @@ test("save: base e entradas do banco vão e voltam; a virada guarda os jogos da 
   assert.deepEqual(v.base, s.base);
   assert.deepEqual(v.fisico, s.fisico);
   const fechado = fecharAnoDaBase(s);
-  assert.deepEqual(fechado.anos.at(-1), { ano: ANO + 1, invest: 2, treino: 2, partidas: 4, jogos: { 11: 4, 12: 2 } });
+  assert.deepEqual(fechado.anos.at(-1), { ano: ANO + 1, invest: 2, treino: 2, media: 20, partidas: 4, jogos: { 11: 4, 12: 2 } });
+});
+
+test("treino: a evolução usa a média do ano, não o treino marcado na véspera da virada", async () => {
+  const { recuperar, treinoMedio } = await import("@/lib/tp/fisico");
+  // 300 dias no leve, depois troca para forte e passam 10 dias
+  let f = recuperar({ dia: 0, moral: 60, treino: 0, jogadores: {} }, 300);
+  f = recuperar({ ...f, treino: 2 }, 310);
+  assert.equal(treinoMedio(f), Math.round((10 * 2 * 10) / 310));
+  const s: Save = { ...save(ANO), fisico: { ...f, partidas: 20 } };
+  const ano = fecharAnoDaBase(s).anos.at(-1)!;
+  assert.equal(ano.treino, 2);
+  const leve = empurraoPorJogos({ ...ano, media: 0 }, 1, 20)!;
+  assert.ok(Math.abs(empurraoPorJogos(ano, 1, 20)! - leve) < 0.1, "trocar para forte no fim quase não muda nada");
+  const v = await desempacotar((await empacotar({ ...s, base: { invest: 1, anos: [ano, { ...ano, ano: ANO - 1, media: 0 }] } })).arquivo);
+  assert.deepEqual(v.fisico, s.fisico);
+  assert.deepEqual(v.base?.anos, [ano, { ...ano, ano: ANO - 1, media: 0 }]);
 });

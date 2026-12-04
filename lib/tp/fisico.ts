@@ -15,8 +15,15 @@ import type { MatchResult } from "@/lib/tp/sim/engine";
 /** prom: promessa de titular [partidas do time quando prometeu, jogos como titular até ali, dia em que foi quebrada (0 = em dia)]. */
 /** tit/ent: jogos na temporada como titular / saindo do banco (evolução pelos jogos, base.ts). */
 export type EstadoJogador = { cond: number; lesaoAte?: Dia; susp?: Record<string, number>; amarelos?: Record<string, number>; tit?: number; ent?: number; prom?: [number, number, number] };
-/** partidas: jogos ao vivo do seu time na temporada. */
-export type Fisico = { dia: Dia; moral: number; treino: number; jogadores: Record<number, EstadoJogador>; partidas?: number };
+/**
+ * partidas: jogos ao vivo do seu time na temporada.
+ * tdias/tsoma: dias contados na temporada e soma de (treino × dias), para a média do treino que pesa na evolução
+ * (sem isso daria para treinar leve o ano todo e trocar para forte só na véspera da virada).
+ */
+export type Fisico = { dia: Dia; moral: number; treino: number; jogadores: Record<number, EstadoJogador>; partidas?: number; tdias?: number; tsoma?: number };
+
+/** Treino médio da temporada em décimos (0 leve … 20 forte); sem dias contados, o treino atual. */
+export const treinoMedio = (f: Fisico | undefined): number => (f?.tdias ? Math.round((f.tsoma ?? 0) * 10 / f.tdias) : (f?.treino ?? 1) * 10);
 
 export const TREINOS = [
   { nome: "Leve", texto: "Recupera mais rápido entre os jogos, mas o time rende um pouco menos.", recupera: 8, forma: -0.015 },
@@ -42,7 +49,7 @@ export function recuperar(f: Fisico | undefined, dia: Dia, extra = 0): Fisico {
     const limpo = { cond, ...(lesaoAte ? { lesaoAte } : {}), ...(e.susp ? { susp: e.susp } : {}), ...(e.amarelos ? { amarelos: e.amarelos } : {}), ...(e.tit ? { tit: e.tit } : {}), ...(e.ent ? { ent: e.ent } : {}), ...(e.prom ? { prom: e.prom } : {}) };
     if (cond < 100 || lesaoAte || e.susp || e.amarelos || e.tit || e.ent || e.prom) jogadores[+id] = limpo;
   }
-  return { ...base, dia, jogadores };
+  return { ...base, dia, jogadores, tdias: (base.tdias ?? 0) + dias, tsoma: (base.tsoma ?? 0) + dias * base.treino };
 }
 
 export const condicao = (f: Fisico, id: number) => f.jogadores[id]?.cond ?? 100;
