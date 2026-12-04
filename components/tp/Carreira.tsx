@@ -431,7 +431,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
     { label: "Escalação", icon: "icon-tatica", fallback: "clipboard", acao: () => router.push("/escalacao") },
     { label: "Campeonatos", icon: "icon-liga", fallback: "trophy", acao: () => setAba("campeonatos") },
     { label: "Mercado", icon: "icon-leilao", fallback: "gavel", badge: propostasVenda.length, acao: () => router.push(propostasVenda.length ? "/mercado#propostas" : "/mercado") },
-    { label: "Caixa de entrada", icon: "", fallback: "mail", badge: novas, acao: abrirCaixa },
+    { label: "Caixa de entrada", icon: "icon-caixa", fallback: "mail", badge: novas, acao: abrirCaixa },
     { label: "Carreira", icon: "icon-ranking", fallback: "star", acao: () => setAba("carreira") },
   ];
 
@@ -545,7 +545,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
             </button>
           )}
           <button type="button" onClick={abrirCaixa} aria-label={`Caixa de entrada${novas ? `: ${novas} nova${novas > 1 ? "s" : ""}` : ""}`} className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border-[3px] border-[var(--ink)] bg-white/10 text-white hover:bg-white/20">
-            <Icon name="mail" className="h-5 w-5" />
+            <img src="/art/icon-caixa.webp" alt="" className="h-7 w-7 object-contain" />
             {novas > 0 && <span className="t-num absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--red)] px-1 text-[0.6rem] text-white">{novas > 9 ? "9+" : novas}</span>}
           </button>
           <span className="flex shrink-0 flex-col items-center rounded-xl border-[3px] border-[var(--ink)] bg-[var(--sun)] px-2.5 py-0.5 text-[var(--ink)]" title={`Reputação: ${seloReputacao(t.reputacao)}`}>
