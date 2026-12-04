@@ -6,6 +6,7 @@ import type { Clube } from "@/lib/tp/data/pacote";
 import { deDia, type Dia } from "@/lib/tp/save/formato";
 import type { Confronto, EstadoCompeticao, Jogo, Linha } from "@/lib/tp/temporada/motor";
 import { EscudoClube } from "./EscudoClube";
+import type { Artilheiro } from "@/lib/tp/estatisticas";
 
 type Regras = {
   tier?: number;
@@ -117,7 +118,7 @@ function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
 }
 
 /** Lista de campeonatos + detalhes do escolhido (classificação, jogos, mata-mata). */
-export function Campeonatos({ es, clube, clubes, temporada }: { es: EstadoCompeticao[]; clube: number; clubes: Map<number, Clube>; temporada: number }) {
+export function Campeonatos({ es, clube, clubes, temporada, artilharia, nomeJogador, onJogador }: { es: EstadoCompeticao[]; clube: number; clubes: Map<number, Clube>; temporada: number; artilharia?: (e: EstadoCompeticao) => Artilheiro[]; nomeJogador?: (id: number) => string; onJogador?: (id: number) => void }) {
   const ordenar = (a: EstadoCompeticao, b: EstadoCompeticao) => ORDEM_CAT[categoria(a)] - ORDEM_CAT[categoria(b)] || (a.comp.tier ?? 9) - (b.comp.tier ?? 9) || a.comp.name.localeCompare(b.comp.name);
   const meus = es.filter((e) => participa(e, clube)).sort(ordenar);
   const outros = es.filter((e) => !participa(e, clube)).sort(ordenar);
@@ -197,16 +198,16 @@ export function Campeonatos({ es, clube, clubes, temporada }: { es: EstadoCompet
             <Icon name="back" className="h-4 w-4" />
             Campeonatos
           </button>
-          <Detalhe key={ativo.comp.id} e={ativo} clube={clube} clubes={clubes} temporada={temporada} />
+          <Detalhe key={ativo.comp.id} e={ativo} clube={clube} clubes={clubes} temporada={temporada} artilharia={artilharia} nomeJogador={nomeJogador} onJogador={onJogador} />
         </div>
       )}
     </div>
   );
 }
 
-type Aba = "tabela" | "jogos" | "mata";
+type Aba = "tabela" | "jogos" | "mata" | "artilharia";
 
-function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: number; clubes: Map<number, Clube>; temporada: number }) {
+function Detalhe({ e, clube, clubes, temporada, artilharia, nomeJogador, onJogador }: { e: EstadoCompeticao; clube: number; clubes: Map<number, Clube>; temporada: number; artilharia?: (e: EstadoCompeticao) => Artilheiro[]; nomeJogador?: (id: number) => string; onJogador?: (id: number) => void }) {
   const tabs = tabelasDe(e);
   const meuGrupo = tabs.slice().reverse().find((t) => t.linhas.some((l) => l.clube === clube))?.nome;
   const [grupo, setGrupo] = useState<string>(meuGrupo ?? tabs[0]?.nome ?? "");
@@ -249,6 +250,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
             ...(tabs.length ? [["tabela", "Classificação"]] : []),
             ["jogos", "Jogos"],
             ...(temMata ? [["mata", "Mata-mata"]] : []),
+            ...(artilharia && nomeJogador ? [["artilharia", "Artilharia"]] : []),
           ] as [Aba, string][]
         ).map(([id, nome]) => (
           <button key={id} type="button" role="tab" aria-selected={aba === id} onClick={() => setAba(id)} className={`flex-1 rounded-xl border-[3px] border-[var(--ink)] px-2 py-1.5 text-sm font-extrabold sm:flex-none sm:px-4 ${aba === id ? "bg-[var(--sun)]" : "bg-white hover:bg-[var(--cream)]"}`}>
@@ -258,7 +260,7 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
       </div>
 
       {/* filtro de grupo/fase */}
-      {aba !== "mata" && tabs.length > 1 && (
+      {aba !== "mata" && aba !== "artilharia" && tabs.length > 1 && (
         <div className="flex gap-1.5 overflow-x-auto border-b-[3px] border-[var(--cream)] px-2.5 py-2 sm:px-4" aria-label="Grupo">
           {tabs.map((t) => (
             <button
@@ -278,7 +280,49 @@ function Detalhe({ e, clube, clubes, temporada }: { e: EstadoCompeticao; clube: 
       {aba === "tabela" && tab && <Classificacao e={e} nome={tab.nome} linhas={tab.linhas} clube={clube} clubes={clubes} forma={forma} />}
       {aba === "jogos" && <Jogos e={e} grupo={tabs.length > 1 ? (tab ?? null) : null} clube={clube} clubes={clubes} />}
       {aba === "mata" && <MataMata e={e} clube={clube} clubes={clubes} />}
+      {aba === "artilharia" && artilharia && nomeJogador && <Artilharia lista={artilharia(e)} clube={clube} clubes={clubes} nome={nomeJogador} onJogador={onJogador} />}
     </section>
+  );
+}
+
+/** Artilharia: os 20 primeiros (empatados dividem a posição). */
+function Artilharia({ lista, clube, clubes, nome, onJogador }: { lista: Artilheiro[]; clube: number; clubes: Map<number, Clube>; nome: (id: number) => string; onJogador?: (id: number) => void }) {
+  if (!lista.length) return <p className="p-5 text-center text-sm font-bold opacity-60">Ninguém marcou ainda. A bola vai rolar!</p>;
+  const top = lista.slice(0, 20);
+  // posição: empatados com o de cima dividem a posição
+  const posicoes = top.map((a) => top.findIndex((b) => b.g === a.g) + 1);
+  return (
+    <ol className="divide-y-2 divide-[var(--cream)]">
+      {top.map((a, k) => {
+        const pos = posicoes[k];
+        const c = clubes.get(a.clube);
+        const meu = a.clube === clube;
+        const corpo = (
+          <>
+            <span className={`t-heading w-7 shrink-0 text-center text-sm ${pos === 1 ? "text-[var(--orange)]" : "opacity-60"}`}>{pos}º</span>
+            {c ? <EscudoClube clube={c} className="h-7 w-7 shrink-0" /> : <span className="h-7 w-7 shrink-0" />}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-extrabold">{nome(a.id)}</span>
+              <span className="block truncate text-xs font-bold opacity-60">{c?.nome ?? "—"}</span>
+            </span>
+            <span className="t-heading shrink-0 rounded-md bg-[var(--ink)] px-2 text-sm text-[var(--sun)]">
+              {a.g} <span className="text-[0.65rem]">gol{a.g > 1 ? "s" : ""}</span>
+            </span>
+          </>
+        );
+        return (
+          <li key={a.id} className={meu ? "bg-[var(--sun)]/25" : ""}>
+            {meu && onJogador ? (
+              <button type="button" onClick={() => onJogador(a.id)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-[var(--cream)] sm:px-5">
+                {corpo}
+              </button>
+            ) : (
+              <span className="flex items-center gap-2.5 px-3 py-2 sm:px-5">{corpo}</span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 

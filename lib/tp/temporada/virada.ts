@@ -3,6 +3,7 @@
  * confiança/demissão, propostas e a nova temporada (acessos e quedas aplicados).
  * Tudo determinístico pela semente da carreira.
  */
+import { fecharAnoEstat } from "@/lib/tp/estatisticas";
 import { ehBrasileiro, ehNacional, type Clube, type Competicao } from "@/lib/tp/data/pacote";
 import { hash32, rng } from "@/lib/tp/rng";
 import { carreiraDe, licencaEm, licencaExigida, salarioTecnico } from "@/lib/tp/emprego";
@@ -250,6 +251,9 @@ export function aplicarVirada(save: Save, liga: Liga, es: EstadoCompeticao[], b:
     tecnico: { ...save.tecnico, idade: save.tecnico.idade + 1, reputacao: Math.max(0, b.repDepois - multa), atributos },
     // base: guarda investimento, treino e jogos da temporada (a evolução e a próxima turma dependem disso)
     base: fecharAnoDaBase(save),
+    // estatísticas: a temporada fechada vai para o arquivo; a nova começa do zero
+    estat: undefined,
+    estatAnos: fecharAnoEstat(save, es),
     // caixa: quem fica leva o saldo de 31/dez; clube novo começa com o caixa dele
     caixa: muda ? saldoInicial(liga.clubes.get(escolha!)!, save.semente, ano) : (livroCaixa(save, liga, es, paraDia(save.temporada, 12, 31))?.saldo ?? save.caixa),
     carreira: {

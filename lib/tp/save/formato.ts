@@ -5,7 +5,7 @@ import type { Avatar } from "@/lib/tp/tecnico";
  * do pacote de dados + semente. Blocos novos entram nas próximas fases (jogadores,
  * temporada, seu clube, histórico), cada um com sua etiqueta no arquivo binário.
  */
-export const FORMATO = 16; // 16: obras (CT, departamento médico, estádio) · 15: tática estendida (passe, linha, jogo, capitão, batedores), táticas A/B/C · 14: base (investimento, jogos por temporada), entradas do banco · 13: finanças (saldo do clube, dia das decisões) · 12: licenças, contrato do técnico, propostas de emprego · 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
+export const FORMATO = 17; // 17: estatísticas (gols, assistências, notas; temporadas fechadas) · 16: obras (CT, departamento médico, estádio) · 15: tática estendida (passe, linha, jogo, capitão, batedores), táticas A/B/C · 14: base (investimento, jogos por temporada), entradas do banco · 13: finanças (saldo do clube, dia das decisões) · 12: licenças, contrato do técnico, propostas de emprego · 11: contratos, renovação, olheiros, promessas · 10: condição, lesões, suspensões, moral e treino · 9: vagas nas copas · 2: sai o "passado" do técnico · 3: placares · 4: divisões, histórico, diretoria · 5: decisões do elenco · 6: vendas · 7: escalação · 8: partida em andamento
 
 /** Datas do jogo: dias desde 01/01/2000 (cabe em 2 bytes até 2179). */
 export type Dia = number;
@@ -74,6 +74,10 @@ export type Save = {
   caixa?: number;
   /** Licença, contrato do técnico e respostas a propostas de emprego (ausente = save antigo: ver emprego.ts). */
   carreira?: import("@/lib/tp/emprego").CarreiraSave;
+  /** Estatísticas da temporada: jogos ao vivo, gols por competição e a linha de cada jogador seu (estatisticas.ts). */
+  estat?: import("@/lib/tp/estatisticas").EstatSave;
+  /** Estatísticas das temporadas fechadas: jogadores do seu clube e a maior goleada. */
+  estatAnos?: import("@/lib/tp/estatisticas").AnoEstat[];
   /** Obras de estrutura (CT, departamento médico, estádio), de todos os clubes que o técnico dirigiu (estrutura.ts). */
   obras?: import("@/lib/tp/estrutura").Obra[];
   /** Partida ao vivo em andamento: com o motor determinístico, isto basta para voltar ao mesmo lance. */

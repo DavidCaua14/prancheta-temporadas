@@ -21,6 +21,7 @@ import { estados } from "@/lib/tp/temporada/motor";
 import { Feed, IconButton, tickClock } from "./parts";
 import { EscudoClube } from "../EscudoClube";
 import { Tutorial } from "../Tutorial";
+import { somarPartida } from "@/lib/tp/estatisticas";
 import { carreiraNova } from "@/lib/tp/tutorial";
 
 const SPEEDS = TRAINING_SPEEDS;
@@ -242,7 +243,9 @@ export function Partida() {
     try {
       await salvando.current; // espera o último "guardar" para ele não gravar a partida por cima do resultado
       const save = estado.current.c?.save ?? c.save;
-      await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score, depois?.fisico);
+      const meuClube = (meu === 0 ? p!.casa : p!.fora).clube.id;
+      const estat = somarPartida(save, p!.comp.id, p!.jogo.i, result, meu, [p!.casa.squad.map((x) => x.id), p!.fora.squad.map((x) => x.id)], meuClube);
+      await registrarPartida(uid, save, liga, p!.comp.id, p!.jogo.i, p!.jogo.data, result.score, depois?.fisico, estat);
       // limpa a tela antes de sair: na volta ela abre já com o próximo jogo
       setP(null);
       setC(null);

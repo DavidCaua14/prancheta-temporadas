@@ -279,12 +279,13 @@ export async function registrarPartida(
   dataDoJogo: number,
   placar: [number, number],
   fisico?: Save["fisico"],
+  estat?: Save["estat"],
 ): Promise<{ save: Save; local: SaveLocal; nuvem: EstadoNuvem }> {
   const ctx = new Map(liga.mundo.ctx);
   const c = ctx.get(compId)!;
   ctx.set(compId, { ...c, fixos: new Map([[indice, [Math.min(15, placar[0]), Math.min(15, placar[1])] as [number, number]]]) });
   const resultados = simularAte({ ...liga.mundo, ctx, resultados: save.resultados }, dataDoJogo);
-  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados, partida: undefined, ...(fisico ? { fisico } : {}) };
+  const novo: Save = { ...save, dia: Math.max(save.dia, dataDoJogo), resultados, partida: undefined, ...(fisico ? { fisico } : {}), ...(estat ? { estat } : {}) };
   const r = await salvar(uid, novo, resumir(novo, liga.clubes, liga.comps, liga.divisaoDe), true); // fim de jogo: checkpoint da nuvem
   return { save: novo, ...r };
 }

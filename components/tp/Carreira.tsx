@@ -23,6 +23,8 @@ import { TREINOS, condicao, desfalque, recuperar, textoMoral } from "@/lib/tp/fi
 import { SETORES, fisicoEm, nivel, obraEmAndamento } from "@/lib/tp/estrutura";
 import { Estrutura } from "./Estrutura";
 import { Glossario } from "./Glossario";
+import { JogadorModal } from "./JogadorModal";
+import { artilharia, estatDe, notaMedia, recordes } from "@/lib/tp/estatisticas";
 import { Tutorial } from "./Tutorial";
 import { carreiraNova, gravarTutorial } from "@/lib/tp/tutorial";
 import { StatusJogador } from "./StatusJogador";
@@ -100,6 +102,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const [gerenciar, setGerenciar] = useState(false);
   const [confirmar, setConfirmar] = useState<number | null>(null);
   const [renovar, setRenovarJ] = useState<Jogador | null>(null);
+  const [jogadorAberto, setJogadorAberto] = useState<number | null>(null);
   const setRenovar = setRenovarJ;
   const [lidaAte, setLidaAte] = useState(-1);
   const [destaqueAte, setDestaqueAte] = useState(-1);
@@ -180,6 +183,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   }, [uid]);
 
   const es = useMemo(() => (liga && c ? estados({ ...liga.mundo, resultados: c.save.resultados }) : []), [liga, c]);
+  const todosPorId = useMemo(() => new Map((liga?.todos ?? []).map((j) => [j.id, j])), [liga]);
   const acabou = es.length > 0 && temporadaAcabou(es);
   const prox = clube && es.length ? proximoJogo(es, clube.id) : null;
   const ult = clube && es.length ? ultimoJogo(es, clube.id) : null;
@@ -376,6 +380,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
   const base = clube && liga ? (liga.base.get(clube.id) ?? []) : [];
   const escalacao = liga?.escalacao;
   const porId = new Map((elenco ?? []).map((j) => [j.id, j]));
+  const estat = estatDe(c.save);
   const titulares = escalacao ? escalacao.xi.map((id) => porId.get(id)) : [];
   const forca = escalacao ? forcaDaEscalacao(FORMACOES[escalacao.formacao], titulares).geral : 0;
   // mata-mata decidido nos pênaltis no seu último jogo
@@ -790,13 +795,20 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                       </span>
                       <RostoJogador id={j.id} cor1={clube?.cor1} cor2={clube?.cor2} className="h-9 w-9 shrink-0" />
                       <span className={`min-w-0 flex-1 ${fora(j.id) ? "opacity-50" : ""}`}>
-                        <span className="block truncate font-bold">{j.nome}</span>
+                        {gerenciar ? (
+                          <span className="block truncate font-bold">{j.nome}</span>
+                        ) : (
+                          <button type="button" onClick={() => setJogadorAberto(j.id)} className="block max-w-full truncate text-left font-bold hover:underline">
+                            {j.nome}
+                          </button>
+                        )}
                         <span className="flex gap-1.5 truncate text-[0.65rem] font-bold">
                           {(() => {
                             const ate = (j as JogadorNoAno).contratoAte;
                             return ate ? <span className={ate <= c.save.temporada ? "text-[var(--orange)]" : "opacity-55"}>{ate <= c.save.temporada ? "contrato acaba este ano" : `contrato até ${ate}`}</span> : null;
                           })()}
                           {!!((fis.jogadores[j.id]?.tit ?? 0) + (fis.jogadores[j.id]?.ent ?? 0)) && <span className="opacity-55">· {(fis.jogadores[j.id]?.tit ?? 0) + (fis.jogadores[j.id]?.ent ?? 0)} jogos</span>}
+                          {!!estat.meus[j.id]?.g && <span className="opacity-55">· {estat.meus[j.id]!.g} gol{estat.meus[j.id]!.g === 1 ? "" : "s"}</span>}
                           {fis.jogadores[j.id]?.prom && <span className={fis.jogadores[j.id]!.prom![2] ? "text-[var(--red)]" : "text-[var(--grass-2)]"}>{fis.jogadores[j.id]!.prom![2] ? "· promessa quebrada" : "· prometido titular"}</span>}
                         </span>
                       </span>
@@ -840,6 +852,54 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
                 </ul>
               )}
             </Papel>
+
+            {/* estatísticas da temporada (jogos ao vivo) */}
+            {elenco && elenco.length > 0 && (
+              <Papel>
+                <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                  <h2 className="t-heading text-xl">Estatísticas da temporada</h2>
+                  <span className="tag !mt-0">{c.save.temporada}</span>
+                </div>
+                {(() => {
+                  const linhas = elenco
+                    .map((j) => ({ j, l: estat.meus[j.id] }))
+                    .filter((x) => x.l && x.l.j > 0)
+                    .sort((a, b) => b.l!.g - a.l!.g || b.l!.a - a.l!.a || b.l!.j - a.l!.j);
+                  if (!linhas.length) return <p className="p-5 text-center text-sm font-bold opacity-70">Jogue partidas ao vivo para ver gols, assistências e notas aqui.</p>;
+                  return (
+                    <div className="px-3 py-2 sm:px-6">
+                      <table className="w-full text-sm">
+                        <thead>
+                          <tr className="text-left text-[0.65rem] uppercase opacity-60">
+                            <th className="py-1 font-extrabold">Jogador</th>
+                            <th className="w-8 text-right font-extrabold" title="Jogos">J</th>
+                            <th className="w-8 text-right font-extrabold" title="Gols">G</th>
+                            <th className="w-8 text-right font-extrabold" title="Assistências">A</th>
+                            <th className="w-12 text-right font-extrabold" title="Nota média">Nota</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y-2 divide-[var(--cream)]">
+                          {linhas.map(({ j, l }) => (
+                            <tr key={j.id} className="font-bold">
+                              <td className="max-w-0 py-1.5">
+                                <button type="button" onClick={() => setJogadorAberto(j.id)} className="block max-w-full truncate text-left hover:underline">
+                                  <span className="mr-1.5 text-[0.65rem] opacity-55">{j.posicao}</span>
+                                  {j.nome}
+                                </button>
+                              </td>
+                              <td className="text-right">{l!.j}</td>
+                              <td className="text-right">{l!.g}</td>
+                              <td className="text-right">{l!.a}</td>
+                              <td className="text-right">{notaMedia(l!).toFixed(1).replace(".", ",")}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                })()}
+              </Papel>
+            )}
 
             {/* categorias de base (spec, seção 10.8) */}
             <Papel>
@@ -909,7 +969,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 
         {aba === "estrutura" && clube && livro && <Estrutura save={c.save} clube={clube} saldo={livro.saldo} ocupado={avancando || !!c.save.partida || c.nuvem === "conflito"} onObra={obra} />}
 
-        {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} />}
+        {aba === "campeonatos" && liga && clube && es.length > 0 && <Campeonatos es={es} clube={clube.id} clubes={liga.clubes} temporada={c.save.temporada} artilharia={(e) => artilharia(c.save, liga, e)} nomeJogador={(id) => todosPorId.get(id)?.nome ?? "—"} onJogador={(id) => porId.has(id) && setJogadorAberto(id)} />}
 
         {aba === "caixa" && caixa && (
           <div className="flex flex-col gap-3">
@@ -999,6 +1059,38 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
               </div>
             </Papel>
 
+            {clube && liga && (() => {
+              const rec = recordes(c.save, clube.id, es, (id) => todosPorId.get(id)?.nome ?? "Ex-jogador", (id) => liga.clubes.get(id)?.nome ?? "—", (id) => liga.comps.get(id)?.name ?? id);
+              return (
+                <Papel>
+                  <div className="flex items-center justify-between gap-3 border-b-[3px] border-[var(--ink)] px-4 py-3 sm:px-6">
+                    <h2 className="t-heading text-xl">Recordes com você</h2>
+                    <span className="tag !mt-0">{clube.sigla}</span>
+                  </div>
+                  {rec.length === 0 ? (
+                    <p className="p-5 text-center text-sm font-bold opacity-70">Nenhum recorde ainda. Jogue partidas ao vivo e eles aparecem aqui.</p>
+                  ) : (
+                    <ul className="grid gap-2 p-3 sm:grid-cols-2 sm:p-4">
+                      {rec.map((r) => (
+                        <li key={r.titulo} className="rounded-xl bg-white p-3">
+                          <p className="text-[0.6rem] font-extrabold uppercase tracking-[0.1em] opacity-60">{r.titulo}</p>
+                          <p className="t-heading text-lg leading-tight">{r.valor}</p>
+                          {r.jogador !== undefined && porId.has(r.jogador) ? (
+                            <button type="button" onClick={() => setJogadorAberto(r.jogador!)} className="block max-w-full truncate text-left text-sm font-extrabold hover:underline">
+                              {r.quem}
+                            </button>
+                          ) : (
+                            <p className="truncate text-sm font-extrabold">{r.quem}</p>
+                          )}
+                          <p className="truncate text-xs font-bold opacity-60">{r.detalhe}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </Papel>
+              );
+            })()}
+
             <Papel className="flex flex-wrap items-center gap-3 p-4 sm:px-6">
               <div className="min-w-0 flex-1">
                 <p className="t-heading">Ajuda</p>
@@ -1073,6 +1165,9 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         )}
       </div>
 
+      {jogadorAberto !== null && porId.get(jogadorAberto) && liga && (
+        <JogadorModal j={porId.get(jogadorAberto) as JogadorNoAno} save={c.save} clube={clube ?? undefined} clubes={liga.clubes} comps={liga.comps} onFechar={() => setJogadorAberto(null)} />
+      )}
       <Tutorial uid={uid} pagina="sede" nova={carreiraNova(c.save)} ativo={aba === "inicio" && !acabou && !demissao && !oferta && !nota} />
       {demissao && clube && liga && <Demissao clube={clube} propostas={demissao.propostas} liga={liga} rep={t.reputacao} ocupado={avancando} onEscolher={assinar} />}
 

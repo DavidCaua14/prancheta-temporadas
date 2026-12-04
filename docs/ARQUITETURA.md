@@ -187,7 +187,7 @@ Sem elencos ainda: força, folha salarial e objetivo do clube saem da reputaçã
 
 - Fase 0, pendente: Web Worker, `PromoSlot` com os espaços de divulgação (hoje há cartões fixos), autosave em rodízio.
 - Feito desde a spec: Séries A a D, estaduais e copas; físico; mercado; carreira do técnico; finanças; base; tática estendida; estrutura; tutorial.
-- Ideias em aberto: estatísticas e artilharia (página do jogador, recordes), jogo rápido do seu time sem abrir a partida, mercado no meio do ano (venda forçada, empréstimo), seleção brasileira, vários saves e dificuldade.
+- Ideias em aberto: jogo rápido do seu time sem abrir a partida, mercado no meio do ano (venda forçada, empréstimo), seleção brasileira, vários saves e dificuldade.
 
 ## Condição, lesões, suspensões, moral e treino (Fase 3)
 
@@ -322,6 +322,31 @@ botão da moeda no topo ou "Caixa do clube" na sede).
 - Sobreposição: escurece a tela com um "buraco" no alvo (box-shadow), balão com a mascote embaixo do alvo, em cima, ou preso no pé da tela quando o alvo é alto. Botões: Próximo (ou o de ir para a próxima página) e Pular tutorial. A sede só mostra o tutorial na aba Início, sem modal aberto; a partida, só antes do apito.
 - Progresso no aparelho: `localStorage["tp-tutorial:<uid>"]` = índice do passo ou "fim" (lido com `useSyncExternalStore`). Sem registro, começa sozinho só em carreira nova (`carreiraNova`: sem histórico, sem partida jogada, primeiro emprego). "Rever o tutorial" (aba Carreira) volta ao passo 0.
 - Glossário: geral, potencial, condição, moral, encaixe, confiança, reputação, lesão/suspensão e folha. Botão "?" no Elenco, na força do time da escalação e no card Ajuda da aba Carreira.
+
+## Estatísticas e artilharia
+
+`lib/tp/estatisticas.ts`. Os jogos ao vivo do seu time são guardados; o resto é derivado.
+
+- **Save (formato 17):** `estat` guarda a temporada atual:
+  - `vivos`: os jogos de cada campeonato que foram jogados ao vivo;
+  - `gols`: gols e assistências por jogador nesses jogos, dos dois times;
+  - `meus`: jogos, gols, assistências e soma das notas de cada jogador do seu clube.
+
+  `estatAnos` guarda as temporadas fechadas: quem jogou por você e a maior goleada do ano. A virada fecha o ano com `fecharAnoEstat`. No codec são os blocos 18 e 19.
+- **Partida ao vivo:** ao terminar, `somarPartida` lê os eventos de gol (o autor e quem deu o passe) e as notas do `MatchResult`. Se a mesma partida for somada de novo, o jogo não conta duas vezes.
+- **Artilharia:** `artilharia(save, liga, estado)` sorteia os autores dos gols dos jogos que não foram ao vivo. O sorteio é sempre o mesmo para o mesmo save (hash de semente, temporada, competição, jogo e lado) e pesa a posição e o geral do jogador; titulares pesam mais. Os gols de jogos ao vivo entram como guardados. A soma bate com os placares. Depois de uma janela de transferências da IA, os nomes podem mudar um pouco.
+- **Recordes** (`recordes`), do clube sob o seu comando:
+  - artilheiro de uma temporada;
+  - maior artilheiro com você;
+  - mais jogos;
+  - garçom;
+  - melhor nota numa temporada (com pelo menos 10 jogos);
+  - maior goleada.
+- **Telas:**
+  - **Campeonatos:** aba "Artilharia" com os 20 primeiros. Quem está empatado divide a posição.
+  - **Elenco:** o número de gols aparece embaixo de cada nome. A tabela "Estatísticas da temporada" mostra J, G, A e a nota média. Clicar no nome abre a página do jogador (`components/tp/JogadorModal.tsx`), com a temporada atual, os gols por campeonato e o histórico das temporadas com você.
+  - **Carreira:** card "Recordes com você".
+- Teste: `tests/estatisticas.test.ts`.
 
 ## Lançamento (Fase 7, parte do Temporadas)
 

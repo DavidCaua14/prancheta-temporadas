@@ -8,7 +8,7 @@ import { CONFIANCA_INICIAL, FORMATO, type Cargo, type MudancaSalva, type Save } 
  * Blocos desconhecidos são pulados: formatos futuros abrem saves antigos e vice-versa.
  */
 
-const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15, taticas: 16, obras: 17 } as const;
+const ETQ = { cabecalho: 1, tecnico: 2, cargos: 3, temporada: 4, divisoes: 5, historico: 6, diretoria: 7, decisoes: 8, escalacao: 9, partida: 10, vagas: 11, fisico: 12, carreira: 13, caixa: 14, base: 15, taticas: 16, obras: 17, estat: 18, estatAnos: 19 } as const;
 const CAMPOS_TATICA = ["posture", "marking", "passing", "line", "width", "tempo"] as const;
 
 class Escritor {
@@ -133,6 +133,36 @@ function lerEscalacao(b: Leitor, formato: number): Esc {
   return x;
 }
 
+type Linhas = Record<number, { c: number; j: number; g: number; a: number; n: number }>;
+
+/** Linhas de estatística por jogador: ids em ordem, com diferença do anterior. */
+function escreverLinhas(b: Escritor, m: Linhas) {
+  const ids = Object.keys(m).map(Number).sort((x, y) => x - y);
+  b.uv(ids.length);
+  let ant = 0;
+  for (const id of ids) {
+    const l = m[id];
+    b.uv(id - ant);
+    ant = id;
+    b.uv(l.c);
+    b.uv(l.j);
+    b.uv(l.g);
+    b.uv(l.a);
+    b.uv(l.n);
+  }
+}
+
+function lerLinhas(b: Leitor): Linhas {
+  const out: Linhas = {};
+  let ant = 0;
+  for (let k = b.uv(); k > 0; k--) {
+    const id = ant + b.uv();
+    ant = id;
+    out[id] = { c: b.uv(), j: b.uv(), g: b.uv(), a: b.uv(), n: b.uv() };
+  }
+  return out;
+}
+
 export function codificar(s: Save): Uint8Array {
   const e = new Escritor();
   e.u8(0x54); // T
@@ -246,6 +276,51 @@ export function codificar(s: Save): Uint8Array {
   if (s.caixa !== undefined) {
     const v = s.caixa;
     e.bloco(ETQ.caixa, (b) => b.sv(v));
+  }
+  if (s.estat) {
+    const et = s.estat;
+    e.bloco(ETQ.estat, (b) => {
+      b.uv(et.ano);
+      const vivos = Object.entries(et.vivos);
+      b.uv(vivos.length);
+      for (const [comp, l] of vivos) {
+        b.txt(comp);
+        b.uv(l.length);
+        for (const i of l) b.uv(i);
+      }
+      const gols = Object.entries(et.gols);
+      b.uv(gols.length);
+      for (const [comp, m] of gols) {
+        b.txt(comp);
+        const ids = Object.keys(m).map(Number).sort((x, y) => x - y);
+        b.uv(ids.length);
+        let ant = 0;
+        for (const id of ids) {
+          b.uv(id - ant);
+          ant = id;
+          b.uv(m[id][0]);
+          b.uv(m[id][1]);
+        }
+      }
+      escreverLinhas(b, et.meus);
+    });
+  }
+  if (s.estatAnos?.length) {
+    const anos = s.estatAnos;
+    e.bloco(ETQ.estatAnos, (b) => {
+      b.uv(anos.length);
+      for (const a of anos) {
+        b.uv(a.ano);
+        escreverLinhas(b, a.meus);
+        b.uv(a.goleada ? 1 : 0);
+        if (a.goleada) {
+          b.uv(a.goleada.gp);
+          b.uv(a.goleada.gc);
+          b.uv(a.goleada.adv);
+          b.txt(a.goleada.comp);
+        }
+      }
+    });
   }
   if (s.obras?.length) {
     const ob = s.obras;
@@ -471,6 +546,36 @@ export function decodificar(bin: Uint8Array): Save {
         return { ano, invest: inv, treino, partidas, jogos };
       });
       s.base = { invest, anos };
+    } else if (etq === ETQ.estat) {
+      const ano = b.uv();
+      const vivos: Record<string, number[]> = {};
+      for (let k = b.uv(); k > 0; k--) {
+        const comp = b.txt();
+        vivos[comp] = Array.from({ length: b.uv() }, () => b.uv());
+      }
+      const gols: Record<string, Record<number, [number, number]>> = {};
+      for (let k = b.uv(); k > 0; k--) {
+        const comp = b.txt();
+        const m: Record<number, [number, number]> = {};
+        let ant = 0;
+        for (let q = b.uv(); q > 0; q--) {
+          const id = ant + b.uv();
+          ant = id;
+          m[id] = [b.uv(), b.uv()];
+        }
+        gols[comp] = m;
+      }
+      s.estat = { ano, vivos, gols, meus: lerLinhas(b) };
+    } else if (etq === ETQ.estatAnos) {
+      s.estatAnos = Array.from({ length: b.uv() }, () => {
+        const ano = b.uv();
+        const meus = lerLinhas(b);
+        if (!b.uv()) return { ano, meus };
+        const gp = b.uv();
+        const gc = b.uv();
+        const adv = b.uv();
+        return { ano, meus, goleada: { gp, gc, adv, comp: b.txt() } };
+      });
     } else if (etq === ETQ.obras) {
       s.obras = Array.from({ length: b.uv() }, () => {
         const clube = b.uv();
