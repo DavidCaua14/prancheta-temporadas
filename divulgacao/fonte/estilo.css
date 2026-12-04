@@ -1,0 +1,29 @@
+/* Identidade do Prancheta: cartoon anos 90, Bungee + Baloo 2, contorno grosso, sombra sólida. */
+@font-face { font-family: Bungee; src: url(fontes/bungee-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Bungee; src: url(fontes/bungee-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Baloo 2"; font-weight: 400 800; src: url(fontes/baloo-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Baloo 2"; font-weight: 400 800; src: url(fontes/baloo-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --ink: #1b1038; --night: #1d1650; --night-2: #2a2170; --night-3: #362b8a; --paper: #fffaf0; --cream: #fff1d0; --sun: #ffd23f; --grass: #34c759; --hot: #ff4f8b; --sky: #3ec5ff; --purple: #8b5cf6; --orange: #ff8a1f; --red: #ff4545; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: "Baloo 2", sans-serif; color: #fff; background: var(--night); position: relative; -webkit-font-smoothing: antialiased; }
+.fundo { position: absolute; inset: 0; background:
+  radial-gradient(circle at 50% 0%, rgba(255,210,63,.22), transparent 55%),
+  radial-gradient(rgba(255,255,255,.07) 2.5px, transparent 3px) 0 0 / 26px 26px,
+  linear-gradient(180deg, var(--night-2), var(--night) 60%, #120d36); }
+.estadio { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: url(../../public/art/hero-stadium.webp) center bottom / cover; opacity: .55; -webkit-mask-image: linear-gradient(transparent, #000 45%); }
+.t { font-family: Bungee, sans-serif; text-transform: uppercase; line-height: .98; letter-spacing: .005em; }
+.contorno { -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; text-shadow: 0 7px 0 var(--ink); }
+.amarelo { color: var(--sun); } .verde { color: var(--grass); } .rosa { color: var(--hot); } .azul { color: var(--sky); }
+.selo { display: inline-flex; align-items: center; gap: 12px; background: var(--sun); color: var(--ink); border: 5px solid var(--ink); border-radius: 999px; padding: 8px 26px; font-weight: 800; font-size: 30px; box-shadow: 0 6px 0 var(--ink); text-transform: uppercase; letter-spacing: .06em; }
+.selo.rosa { background: var(--hot); color: #fff; } .selo.verde { background: var(--grass); color: var(--ink); } .selo.azul { background: var(--sky); color: var(--ink); }
+.cartao { background: var(--paper); color: var(--ink); border: 6px solid var(--ink); border-radius: 36px; box-shadow: 0 12px 0 var(--ink); }
+.fone { position: absolute; border: 9px solid var(--ink); border-radius: 54px; overflow: hidden; background: var(--ink); box-shadow: 0 18px 0 var(--ink), 0 30px 60px rgba(0,0,0,.45); }
+.fone img { display: block; width: 100%; }
+.marca { position: absolute; display: flex; align-items: center; gap: 16px; }
+.marca img { width: 86px; height: 86px; filter: drop-shadow(0 5px 0 var(--ink)); }
+.marca b { font-family: Bungee; font-size: 40px; color: var(--sun); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink); display: block; line-height: 1; }
+.marca small { display: block; font-family: Bungee; font-size: 17px; letter-spacing: .18em; color: var(--hot); margin-top: 6px; }
+.url { font-family: Bungee; color: #fff; font-size: 30px; letter-spacing: .02em; }
+.balao { position: absolute; background: var(--paper); color: var(--ink); border: 5px solid var(--ink); border-radius: 30px; padding: 22px 28px; font-weight: 700; font-size: 32px; line-height: 1.25; box-shadow: 0 8px 0 var(--ink); }
+.pag { position: absolute; right: 48px; top: 52px; font-family: Bungee; font-size: 26px; color: rgba(255,255,255,.55); }

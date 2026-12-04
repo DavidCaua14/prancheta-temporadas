@@ -46,3 +46,15 @@ data-src/.cache/
 
 # lista do service worker (gerada no build)
 public/tp/precache.json
+
+# divulgação: gravações brutas e intermediários (refeitos com gravar.js / videos.js)
+/divulgacao/fonte/brutos/
+/divulgacao/fonte/tmp/
+/divulgacao/fonte/telas/*
+!/divulgacao/fonte/telas/escolher-clube.png
+!/divulgacao/fonte/telas/tecnico-3.png
+!/divulgacao/fonte/telas/partida-gol.png
+!/divulgacao/fonte/telas/negociacao-resposta.png
+!/divulgacao/fonte/telas/virada.png
+!/divulgacao/fonte/telas/sede.png
+!/divulgacao/fonte/telas/escalacao.png

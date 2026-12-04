@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+:root{--w:1080px;--h:1920px}
+html,body{background:transparent}
+.camada{position:absolute;inset:0;overflow:hidden}
+.buraco{position:absolute;left:90px;top:470px;width:900px;height:1384px;border-radius:46px;box-shadow:0 0 0 2400px var(--night)}
+.borda{position:absolute;left:81px;top:461px;width:918px;height:1402px;border:9px solid var(--ink);border-radius:54px}
+.cima{position:absolute;inset:0 0 auto 0;height:470px;background:radial-gradient(circle at 50% 0%,rgba(255,210,63,.22),transparent 60%),radial-gradient(rgba(255,255,255,.07) 2.5px,transparent 3px) 0 0/26px 26px,linear-gradient(180deg,var(--night-2),var(--night))}
+.lado{position:absolute;top:470px;bottom:0;width:90px;background:radial-gradient(rgba(255,255,255,.07) 2.5px,transparent 3px) 0 0/26px 26px}
+#titulo{position:absolute;left:60px;right:60px;top:190px;height:250px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#titulo h1{font-size:var(--tam,76px)}
+#titulo p{font-size:40px;font-weight:800;margin-top:14px;color:#fff}
+.marca{left:50%;transform:translateX(-50%);top:60px}
+.marca img{width:70px;height:70px}.marca b{font-size:34px}.marca small{font-size:14px}
+</style></head><body>
+<div class="camada"><div class="buraco"></div></div>
+<div class="cima"></div><div class="lado" style="left:0"></div><div class="lado" style="right:0"></div>
+<div class="borda"></div>
+<div class="marca"><img src="../../public/art/logo-mark.webp"><div><b>PRANCHETA</b><small>TEMPORADAS · MODO CARREIRA</small></div></div>
+<div id="titulo"><h1 class="t contorno"></h1><p></p></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.querySelector('#titulo h1').innerHTML=q.get('t')||'';
+document.querySelector('#titulo p').innerHTML=q.get('s')||'';
+if(q.get('tam'))document.documentElement.style.setProperty('--tam',q.get('tam')+'px');
+</script></body></html>

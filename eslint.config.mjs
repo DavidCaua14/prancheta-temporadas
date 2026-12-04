@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // scripts de divulgação (Node/Playwright, fora do app)
+    "divulgacao/**",
   ]),
 ]);
 
