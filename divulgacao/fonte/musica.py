@@ -34,17 +34,17 @@ MELODIA = [
     [81, _, 84, _, 89, _, 88, 86], [86, "-", 83, "-", 79, "-", _, _],
 ]
 
-# instrumentos General MIDI (programa, canal)
-LEAD, LEAD2, PIANO, BAIXO, METAIS, TROMBONE = (80, 0), (56, 1), (4, 2), (33, 3), (61, 4), (57, 5)
+# instrumentos General MIDI (programa, canal): timbres suaves
+LEAD, LEAD2, PIANO, BAIXO, METAIS, TROMBONE, CORDAS = (11, 0), (73, 1), (4, 2), (33, 3), (11, 4), (57, 5), (48, 6)
 BATERIA = 9
-BUMBO, CAIXA, CHIMBAL, CHIMBAL_ABERTO, PRATO, PANDEIRO = 36, 38, 42, 46, 49, 54
+BUMBO, ARO, CHIMBAL, CONDUCAO, GANZA = 36, 37, 42, 51, 70
 
 
 def compor(cenas):
     """Monta o MIDI: groove contínuo até o cartão final, que cai no começo de um compasso, e fanfarra no final."""
     fim = next(c for c in cenas if c["tipo"] == "fim")
     t_fim = fim["ini"]
-    compassos = max(4, round(t_fim * 132 / 60 / 4))
+    compassos = max(4, round(t_fim * 104 / 60 / 4))
     bpm = compassos * 4 * 60 / t_fim  # andamento ajustado para o cartão final cair no compasso
     seg_por_tick = 60 / bpm / TPB
     colcheia = TPB // 2
@@ -59,47 +59,42 @@ def compor(cenas):
         s = tick * seg_por_tick
         return any(c["tipo"] == "fracasso" and c["ini"] <= s < c["ini"] + c["dur"] for c in cenas)
 
-    for prog, canal in (LEAD, LEAD2, PIANO, BAIXO, METAIS, TROMBONE):
+    for prog, canal in (LEAD, LEAD2, PIANO, BAIXO, METAIS, TROMBONE, CORDAS):
         eventos.append((0, mido.Message("program_change", channel=canal, program=prog)))
-    for canal, vol, pan in ((0, 92, 56), (1, 50, 72), (2, 74, 40), (3, 108, 64), (4, 96, 64), (5, 110, 64), (9, 100, 64)):
+    for canal, vol, pan in ((0, 96, 52), (1, 48, 76), (2, 80, 40), (3, 96, 64), (4, 80, 80), (5, 90, 64), (6, 62, 64), (9, 78, 64)):
         eventos.append((0, mido.Message("control_change", channel=canal, control=7, value=vol)))
         eventos.append((0, mido.Message("control_change", channel=canal, control=10, value=pan)))
-        eventos.append((0, mido.Message("control_change", channel=canal, control=91, value=40)))  # reverb leve
+        eventos.append((0, mido.Message("control_change", channel=canal, control=91, value=70)))  # reverb
+        eventos.append((0, mido.Message("control_change", channel=canal, control=93, value=30)))  # chorus
 
     for b in range(compassos):
         t0 = b * 4 * TPB
         nome = ACORDES[b % 8]
         acorde = NOTAS_ACORDE[nome]
         raiz = acorde[0]
-        # bateria (pop-rock anos 90, com pandeiro para dar balanço brasileiro)
+        # bateria leve: bumbo no 1 e 3, aro no 2 e 4, ganzá em colcheias, condução de leve
         for s in range(8):
             t = t0 + s * colcheia
             if silencio(t):
                 continue
-            if s in (0, 4) or s == 5 and b % 2:
-                poe(BATERIA, BUMBO, t, 60, 112)
+            if s in (0, 4) or s == 7 and b % 2:
+                poe(BATERIA, BUMBO, t, 60, 70 if s != 7 else 50)
             if s in (2, 6):
-                poe(BATERIA, CAIXA, t, 60, 104)
-            poe(BATERIA, CHIMBAL_ABERTO if s == 7 and b % 4 == 3 else CHIMBAL, t, 60, 84 if s % 2 == 0 else 62)
-            poe(BATERIA, PANDEIRO, t + colcheia // 2, 40, 46)
-        if b % 8 == 0 and not silencio(t0):
-            poe(BATERIA, PRATO, t0, 200, 100)
-        if b % 8 == 7:  # virada
-            for k in range(4):
-                tt = t0 + 6 * colcheia + k * colcheia // 2
-                if not silencio(tt):
-                    poe(BATERIA, CAIXA, tt, 40, 80 + k * 10)
-        # baixo: tônica e oitava em colcheias
-        for s in range(8):
-            t = t0 + s * colcheia
-            if not silencio(t):
-                poe(BAIXO[1], raiz - 12 + (12 if s % 2 else 0), t, colcheia - 30, 100 if s % 2 == 0 else 84)
-        # piano elétrico: acorde nos contratempos
-        for s in (1, 3, 5, 7):
-            t = t0 + s * colcheia
-            if not silencio(t):
-                for n in acorde:
-                    poe(PIANO[1], n + 12, t, colcheia - 40, 70)
+                poe(BATERIA, ARO, t, 60, 62)
+            poe(BATERIA, GANZA, t, 40, 44 if s % 2 == 0 else 30)
+            if s % 2 == 0:
+                poe(BATERIA, CONDUCAO, t, 60, 34)
+        # baixo: tônica e quinta em mínimas, passagem no fim do compasso
+        if not silencio(t0):
+            poe(BAIXO[1], raiz - 12, t0, TPB * 2 - 30, 80)
+            poe(BAIXO[1], raiz - 5, t0 + TPB * 2, TPB + TPB // 2 - 30, 70)
+            poe(BAIXO[1], raiz - 12 + 2, t0 + 7 * colcheia, colcheia - 20, 60)
+        # piano elétrico: acorde arpejado e segurado + cama de cordas
+        if not silencio(t0):
+            for k, n in enumerate(acorde):
+                poe(PIANO[1], n + 12, t0 + k * 40, TPB * 2 - 60, 58)
+                poe(PIANO[1], n + 12, t0 + TPB * 2 + colcheia + k * 40, TPB + colcheia - 60, 48)
+                poe(CORDAS[1], n + 12, t0, TPB * 4 - 20, 50)
         # melodia (a partir do 2º compasso: o 1º é só a banda, deixa o gancho de texto respirar)
         if b >= 1:
             frase = MELODIA[b % 8]
@@ -113,30 +108,29 @@ def compor(cenas):
                 if silencio(t):
                     continue
                 d = segura * colcheia - 20
-                poe(LEAD[1], n, t, d, 96)
-                poe(LEAD2[1], n - 12, t, d, 70)  # trompete uma oitava abaixo engorda o som
+                poe(LEAD[1], n, t, d + colcheia, 82)  # vibrafone (deixa soar um pouco mais)
+                poe(LEAD2[1], n, t, d, 52)  # flauta baixinho dobrando a melodia
 
     # efeitos musicais nas cenas
     for c in cenas:
         tick = int(c["ini"] / seg_por_tick)
-        if c["tipo"] in ("gol", "acesso"):  # metais de comemoração
-            for k, n in enumerate((72, 76, 79)):
-                poe(METAIS[1], n, tick + k * colcheia // 2, colcheia * 3, 110)
+        if c["tipo"] in ("gol", "acesso"):  # arpejo de vibrafone subindo
+            for k, n in enumerate((84, 88, 91, 96)):
+                poe(METAIS[1], n, tick + k * colcheia // 2, colcheia * 4, 76)
         if c["tipo"] == "fracasso":  # wah-wah-wah-waaah
             for k, (n, d) in enumerate(((55, 1), (54, 1), (53, 1), (52, 3))):
-                poe(TROMBONE[1], n, tick + k * TPB * 2 // 3, int(d * TPB * 2 // 3) - 20, 112)
+                poe(TROMBONE[1], n, tick + k * TPB * 2 // 3, int(d * TPB * 2 // 3) - 20, 84)
 
-    # cartão final: virada, prato e acorde de metais segurado
+    # cartão final: acorde de Dó segurado (piano arpejado, cordas, baixo) e vibrafone no alto
     tf = compassos * 4 * TPB
-    poe(BATERIA, PRATO, tf, TPB * 4, 120)
-    poe(BATERIA, BUMBO, tf, 60, 120)
-    for k, n in enumerate((67, 72, 76)):
-        poe(METAIS[1], n, tf - (3 - k) * colcheia // 2, colcheia // 2, 110)
-    for n in (60, 64, 67, 72):
-        poe(METAIS[1], n, tf, TPB * 5, 112)
-    for n in (48, 60):
-        poe(BAIXO[1], n - 12 if n == 48 else n - 24, tf, TPB * 5, 110)
-    poe(LEAD[1], 84, tf, TPB * 5, 96)
+    poe(BATERIA, CONDUCAO, tf, TPB * 4, 50)
+    poe(BATERIA, BUMBO, tf, 60, 70)
+    for k, n in enumerate((60, 64, 67, 72)):
+        poe(PIANO[1], n, tf + k * 60, TPB * 6, 66)
+        poe(CORDAS[1], n, tf, TPB * 6, 62)
+    poe(BAIXO[1], 36, tf, TPB * 6, 80)
+    for k, n in enumerate((79, 84)):
+        poe(LEAD[1], n, tf + k * colcheia, TPB * 6, 80)
 
     mid = mido.MidiFile(ticks_per_beat=TPB)
     trilha = mido.MidiTrack()
@@ -178,17 +172,16 @@ def main():
     for c in cenas:
         t, d, tp = c["ini"], c["dur"], c["tipo"]
         if tp in ("whoosh", "grana") and t > 0:
-            poe(fx.whoosh(0.3, 0.12), t - 0.15)
+            poe(fx.whoosh(0.3, 0.05), t - 0.15)
         if tp == "gol" or tp == "acesso":
-            poe(fx.torcida(min(d + 0.4, 2.2), 0.14, explosao=True), t + 0.05)
+            poe(fx.torcida(min(d + 0.4, 2.2), 0.07), t + 0.05)
         if tp == "grana":
-            poe(fx.caixa_registradora(0.16), t + 0.3)
+            poe(fx.caixa_registradora(0.08), t + 0.3)
 
     mix = mix[: int(total * SR)]
-    k = int(0.6 * SR)
+    k = int(1.2 * SR)
     mix[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5
-    mix = np.tanh(mix * 1.2) / np.tanh(1.2)
-    mix = mix / (np.abs(mix).max() or 1) * 0.89
+    mix = mix / (np.abs(mix).max() or 1) * 0.8
     with wave.open(sys.argv[2], "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)

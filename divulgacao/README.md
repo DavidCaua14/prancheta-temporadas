@@ -19,11 +19,11 @@ cada para dar tempo de ver, e uma pergunta no fim que provoca a pessoa a testar.
 | `a3-saudade.mp4` | 17,5 s | "Saudade do Brasfoot?" → "E se desse pra jogar no celular?" → clubes reais, estaduais, jogo ao vivo, propostas → "De graça. Sem instalar." |
 
 **Trilha sonora original**, composta em MIDI por `fonte/musica.py` e tocada com o banco de timbres General MIDI
-FluidR3 (licença MIT), o mesmo tipo de som dos jogos de PC dos anos 90. Pop-rock em Dó maior (~130 BPM): bateria com
-pandeiro, baixo, piano elétrico nos contratempos e melodia de sintetizador dobrada com trompete. O andamento se ajusta
-para o cartão final cair no início de um compasso, com virada, prato e acorde de metais. Metais de comemoração no gol
-e no acesso, trombone triste de desenho na demissão (a banda para). Por cima, poucos efeitos de `fonte/trilha.py`:
-"vush" nos cortes, torcida no gol e no acesso, caixa registradora no +20%. Nada foi baixado nem sampleado.
+FluidR3 (licença MIT), o mesmo tipo de som dos jogos de PC dos anos 90. Tema suave em Dó maior (~104 BPM):
+vibrafone com flauta na melodia, piano elétrico e cordas de fundo, baixo em mínimas e bateria leve (aro, ganzá e
+condução). O andamento se ajusta para o cartão final cair no início de um compasso, num acorde segurado. Arpejo de
+vibrafone no gol e no acesso, trombone de desenho na demissão (a banda para). Efeitos bem baixinhos de
+`fonte/trilha.py`: "vush" nos cortes, torcida e caixa registradora. Nada foi baixado nem sampleado.
 
 No TikTok dá para postar com a trilha original ou trocar por um som em alta na hora de postar.
 
