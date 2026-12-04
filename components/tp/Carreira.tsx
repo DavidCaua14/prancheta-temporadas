@@ -1288,13 +1288,14 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
 }
 
 const COR_MSG: Record<Mensagem["tipo"], string> = { diretoria: "bg-[var(--night-2)] text-[var(--sun)]", proposta: "bg-[var(--sun)]", medico: "bg-[var(--red)] text-white", competicao: "bg-[var(--grass)]", mercado: "bg-[var(--sky)]", online: "bg-[var(--hot)] text-white" };
+const ARTE_MSG: Record<Mensagem["tipo"], string> = { diretoria: "icon-clube", proposta: "icon-moeda", medico: "icon-medico", competicao: "icon-liga", mercado: "icon-leilao", online: "icon-pvp" };
 const ROTULO_MSG: Record<Mensagem["tipo"], string> = { diretoria: "Diretoria", proposta: "Proposta", medico: "Depto. médico", competicao: "Competição", mercado: "Mercado", online: "Prancheta Online" };
 
 function ItemMensagem({ m, nova, clubes, abrir }: { m: Mensagem; nova: boolean; clubes?: Map<number, Clube>; abrir?: (aba: string) => void }) {
   const escudo = m.clubes?.map((id) => clubes?.get(id)).find(Boolean);
   const corpo = (
     <span className="flex items-start gap-3 px-4 py-3 sm:px-5">
-      {escudo ? <EscudoClube clube={escudo} className="mt-0.5 h-9 w-9 shrink-0" /> : <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 border-[var(--ink)] ${COR_MSG[m.tipo]}`}><Icon name="mail" className="h-5 w-5" /></span>}
+      {escudo ? <EscudoClube clube={escudo} className="mt-0.5 h-9 w-9 shrink-0" /> : <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[var(--ink)] bg-white p-0.5 shadow-[0_2px_0_var(--ink)]"><img src={`/art/${ARTE_MSG[m.tipo] ?? "icon-caixa"}.webp`} alt="" className="h-full w-full object-contain" /></span>}
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
           <span className={`rounded-md border-2 border-[var(--ink)] px-1.5 text-[0.6rem] font-extrabold uppercase ${COR_MSG[m.tipo]}`}>{ROTULO_MSG[m.tipo]}</span>
