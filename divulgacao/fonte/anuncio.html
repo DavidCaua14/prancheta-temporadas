@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  :root { --w: 1080px; --h: 1920px; }
+  body { background: var(--night); }
+  #fundo { position: absolute; inset: 0; overflow: hidden; }
+  #raios { position: absolute; left: 50%; top: 50%; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px; opacity: .16;
+    background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 18deg); border-radius: 50%; }
+  #pontos { position: absolute; inset: -60px; background: radial-gradient(rgba(255,255,255,.12) 3px, transparent 3.5px) 0 0 / 30px 30px; }
+  #luz { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.28), transparent 60%); }
+  /* cartela de texto */
+  #texto { position: absolute; left: 60px; right: 60px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; }
+  #texto .l { font-family: Bungee; text-transform: uppercase; line-height: 1; white-space: nowrap; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 var(--ink); will-change: transform; }
+  #texto .s { font-weight: 800; font-size: 46px; line-height: 1.2; color: var(--ink); background: var(--paper); border: 6px solid var(--ink); border-radius: 26px; padding: 12px 28px; box-shadow: 0 8px 0 var(--ink); margin-top: 20px; }
+  #figura { position: absolute; filter: drop-shadow(0 12px 0 var(--ink)); }
+  /* tela do jogo */
+  #tela { position: absolute; left: 90px; top: 430px; width: 900px; height: 1384px; border: 10px solid var(--ink); border-radius: 56px; overflow: hidden; background: var(--ink); box-shadow: 0 22px 0 var(--ink), 0 40px 80px rgba(0,0,0,.5); }
+  #tela img { position: absolute; left: 0; top: 0; width: 900px; height: auto; transform-origin: 0 0; }
+  #legenda { position: absolute; left: 50px; right: 50px; top: 120px; text-align: center; }
+  #legenda span { display: inline-block; font-family: Bungee; text-transform: uppercase; font-size: 78px; line-height: 1.02; background: var(--sun); color: var(--ink); border: 7px solid var(--ink); border-radius: 30px; padding: 20px 34px 14px; box-shadow: 0 12px 0 var(--ink); }
+  #selo { position: absolute; font-family: Bungee; text-transform: uppercase; color: #fff; font-size: 64px; padding: 16px 30px 10px; border: 7px solid var(--ink); border-radius: 24px; box-shadow: 0 10px 0 var(--ink); }
+  #flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+  /* final */
+  #fim { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 170px; text-align: center; }
+  #fim .logo { display: flex; align-items: center; gap: 20px; }
+  #fim .logo img { width: 180px; height: 180px; filter: drop-shadow(0 8px 0 var(--ink)); }
+  #fim .logo b { font-family: Bungee; font-size: 92px; color: var(--sun); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 7px 0 var(--ink); display: block; line-height: 1; text-align: left; }
+  #fim .logo small { display: block; font-family: Bungee; font-size: 28px; letter-spacing: .16em; color: var(--hot); margin-top: 8px; text-align: left; }
+  #fim .botao { margin-top: 110px; font-family: Bungee; font-size: 104px; color: var(--ink); background: var(--grass); border: 9px solid var(--ink); border-radius: 40px; padding: 30px 60px 20px; box-shadow: 0 16px 0 var(--ink); }
+  #fim .url { margin-top: 56px; font-family: Bungee; font-size: 44px; color: #fff; }
+  #fim .chips { margin-top: 34px; display: flex; gap: 16px; }
+  #fim .chips span { font-weight: 800; font-size: 42px; color: var(--ink); background: var(--paper); border: 5px solid var(--ink); border-radius: 999px; padding: 6px 24px; box-shadow: 0 6px 0 var(--ink); }
+  #fim .mascote { position: absolute; bottom: -60px; left: 50%; width: 600px; margin-left: -300px; filter: drop-shadow(0 12px 0 var(--ink)); }
+</style>
+</head>
+<body>
+<div id="fundo"><div id="raios"></div><div id="pontos"></div><div id="luz"></div></div>
+<div id="texto"></div>
+<img id="figura" alt="">
+<div id="tela"><img id="quadro" alt=""></div>
+<div id="legenda"><span></span></div>
+<div id="selo"></div>
+<div id="fim">
+  <div class="logo"><img src="../../public/art/logo-mark.webp" alt=""><div><b>PRANCHETA</b><small>TEMPORADAS · MODO CARREIRA</small></div></div>
+  <div class="botao">JOGUE GRÁTIS</div>
+  <div class="url">prancheta-temporadas.vercel.app</div>
+  <div class="chips"><span>celular</span><span>PC</span><span>sem instalar</span></div>
+  <div class="url" style="font-size:38px;opacity:.85;margin-top:36px">link na bio 👆</div>
+  <img class="mascote" src="../../public/art/mascote.webp" alt="">
+</div>
+<div id="flash"></div>
+<script>
+// Motor de animação quadro a quadro: render(t) desenha o instante t (s) sem depender do relógio do navegador.
+const $ = (s) => document.querySelector(s);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => 1 - Math.pow(1 - cl(x), 3);
+const pop = (x) => { x = cl(x); const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }; // passa do ponto e volta
+const CORES = { ink: '#1b1038', white: '#ffffff', night: '#1d1650', sun: '#ffd23f', hot: '#ff4f8b', sky: '#3ec5ff', grass: '#34c759', purple: '#8b5cf6', orange: '#ff8a1f', red: '#ff4545' };
+let SPEC, QUADROS, cenaAtual = -1;
+
+window.preparar = (spec, quadros) => { SPEC = spec; QUADROS = quadros; };
+
+function quadroEm(clip, t) {
+  const l = QUADROS[clip]; let lo = 0, hi = l.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (l[m].t <= t) lo = m; else hi = m - 1; }
+  return l[lo].src;
+}
+
+function montarTexto(c) {
+  const box = $('#texto'); box.innerHTML = '';
+  (c.linhas || []).forEach((l) => {
+    const d = document.createElement('div'); d.className = 'l'; d.innerHTML = l.t;
+    let tam = (l.tam || 120) * 1.25;
+    d.style.fontSize = tam + 'px'; d.style.color = l.cor ? CORES[l.cor] : '#fff';
+    box.appendChild(d);
+    if (d.offsetWidth > 950) d.style.fontSize = Math.floor(tam * 950 / d.offsetWidth) + 'px'; // encaixa na largura
+  });
+  if (c.sub) { const s = document.createElement('div'); s.className = 's'; s.innerHTML = c.sub; box.appendChild(s); }
+}
+
+window.render = async (t) => {
+  let i = SPEC.findIndex((c) => t >= c.ini && t < c.ini + c.dur); if (i < 0) i = SPEC.length - 1;
+  const c = SPEC[i], lt = t - c.ini;
+  if (i !== cenaAtual) { cenaAtual = i; if (c.tipo === 'texto') montarTexto(c); }
+  const fundo = CORES[c.fundo || 'night'];
+  document.body.style.background = fundo;
+  $('#raios').style.transform = `rotate(${t * 14}deg)`;
+  $('#raios').style.opacity = c.fundo && c.fundo !== 'night' ? .22 : .1;
+  $('#pontos').style.transform = `translate(${(t * 18) % 30}px, ${(t * 12) % 30}px)`;
+  // flash branco nos cortes
+  $('#flash').style.opacity = (c.flash === false ? 0 : cl(1 - lt / 0.12) * 0.75);
+
+  const texto = c.tipo === 'texto', tela = c.tipo === 'tela', fim = c.tipo === 'fim';
+  $('#texto').style.display = texto ? 'flex' : 'none';
+  $('#tela').style.display = tela ? 'block' : 'none';
+  $('#legenda').style.display = tela && c.legenda ? 'block' : 'none';
+  $('#fim').style.display = fim ? 'flex' : 'none';
+  const fig = $('#figura');
+  fig.style.display = c.figura ? 'block' : 'none';
+  const selo = $('#selo'); selo.style.display = c.selo ? 'block' : 'none';
+
+  if (texto) {
+    [...$('#texto').children].forEach((el, k) => {
+      const a = lt - 0.08 - k * (c.passo ?? 0.22);
+      const s = pop(a / 0.32);
+      el.style.opacity = a > 0 ? 1 : 0;
+      el.style.transform = `scale(${a > 0 ? s : 0.3}) rotate(${(k % 2 ? 1.5 : -1.5) * (1 - cl(a / 0.3))}deg)`;
+    });
+    // leve zoom contínuo
+    $('#texto').style.transform = `scale(${1 + lt * 0.025})`;
+  }
+  if (c.figura) {
+    const f = c.figura, a = lt - (f.atraso ?? 0.25);
+    if (fig.dataset.src !== f.src) { fig.src = f.src; fig.dataset.src = f.src; await fig.decode().catch(() => {}); }
+    fig.style.width = f.w + 'px'; fig.style.left = f.x + 'px'; fig.style.top = f.y + 'px';
+    fig.style.opacity = a > 0 ? 1 : 0;
+    fig.style.transform = `translateY(${(1 - ease(a / 0.35)) * 400}px) rotate(${f.rot || 0}deg)`;
+  }
+  if (tela) {
+    const img = $('#quadro'), src = quadroEm(c.clip, c.de + lt * (c.vel || 1));
+    if (img.dataset.src !== src) { img.src = src; img.dataset.src = src; await img.decode().catch(() => {}); }
+    const z0 = c.zoom?.[0] ?? 1, z1 = c.zoom?.[1] ?? z0, fx = c.foco?.[0] ?? .5, fy = c.foco?.[1] ?? .5;
+    const z = z0 + (z1 - z0) * ease(lt / c.dur);
+    const H = c.alt || 1384;
+    const tx = cl(450 - fx * 900 * z, 900 - 900 * z, 0), ty = cl(692 - fy * H * z, 1384 - H * z, 0);
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
+    const e = pop(lt / 0.3);
+    $('#tela').style.transform = `translateY(${(1 - ease(lt / 0.25)) * 220}px) scale(${0.85 + 0.15 * e}) rotate(${c.rot ?? (i % 2 ? 2 : -2)}deg)`;
+    if (c.legenda) {
+      const sp = $('#legenda span'); if (sp.innerHTML !== c.legenda) sp.innerHTML = c.legenda;
+      const a = lt - 0.05; $('#legenda').style.transform = `scale(${a > 0 ? pop(a / 0.3) : 0}) rotate(${c.rot ? -c.rot : (i % 2 ? -2 : 2)}deg)`;
+    }
+  }
+  if (c.selo) {
+    const s = c.selo, a = lt - (s.atraso ?? 0.5);
+    if (selo.innerHTML !== s.t) selo.innerHTML = s.t;
+    selo.style.background = CORES[s.cor || 'hot']; selo.style.color = s.cor === 'sun' || s.cor === 'grass' ? 'var(--ink)' : '#fff';
+    selo.style.left = s.x + 'px'; selo.style.top = s.y + 'px';
+    selo.style.opacity = a > 0 ? 1 : 0;
+    selo.style.transform = `scale(${a > 0 ? pop(a / 0.28) : 0}) rotate(${s.rot ?? -8}deg)`;
+  }
+  if (fim) {
+    const kids = [...$('#fim').children];
+    kids.forEach((el, k) => {
+      const a = lt - k * 0.12;
+      el.style.opacity = a > 0 ? 1 : 0;
+      const pulso = el.classList.contains('botao') ? 1 + 0.04 * Math.sin(Math.max(0, lt - 0.8) * 7) : 1;
+      el.style.transform = el.classList.contains('mascote') ? `translateY(${(1 - ease(a / 0.4)) * 500}px)` : `scale(${(a > 0 ? pop(a / 0.3) : 0) * pulso})`;
+    });
+  }
+};
+</script>
+</body>
+</html>

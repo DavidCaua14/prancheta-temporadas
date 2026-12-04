@@ -145,6 +145,50 @@ def rufar(dur, vol=0.35):
     return out[: int(dur * SR)]
 
 
+def prato(vol=0.25):
+    n = int(1.2 * SR)
+    t = np.arange(n) / SR
+    r = rng.uniform(-1, 1, n)
+    r = r - passa_baixa(r, 5000)
+    return r * np.exp(-t * 3.2) * vol
+
+
+def impacto(vol=1.0):
+    """Batida de corte: bumbo grave + prato."""
+    x = prato(0.3 * vol)
+    k = bumbo(1.0 * vol)
+    x[: len(k)] += k
+    c = caixa(0.4 * vol)
+    x[: len(c)] += c
+    return x
+
+
+def subida(dur=1.2, vol=0.25):
+    """Riser: ruído e tom subindo até o próximo corte (suspense)."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 200 * 2 ** (t / dur * 3)
+    tom = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25
+    r = rng.uniform(-1, 1, n)
+    r = passa_baixa(r, 6000) - passa_baixa(r, 800)
+    env = (t / dur) ** 2
+    return (tom * 0.5 + r * 1.5) * env * vol
+
+
+def trombone_triste(vol=0.3):
+    """Wah-wah-wah-waaah de desenho animado."""
+    partes = []
+    for m, d in ((55, 0.32), (54, 0.32), (53, 0.32), (52, 1.0)):
+        n = int(d * SR)
+        t = np.arange(n) / SR
+        vib = 1 + (0.012 * np.sin(2 * np.pi * 6 * t) if d > 0.5 else 0)
+        fase = np.cumsum(hz(m) * vib) / SR
+        x = (2 * (fase % 1) - 1) * 0.6 + np.sign(np.sin(2 * np.pi * fase)) * 0.4
+        x = passa_baixa(x, 1400)
+        partes.append(x * adsr(n, 0.03, 0.1, 0.8, 0.12) * vol)
+    return np.concatenate(partes)
+
+
 # ─── música ──────────────────────────────────────────────────────────────────────
 
 # melodia em colcheias: número = nota MIDI, None = pausa, "-" = segura a anterior
@@ -356,6 +400,38 @@ def montar(estilo, cenas):
                 poe(moeda(), t + 0.4)
                 trecho(t, t + d, MEME, 165, {"melodia", "baixo", "meme", "bateria", "arpejo"}, offset=6)
 
+    elif estilo == "anuncio":
+        pausas = {"pergunta", "fracasso"}
+        grupo = None
+        for c in corpo + [None]:
+            musica = c is not None and c["tipo"] not in pausas
+            if musica and grupo is None:
+                grupo = c["ini"]
+            if not musica and grupo is not None:
+                trecho(grupo, c["ini"] if c else cartao["ini"], TEMA, 150, {"melodia", "baixo", "arpejo", "bateria", "acordes"})
+                grupo = None
+        for c in corpo:
+            t, d, tp = c["ini"], c["dur"], c["tipo"]
+            if tp == "hit":
+                poe(impacto(0.8), t)
+            elif tp == "whoosh":
+                poe(whoosh(0.3, 0.3), max(0, t - 0.15))
+            elif tp == "gol":
+                poe(impacto(0.7), t)
+                poe(torcida(d + 0.6, 0.55, explosao=True), t + 0.05)
+            elif tp == "grana":
+                poe(whoosh(0.3, 0.25), max(0, t - 0.15))
+                poe(caixa_registradora(0.35), t + 0.25)
+            elif tp == "acesso":
+                poe(impacto(0.8), t)
+                poe(torcida(d + 0.5, 0.5, explosao=True), t + 0.05)
+                poe(fanfarra(0.25), t + 0.1)
+            elif tp == "pergunta":
+                trecho(t, t + d, TEMA, 150, {"chimbal"})
+                poe(subida(d, 0.3), t)
+            elif tp == "fracasso":
+                poe(impacto(0.6), t)
+                poe(trombone_triste(0.35), t + 0.05)
     # cartão final: fanfarra + acorde
     t = cartao["ini"]
     poe(fanfarra(0.42), t)
