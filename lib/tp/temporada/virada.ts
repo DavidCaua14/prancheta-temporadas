@@ -100,7 +100,7 @@ export function balanco(save: Save, liga: Liga, es: EstadoCompeticao[]): Balanco
 
   let colocacao: string;
   if (titulo) colocacao = `Campeão da ${comp.name}`;
-  else if (comp.format === "groups+knockout") colocacao = ultimo ? `Eliminado ${naFase(ultimo.fase)}` : `${pos}º no ${grupo?.nome ?? "grupo"}`;
+  else if (comp.format === "groups+knockout") colocacao = ultimo ? (/^final/i.test(ultimo.fase) ? "Vice-campeão" : `Eliminado ${naFase(ultimo.fase)}`) : `${pos}º no ${grupo?.nome ?? "grupo"}`;
   else if (comp.format === "round-robin+groups") colocacao = ultimo ? "Vice-campeão" : `${pos}º na primeira fase`;
   else colocacao = `${pos}º lugar`;
   if (acesso && !titulo) colocacao += " · acesso";

@@ -288,12 +288,11 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
       const quando = deDia(r.save.dia).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
       const fechou = janelaAberta(antes) && !janelaAberta(r.save.dia);
       const vendidos = r.save.decisoes.length - c.save.decisoes.length;
+      const venda = vendidos > 0 ? ` Com o caixa no vermelho, a diretoria vendeu ${vendidos} jogador${vendidos > 1 ? "es" : ""} no fim da janela (veja a caixa de entrada).` : "";
       setNota(
-        vendidos > 0
-          ? `Caixa no vermelho: a diretoria vendeu ${vendidos} jogador${vendidos > 1 ? "es" : ""} no fim da janela. Veja a caixa de entrada.`
-          : dias === undefined
-            ? "Calendário avançado até o fim da temporada."
-            : `Semana avançada: hoje é ${quando}.${fechou ? " A janela de transferências fechou." : ""}`,
+        dias === undefined
+          ? `Calendário avançado até o fim da temporada.${venda}`
+          : `Semana avançada: hoje é ${quando}.${fechou ? " A janela de transferências fechou." : ""}${venda}`,
       );
     } catch {
       setErro("Não deu para salvar neste aparelho. Tente de novo.");
@@ -463,6 +462,8 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
         : "Temporada encerrada! Veja o balanço, as propostas e comece a próxima temporada."
       : c.save.partida
         ? "Tem uma partida em andamento. Volte para ela e termine o jogo."
+        : !prox
+          ? "Acabaram os jogos do seu time nesta temporada. Aproveite a janela para reforçar o elenco ou vá direto para o fim da temporada."
         : jogou
           ? "Bora pro próximo jogo, professor! Confira a escalação e entre em campo."
           : `Temporada ${c.save.temporada} no ${clube.nome}! Objetivo da diretoria: ${obj?.texto}. Confira a escalação e entre em campo.`;
@@ -1323,7 +1324,7 @@ export function Carreira({ mascot }: { mascot: ReactNode }) {
           </p>
           {propostasVenda.length > 0 && (
             <p className="mt-2 rounded-xl border-2 border-[var(--ink)] bg-[var(--sun)] px-3 py-2 font-extrabold">
-              Você tem {propostasVenda.length} proposta{propostasVenda.length > 1 ? "s" : ""} pelos seus jogadores esperando resposta. Elas expiram quando a janela fechar.
+              Você tem {propostasVenda.length} proposta{propostasVenda.length > 1 ? "s" : ""} pelos seus jogadores esperando resposta. {propostasVenda.length > 1 ? "Elas expiram" : "Ela expira"} quando a janela fechar.
             </p>
           )}
           <p className="mt-2">Depois, só dá para contratar jogador sem clube, e propostas pelos seus jogadores só voltam na próxima janela ({proximaJanela(c.save.dia)}).</p>

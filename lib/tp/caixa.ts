@@ -247,6 +247,12 @@ export function mensagens(save: Save, liga: Liga, es: EstadoCompeticao[], online
       if (d > hoje) continue;
       const rival = liga.clubes.get(cf.a === meu ? cf.b : cf.a);
       const passou = cf.vencedor === meu;
+      const final = /^final/i.test(cf.fase);
+      if (final && passou) continue; // a mensagem do título cobre
+      if (final) {
+        out.push({ id: `cf:${e.comp.id}:${cf.chave}`, dia: d, tipo: "competicao", titulo: `Vice-campeão ${da(e.comp.id)} ${nomeComp(e)}`, texto: `O ${rival?.nome} venceu a final e ficou com o título. O ${clube.nome} fica com o vice.`, clubes: [meu, rival?.id ?? 0] });
+        continue;
+      }
       out.push({
         id: `cf:${e.comp.id}:${cf.chave}`,
         dia: d,

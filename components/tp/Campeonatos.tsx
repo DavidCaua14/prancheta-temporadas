@@ -104,7 +104,7 @@ export function suaPosicao(e: EstadoCompeticao, clube: number): string | null {
   if (e.campeao === clube) return "Campeão!";
   const meus = e.confrontos.filter((x) => x.a === clube || x.b === clube);
   const ult = meus[meus.length - 1];
-  if (ult?.vencedor && ult.vencedor !== clube) return `Eliminado ${naFase(ult.fase)}`;
+  if (ult?.vencedor && ult.vencedor !== clube) return /^final/i.test(ult.fase) ? "Vice-campeão" : `Eliminado ${naFase(ult.fase)}`;
   if (ult) {
     const t = naFase(ult.fase);
     return t[0].toUpperCase() + t.slice(1);

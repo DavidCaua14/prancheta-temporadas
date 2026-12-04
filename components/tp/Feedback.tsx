@@ -71,11 +71,11 @@ export function Confirmacao({
         aria-modal="true"
         aria-label={titulo}
         onClick={(e) => e.stopPropagation()}
-        className="anim-pop w-full max-w-md rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-[var(--ink)] shadow-[0_6px_0_var(--ink)]"
+        className="anim-pop w-full max-w-lg rounded-[24px] border-[3px] border-[var(--ink)] bg-[var(--paper)] p-5 text-[var(--ink)] shadow-[0_6px_0_var(--ink)]"
       >
         <p className="t-heading text-xl">{titulo}</p>
         <div className="mt-2 text-sm font-semibold leading-relaxed">{children}</div>
-        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
           <button type="button" onClick={onCancelar} disabled={ocupado} className="btn btn-paper">
             {cancelar}
           </button>
